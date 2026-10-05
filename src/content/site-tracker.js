@@ -17,6 +17,24 @@
     }
   };
 
+  // 域名匹配（与 lib/constants.js 的 domainMatches 同一套语义，content script 无法
+  // importScripts，所以这里保留一份最小实现）：不含 * 的模式命中该域名及其所有子域，
+  // 含 * 的模式按通配匹配整个主机名（*.* = 任何带点的域名，*porn* = 含 porn）。
+  const domainMatchesLocal = (pattern, name) => {
+    if (!pattern || !name) return false;
+    const p = String(pattern).toLowerCase().trim();
+    const n = String(name).toLowerCase().trim();
+    if (!p || !n) return false;
+    if (p.indexOf("*") === -1) return n === p || n.endsWith("." + p);
+    const body = p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/?#]*");
+    try {
+      return new RegExp("^" + body + "$").test(n);
+    } catch (_) {
+      return false;
+    }
+  };
+  const matchesAny = (list, name) => (list || []).some((d) => domainMatchesLocal(d, name));
+
 // Bug 1 fix: guard against double-injection on fast refresh in SPAs
   if (window.__ffCooldownActive) return;
   window.__ffCooldownActive = true;
@@ -27,10 +45,7 @@
   );
 
   const allowList = fastCfg.allowList || [];
-  const isAllowListed = allowList.some((d) => {
-    const lowerD = String(d).toLowerCase().trim();
-    return host === lowerD || host.endsWith("." + lowerD);
-  });
+  const isAllowListed = matchesAny(allowList, host);
 
   if (fastCfg.privacyModeActive === true || isAllowListed) {
     window.__ffCooldownActive = false;
@@ -54,8 +69,7 @@
   let hasRules = true;
   if (fastCfg.ruleDomainsCache !== undefined) {
     const ruleDomains = fastCfg.ruleDomainsCache || [];
-    const hostLower = host.toLowerCase().trim();
-    hasRules = ruleDomains.some((d) => hostLower === d || hostLower.endsWith("." + d));
+    hasRules = matchesAny(ruleDomains, host);
   }
 
   if (!hasRules) {
@@ -74,8 +88,8 @@
   const blockRules = fastCfg.blockRules || [];
 
   // Check if this domain is tracked or matches any cooldowns or block rules
-  const isCooldown = cooldowns.some((d) => host === d || host.endsWith("." + d));
-  const isBlocked = blockRules.some((r) => r.domain && (host === r.domain.toLowerCase() || host.endsWith("." + r.domain.toLowerCase())));
+  const isCooldown = matchesAny(cooldowns, host);
+  const isBlocked = blockRules.some((r) => r.domain && domainMatchesLocal(r.domain, host));
 
 
   // ---- Advanced Reddit Shadow DOM Hiding ----

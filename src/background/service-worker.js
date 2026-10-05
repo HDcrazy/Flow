@@ -156,7 +156,11 @@ let flushQueue = [],
     isFlushing = !1,
     warnedSitesMemory = {},
     lastWarnDate = "",
-    _activeRedirects = {};
+    _activeRedirects = {},
+    _activeAllowList = [];
+
+// allow 规则的 id 段（与 1..N 的拦截规则 id 分开，避免冲突）
+const ALLOW_RULE_ID_BASE = 100000;
 
 
 // Bug#3 fix: persist flushQueue to session storage
@@ -295,7 +299,10 @@ async function safeFlush(t, e, a = Date.now() - 1e3 * e) {
             try {
               const localData = await getCachedLocal();
               const blockRules = localData.blockRules || [];
-              const rule = blockRules.find(r => r.domain && r.sessionLimitEnabled && (domainStr === r.domain || domainStr.endsWith("." + r.domain)));
+              const _sessAllow = localData.allowList || [];
+              const rule = (!_sessAllow.length || !findMatchingPattern(domainStr, _sessAllow))
+                ? blockRules.find(r => r.domain && r.sessionLimitEnabled && domainMatches(r.domain, domainStr))
+                : null;
               if (rule) {
                 const sessionLimitsState = (await gSession(["sessionLimitsState"])).sessionLimitsState || {};
                 const state = sessionLimitsState[rule.domain] || { spentSecs: 0, lastActiveAt: 0, cooldownActiveUntil: 0 };
@@ -318,7 +325,7 @@ async function safeFlush(t, e, a = Date.now() - 1e3 * e) {
                     tabs.forEach(tab => {
                       if (tab.url) {
                         const tabDomain = domain(tab.url);
-                        if (tabDomain && (tabDomain === rule.domain || tabDomain.endsWith("." + rule.domain))) {
+                        if (tabDomain && domainMatches(rule.domain, tabDomain)) {
                           chrome.tabs.update(tab.id, {
                             url: chrome.runtime.getURL("blocked/index.html") + "?r=session_limit&d=" + safeBtoa(rule.domain) + "&cooldown_ends=" + state.cooldownActiveUntil
                           }).catch(() => {});
@@ -349,6 +356,18 @@ function isNeverTrack(domainStr, neverTrackDomains) {
         const lowerD = d.toLowerCase().trim();
         return lowerDom === lowerD || lowerDom.endsWith("." + lowerD);
     });
+}
+
+// 从规则表里找出命中该主机的规则：精确 > 最长后缀 > 最长通配（见 lib/constants.js）。
+// allowList 命中的主机一律豁免 —— 这样「拦 baidu.com、放行 baike.baidu.com」在
+// JS 侧和 DNR 侧（高优先级 allow 规则）行为一致。支持 *.* 这类通配模式。
+function resolveRuleForHost(host, ruleMap, allowList) {
+    if (!host || !ruleMap) return null;
+    const h = String(host).toLowerCase().trim();
+    if (!h) return null;
+    if (allowList && allowList.length && findMatchingPattern(h, allowList)) return null;
+    const key = findMatchingPattern(h, Object.keys(ruleMap));
+    return key ? { domain: key, target: ruleMap[key] } : null;
 }
 
 async function handleTabChange() {
@@ -390,7 +409,7 @@ async function handleTabChange() {
             }
             let t = await getCachedLocal(),
                 e = t.granularRules || {},
-                matchDom = Object.keys(e).find(t => a === t || a.endsWith("." + t));
+                matchDom = findMatchingPattern(a, Object.keys(e));
             if (matchDom && e[matchDom]) {
                 for (let rule in e[matchDom]) {
                     if (e[matchDom][rule] === true && CSS_MAP[rule]) {
@@ -727,11 +746,9 @@ let isPrivacyActive = _loc.privacyModeActive === true;
     
     const isAllowListed = (dom) => {
         if (!dom) return false;
-        const lower = dom.toLowerCase();
-        return effectiveAllowList.some(allow => {
-            const lowerAllow = allow.toLowerCase();
-            return lower === lowerAllow || lower.endsWith("." + lowerAllow);
-        });
+        const host = String(dom).toLowerCase().trim();
+        // allowList 条目自身也支持通配（如 *.baidu.com）
+        return !!findMatchingPattern(host, effectiveAllowList);
     };
     
     const _syn = await getCachedSync();
@@ -782,7 +799,9 @@ let isPrivacyActive = _loc.privacyModeActive === true;
             }
 
             if (!shouldBlock && (rule.timeLimitEnabled || "time_limit" === rule.mode) && rule.dailyLimitSecs >= 0) {
-                const spent = n[rule.domain] || 0;
+                // 该规则覆盖的所有主机（含子域、通配）的今天用时合计；allowList 命中的主机不计入
+                const spent = Object.keys(n).reduce((sum, host) =>
+                    (domainMatches(rule.domain, host) && !isAllowListed(host)) ? sum + (n[host] || 0) : sum, 0);
                 const remaining = rule.dailyLimitSecs - spent;
                 const timeWarningEnabled = o.timeWarningEnabled !== false;
                 const timeWarningSecs = typeof o.timeWarningSecs === "number" ? o.timeWarningSecs : 60;
@@ -792,7 +811,7 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                     (await chrome.tabs.query({})).forEach(tab => {
                         if (tab.url) {
                             const tabDomain = domain(tab.url);
-                            if (tabDomain && (tabDomain === rule.domain || tabDomain.endsWith("." + rule.domain))) {
+                            if (tabDomain && domainMatches(rule.domain, tabDomain)) {
                                 chrome.tabs.sendMessage(tab.id, {
                                     type: "SHOW_NUDGE",
                                     seconds: timeWarningSecs
@@ -846,7 +865,7 @@ let isPrivacyActive = _loc.privacyModeActive === true;
             } else if (Array.isArray(rule.activeDays) && rule.activeDays.length === 0) {
                 shouldBlock = false; // Bug fix: empty activeDays = no days selected — never fire
             }
-            if (shouldBlock) {
+            if (shouldBlock && rule.domain) {
                 const tgt = rule.redirectUrl || (BLOCKED_PAGE + "?r=" + reason + (reason === "time_limit" ? "&l=" + rule.dailyLimitSecs : "") + (reason === "session_limit" ? "&cooldown_ends=" + (sessionLimitsState[rule.domain]?.cooldownActiveUntil || 0) : "") + (reason === "schedule" && schedEnd ? "&sched_end=" + schedEnd : ""));
                 i[rule.domain] = tgt;
                 cooldownBlockActive[rule.domain] = tgt;
@@ -856,12 +875,14 @@ let isPrivacyActive = _loc.privacyModeActive === true;
     // Bug#2 fix: collect keys first then delete
     effectiveAllowList.forEach(t => {
         delete i[t];
-        Object.keys(i).filter(k => k.endsWith("." + t)).forEach(k => delete i[k]);
+        Object.keys(i).filter(k => domainMatches(t, k)).forEach(k => delete i[k]);
     });
     _activeRedirects = { ...i };
+    _activeAllowList = effectiveAllowList.slice();
     const n = Object.entries(i).map(([t, e], a) => {
         const isLocal = e.startsWith(BLOCKED_PAGE);
-        const exclusions = SSO_EXCLUSIONS.filter(ex => ex === t.toLowerCase().trim() || ex.endsWith("." + t.toLowerCase().trim()));
+        const exclusions = SSO_EXCLUSIONS.filter(ex => ex === t.toLowerCase().trim() || domainMatches(t, ex));
+        const condition = domainToDnrCondition(t, exclusions.length > 0 ? { excludedRequestDomains: exclusions } : null);
         if (isLocal) {
             const [path, query] = e.split("?");
             const relativePath = path.startsWith("/") ? path : "/" + path;
@@ -876,11 +897,7 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                         extensionPath: fullPath
                     }
                 },
-                condition: {
-                    urlFilter: `||${t}`,
-                    resourceTypes: ["main_frame"],
-                    ...(exclusions.length > 0 ? { excludedRequestDomains: exclusions } : {})
-                }
+                condition
             };
         } else {
             let targetUrl = e;
@@ -896,14 +913,22 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                         url: targetUrl
                     }
                 },
-                condition: {
-                    urlFilter: `||${t}`,
-                    resourceTypes: ["main_frame"],
-                    ...(exclusions.length > 0 ? { excludedRequestDomains: exclusions } : {})
-                }
+                condition
             }
         }
-    }),
+    }).filter(r => r && r.condition).concat(
+        // allowList → 高优先级 allow 规则。DNR 里优先级高的规则获胜，所以
+        // 「拦 baidu.com、放行 baike.baidu.com」靠这条把子域从父域规则里摘出来；
+        // 含通配的模式（*.*、*porn* 等）在 domainToDnrCondition 里走 regexFilter。
+        effectiveAllowList.map((pattern, a) => ({
+            id: ALLOW_RULE_ID_BASE + a + 1,
+            priority: 2,
+            action: {
+                type: "allow"
+            },
+            condition: domainToDnrCondition(pattern)
+        })).filter(r => r.condition)
+    ),
         c = await chrome.declarativeNetRequest.getDynamicRules();
 
     const areRulesIdentical = (oldRules, newRules) => {
@@ -917,6 +942,8 @@ let isPrivacyActive = _loc.privacyModeActive === true;
             if (or.action?.redirect?.url !== nr.action?.redirect?.url) return false;
             if (or.action?.redirect?.extensionPath !== nr.action?.redirect?.extensionPath) return false;
             if (or.condition?.urlFilter !== nr.condition?.urlFilter) return false;
+            if (or.condition?.regexFilter !== nr.condition?.regexFilter) return false;
+            if (or.condition?.isUrlFilterCaseSensitive !== nr.condition?.isUrlFilterCaseSensitive) return false;
             const oEx = (or.condition?.excludedRequestDomains || []).slice().sort().join(",");
             const nEx = (nr.condition?.excludedRequestDomains || []).slice().sort().join(",");
             if (oEx !== nEx) return false;
@@ -924,21 +951,27 @@ let isPrivacyActive = _loc.privacyModeActive === true;
         return true;
     };
     if (!areRulesIdentical(c, n)) {
-        await chrome.declarativeNetRequest.updateDynamicRules({
-            removeRuleIds: c.map(t => t.id),
-            addRules: n
-        });
+        // DNR 校验失败（例如某条模式不合法）不能让整轮规则更新打挂，
+        // JS 侧的 tab 拦截与 _activeRedirects 仍然照常工作。
+        try {
+            await chrome.declarativeNetRequest.updateDynamicRules({
+                removeRuleIds: c.map(t => t.id),
+                addRules: n
+            });
+        } catch (ruleErr) {
+            console.warn("[FF] updateDynamicRules 失败，DNR 规则未更新（JS 侧拦截仍然有效）:", ruleErr);
+        }
         const r = await chrome.tabs.query({});
         for (let t of r) {
             if (!t.url) continue;
             const e = domain(t.url);
             if (e) {
-                let a = Object.keys(i).find(t => {
-                    if (SSO_EXCLUSIONS.includes(e)) return false;
-                    return e === t || e.endsWith("." + t);
-                });
+                const _hit = SSO_EXCLUSIONS.some(ex => domainMatches(ex, e))
+                    ? null
+                    : resolveRuleForHost(e, i, effectiveAllowList);
+                const a = _hit && _hit.domain;
                 if (a && !t.url.includes(chrome.runtime.id)) {
-                    let redirectUrl = i[a];
+                    let redirectUrl = _hit.target;
                     if (redirectUrl.startsWith(BLOCKED_PAGE)) {
                         const [path, query] = redirectUrl.split("?");
                         const relativePath = path.startsWith("/") ? path.slice(1) : path;
@@ -960,9 +993,10 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                     const rawTabDom = uObj.searchParams.get("d") || uObj.searchParams.get("domain");
                     if (rawTabDom) {
                         const tabDom = safeAtob(rawTabDom);
-                        let ruleDom = Object.keys(i).find(domain => tabDom === domain || tabDom.endsWith("." + domain));
+                        const _hit = resolveRuleForHost(tabDom, i, effectiveAllowList);
+                        let ruleDom = _hit && _hit.domain;
                         if (ruleDom) {
-                            let redirectUrl = i[ruleDom];
+                            let redirectUrl = _hit.target;
                             if (redirectUrl.startsWith(BLOCKED_PAGE)) {
                                 const [path, query] = redirectUrl.split("?");
                                 const relativePath = path.startsWith("/") ? path.slice(1) : path;
@@ -1057,12 +1091,12 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     // 0.5. Intercept blocked pages and redirect using chrome.tabs.update (avoids Brave's network redirect hang bug)
     if (changeInfo.status === "loading" || changeInfo.url) {
         if (typeof _activeRedirects !== "undefined" && _activeRedirects) {
-            const matchedDom = Object.keys(_activeRedirects).find(d => {
-                if (SSO_EXCLUSIONS.includes(dom)) return false;
-                return dom === d || dom.endsWith("." + d);
-            });
+            const _hit = SSO_EXCLUSIONS.some(ex => domainMatches(ex, dom))
+                ? null
+                : resolveRuleForHost(dom, _activeRedirects, _activeAllowList);
+            const matchedDom = _hit && _hit.domain;
             if (matchedDom && !url.includes(chrome.runtime.id)) {
-                let redirectUrl = _activeRedirects[matchedDom];
+                let redirectUrl = _hit.target;
                 if (redirectUrl.startsWith(BLOCKED_PAGE)) {
                     const [path, query] = redirectUrl.split("?");
                     const relativePath = path.startsWith("/") ? path.slice(1) : path;
@@ -2093,10 +2127,11 @@ async function handle(t, e) {
 async function restoreState() {
     try {
         if (chrome?.storage?.session) {
-            const sRes = await chrome.storage.session.get(["_injectedCSSTabs", "warnedSitesMemory", "_activeRedirects", "lastWarnDate"]);
+            const sRes = await chrome.storage.session.get(["_injectedCSSTabs", "warnedSitesMemory", "_activeRedirects", "_activeAllowList", "lastWarnDate"]);
             if (sRes._injectedCSSTabs) _injectedCSSTabs = sRes._injectedCSSTabs;
             if (sRes.warnedSitesMemory) warnedSitesMemory = sRes.warnedSitesMemory;
             if (sRes._activeRedirects) _activeRedirects = sRes._activeRedirects;
+            if (sRes._activeAllowList) _activeAllowList = sRes._activeAllowList;
             if (sRes.lastWarnDate) lastWarnDate = sRes.lastWarnDate;
         }
     } catch (_) {}

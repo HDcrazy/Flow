@@ -96,7 +96,8 @@ function buildCategories(spec, rules) {
   const out = {};
   const c = spec.categories || {};
   if (c.blockedAreDistraction) {
-    for (const r of rules) if (r.domain !== '*.*') out[r.domain] = 'distraction';
+    // 通配规则（*.* / *porn* 等）不是具体站点，不进分类映射
+    for (const r of rules) if (r.domain.indexOf('*') === -1) out[r.domain] = 'distraction';
   }
   for (const [cat, list] of Object.entries(c)) {
     if (cat === 'blockedAreDistraction' || !Array.isArray(list)) continue;
@@ -105,7 +106,27 @@ function buildCategories(spec, rules) {
   return out;
 }
 
-function buildJsonPayload(spec, rules, cats, base) {
+/*
+ * 豁免名单（allowList）：名单里的主机不受拦截规则影响，即使它的父域被拦。
+ * 所以「拦 baidu.com、放行 baike.baidu.com」= 分组里写 baidu.com，这里写 baike.baidu.com。
+ * 条目本身也支持通配（如 *.baidu.com）。nightBlock.impl === 'flow' 时，
+ * nightBlock.allow（localhost / 127.0.0.1 等）会自动并入。
+ */
+function buildAllowList(spec, base) {
+  const baseLocal = (base && base.local) || {};
+  const list = [];
+  const push = d => {
+    const v = String(d == null ? '' : d).trim().toLowerCase();
+    if (v && !list.includes(v)) list.push(v);
+  };
+  if (Array.isArray(baseLocal.allowList)) baseLocal.allowList.forEach(push);
+  if (Array.isArray(spec.allowList)) spec.allowList.forEach(push);
+  const nb = spec.nightBlock || {};
+  if (nb.enabled && nb.impl === 'flow' && Array.isArray(nb.allow)) nb.allow.forEach(push);
+  return list;
+}
+
+function buildJsonPayload(spec, rules, cats, base, allowList) {
   const baseLocal = (base && base.local) || {};
   const managed = new Set(rules.map(r => r.domain));
   const keptRules = (Array.isArray(baseLocal.blockRules) ? baseLocal.blockRules : [])
@@ -123,17 +144,19 @@ function buildJsonPayload(spec, rules, cats, base) {
   payload.settings = Object.assign({}, (base && base.settings) || {}, spec.settings || {});
   payload.local = Object.assign({}, baseLocal, {
     blockRules: rules.concat(keptRules),
-    siteCategories: Object.assign({}, baseLocal.siteCategories || {}, cats)
+    siteCategories: Object.assign({}, baseLocal.siteCategories || {}, cats),
+    allowList: allowList || []
   });
   payload._keptManualRules = keptRules.length;
   return payload;
 }
 
-function buildApplyScript(spec, rules, cats) {
+function buildApplyScript(spec, rules, cats, allowList) {
   const body = {
     settings: spec.settings || {},
     categories: cats,
-    rules
+    rules,
+    allowList: allowList || []
   };
   return [
     '/* 由 tools/build-flow-config.js 从 flow.config.json 生成 —— 请勿手改，改配置后重新生成。',
@@ -157,8 +180,14 @@ function buildApplyScript(spec, rules, cats) {
     '  const cats = Object.assign(REPLACE_ALL ? {} : (cur.siteCategories || {}), P.categories);',
     '  await chrome.storage.local.set({ blockRules: list, siteCategories: cats });',
     '',
-    "  const chk = await chrome.storage.local.get(['blockRules', 'siteCategories']);",
+    '  // 豁免名单：REPLACE_ALL 时整体替换，否则与现有名单取并集',
+    "  const curAl = ((await chrome.storage.local.get('allowList')).allowList) || [];",
+    '  const al = REPLACE_ALL ? P.allowList.slice() : Array.from(new Set(curAl.concat(P.allowList)));',
+    '  await chrome.storage.local.set({ allowList: al });',
+    '',
+    "  const chk = await chrome.storage.local.get(['blockRules', 'siteCategories', 'allowList']);",
     "  console.log('✅ 规则总数:', chk.blockRules.length, '｜本次目标:', P.rules.length);",
+    "  console.log('✅ 豁免名单:', chk.allowList.length, '条 ->', chk.allowList.join(', '));",
     "  console.log('✅ 重定向到必应:', chk.blockRules.filter(r => r.redirectUrl).length, '条');",
     "  console.log('✅ B站:', JSON.stringify(chk.blockRules.find(r => r.domain === 'bilibili.com')));",
     "  console.log('✅ settings:', (await chrome.storage.sync.get('settings')).settings);",
@@ -168,7 +197,7 @@ function buildApplyScript(spec, rules, cats) {
   ].join('\n');
 }
 
-function buildPreview(spec, rules, cats, base) {
+function buildPreview(spec, rules, cats, base, allowList) {
   const now = new Date();
   const pad = n => String(n).padStart(2, '0');
   const stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
@@ -179,8 +208,14 @@ function buildPreview(spec, rules, cats, base) {
   L.push('> 由 `tools/build-flow-config.js` 从 `flow.config.json` 生成，**请勿手改**。生成时间：' + stamp);
   L.push('> 历史统计底稿：' + (base ? '已并入 `generated/base-export.json`（导入不清历史，你手工加的规则也会保留）' : '**无**，`flow-config.json` 导入会清空历史并整体替换站点分类'));
   L.push('');
-  L.push('规则总数：**' + rules.length + '** 条');
+  L.push('规则总数：**' + rules.length + '** 条' + (rules.some(r => r.domain.indexOf('*') !== -1) ? '（含通配规则）' : ''));
   L.push('');
+  if (allowList && allowList.length) {
+    L.push('## 豁免名单（allowList）');
+    L.push('');
+    L.push('这些主机不受拦截规则影响（即使父域被拦）：' + allowList.map(d => '`' + d + '`').join('、'));
+    L.push('');
+  }
   L.push('## 分组');
   L.push('');
   L.push('| 分组 | 条数 | 模式 |');
@@ -235,16 +270,19 @@ function main() {
   const base = readBase();
   const rules = buildRules(spec);
   const cats = buildCategories(spec, rules);
+  const allowList = buildAllowList(spec, base);
   fs.mkdirSync(OUT, { recursive: true });
 
-  const payload = buildJsonPayload(spec, rules, cats, base);
+  const payload = buildJsonPayload(spec, rules, cats, base, allowList);
   fs.writeFileSync(path.join(OUT, 'flow-config.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(path.join(OUT, 'apply-console.js'), buildApplyScript(spec, rules, cats), 'utf8');
-  fs.writeFileSync(path.join(OUT, '规则清单.md'), buildPreview(spec, rules, cats, base), 'utf8');
+  fs.writeFileSync(path.join(OUT, 'apply-console.js'), buildApplyScript(spec, rules, cats, allowList), 'utf8');
+  fs.writeFileSync(path.join(OUT, '规则清单.md'), buildPreview(spec, rules, cats, base, allowList), 'utf8');
 
   const redirects = rules.filter(r => r.redirectUrl).length;
-  console.log('✓ 规则 ' + rules.length + ' 条（其中 ' + redirects + ' 条重定向到必应）');
+  const wildcards = rules.filter(r => r.domain.indexOf('*') !== -1).length;
+  console.log('✓ 规则 ' + rules.length + ' 条（其中 ' + redirects + ' 条重定向到必应' + (wildcards ? '，' + wildcards + ' 条通配' : '') + '）');
   console.log('✓ 分类映射 ' + Object.keys(cats).length + ' 条');
+  console.log('✓ 豁免名单 ' + allowList.length + ' 条' + (allowList.length ? '（' + allowList.join(', ') + '）' : ''));
   console.log('✓ 已生成 generated/flow-config.json、generated/apply-console.js、generated/规则清单.md');
   console.log(base
     ? '✓ 已并入 base-export.json：历史不清空，手工规则保留 ' + (payload._keptManualRules || 0) + ' 条'

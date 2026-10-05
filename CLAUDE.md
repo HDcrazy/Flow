@@ -45,6 +45,17 @@ npm run zip                # 再出 release/*.zip（商店上架包）
   - 遗留接口：`category-helpers.js` 的 `getPresetName()` 是 `return name || id` 的空壳（`dashboard.js` 仍 import）；规则里的 `focusOnly` 字段仍保留但永远不会触发。**不要清理这两处**，除非同时改所有引用点。
 - **B站界面精简 26 个开关**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 里的 `bilibili.com` 段；17 个默认开启的开关由 Service Worker 启动时"只补齐不存在的键"（并删掉历史残留键 `bb-topbar-center`、对该开关注入过的旧样式表做 `removeCSS` 清理）；顶栏一律用 `visibility:hidden` 保留占位（`display:none` 会改变 B站原有排列），内容类用 `display:none`。选择器失效的排查与改法见 `配置文档.md`。
 
+## 规则引擎（域名匹配）
+
+匹配语义集中在 `src/lib/constants.js`，Service Worker、内容脚本、弹窗/仪表盘共用一套：
+
+- `domainMatches(pattern, host)`：不含 `*` 时命中"该域名及其所有子域"；含 `*` 时按通配匹配整个主机名（`*.*` = 任何带点的域名、`*porn*` = 含 porn、`*.baidu.com` = 只匹配子域）。
+- `findMatchingPattern(host, patterns)`：挑最具体的一个（精确 > 最长后缀 > 最长通配）。
+- `domainToDnrCondition(pattern, extra)`：普通域名 → `urlFilter: "||domain"`；含 `*` → DNR `regexFilter`（RE2）。**不要**给通配模式硬写 `urlFilter`，Chrome 对 `||*.*` 的语义不可靠。
+- `allowList` 是**主机级豁免**，能摘出被拦父域的子域：SW 会给名单生成 priority 2 的 DNR `allow` 规则（拦截规则是 priority 1），JS 侧统一走 `resolveRuleForHost(host, ruleMap, allowList)`，任何"主机 → 规则"的查找都必须走它，别自己写 `endsWith("." + domain)`。
+- `src/content/site-tracker.js` 里有一份**等价的最小实现**（content script 不能 importScripts）；改匹配语义时两处都要改。
+- 改完跑 `node tools/test-domain-match.js`（45 项断言，纯 Node，不需要 Chrome）。
+
 ## 上游同步与 PR 纪律
 
 - 本机 git 直连 github.com 会被重置，需要代理；详见 `README.md` 顶部的 fork 说明。

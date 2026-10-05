@@ -397,4 +397,68 @@
 
     return { cat: "uncategorized", auto: false };
   };
+
+  // ── 域名匹配（规则引擎共用） ──────────────────────────────────────
+  // 不含 * 的模式按「该域名及其所有子域」匹配：baidu.com 命中 baike.baidu.com。
+  // 含 * 的模式按通配匹配整个主机名，* 匹配任意字符（含点，不跨斜杠）：
+  //   *.*        → 任何带点的域名（localhost 不中，127.0.0.1 中）
+  //   *porn*     → 主机名里含 porn
+  //   *.baidu.com → a.b.baidu.com 中，baidu.com 不中（* 需要吃掉点前面的部分）
+  root.domainMatches = function (pattern, host) {
+    if (!pattern || !host) return false;
+    const p = String(pattern).toLowerCase().trim();
+    const h = String(host).toLowerCase().trim();
+    if (!p || !h) return false;
+    if (p.indexOf("*") === -1) return h === p || h.endsWith("." + p);
+    return root.domainGlobToRegExp(p).test(h);
+  };
+
+  root.domainGlobToRegExp = function (pattern) {
+    const body = String(pattern).toLowerCase().trim()
+      .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+      .replace(/\*/g, "[^/?#]*");
+    return new RegExp("^" + body + "$");
+  };
+
+  // 从候选模式里挑最具体的一个：精确 > 最长后缀 > 最长通配
+  root.findMatchingPattern = function (host, patterns) {
+    if (!host || !patterns) return null;
+    const h = String(host).toLowerCase().trim();
+    let exact = null, suffix = null, glob = null;
+    for (const raw of patterns) {
+      if (!raw) continue;
+      const p = String(raw).toLowerCase().trim();
+      if (!p) continue;
+      if (p === h) { exact = p; continue; }
+      if (p.indexOf("*") === -1) {
+        if (h.endsWith("." + p) && (!suffix || p.length > suffix.length)) suffix = p;
+        continue;
+      }
+      if (root.domainMatches(p, h) && (!glob || p.length > glob.length)) glob = p;
+    }
+    return exact || suffix || glob;
+  };
+
+  // DNR 条件：普通域名用 urlFilter（||domain 覆盖子域），含通配的模式用 regexFilter
+  // —— Chrome 的 urlFilter 对 `*.*` 这类模式的语义不可靠，regexFilter 才可控。
+  root.domainToDnrCondition = function (pattern, extra) {
+    const p = String(pattern || "").toLowerCase().trim();
+    if (!p) return null; // 空模式会生成非法的 urlFilter，直接丢弃
+    const cond = Object.assign({ resourceTypes: ["main_frame"] }, extra || {});
+    if (p.indexOf("*") === -1) {
+      cond.urlFilter = "||" + p;
+      return cond;
+    }
+    cond.regexFilter = root.domainGlobToDnrRegex(p);
+    cond.isUrlFilterCaseSensitive = false;
+    return cond;
+  };
+
+  // 只匹配 http(s) URL 的 host 部分（DNR regexFilter 用 RE2 语法）
+  root.domainGlobToDnrRegex = function (pattern) {
+    const body = String(pattern).toLowerCase().trim()
+      .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+      .replace(/\*/g, "[^/?#]*");
+    return "^https?://" + body + "(?::[0-9]+)?(?:[/?#]|$)";
+  };
 })(typeof self !== "undefined" ? self : this);

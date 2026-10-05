@@ -13,6 +13,11 @@
    - `getPresetName` / `focusOnly` 属于上游遗留接口，**不要当成 bug 清理**。
 2. **B站界面精简（26 个开关）**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 新增 `bilibili.com`；其中 17 个默认开启的开关由 Service Worker 每次启动时"只补齐不存在的键"（删掉历史遗留键 `bb-topbar-center` 并对所有标签页 `removeCSS` 清理旧样式表）；`t.bilibili.com` 动态页另有 `src/content/bilibili-dynamic.js` 按文字 / `title` 兜底并自愈。
 3. **配置管线**：`flow.config.json`（机器可读配置源）+ `tools/build-flow-config.js`（生成器）+ `配置文档.md`（人读说明）→ `generated/`（派生文件，已被 .gitignore 忽略）。
+4. **规则引擎修复（相对上游）**：
+   - **豁免名单可以摘出被拦父域的子域**：`allowList` 里写 `baike.baidu.com` 就能在 `baidu.com` 被拦的前提下放行它（旧行为做不到，只能整个父域放行）。实现方式是给名单生成**高优先级的 DNR `allow` 规则**（priority 2 > 拦截规则 1），JS 侧统一走 `resolveRuleForHost()`。
+   - **支持通配规则**：`*.*`（全网，可替代 Night Block 扩展）、`*porn*`、`*.baidu.com` 等。普通域名仍用 `urlFilter: "||domain"`，含 `*` 的模式改用 DNR `regexFilter`（RE2），因为 `urlFilter` 对 `*.*` 的语义不可靠。
+   - 顺带修正：每日限时按"规则覆盖的所有主机"合计用时（原来只统计裸域，子域的时间没算进去）；规则挑选统一为**精确 > 最长后缀 > 最长通配**。
+   - 匹配语义集中在 `src/lib/constants.js`（`domainMatches` / `findMatchingPattern` / `domainToDnrCondition`），`node tools/test-domain-match.js` 有 45 项断言；Service Worker、内容脚本、弹窗共用同一套语义。
 
 ## 构建与加载
 
