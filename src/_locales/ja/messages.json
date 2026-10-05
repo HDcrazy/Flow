@@ -1,0 +1,2999 @@
+{
+  "extName": {
+    "message": "Flow: Webサイトブロッカー＆集中タイマー — スクリーンタイムトラッカー",
+    "description": "Extension name shown in the Chrome Web Store and browser toolbar."
+  },
+  "extDescription": {
+    "message": "集中を妨げるサイトをブロックし、画面時間を記録。ポモドーロタイマーで効率的に勉強。無料、プライベート＆オープンソース。",
+    "description": "Extension description shown in the Chrome Web Store listing."
+  },
+  "verification": {
+    "message": "本人確認",
+    "description": "Title for the PIN verification dialog."
+  },
+  "enterPin": {
+    "message": "続行するには6桁のPINを入力してください",
+    "description": "Instruction shown in the PIN verification dialog."
+  },
+  "incorrectPin": {
+    "message": "PINが正しくありません",
+    "description": "Error message when the user enters a wrong PIN."
+  },
+  "cancel": {
+    "message": "キャンセル",
+    "description": "Label for the cancel button."
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "analytics": {
+    "message": "分析",
+    "description": "Label for the analytics section or button."
+  },
+  "toggleTheme": {
+    "message": "テーマを切り替える",
+    "description": "Tooltip for the theme toggle button."
+  },
+  "privacyMode": {
+    "message": "プライバシーモード / トラッキングを一時停止",
+    "description": "Label for the privacy mode toggle that pauses tracking."
+  },
+  "settings": {
+    "message": "設定",
+    "description": "Label for the settings button or section."
+  },
+  "pauseTrackingBlocking": {
+    "message": "追跡とブロックを一時停止"
+  },
+  "pauseFor30Min": {
+    "message": "30分間一時停止"
+  },
+  "pauseFor1Hour": {
+    "message": "1時間一時停止"
+  },
+  "pauseUntilResumed": {
+    "message": "再開するまで一時停止"
+  },
+  "privacyModeActive": {
+    "message": "プライバシーモード有効"
+  },
+  "trackingBlockingPaused": {
+    "message": "追跡とブロックが一時停止中"
+  },
+  "resume": {
+    "message": "再開"
+  },
+  "tabToday": {
+    "message": "今日"
+  },
+  "tabAllTime": {
+    "message": "全期間"
+  },
+  "weeklyGoal": {
+    "message": "週間目標"
+  },
+  "goalDone": {
+    "message": "$h$h $m$m 完了",
+    "description": "Shows hours and minutes of weekly goal completed. Example: 2h 30m done.",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "2"
+      },
+      "m": {
+        "content": "$2",
+        "example": "30"
+      }
+    }
+  },
+  "setGoalInSettings": {
+    "message": "設定から目標を登録"
+  },
+  "goalHit": {
+    "message": "目標達成！ ✓",
+    "description": "Message shown when the weekly goal has been reached."
+  },
+  "saveSettings": {
+    "message": "設定を保存"
+  },
+  "loading": {
+    "message": "読み込み中..."
+  },
+  "loadingData": {
+    "message": "データを読み込み中..."
+  },
+  "noDataYet": {
+    "message": "No data yet.",
+    "description": "Placeholder shown when there is no tracking data to display."
+  },
+  "sublblToday": {
+    "message": "今日"
+  },
+  "sublblAllTime": {
+    "message": "全期間"
+  },
+  "catProductivity": {
+    "message": "生産性"
+  },
+  "catLearning": {
+    "message": "学習"
+  },
+  "catCommunication": {
+    "message": "通信"
+  },
+  "catDistraction": {
+    "message": "気晴らし"
+  },
+  "catUncategorized": {
+    "message": "未分類"
+  },
+  "allSitesToday": {
+    "message": "今日の全サイト"
+  },
+  "allTimeSiteUsage": {
+    "message": "全期間のサイト利用"
+  },
+  "clickTagToEdit": {
+    "message": "(タグをクリックで編集)"
+  },
+  "showAllSites": {
+    "message": "全 $count$ サイトを表示",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "42"
+      }
+    }
+  },
+  "rateUs": {
+    "message": "⭐ 評価する"
+  },
+  "feedback": {
+    "message": "💬 フィードバック"
+  },
+  "unblock": {
+    "message": "ブロック解除"
+  },
+  "blockSite": {
+    "message": "サイトをブロック"
+  },
+  "defaultInstant": {
+    "message": "デフォルト (即時)",
+    "description": "Label for the default instant-block mode."
+  },
+  "confirmBlockTitle": {
+    "message": "Block website?",
+    "description": "Title of the custom confirmation modal when blocking a site."
+  },
+  "confirmBlock": {
+    "message": "本当に $domain$ をブロックしますか？タブが再読み込みされ、このサイトへのアクセスがブロックされます。",
+    "description": "Confirmation dialog when blocking a site.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "schedule": {
+    "message": "スケジュール"
+  },
+  "cyclesCompleted": {
+    "message": "$count$ サイクル完了",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "cyclesCompletedPlural": {
+    "message": "$count$ サイクル完了",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "active": {
+    "message": "アクティブ"
+  },
+  "trackingPausedFor": {
+    "message": "Tracking & blocking paused for $time$",
+    "description": "Status message showing how long tracking is paused.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "5m 30s"
+      }
+    }
+  },
+  "trackingPausedIndefinitely": {
+    "message": "Tracking & blocking paused indefinitely",
+    "description": "Status message when tracking is paused with no time limit."
+  },
+  "hDone": {
+    "message": "$h$h $m$m 完了",
+    "description": "Hours and minutes completed. Example: 1h 45m done.",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "1"
+      },
+      "m": {
+        "content": "$2",
+        "example": "45"
+      }
+    }
+  },
+  "hLeft": {
+    "message": "$h$h $m$m left",
+    "description": "Hours and minutes remaining. Example: 0h 15m left.",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "0"
+      },
+      "m": {
+        "content": "$2",
+        "example": "15"
+      }
+    }
+  },
+  "blockedPageTitle": {
+    "message": "ブロックされました — Flow",
+    "description": "Page title for the blocked site page."
+  },
+  "blockedMsg1Emoji": {
+    "message": "🧱",
+    "description": "Emoji for blocked message variant 1."
+  },
+  "blockedMsg1Head": {
+    "message": "今日はダメだ、チャンピオン。",
+    "description": "Heading for blocked message variant 1."
+  },
+  "blockedMsg1Sub": {
+    "message": "未来のあなたが「NO」と言っています。固い決意です。",
+    "description": "Subtext for blocked message variant 1."
+  },
+  "blockedMsg2Emoji": {
+    "message": "🤖",
+    "description": "Emoji for blocked message variant 2."
+  },
+  "blockedMsg2Head": {
+    "message": "アクセス拒否。",
+    "description": "Heading for blocked message variant 2."
+  },
+  "blockedMsg2Sub": {
+    "message": "生産性ボットの決定です。抵抗は無意味です。",
+    "description": "Subtext for blocked message variant 2."
+  },
+  "blockedMsg3Emoji": {
+    "message": "🧠",
+    "description": "Emoji for blocked message variant 3."
+  },
+  "blockedMsg3Head": {
+    "message": "賢明な判断。",
+    "description": "Heading for blocked message variant 3."
+  },
+  "blockedMsg3Sub": {
+    "message": "あなたがこれをブロックしました。過去のあなたは今のあなたより賢かったのです。",
+    "description": "Subtext for blocked message variant 3."
+  },
+  "blockedMsg4Emoji": {
+    "message": "🚪",
+    "description": "Emoji for blocked message variant 4."
+  },
+  "blockedMsg4Head": {
+    "message": "ドアは施錠されています。",
+    "description": "Heading for blocked message variant 4."
+  },
+  "blockedMsg4Sub": {
+    "message": "あなたが鍵をかけました。鍵は返しませんよ。",
+    "description": "Subtext for blocked message variant 4."
+  },
+  "blockedMsg5Emoji": {
+    "message": "🏋️",
+    "description": "Emoji for blocked message variant 5."
+  },
+  "blockedMsg5Head": {
+    "message": "自制心からの呼び出しです。",
+    "description": "Heading for blocked message variant 5."
+  },
+  "blockedMsg5Sub": {
+    "message": "戻ってきてほしいそうです。さあ、やるべきことをやりましょう。",
+    "description": "Subtext for blocked message variant 5."
+  },
+  "blockedMsg6Emoji": {
+    "message": "⛔",
+    "description": "Emoji for blocked message variant 6."
+  },
+  "blockedMsg6Head": {
+    "message": "ダメ。絶対に。",
+    "description": "Heading for blocked message variant 6."
+  },
+  "blockedMsg6Sub": {
+    "message": "ふさわしい成果を上げてから戻ってきてください。やるべきことは分かっていますね。",
+    "description": "Subtext for blocked message variant 6."
+  },
+  "blockedMsg7Emoji": {
+    "message": "🦾",
+    "description": "Emoji for blocked message variant 7."
+  },
+  "blockedMsg7Head": {
+    "message": "気を引き締めて。",
+    "description": "Heading for blocked message variant 7."
+  },
+  "blockedMsg7Sub": {
+    "message": "仕事は勝手に終わりません。作業に戻りましょう。",
+    "description": "Subtext for blocked message variant 7."
+  },
+  "blockedMsg8Emoji": {
+    "message": "🐤",
+    "description": "Emoji for blocked message variant 8."
+  },
+  "blockedMsg8Head": {
+    "message": "コッコッコッ！",
+    "description": "Heading for blocked message variant 8."
+  },
+  "blockedMsg8Sub": {
+    "message": "それは先延ばしの音です。臆病風に吹かれないで。",
+    "description": "Subtext for blocked message variant 8."
+  },
+  "neutralBlockHead": {
+    "message": "このサイトはブロックされています",
+    "description": "Neutral heading when a site is blocked without a fun message."
+  },
+  "neutralBlockSub": {
+    "message": "Flowのルールによりアクセスが制限されています。",
+    "description": "Neutral subtext for blocked site."
+  },
+  "ruleInstantBlock": {
+    "message": "即時ブロックがアクティブ",
+    "description": "Badge text for an instant block rule."
+  },
+  "ruleScheduleBlock": {
+    "message": "スケジュールブロックがアクティブ",
+    "description": "Badge text for a schedule-based block rule."
+  },
+  "ruleTimeLimitReached": {
+    "message": "1日の制限時間に達しました",
+    "description": "Badge text when the daily time limit is reached."
+  },
+  "ruleSessionLimitReached": {
+    "message": "セッション制限に達しました",
+    "description": "Badge text when the per-session time limit is reached."
+  },
+  "ruleManuallyBlocked": {
+    "message": "手動でブロックされました",
+    "description": "Badge text when a site was manually blocked by the user."
+  },
+  "ruleTweakBlocked": {
+    "message": "気を散らすセクションがブロックされました",
+    "description": "Badge text when a specific section of a site is blocked via advanced tweaks."
+  },
+  "ruleDetailInstant": {
+    "message": "このサイトは常にブロックするように設定されています。",
+    "description": "Detail text explaining an instant block rule."
+  },
+  "ruleDetailSchedule": {
+    "message": "このサイトはスケジュールされたブロック時間中はブロックされます。",
+    "description": "Detail text explaining a schedule block rule."
+  },
+  "ruleDetailTimeLimit": {
+    "message": "このサイトの1日の制限時間に達しました。",
+    "description": "Detail text explaining the daily time limit was reached."
+  },
+  "ruleDetailSessionLimit": {
+    "message": "このサイトのセッション制限に達しました。休憩しましょう！",
+    "description": "Detail text explaining the session limit was reached."
+  },
+  "ruleDetailManual": {
+    "message": "このサイトをブロックリストに追加しました。",
+    "description": "Detail text explaining the site was manually blocked."
+  },
+  "ruleDetailTweak": {
+    "message": "高度なサイト調整により、この特定のセクションへのアクセスはブロックされています。",
+    "description": "Detail text explaining a site tweak block."
+  },
+  "blockRuleActive": {
+    "message": "ブロックルールがアクティブ",
+    "description": "Generic badge for any active block rule."
+  },
+  "blockedByFlow": {
+    "message": "Flowによってブロックされました",
+    "description": "Generic blocked indicator."
+  },
+  "dailyLimitBadge": {
+    "message": "1日の制限 · $mins$分 経過",
+    "description": "Badge showing daily limit and time spent.",
+    "placeholders": {
+      "mins": {
+        "content": "$1",
+        "example": "45"
+      }
+    }
+  },
+  "blockedUntil": {
+    "message": "$time$ までブロックされています",
+    "description": "Shows when the block will be lifted.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "5:00 PM"
+      }
+    }
+  },
+  "cooldownOver": {
+    "message": "クールダウン終了！ページを更新してアクセスしてください。",
+    "description": "Message shown when the cooldown timer has expired."
+  },
+  "takeABreak": {
+    "message": "休憩しましょう · $time$ にブロック解除",
+    "description": "Cooldown message showing time until unblock.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "2:30"
+      }
+    }
+  },
+  "blockedUntilSchedule": {
+    "message": "このサイトはスケジュールにより $time$ までブロックされています。",
+    "description": "Tells user when the schedule block lifts.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "6:00 PM"
+      }
+    }
+  },
+  "defaultRuleDetail": {
+    "message": "このサイトはルールの1つによってブロックされています。",
+    "description": "Fallback detail text for an unknown block rule."
+  },
+  "goDoSomethingUseful": {
+    "message": "有意義なことをしましょう：",
+    "description": "Heading above helpful link suggestions on the blocked page."
+  },
+  "takeBackBtn": {
+    "message": "← 戻る",
+    "description": "Button to navigate back to the previous page."
+  },
+  "manageBlockRules": {
+    "message": "ブロックルールを管理 →",
+    "description": "Link to the dashboard to manage block rules."
+  },
+  "thisSite": {
+    "message": "このサイト",
+    "description": "Generic label referring to the current site."
+  },
+  "quote1": {
+    "message": "「未来のあなたが見ています。彼らを誇りに思わせましょう。」",
+    "description": "Motivational quote 1."
+  },
+  "quote2": {
+    "message": "「規律とは、今欲しいものと最も欲しいものを選ぶことだ。」",
+    "description": "Motivational quote 2."
+  },
+  "quote3": {
+    "message": "「深い仕事は忙しいだけの仕事に勝る。」",
+    "description": "Motivational quote 3."
+  },
+  "quote4": {
+    "message": "「毎日の小さな一歩が大きな結果を生む。」",
+    "description": "Motivational quote 4."
+  },
+  "quote5": {
+    "message": "「時間ではなく、集中力が足りないのだ。」",
+    "description": "Motivational quote 5."
+  },
+  "quote6": {
+    "message": "「今日あなたがすることが、思っている以上に重要だ。」",
+    "description": "Motivational quote 6."
+  },
+  "quote7": {
+    "message": "「障害こそが道となる。」",
+    "description": "Motivational quote 7."
+  },
+  "quote8": {
+    "message": "「規律の痛みを味わうか、後悔の痛みを味わうかだ。」",
+    "description": "Motivational quote 8."
+  },
+  "quote9": {
+    "message": "「あなたの集中が現実を決める。」",
+    "description": "Motivational quote 9."
+  },
+  "quote10": {
+    "message": "「無視できないほど優秀になれ。」",
+    "description": "Motivational quote 10."
+  },
+  "quote11": {
+    "message": "「規律は自由である。」",
+    "description": "Motivational quote 11."
+  },
+  "privacyModeTitle": {
+    "message": "プライバシーモード / トラッキングを一時停止",
+    "description": "Tooltip for privacy mode toggle."
+  },
+  "pausedTime": {
+    "message": "一時停止中: $time$",
+    "description": "Paused timer display.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "29:30"
+      }
+    }
+  },
+  "siteManager": {
+    "message": "サイト管理",
+    "description": "Label for the site manager button or section."
+  },
+  "settingsLocked": {
+    "message": "設定はロックされています",
+    "description": "Title when settings are passcode locked."
+  },
+  "incorrectPinTryAgain": {
+    "message": "PINが間違っています — もう一度お試しください",
+    "description": "PIN mismatch warning."
+  },
+  "analyticsDesc": {
+    "message": "あなたの生産性の全体像。",
+    "description": "Analytics section description."
+  },
+  "timeDistribution": {
+    "message": "時間配分"
+  },
+  "top6Websites": {
+    "message": "トップ6ウェブサイト"
+  },
+  "overview": {
+    "message": "概要"
+  },
+  "dailyBreakdown": {
+    "message": "日別内訳"
+  },
+  "topSites": {
+    "message": "トップサイト"
+  },
+  "studyVsDistraction": {
+    "message": "学習 vs 誘惑",
+    "description": "Study vs Distraction tab title."
+  },
+  "comparison": {
+    "message": "比較"
+  },
+  "insights": {
+    "message": "インサイト",
+    "description": "Insights tab title."
+  },
+  "7days": {
+    "message": "7日間",
+    "description": "Range selection button label."
+  },
+  "30days": {
+    "message": "30日間",
+    "description": "Range selection button label."
+  },
+  "customRange": {
+    "message": "カスタム期間"
+  },
+  "last7Days": {
+    "message": "過去7日間",
+    "description": "Default range display label."
+  },
+  "from": {
+    "message": "開始日",
+    "description": "Start date label."
+  },
+  "to": {
+    "message": "終了日",
+    "description": "Preposition."
+  },
+  "apply": {
+    "message": "適用",
+    "description": "Submit date range selection."
+  },
+  "total": {
+    "message": "合計",
+    "description": "Sum of tracked minutes."
+  },
+  "bestStreak": {
+    "message": "最高連続記録"
+  },
+  "bestDay": {
+    "message": "最高記録日"
+  },
+  "allTimeTotal": {
+    "message": "累計合計"
+  },
+  "dailyAverage": {
+    "message": "1日平均"
+  },
+  "daysTracked": {
+    "message": "記録日数"
+  },
+  "searchSites": {
+    "message": "サイトを検索…",
+    "description": "Filter placeholder."
+  },
+  "domain": {
+    "message": "ドメイン",
+    "description": "Site manager table header."
+  },
+  "actions": {
+    "message": "アクション",
+    "description": "Site manager table header."
+  },
+  "category": {
+    "message": "カテゴリ",
+    "description": "Site manager table header."
+  },
+  "avgDay": {
+    "message": "平均/日",
+    "description": "Average usage per day table header."
+  },
+  "loadingSites": {
+    "message": "サイトを読み込み中…",
+    "description": "Loader text."
+  },
+  "totalWorkStudy": {
+    "message": "仕事/学習の合計",
+    "description": "Focus category sum label."
+  },
+  "totalDistraction": {
+    "message": "気を散らす時間の合計",
+    "description": "Distraction category sum label."
+  },
+  "productivityRatio": {
+    "message": "生産性比率",
+    "description": "Comparison ratio label."
+  },
+  "goodDays365d": {
+    "message": "良い日 (365日)"
+  },
+  "wastedDays365d": {
+    "message": "無駄にした日数 (365日)",
+    "description": "Number of low productivity days."
+  },
+  "consistency365": {
+    "message": "365日の一貫性"
+  },
+  "heatmapHelp": {
+    "message": "各四角は1日を表します。緑が濃いほど集中した時間。赤は無駄にした日です。",
+    "description": "Description of yearly heatmap."
+  },
+  "clickToCustomizeThresholds": {
+    "message": "クリックしてしきい値をカスタマイズ",
+    "description": "Legend customization tooltip."
+  },
+  "less": {
+    "message": "少ない",
+    "description": "Heatmap legend lower label."
+  },
+  "more": {
+    "message": "多い",
+    "description": "Heatmap legend higher label."
+  },
+  "wasted": {
+    "message": "無駄にした日",
+    "description": "Heatmap legend wasted day label."
+  },
+  "buildingHeatmap": {
+    "message": "ヒートマップを作成中…",
+    "description": "Heatmap builder indicator."
+  },
+  "weekdayVsWeekend": {
+    "message": "平日 vs 週末",
+    "description": "Split comparison chart label."
+  },
+  "mostProductiveDay": {
+    "message": "最も生産的な日",
+    "description": "Day of week with highest productivity."
+  },
+  "focusDesc": {
+    "message": "集中し、目標を追跡し、連続記録を作りましょう。",
+    "description": "Focus section subtitle."
+  },
+  "goalsStreak": {
+    "message": "目標と連続記録",
+    "description": "Group title."
+  },
+  "weeklyGoalHrs": {
+    "message": "週間目標 (時間)"
+  },
+  "dailyStreakMin": {
+    "message": "1日の連続記録の最小値 (分)",
+    "description": "Config label."
+  },
+  "startWeekOn": {
+    "message": "週の開始日",
+    "description": "Config label."
+  },
+  "monday": {
+    "message": "月曜日",
+    "description": "Weekday name."
+  },
+  "sunday": {
+    "message": "日曜日",
+    "description": "Weekday name."
+  },
+  "countTowardsGoals": {
+    "message": "目標にカウント"
+  },
+  "saveGoals": {
+    "message": "目標を保存",
+    "description": "Action button label."
+  },
+  "weekProgress": {
+    "message": "今週の進捗"
+  },
+  "zeroGoalDone": {
+    "message": "0h 0m 完了",
+    "description": "No progress yet."
+  },
+  "noGoal": {
+    "message": "目標なし",
+    "description": "Missing goal config text."
+  },
+  "history": {
+    "message": "履歴"
+  },
+  "clearHistory": {
+    "message": "履歴をクリア",
+    "description": "Delete history tooltip."
+  },
+  "noFocusSessions": {
+    "message": "フォーカスセッションはまだありません。",
+    "description": "Empty state label."
+  },
+  "siteManagerDesc": {
+    "message": "分析のためにサイトにタグを付けるか、完全にブロックします。",
+    "description": "Site manager subtitle."
+  },
+  "ruleManager": {
+    "message": "ルールマネージャー",
+    "description": "Block page inner card title."
+  },
+  "blockList": {
+    "message": "ブロックリスト",
+    "description": "Config category."
+  },
+  "allowlist": {
+    "message": "許可リスト",
+    "description": "Config category."
+  },
+  "neverTrack": {
+    "message": "追跡しない",
+    "description": "Config category."
+  },
+  "searchRules": {
+    "message": "ルールを検索…",
+    "description": "Rules filter placeholder."
+  },
+  "domainName": {
+    "message": "ドメイン名",
+    "description": "Input field label."
+  },
+  "egDomain": {
+    "message": "例: reddit.com",
+    "description": "Placeholder."
+  },
+  "redirectToOptional": {
+    "message": "リダイレクト先 (オプション)",
+    "description": "Input field label."
+  },
+  "egRedirect": {
+    "message": "例: pw.live",
+    "description": "Placeholder."
+  },
+  "addNewRule": {
+    "message": "+ 新しいルールを追加",
+    "description": "Action button."
+  },
+  "bulkEdit": {
+    "message": "一括編集",
+    "description": "Action button."
+  },
+  "egAllowDomain": {
+    "message": "例: gmail.com",
+    "description": "Placeholder."
+  },
+  "addToAllowlist": {
+    "message": "+ 許可リストに追加",
+    "description": "Action button."
+  },
+  "domainNamePlural": {
+    "message": "ドメイン名",
+    "description": "Input field label."
+  },
+  "egNeverTrackDomain": {
+    "message": "例: bank.com, private.com",
+    "description": "Placeholder."
+  },
+  "addToNeverTrack": {
+    "message": "+ 追跡しないリストに追加",
+    "description": "Action button."
+  },
+  "tipClick": {
+    "message": "ヒント: ルールをクリックして",
+    "description": "Helpful hint start."
+  },
+  "tipRuleDetails": {
+    "message": "制限時間、スケジュール、またはクールダウンタイマーを設定します。",
+    "description": "Helpful hint body."
+  },
+  "deleteSelected": {
+    "message": "選択したものを削除",
+    "description": "Bulk action button."
+  },
+  "type": {
+    "message": "タイプ",
+    "description": "Table column header."
+  },
+  "mode": {
+    "message": "モード",
+    "description": "Table column header."
+  },
+  "dailyLimit": {
+    "message": "1日の制限",
+    "description": "Table column header."
+  },
+  "noBlockingRules": {
+    "message": "ブロックルールはまだありません。",
+    "description": "Empty state label."
+  },
+  "freeTimeHours": {
+    "message": "フリータイム時間 (ブロックなし)",
+    "description": "Card sub-title."
+  },
+  "filterByCategory": {
+    "message": "🔍 カテゴリで絞り込む",
+    "description": "Card title."
+  },
+  "searchSitesInCategories": {
+    "message": "カテゴリ内のサイトを検索…",
+    "description": "Placeholder."
+  },
+  "trackLabelSite": {
+    "message": "+ サイトを追跡/ラベル付け",
+    "description": "Action button."
+  },
+  "settingsDesc": {
+    "message": "Flowの体験をカスタマイズします。",
+    "description": "Settings section subtitle."
+  },
+  "saveAllSettings": {
+    "message": "全設定を保存"
+  },
+  "securitySystem": {
+    "message": "セキュリティとシステム"
+  },
+  "trackingBlocking": {
+    "message": "トラッキングとブロック"
+  },
+  "trackingEngine": {
+    "message": "トラッキングエンジン"
+  },
+  "idleTimeout": {
+    "message": "アイドルタイムアウト"
+  },
+  "idleTimeoutDesc": {
+    "message": "マウスの移動を停止した場合に時間の追跡を停止します。"
+  },
+  "after30Sec": {
+    "message": "30秒後"
+  },
+  "after1Min": {
+    "message": "1分後"
+  },
+  "after2Min": {
+    "message": "2分後"
+  },
+  "after5Min": {
+    "message": "5分後"
+  },
+  "computerSleepGap": {
+    "message": "コンピュータのスリープ間隔"
+  },
+  "computerSleepGapDesc": {
+    "message": "コンピュータをスリープ状態にした場合にアクティブ時間の計算を上限設定します。"
+  },
+  "1minute": {
+    "message": "1分"
+  },
+  "5minutes": {
+    "message": "5分"
+  },
+  "10minutes": {
+    "message": "10分"
+  },
+  "15minutes": {
+    "message": "15分"
+  },
+  "mediaPlaybackTracking": {
+    "message": "メディア再生トラッキング"
+  },
+  "mediaPlaybackTrackingDesc": {
+    "message": "音声や動画が再生中の場合は（アイドル時でも）追跡を継続します。"
+  },
+  "ignoreQuickVisits": {
+    "message": "短い訪問を無視する",
+    "description": "Settings config option."
+  },
+  "ignoreQuickVisitsDesc": {
+    "message": "データをクリーンに保つため、この期間より短い訪問を無視します。"
+  },
+  "offTrackEverything": {
+    "message": "オフ (すべて追跡)"
+  },
+  "3seconds": {
+    "message": "3秒",
+    "description": "Dropdown choice."
+  },
+  "5seconds": {
+    "message": "5秒",
+    "description": "Dropdown choice."
+  },
+  "10seconds": {
+    "message": "10秒",
+    "description": "Dropdown choice."
+  },
+  "dataHistoryRetention": {
+    "message": "データ履歴の保持期間"
+  },
+  "dataHistoryRetentionDesc": {
+    "message": "容量を節約するため、この期間より古い詳細な追跡ログを自動削除します。"
+  },
+  "after30Days": {
+    "message": "30日後"
+  },
+  "after90Days": {
+    "message": "90日後"
+  },
+  "after180Days": {
+    "message": "180日後"
+  },
+  "after1Year": {
+    "message": "1年後"
+  },
+  "after2Years": {
+    "message": "2年後"
+  },
+  "after3Years": {
+    "message": "3年後"
+  },
+  "foreverKeepAll": {
+    "message": "無期限 (すべて保持)",
+    "description": "Dropdown choice."
+  },
+  "weeklyAutoBackup": {
+    "message": "毎週の自動バックアップ",
+    "description": "Settings config option."
+  },
+  "weeklyAutoBackupDesc": {
+    "message": "週に1回、追跡統計とルールを自動的にエクスポートしてダウンロードします。",
+    "description": "Settings config option description."
+  },
+  "appearance": {
+    "message": "外観"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "languageOverride": {
+    "message": "言語 / Idioma",
+    "description": "Settings config option."
+  },
+  "languageOverrideDesc": {
+    "message": "拡張機能の言語を手動で上書きします。",
+    "description": "Settings config option description."
+  },
+  "systemDefault": {
+    "message": "システムデフォルト",
+    "description": "Dropdown choice."
+  },
+  "langEnglish": {
+    "message": "英語",
+    "description": "Language choice."
+  },
+  "langSpanish": {
+    "message": "スペイン語 (カジュアル/率直)",
+    "description": "Language choice."
+  },
+  "langChineseSimplified": {
+    "message": "中国語 (簡体字) / 简体中文",
+    "description": "Language choice."
+  },
+  "langChineseTraditional": {
+    "message": "中国語 (繁体字) / 繁體中文",
+    "description": "Language choice."
+  },
+  "langChineseHongKong": {
+    "message": "中国語 (香港) / 繁體中文 (香港)",
+    "description": "Language choice."
+  },
+  "langJapanese": {
+    "message": "日本語",
+    "description": "Language choice."
+  },
+  "langGerman": {
+    "message": "ドイツ語 / Deutsch",
+    "description": "Language choice."
+  },
+  "langPortugueseBrazil": {
+    "message": "ポルトガル語 (ブラジル) / Português (Brasil)",
+    "description": "Language choice."
+  },
+  "langFrench": {
+    "message": "フランス語 / フランセ",
+    "description": "Language choice."
+  },
+  "langKorean": {
+    "message": "韓国語 / 한국어",
+    "description": "Language choice."
+  },
+  "langRussian": {
+    "message": "ロシア語 / Русский",
+    "description": "Language choice."
+  },
+  "averageLine": {
+    "message": "平均線",
+    "description": "Chart option."
+  },
+  "lineChart": {
+    "message": "折れ線",
+    "description": "Chart type toggle."
+  },
+  "barChart": {
+    "message": "Bar",
+    "description": "Chart type toggle."
+  },
+  "reduceTime": {
+    "message": "時間を減らす",
+    "description": "Daily stats card action."
+  },
+  "howManyMinutesRemove": {
+    "message": "$1 から何分減らしますか？",
+    "description": "Prompt message in the time reduction modal."
+  },
+  "remove": {
+    "message": "削除",
+    "description": "Action button label."
+  },
+  "minutes": {
+    "message": "分",
+    "description": "Input field placeholder."
+  },
+  "momComparison": {
+    "message": "前月比",
+    "description": "Settings card label."
+  },
+  "momComparisonDesc": {
+    "message": "今月のアクティブ時間を先月と比較します。",
+    "description": "Card description."
+  },
+  "focusVsDistraction": {
+    "message": "集中 vs 気の散り",
+    "description": "Card label."
+  },
+  "pctFocus": {
+    "message": "$focusPct$% 集中",
+    "description": "Focus percentage summary.",
+    "placeholders": {
+      "focusPct": {
+        "content": "$1",
+        "example": "80"
+      }
+    }
+  },
+  "pctDistraction": {
+    "message": "$distPct$% 気の散り",
+    "description": "Distraction percentage summary.",
+    "placeholders": {
+      "distPct": {
+        "content": "$1",
+        "example": "20"
+      }
+    }
+  },
+  "focusSplitDesc": {
+    "message": "あなたは $focusedTime$ 集中し、$distractedTime$ 気を散らしました。",
+    "description": "Productivity split description sentence.",
+    "placeholders": {
+      "focusedTime": {
+        "content": "$1",
+        "example": "2h"
+      },
+      "distractedTime": {
+        "content": "$2",
+        "example": "1h"
+      }
+    }
+  },
+  "noFocusDistTimeRange": {
+    "message": "この期間内に集中または気を散らした時間は記録されていません。",
+    "description": "Placeholder text."
+  },
+  "pinSiteToTop": {
+    "message": "サイトをトップにピン留め",
+    "description": "Tooltip text."
+  },
+  "unpinSite": {
+    "message": "サイトのピン留めを解除",
+    "description": "Tooltip text."
+  },
+  "visitSite": {
+    "message": "サイトにアクセス",
+    "description": "Tooltip text."
+  },
+  "addOrEditRule": {
+    "message": "ルールを追加または編集",
+    "description": "Tooltip text."
+  },
+  "autoCategorized": {
+    "message": "自動分類",
+    "description": "Tooltip text."
+  },
+  "totalTracked": {
+    "message": "追跡の合計",
+    "description": "Daily stat title."
+  },
+  "activeTimeline": {
+    "message": "24時間アクティブタイムライン",
+    "description": "Section header."
+  },
+  "heatmapThresholds": {
+    "message": "ヒートマップのしきい値",
+    "description": "Modal title."
+  },
+  "minActiveTimeMins": {
+    "message": "最小アクティブ時間 (分)",
+    "description": "Config setting label."
+  },
+  "minActiveTimeDesc": {
+    "message": "1日を色付けするための最小合計追跡時間。",
+    "description": "Config option helper text."
+  },
+  "ratioThresholdPct": {
+    "message": "比率のしきい値 (%)",
+    "description": "Config setting label."
+  },
+  "ratioThresholdDesc": {
+    "message": "集中率がこの%未満の場合、その日は無駄 (赤) となります。それ以外の場合はアクティブ (緑) です。",
+    "description": "Config option helper text."
+  },
+  "showWastedDays": {
+    "message": "無駄にした日を表示 (赤)",
+    "description": "Config setting label."
+  },
+  "showWastedDaysDesc": {
+    "message": "気を散らした日を赤いブロックとして強調表示します。",
+    "description": "Config option helper text."
+  },
+  "focusCategories": {
+    "message": "集中カテゴリ",
+    "description": "Config setting label."
+  },
+  "selectFocusCatsDesc": {
+    "message": "1日の集中時間にカウントするカテゴリを選択します。",
+    "description": "Config option helper text."
+  },
+  "activeHrs": {
+    "message": "$1 アクティブ",
+    "description": "Label showing tracked active time hours."
+  },
+  "noActiveTimeTracked": {
+    "message": "アクティブな時間はまだ記録されていません。",
+    "description": "Placeholder text."
+  },
+  "vsLastMonth": {
+    "message": "先月の $1 と比較して ($2)",
+    "description": "MoM status comparison description."
+  },
+  "vsLastMonthNoChange": {
+    "message": "先月の $1 と比較して (変化なし)",
+    "description": "MoM status comparison description."
+  },
+  "increase": {
+    "message": "増加",
+    "description": "Label indicating value increase."
+  },
+  "decrease": {
+    "message": "減少",
+    "description": "Label indicating value decrease."
+  },
+  "accessControlSafety": {
+    "message": "アクセス制御とセキュリティ"
+  },
+  "pinProtectionStatus": {
+    "message": "PIN保護ステータス:"
+  },
+  "notSet": {
+    "message": "未設定",
+    "description": "PIN status."
+  },
+  "set6DigitPin": {
+    "message": "6桁のPINを設定",
+    "description": "Input placeholder."
+  },
+  "confirm6DigitPin": {
+    "message": "6桁のPINを確認",
+    "description": "Input placeholder."
+  },
+  "savePin": {
+    "message": "PINを保存",
+    "description": "Action button."
+  },
+  "changePin": {
+    "message": "PIN変更"
+  },
+  "removePin": {
+    "message": "PIN削除"
+  },
+  "setPinToEnableLocks": {
+    "message": "これらのロックを有効にするにはPINを設定してください"
+  },
+  "whatToLock": {
+    "message": "ロック対象"
+  },
+  "lockEditingRules": {
+    "message": "ルールの編集・削除をロック"
+  },
+  "lockEditingRulesDesc": {
+    "message": "ウェブサイトのブロックリストやルールの変更・削除・消去にPINを要求します。"
+  },
+  "lockFreeTime": {
+    "message": "自由時間のロック"
+  },
+  "lockFreeTimeDesc": {
+    "message": "スケジュールされた自由時間枠の追加・編集・削除にPINを要求します。"
+  },
+  "lockFocusPresets": {
+    "message": "集中プリセットの編集をロック"
+  },
+  "lockFocusPresetsDesc": {
+    "message": "カスタマイズされた集中プリセットの変更・削除にPINを要求します。"
+  },
+  "lockFocusSchedules": {
+    "message": "集中スケジュールの編集・削除をロック"
+  },
+  "lockFocusSchedulesDesc": {
+    "message": "集中スケジュール設定の変更・削除にPINを要求します。"
+  },
+  "lockAdvancedTweaks": {
+    "message": "高度なサイト調整をロック"
+  },
+  "lockAdvancedTweaksDesc": {
+    "message": "カスタムスタイルや高度な調整へのアクセスにPINを要求します。"
+  },
+  "lockPrivacyMode": {
+    "message": "プライバシーモードをロック (追跡停止)"
+  },
+  "lockPrivacyModeDesc": {
+    "message": "追跡の一時停止やプライバシーモードの有効化にPINを要求します。"
+  },
+  "lockAdjustTime": {
+    "message": "時間調整をロック (日別内訳)"
+  },
+  "lockAdjustTimeDesc": {
+    "message": "日別内訳での記録時間の手動調整・編集にPINを要求します。"
+  },
+  "lockDangerZone": {
+    "message": "危険ゾーンをロック (データ消去)"
+  },
+  "lockDangerZoneDesc": {
+    "message": "統計情報・ルール・カスタムカテゴリのリセットにPINを要求します。"
+  },
+  "dangerZone": {
+    "message": "危険ゾーン"
+  },
+  "resetAllStats": {
+    "message": "全統計情報をリセット"
+  },
+  "resetAllStatsDesc": {
+    "message": "記録された全ウェブサイト追跡履歴と分析データを消去します。この操作は元に戻せません。"
+  },
+  "btnResetStats": {
+    "message": "統計をリセット"
+  },
+  "clearAllRules": {
+    "message": "全ブロック・許可ルールを消去"
+  },
+  "clearAllRulesDesc": {
+    "message": "全カスタムブロックリスト、スケジュール、制限、許可リストを削除します。"
+  },
+  "btnClearRules": {
+    "message": "ルールを消去"
+  },
+  "clearAllCategories": {
+    "message": "全手動カテゴリを消去"
+  },
+  "clearAllCategoriesDesc": {
+    "message": "全カスタムウェブサイトカテゴリタグをデフォルトに戻します。"
+  },
+  "btnClearCategories": {
+    "message": "カテゴリを消去"
+  },
+  "supportFeedbackHeader": {
+    "message": "サポートとフィードバック"
+  },
+  "submitFeedbackHeader": {
+    "message": "機能リクエストとバグ報告の送信"
+  },
+  "submitFeedbackDesc": {
+    "message": "Flowの改善にご協力ください！アイデアや提案の共有、バグ報告をお願いします。"
+  },
+  "submitFeedbackBtn": {
+    "message": "フィードバックを送信"
+  },
+  "helpTranslateBtn": {
+    "message": "翻訳に協力"
+  },
+  "websiteBtn": {
+    "message": "ウェブサイト"
+  },
+  "rateUsBtn": {
+    "message": "5つ星評価"
+  },
+  "changelogBtn": {
+    "message": "変更履歴"
+  },
+  "backupRestoreHeader": {
+    "message": "バックアップと復元"
+  },
+  "exportDataJson": {
+    "message": "全データをJSON形式でエクスポート"
+  },
+  "exportDataJsonDesc": {
+    "message": "統計情報、ルール、カテゴリ、設定。"
+  },
+  "downloadJson": {
+    "message": "JSONをダウンロード"
+  },
+  "restoreFromJson": {
+    "message": "JSONから復元"
+  },
+  "restoreFromJsonDesc": {
+    "message": "現在の全データを置き換えます。復元前に確認してください。"
+  },
+  "chooseFile": {
+    "message": "ファイルを選択…"
+  },
+  "localStorageUsage": {
+    "message": "ローカルストレージ使用量"
+  },
+  "localStorageUsageDesc": {
+    "message": "設定、ルール、履歴データベースが使用している容量。"
+  },
+  "migrationImportsHeader": {
+    "message": "移行とインポート"
+  },
+  "importFromWatt": {
+    "message": "Web Activity Time Trackerからインポート"
+  },
+  "importFromWattDesc": {
+    "message": "エクスポートしたCSVファイルをアップロードして、過去の追跡履歴を統合します。",
+    "description": "Settings config option description."
+  },
+  "importFromTt": {
+    "message": "Time Tracker - Web Habit Builderからインポート"
+  },
+  "importFromTtDesc": {
+    "message": "エクスポートしたJSONファイルをアップロードして過去の履歴を統合します。"
+  },
+  "importFromWt": {
+    "message": "Webtime Trackerからインポート"
+  },
+  "importFromWtDesc": {
+    "message": "エクスポートしたCSVファイルをアップロードして過去の履歴を統合します。"
+  },
+  "backupHistory": {
+    "message": "バックアップ履歴"
+  },
+  "btnCreateLocalBackup": {
+    "message": "+ ローカルバックアップを作成"
+  },
+  "editFreeTime": {
+    "message": "フリータイムを編集",
+    "description": "Modal title."
+  },
+  "fromTime": {
+    "message": "開始時間",
+    "description": "Input field label."
+  },
+  "toTime": {
+    "message": "終了時間",
+    "description": "Input field label."
+  },
+  "activeDays": {
+    "message": "アクティブな曜日",
+    "description": "Input field label."
+  },
+  "saveChanges": {
+    "message": "変更を保存",
+    "description": "Action button."
+  },
+  "tagMonitor": {
+    "message": "タグ / 監視",
+    "description": "Tab segment title."
+  },
+  "quickApplyPreset": {
+    "message": "プリセットをクイック適用",
+    "description": "Select label."
+  },
+  "selectPresetToApply": {
+    "message": "適用するプリセットを選択…",
+    "description": "Option label."
+  },
+  "egDomainNoPrefix": {
+    "message": "例: reddit.com (wwwやhttpsは不要)",
+    "description": "Placeholder."
+  },
+  "activeRulesSelectMultiple": {
+    "message": "アクティブルール (複数選択可)",
+    "description": "Sub-header label."
+  },
+  "dailyTimeLimit": {
+    "message": "1日の制限時間",
+    "description": "Rule mode option."
+  },
+  "dailyLimitMinutes": {
+    "message": "1日の制限 (分)",
+    "description": "Input field label."
+  },
+  "perSessionLimit": {
+    "message": "セッションごとの制限",
+    "description": "Rule mode option."
+  },
+  "sessionSettings": {
+    "message": "セッション設定",
+    "description": "Input block title."
+  },
+  "timeLimitMinutes": {
+    "message": "制限時間 (分)",
+    "description": "Input field label."
+  },
+  "breakCooldownMinutes": {
+    "message": "休憩/クールダウン (分)",
+    "description": "Input field label."
+  },
+  "scheduleBased": {
+    "message": "スケジュールベース",
+    "description": "Rule mode option."
+  },
+  "timeWindows": {
+    "message": "時間枠",
+    "description": "Input field label."
+  },
+  "addWindow": {
+    "message": "+ 時間枠を追加",
+    "description": "Action button."
+  },
+  "cooldownSite": {
+    "message": "クールダウン (サイトへ向かう前に待機)",
+    "description": "Rule mode option."
+  },
+  "cooldownSettings": {
+    "message": "クールダウン設定",
+    "description": "Input block title."
+  },
+  "waitTimeSec": {
+    "message": "待機時間 (秒)",
+    "description": "Input field label."
+  },
+  "frequency": {
+    "message": "頻度",
+    "description": "Input field label."
+  },
+  "everyVisit": {
+    "message": "毎回の訪問時",
+    "description": "Option choice."
+  },
+  "oncePerDay": {
+    "message": "1日1回",
+    "description": "Option choice."
+  },
+  "every10min": {
+    "message": "10分ごと",
+    "description": "Option choice."
+  },
+  "optDistraction": {
+    "message": "気を散らす",
+    "description": "Category choice."
+  },
+  "optProductivity": {
+    "message": "生産性",
+    "description": "Category choice."
+  },
+  "optLearning": {
+    "message": "学習",
+    "description": "Category choice."
+  },
+  "optCommunication": {
+    "message": "コミュニケーション",
+    "description": "Category choice."
+  },
+  "optUncategorized": {
+    "message": "未分類",
+    "description": "Category choice."
+  },
+  "assignCategoryDesc": {
+    "message": "このサイトを分類して、より良いインサイトを得ましょう。",
+    "description": "Explanation text."
+  },
+  "saveTag": {
+    "message": "タグを保存",
+    "description": "Action button."
+  },
+  "areYouSure": {
+    "message": "本当によろしいですか？",
+    "description": "Modal title."
+  },
+  "cannotBeUndone": {
+    "message": "この操作は元に戻せません。",
+    "description": "Modal sub-text warning."
+  },
+  "confirm": {
+    "message": "確認",
+    "description": "Action button."
+  },
+  "privacyModalDesc": {
+    "message": "トラッキングとブロックを一時停止しますか？",
+    "description": "Modal sub-text warning."
+  },
+  "createBlockPreset": {
+    "message": "ブロックプリセットを作成",
+    "description": "Modal title."
+  },
+  "presetName": {
+    "message": "プリセット名",
+    "description": "Label."
+  },
+  "egPresetName": {
+    "message": "例: モーニングフォーカス",
+    "description": "Placeholder."
+  },
+  "rulesConfiguration": {
+    "message": "ルール構成",
+    "description": "Sub-header label."
+  },
+  "savePreset": {
+    "message": "プリセットを保存",
+    "description": "Action button."
+  },
+  "timeAdjusted": {
+    "message": "時間が正常に調整されました",
+    "description": "Toast notice."
+  },
+  "adjustFailed": {
+    "message": "時間の調整に失敗しました",
+    "description": "Toast notice."
+  },
+  "undoNeverTrackRestored": {
+    "message": "元に戻しました：追跡しないルールが復元されました",
+    "description": "Toast notice."
+  },
+  "undoRuleRestored": {
+    "message": "元に戻しました：ブロックルールが復元されました",
+    "description": "Toast notice."
+  },
+  "undoAllowRuleRestored": {
+    "message": "元に戻しました：許可ルールが復元されました",
+    "description": "Toast notice."
+  },
+  "removed": {
+    "message": "削除されました",
+    "description": "Toast notice."
+  },
+  "thresholdsUpdated": {
+    "message": "ヒートマップのしきい値が更新されました",
+    "description": "Toast notice."
+  },
+  "noItemsSelected": {
+    "message": "項目が選択されていません",
+    "description": "Toast notice."
+  },
+  "deleteRules": {
+    "message": "ルールを削除",
+    "description": "Confirm title."
+  },
+  "deleteRulesConfirm": {
+    "message": "選択したルールを削除しますか？",
+    "description": "Confirm body.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "itemsDeleted": {
+    "message": "項目が削除されました",
+    "description": "Toast notice."
+  },
+  "enterDomain": {
+    "message": "ドメインを入力してください",
+    "description": "Toast notice."
+  },
+  "taggedSuccessfully": {
+    "message": "タグ付けに成功しました",
+    "description": "Toast notice.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "reddit.com"
+      }
+    }
+  },
+  "studyGoalsSaved": {
+    "message": "仕事/学習の目標が保存されました",
+    "description": "Toast notice."
+  },
+  "pickBothDates": {
+    "message": "開始日と終了日の両方を選択してください",
+    "description": "Toast notice."
+  },
+  "endDateBeforeStart": {
+    "message": "終了日は開始日より後にする必要があります",
+    "description": "Toast notice."
+  },
+  "removedException": {
+    "message": "例外が削除されました",
+    "description": "Toast notice."
+  },
+  "selectAtLeastOneDay": {
+    "message": "少なくとも1日を選択してください",
+    "description": "Toast notice."
+  },
+  "freeTimeSaved": {
+    "message": "フリータイムのスケジュールが保存されました",
+    "description": "Toast notice."
+  },
+  "sessionDeleted": {
+    "message": "セッションが削除されました",
+    "description": "Toast notice."
+  },
+  "alreadyAdded": {
+    "message": "既に追加されています",
+    "description": "Toast notice."
+  },
+  "exceptionAdded": {
+    "message": "例外が追加されました",
+    "description": "Toast notice."
+  },
+  "settingsSaved": {
+    "message": "設定が保存されました",
+    "description": "Toast notice."
+  },
+  "errorSavingSettings": {
+    "message": "設定の保存中にエラーが発生しました",
+    "description": "Toast notice.",
+    "placeholders": {
+      "error": {
+        "content": "$1",
+        "example": "Unknown error"
+      }
+    }
+  },
+  "pinSavedActive": {
+    "message": "PINが保存され、アクティブになりました",
+    "description": "Toast notice."
+  },
+  "pinRemoved": {
+    "message": "PINが削除されました",
+    "description": "Toast notice."
+  },
+  "resetStatsConfirm": {
+    "message": "この操作により、すべての追跡データと履歴が削除されます。続行しますか？",
+    "description": "Confirm body."
+  },
+  "resetConfirmBtn": {
+    "message": "はい、統計をリセットします",
+    "description": "Confirm action."
+  },
+  "clearRules": {
+    "message": "すべてのルールをクリア",
+    "description": "Confirm title."
+  },
+  "clearRulesConfirm": {
+    "message": "これにより、すべてのブロック、許可、および追跡しないルールが削除されます。",
+    "description": "Confirm body."
+  },
+  "clearConfirmBtn": {
+    "message": "はい、ルールをクリアします",
+    "description": "Confirm action."
+  },
+  "rulesCleared": {
+    "message": "すべてのルールがクリアされました",
+    "description": "Toast notice."
+  },
+  "clearCategories": {
+    "message": "すべてのサイトカテゴリをクリア",
+    "description": "Confirm title."
+  },
+  "clearCategoriesConfirm": {
+    "message": "これにより、すべてのサイトからカスタムカテゴリタグが削除されます。",
+    "description": "Confirm body."
+  },
+  "categoriesCleared": {
+    "message": "サイトカテゴリがクリアされました",
+    "description": "Toast notice."
+  },
+  "clearHistoryConfirm": {
+    "message": "すべての履歴が消去されます。本当によろしいですか？",
+    "description": "Confirm body."
+  },
+  "cleared": {
+    "message": "クリアされました",
+    "description": "Toast notice."
+  },
+  "exportFailed": {
+    "message": "エクスポートに失敗しました",
+    "description": "Toast notice."
+  },
+  "backupDownloaded": {
+    "message": "バックアップがダウンロードされました",
+    "description": "Toast notice."
+  },
+  "restoreBackup": {
+    "message": "バックアップを復元",
+    "description": "Confirm title."
+  },
+  "restoreBackupConfirm": {
+    "message": "既存のすべてのデータとルールは、このバックアップのデータに置き換えられます。",
+    "description": "Confirm body."
+  },
+  "restoreConfirmBtn": {
+    "message": "はい、復元します",
+    "description": "Confirm action."
+  },
+  "restoredReloading": {
+    "message": "正常に復元されました。再読み込み中...",
+    "description": "Toast notice."
+  },
+  "invalidJsonFile": {
+    "message": "無効なJSONファイルです",
+    "description": "Toast notice."
+  },
+  "importLogsWattConfirm": {
+    "message": "Web Activity Time Trackerの履歴をインポートしますか？",
+    "description": "Confirm body."
+  },
+  "importConfirmBtn": {
+    "message": "はい、インポートします",
+    "description": "Confirm action."
+  },
+  "successfullyImportedDays": {
+    "message": "$days$ 日分の履歴を正常にインポートしました！",
+    "description": "Toast notice.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "50"
+      },
+      "days": {
+        "content": "$2",
+        "example": "days"
+      }
+    }
+  },
+  "importFailedErr": {
+    "message": "インポートに失敗しました： $err$",
+    "description": "Toast notice.",
+    "placeholders": {
+      "error": {
+        "content": "$1",
+        "example": "File missing"
+      },
+      "err": {
+        "content": "$2",
+        "example": "err"
+      }
+    }
+  },
+  "invalidFile": {
+    "message": "無効なファイルです",
+    "description": "Default error."
+  },
+  "importLogsTtConfirm": {
+    "message": "TimeTrackerの履歴をインポートしますか？",
+    "description": "Confirm body."
+  },
+  "importLogsWtConfirm": {
+    "message": "WebTimerの履歴をインポートしますか？",
+    "description": "Confirm body."
+  },
+  "enterValidDomain": {
+    "message": "有効なドメインを入力してください",
+    "description": "Toast notice."
+  },
+  "domainAlreadyAllowed": {
+    "message": "このドメインは既に許可されています",
+    "description": "Toast notice."
+  },
+  "addedToAllowlist": {
+    "message": "許可リストに追加されました",
+    "description": "Toast notice."
+  },
+  "enterValidDomains": {
+    "message": "有効なドメインを入力してください",
+    "description": "Toast notice."
+  },
+  "addedDomainsToNeverTrack": {
+    "message": "$count$ 個のドメインを追跡しないリストに追加しました",
+    "description": "Toast notice.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainsAlreadyInList": {
+    "message": "これらのドメインは既にリストにあります",
+    "description": "Toast notice."
+  },
+  "trackingResumed": {
+    "message": "トラッキングが再開されました",
+    "description": "Toast notice."
+  },
+  "privacyModeEnabled": {
+    "message": "プライバシーモードが有効になりました",
+    "description": "Toast notice."
+  },
+  "backupRestoredReloading": {
+    "message": "バックアップが復元されました。再読み込み中...",
+    "description": "Toast notice."
+  },
+  "downloadStarted": {
+    "message": "ダウンロードが開始されました",
+    "description": "Toast notice."
+  },
+  "failedDownloadData": {
+    "message": "データのダウンロードに失敗しました",
+    "description": "Toast notice."
+  },
+  "deleteBackupConfirm": {
+    "message": "このバックアップを削除しますか？",
+    "description": "Confirm body."
+  },
+  "deleteConfirmBtn": {
+    "message": "はい、削除します",
+    "description": "Confirm action."
+  },
+  "backupDeleted": {
+    "message": "バックアップが削除されました",
+    "description": "Toast notice."
+  },
+  "deleteFailed": {
+    "message": "削除に失敗しました",
+    "description": "Toast notice."
+  },
+  "localBackupCreated": {
+    "message": "ローカルバックアップが作成されました",
+    "description": "Toast notice."
+  },
+  "backupCreationFailed": {
+    "message": "バックアップの作成に失敗しました",
+    "description": "Toast notice."
+  },
+  "enterDomainFirstToBlockInstantly": {
+    "message": "即座にブロックするには、まずドメインを入力してください",
+    "description": "Toast notice."
+  },
+  "siteBlockedUnderPreset": {
+    "message": "サイトが '$preset$' プリセットの下でブロックされました",
+    "description": "Toast notice.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Strict Mode"
+      },
+      "preset": {
+        "content": "$2",
+        "example": "preset"
+      }
+    }
+  },
+  "deletePresetConfirm": {
+    "message": "このプリセットを削除しますか？",
+    "description": "Confirm body.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Strict Mode"
+      }
+    }
+  },
+  "presetDeleted": {
+    "message": "プリセットが削除されました",
+    "description": "Toast notice."
+  },
+  "presetNameRequired": {
+    "message": "プリセット名が必要です",
+    "description": "Toast notice."
+  },
+  "maxCustomPresetsLimit": {
+    "message": "カスタムプリセットは最大5つまでです",
+    "description": "Toast notice."
+  },
+  "presetCreated": {
+    "message": "プリセットが作成されました",
+    "description": "Toast notice."
+  },
+  "presetUpdated": {
+    "message": "プリセットが更新されました",
+    "description": "Toast notice."
+  },
+  "appliedPreset": {
+    "message": "適用されたプリセット: $name$",
+    "description": "Toast notice.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Strict Mode"
+      }
+    }
+  },
+  "undo10s": {
+    "message": "元に戻す (10秒)",
+    "description": "Undo text label."
+  },
+  "undoXs": {
+    "message": "元に戻す ($time$秒)",
+    "description": "Undo countdown.",
+    "placeholders": {
+      "secs": {
+        "content": "$1",
+        "example": "10"
+      },
+      "time": {
+        "content": "$2",
+        "example": "time"
+      }
+    }
+  },
+  "editBlockRule": {
+    "message": "ブロックルールを編集",
+    "description": "Modal title."
+  },
+  "pinLengthError": {
+    "message": "PINは正確に6桁である必要があります。",
+    "description": "PIN configuration error."
+  },
+  "pinsDoNotMatch": {
+    "message": "PINが一致しません。もう一度お試しください。",
+    "description": "PIN configuration error."
+  },
+  "readingFile": {
+    "message": "ファイルを読み込み中...",
+    "description": "Migration progress status."
+  },
+  "parsingCsvData": {
+    "message": "CSVデータを解析中...",
+    "description": "Migration progress status."
+  },
+  "mergingDaysOfHistory": {
+    "message": "履歴を統合中 ($days$ 日)...",
+    "description": "Migration progress status.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "50"
+      },
+      "days": {
+        "content": "$2",
+        "example": "days"
+      }
+    }
+  },
+  "finalizingAndReloading": {
+    "message": "最終処理と再読み込み中...",
+    "description": "Migration progress status."
+  },
+  "importingDataDayOf": {
+    "message": "データインポート中 ($current$ / $total$ 日)",
+    "description": "Migration progress status.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "10"
+      },
+      "total": {
+        "content": "$2",
+        "example": "100"
+      }
+    }
+  },
+  "creatingPreImportBackup": {
+    "message": "インポート前バックアップを作成中...",
+    "description": "Migration progress status."
+  },
+  "parsingJsonData": {
+    "message": "JSONデータを解析中...",
+    "description": "Migration progress status."
+  },
+  "creating": {
+    "message": "作成中...",
+    "description": "Button progress indicator."
+  },
+  "editBlockPreset": {
+    "message": "ブロックプリセットを編集",
+    "description": "Modal title."
+  },
+  "pausedAlways": {
+    "message": "常に一時停止",
+    "description": "Indefinite pause status."
+  },
+  "delete": {
+    "message": "削除",
+    "description": "Generic tooltip or button."
+  },
+  "edit": {
+    "message": "編集",
+    "description": "Generic tooltip or button."
+  },
+  "restoreThisBackup": {
+    "message": "このバックアップを復元",
+    "description": "Tooltip."
+  },
+  "downloadJsonFile": {
+    "message": "JSONファイルをダウンロード",
+    "description": "Tooltip."
+  },
+  "deleteThisBackup": {
+    "message": "このバックアップを削除",
+    "description": "Tooltip."
+  },
+  "egMorningFocus": {
+    "message": "例: モーニングフォーカス",
+    "description": "Schedule input placeholder."
+  },
+  "quickStart": {
+    "message": "クイックスタート",
+    "description": "Button tooltip."
+  },
+  "editSettings": {
+    "message": "設定を編集",
+    "description": "Button tooltip."
+  },
+  "daySundayLetter": {
+    "message": "S",
+    "description": "Sunday letter."
+  },
+  "dayMondayLetter": {
+    "message": "M",
+    "description": "Monday letter."
+  },
+  "dayTuesdayLetter": {
+    "message": "T",
+    "description": "Tuesday letter."
+  },
+  "dayWednesdayLetter": {
+    "message": "W",
+    "description": "Wednesday letter."
+  },
+  "dayThursdayLetter": {
+    "message": "T",
+    "description": "Thursday letter."
+  },
+  "dayFridayLetter": {
+    "message": "F",
+    "description": "Friday letter."
+  },
+  "daySaturdayLetter": {
+    "message": "S",
+    "description": "Saturday letter."
+  },
+  "range7d": {
+    "message": "7日間"
+  },
+  "range14d": {
+    "message": "14日間"
+  },
+  "range30d": {
+    "message": "30日間"
+  },
+  "range45d": {
+    "message": "45日間"
+  },
+  "trackLocalFiles": {
+    "message": "ローカルファイルを追跡する (file://)",
+    "description": "Track local files option"
+  },
+  "trackLocalFilesDesc": {
+    "message": "ブラウザで開いたローカルのHTMLまたはPDFファイルを追跡します。"
+  },
+  "blockingBehavior": {
+    "message": "ブロック動作"
+  },
+  "showFunnyBlockedPage": {
+    "message": "面白いブロックページを表示"
+  },
+  "timeLimitWarning": {
+    "message": "警告: 制限時間は、この拡張機能のポップアップが開いている間はカウントされません。",
+    "description": "Warning duration option"
+  },
+  "timeLimitWarningDesc": {
+    "message": "サイトがブロックされる指定秒数前に警告を表示します。"
+  },
+  "sec": {
+    "message": "秒"
+  },
+  "tabLimiter": {
+    "message": "タブ制限",
+    "description": "Tab limiter option"
+  },
+  "tabLimiterDesc": {
+    "message": "0に設定すると無効になります。"
+  },
+  "tabsMax": {
+    "message": "最大タブ数",
+    "description": "tabs limit label"
+  },
+  "trackingExceptions": {
+    "message": "トラッキングの例外"
+  },
+  "alwaysTrackEvenIdle": {
+    "message": "常に追跡 (アイドル時も含む)"
+  },
+  "alwaysTrackEvenIdleDesc": {
+    "message": "席を外しても常に時間を追跡するサイト (例: pw.live)"
+  },
+  "btnAddException": {
+    "message": "+ 例外を追加"
+  },
+  "badgeDisplay": {
+    "message": "バッジ表示"
+  },
+  "showTimeSpentBadge": {
+    "message": "拡張機能バッジに経過時間を表示"
+  },
+  "showTimeSpentBadgeDesc": {
+    "message": "現在のサイトで費やした時間を分単位で表示します。"
+  },
+  "showIdlWhenIdle": {
+    "message": "アイドル/非追跡時に「idl」を表示"
+  },
+  "showIdlWhenIdleDesc": {
+    "message": "時間追跡が停止中または非アクティブな場合にバッジに「idl」と表示します。"
+  },
+  "dataRollover": {
+    "message": "データ更新時間",
+    "description": "Data and rollover card header"
+  },
+  "nightOwlRollover": {
+    "message": "ナイトフクロウの日更新時間"
+  },
+  "nightOwlRolloverDesc": {
+    "message": "新しい追跡日の開始時間を設定します。夜遅くまで仕事をする場合に便利です。"
+  },
+  "midnight": {
+    "message": "深夜 (00:00)"
+  },
+  "lastXDays": {
+    "message": "過去 $count$ 日間",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "7"
+      }
+    }
+  },
+  "tuesday": {
+    "message": "火曜日",
+    "description": "Weekday name."
+  },
+  "wednesday": {
+    "message": "水曜日",
+    "description": "Weekday name."
+  },
+  "thursday": {
+    "message": "木曜日",
+    "description": "Weekday name."
+  },
+  "friday": {
+    "message": "金曜日",
+    "description": "Weekday name."
+  },
+  "saturday": {
+    "message": "土曜日",
+    "description": "Weekday name."
+  },
+  "sun": {
+    "message": "Sun",
+    "description": "Abbreviated weekday name."
+  },
+  "mon": {
+    "message": "Mon",
+    "description": "Abbreviated weekday name."
+  },
+  "tue": {
+    "message": "Tue",
+    "description": "Abbreviated weekday name."
+  },
+  "wed": {
+    "message": "Wed",
+    "description": "Abbreviated weekday name."
+  },
+  "thu": {
+    "message": "Thu",
+    "description": "Abbreviated weekday name."
+  },
+  "fri": {
+    "message": "Fri",
+    "description": "Abbreviated weekday name."
+  },
+  "sat": {
+    "message": "Sat",
+    "description": "Abbreviated weekday name."
+  },
+  "notEnoughDataYet": {
+    "message": "まだデータが不足しています",
+    "description": "Empty state analytics label."
+  },
+  "label": {
+    "message": "ラベル",
+    "description": "Text input label."
+  },
+  "categoriesToBlock": {
+    "message": "ブロックするカテゴリ",
+    "description": "Categories select section header."
+  },
+  "bestDowStat": {
+    "message": "一番集中できた曜日は $day$（平均 $avg$）です。",
+    "description": "Best day of week performance metric.",
+    "placeholders": {
+      "day": {
+        "content": "$1",
+        "example": "Monday"
+      },
+      "time": {
+        "content": "$2",
+        "example": "2h 15m"
+      },
+      "avg": {
+        "content": "$3",
+        "example": "avg"
+      }
+    }
+  },
+  "categoriesToBlockDuringFocus": {
+    "message": "フォーカス中にブロックするカテゴリ",
+    "description": "Checkbox group header."
+  },
+  "noFocusSessionsYet": {
+    "message": "フォーカスセッションの履歴はまだありません。",
+    "description": "Placeholder text."
+  },
+  "startFirstSession": {
+    "message": "最初のセッションを開始",
+    "description": "Button label."
+  },
+  "siteList": {
+    "message": "サイト一覧",
+    "description": "Tab title."
+  },
+  "smartPresetsAndCategories": {
+    "message": "スマートプリセットとカテゴリ",
+    "description": "Tab title."
+  },
+  "advancedTweaks": {
+    "message": "詳細調整",
+    "description": "Tab title."
+  },
+  "addFreetime": {
+    "message": "+ フリータイムを追加",
+    "description": "Button label."
+  },
+  "addBlockRule": {
+    "message": "+ ブロックルールを追加",
+    "description": "Modal title."
+  },
+  "siteCountSingle": {
+    "message": "1 サイト",
+    "description": "Plural count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "siteCountPlural": {
+    "message": "$count$ サイト",
+    "description": "Plural count.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "minActiveTimeShort": {
+    "message": "最小アクティブ時間",
+    "description": "Short label for sidebar settings."
+  },
+  "ratioThresholdShort": {
+    "message": "比率のしきい値",
+    "description": "Short label for sidebar settings."
+  },
+  "averageFocus": {
+    "message": "平均集中",
+    "description": "Chart line label."
+  },
+  "noRulesYet": {
+    "message": "まだルールがありません",
+    "description": "Placeholder header."
+  },
+  "blockSitesToGetStarted": {
+    "message": "サイトをブロックして開始しましょう。",
+    "description": "Placeholder description."
+  },
+  "noExceptionsYet": {
+    "message": "まだ例外はありません",
+    "description": "Placeholder header."
+  },
+  "allowSitesDesc": {
+    "message": "ブロックルールをバイパスするサイトを許可します。",
+    "description": "Placeholder description."
+  },
+  "noDomainsIgnored": {
+    "message": "無視されたドメインはありません",
+    "description": "Placeholder header."
+  },
+  "neverTrackDesc": {
+    "message": "これらのドメインは追跡または記録されません。",
+    "description": "Placeholder description."
+  },
+  "freetimeHoursTitle": {
+    "message": "フリータイム",
+    "description": "Section header."
+  },
+  "editCategory": {
+    "message": "カテゴリを編集",
+    "description": "Title for custom category edit modal."
+  },
+  "categoryName": {
+    "message": "カテゴリ名",
+    "description": "Label for category name input field."
+  },
+  "emojiIcon": {
+    "message": "絵文字アイコン",
+    "description": "Label for category emoji input field."
+  },
+  "accentColor": {
+    "message": "アクセントカラー",
+    "description": "Label for category accent color picker."
+  },
+  "presetSwatches": {
+    "message": "プリセットスウォッチ",
+    "description": "Label for color preset swatches."
+  },
+  "resetToDefault": {
+    "message": "デフォルトにリセット",
+    "description": "Button text to reset category to default settings."
+  },
+  "save": {
+    "message": "保存",
+    "description": "Generic Save button label."
+  },
+  "verificationRequired": {
+    "message": "本人確認が必要です",
+    "description": "Title for PIN verification modal."
+  },
+  "enterPinToPerformAction": {
+    "message": "この操作を実行するにはPINを入力してください。",
+    "description": "Subtitle instruction when PIN verification is required."
+  },
+  "enterPinToAccessSettings": {
+    "message": "設定にアクセスするには6桁のPINを入力してください。",
+    "description": "Subtitle instruction when accessing locked settings."
+  },
+  "enterPinToRemoveIt": {
+    "message": "削除するには現在のPINを入力してください。",
+    "description": "Subtitle instruction when removing PIN."
+  },
+  "enterPinToChangeIt": {
+    "message": "変更するには現在のPINを入力してください。",
+    "description": "Subtitle instruction when changing PIN."
+  },
+  "addPreset": {
+    "message": "+ プリセット",
+    "description": "Label for preset button in rule form."
+  },
+  "searchBlockedSites": {
+    "message": "ブロック中のサイトを検索...",
+    "description": "Placeholder for blocked sites search bar."
+  },
+  "searchAllowedSites": {
+    "message": "許可されたサイトを検索...",
+    "description": "Placeholder for allowed sites search bar."
+  },
+  "searchIgnoredSites": {
+    "message": "無視されたサイトを検索...",
+    "description": "Placeholder for ignored sites search bar."
+  },
+  "advancedSiteTweaksTitle": {
+    "message": "高度なサイト調整",
+    "description": "Title for Advanced Site Tweaks panel."
+  },
+  "advancedSiteTweaksDesc": {
+    "message": "対応サイト（YouTube Shorts、Redditフィード、Xタイムラインなど）で気を散らす要素を非表示にします。",
+    "description": "Subtitle for Advanced Site Tweaks panel."
+  },
+  "tweak_yt_shorts": {
+    "message": "Shortsを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_yt_recom": {
+    "message": "トップページフィードを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_yt_related": {
+    "message": "関連動画を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_yt_comments": {
+    "message": "コメントを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_rd_feed": {
+    "message": "ホームフィードを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_rd_comments": {
+    "message": "コメントを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_rd_popular": {
+    "message": "人気・ニュース・探索を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_rd_recent_communities": {
+    "message": "最近のコミュニティを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_ig_reels": {
+    "message": "Reelsリンクを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_ig_home": {
+    "message": "ホームフィードを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_ig_explore": {
+    "message": "発見タブリンクを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_ig_suggested": {
+    "message": "おすすめコンテンツを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_x_timeline": {
+    "message": "おすすめ/フォロー中タイムラインを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_tw_trends": {
+    "message": "トレンドを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_x_whotofollow": {
+    "message": "おすすめユーザーを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_x_promoted": {
+    "message": "プロモーション投稿を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_li_feed": {
+    "message": "ホームフィードを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_li_news": {
+    "message": "LinkedInニュースを非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_li_promoted": {
+    "message": "プロモーション投稿を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_nf_autoplay": {
+    "message": "プレビュー自動再生を無効化",
+    "description": "Tweak option label."
+  },
+  "tweak_nf_recom": {
+    "message": "おすすめ作品を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_nf_billboard": {
+    "message": "注目看板を非表示",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_ads": {
+    "message": "広告・プロモーションを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_banner": {
+    "message": "ヘッダーのバナー背景を隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_black": {
+    "message": "純黒の背景",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_channel": {
+    "message": "チャンネルバーを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_comments": {
+    "message": "コメントを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_danmaku": {
+    "message": "弾幕と入力欄を隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_black": {
+    "message": "ダイナミック: 純黒の背景",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_community": {
+    "message": "ダイナミック: コミュニティセンターのバナーを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_left": {
+    "message": "ダイナミック: 左カラムを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_oldver": {
+    "message": "ダイナミック: 「旧版に戻る」ボタンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_publish": {
+    "message": "ダイナミック: 投稿欄を隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dyn_wide": {
+    "message": "ダイナミック: 中央寄せにして拡大",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_avatar": {
+    "message": "アバターを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_create": {
+    "message": "創作センターアイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_dynamic": {
+    "message": "動態アイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_fav": {
+    "message": "お気に入りアイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_history": {
+    "message": "履歴・あとで見るを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_message": {
+    "message": "メッセージアイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_search": {
+    "message": "検索バーを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_upload": {
+    "message": "投稿アイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hdr_vip": {
+    "message": "大会員アイコンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_home": {
+    "message": "ホームのおすすめを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_hotsearch": {
+    "message": "急上昇・検索トレンドを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_related": {
+    "message": "関連動画を隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_swap": {
+    "message": "「シャッフル」ボタンを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_topnav": {
+    "message": "上部ナビを隠す",
+    "description": "Tweak option label."
+  },
+  "tweak_bw_mode": {
+    "message": "白黒モード",
+    "description": "Tweak option label."
+  },
+  "statTotal": {
+    "message": "合計"
+  },
+  "statProductivity": {
+    "message": "生産性"
+  },
+  "statLearning": {
+    "message": "学習"
+  },
+  "statDistraction": {
+    "message": "誘惑"
+  },
+  "statCommunication": {
+    "message": "コミュニケーション"
+  },
+  "consistencyDesc": {
+    "message": "各マスは1日を表します。緑が濃い＝集中時間が多い。赤＝無駄にした日。"
+  },
+  "legendLess": {
+    "message": "少ない"
+  },
+  "legendMore": {
+    "message": "多い"
+  },
+  "legendWasted": {
+    "message": "無駄"
+  },
+  "wasted365d": {
+    "message": "無駄な日 (365日)"
+  },
+  "focusSubtitle": {
+    "message": "集中力を高め、目標を追跡し、連続記録を構築します。"
+  },
+  "goalsAndStreak": {
+    "message": "目標と連続記録"
+  },
+  "minActiveTimeM": {
+    "message": "最短アクティブ時間 (分)"
+  },
+  "ratioThreshold": {
+    "message": "比率閾値 (%)"
+  },
+  "darkTheme": {
+    "message": "ダーク"
+  },
+  "lightTheme": {
+    "message": "ライト"
+  },
+  "supportAndFeedback": {
+    "message": "サポートとフィードバック"
+  },
+  "submitRequestsDesc": {
+    "message": "Flowの改善にご協力ください！アイデアや提案の共有、バグ報告をお願いします。"
+  },
+  "submitFeedback": {
+    "message": "フィードバックを送信"
+  },
+  "helpTranslate": {
+    "message": "翻訳に協力"
+  },
+  "rate5Stars": {
+    "message": "5つ星評価"
+  },
+  "changelog": {
+    "message": "変更履歴"
+  },
+  "accessControlAndSafety": {
+    "message": "アクセス制御とセキュリティ"
+  },
+  "pinActive": {
+    "message": "PIN有効"
+  },
+  "backupAndRestore": {
+    "message": "バックアップと復元"
+  },
+  "exportJsonDesc": {
+    "message": "全データをJSON形式でエクスポート"
+  },
+  "restoreJsonDesc": {
+    "message": "JSONから復元"
+  },
+  "productivity": {
+    "message": "生産性"
+  },
+  "learning": {
+    "message": "学習"
+  },
+  "distraction": {
+    "message": "誘惑"
+  },
+  "communication": {
+    "message": "コミュニケーション"
+  },
+  "uncategorized": {
+    "message": "未分類"
+  },
+  "settingsTitle": {
+    "message": "設定"
+  },
+  "tabSecurityAndSystem": {
+    "message": "セキュリティとシステム"
+  },
+  "tabTrackingAndBlocking": {
+    "message": "トラッキングとブロック"
+  },
+  "lockStopTitle": {
+    "message": "タイマー停止ボタンをロック"
+  },
+  "lockStopDesc": {
+    "message": "アクティブな集中セッションの停止または一時停止にPINを要求します。"
+  },
+  "lockRulesTitle": {
+    "message": "ルールの編集・削除をロック"
+  },
+  "lockRulesDesc": {
+    "message": "ウェブサイトのブロックリストやルールの変更・削除・消去にPINを要求します。"
+  },
+  "lockFreetimeTitle": {
+    "message": "自由時間のロック"
+  },
+  "lockFocusPresetsTitle": {
+    "message": "集中プリセットの編集をロック"
+  },
+  "lockFocusSchedsTitle": {
+    "message": "集中スケジュールの編集・削除をロック"
+  },
+  "lockTweaksTitle": {
+    "message": "高度なサイト調整をロック"
+  },
+  "lockTweaksDesc": {
+    "message": "カスタムスタイルや高度な調整へのアクセスにPINを要求します。"
+  },
+  "lockPrivacyTitle": {
+    "message": "プライバシーモードをロック (追跡停止)"
+  },
+  "lockPrivacyDesc": {
+    "message": "追跡の一時停止やプライバシーモードの有効化にPINを要求します。"
+  },
+  "lockAdjustTimeTitle": {
+    "message": "時間調整をロック (日別内訳)"
+  },
+  "lockDangerTitle": {
+    "message": "危険ゾーンをロック (データ消去)"
+  },
+  "lockDangerDesc": {
+    "message": "統計情報・ルール・カスタムカテゴリのリセットにPINを要求します。"
+  },
+  "extStorageUsage": {
+    "message": "拡張機能のストレージ使用量"
+  },
+  "extStorageDesc": {
+    "message": "設定、ルール、履歴データベースが使用している容量。"
+  },
+  "migrationAndImports": {
+    "message": "移行とインポート"
+  },
+  "importWebActivityTitle": {
+    "message": "Web Activity Time Trackerからインポート"
+  },
+  "importWebActivityDesc": {
+    "message": "エクスポートしたCSVファイルをアップロードして過去の履歴を統合します。"
+  },
+  "importHabitBuilderTitle": {
+    "message": "Time Tracker - Web Habit Builderからインポート"
+  },
+  "importHabitBuilderDesc": {
+    "message": "エクスポートしたJSONファイルをアップロードして過去の履歴を統合します。"
+  },
+  "importWebtimeTrackerTitle": {
+    "message": "Webtime Trackerからインポート"
+  },
+  "importWebtimeTrackerDesc": {
+    "message": "エクスポートしたCSVファイルをアップロードして過去の履歴を統合します。"
+  },
+  "createLocalBackupBtn": {
+    "message": "+ ローカルバックアップを作成"
+  },
+  "resetStatsTitle": {
+    "message": "全統計情報をリセット"
+  },
+  "resetStatsDesc": {
+    "message": "記録された全ウェブサイト追跡履歴と分析データを消去します。この操作は元に戻せません。"
+  },
+  "resetStatsBtn": {
+    "message": "統計をリセット"
+  },
+  "clearRulesTitle": {
+    "message": "全ブロック・許可ルールを消去"
+  },
+  "clearRulesDesc": {
+    "message": "全カスタムブロックリスト、スケジュール、制限、許可リストを削除します。"
+  },
+  "clearRulesBtn": {
+    "message": "ルールを消去"
+  },
+  "clearCategoriesTitle": {
+    "message": "全手動カテゴリを消去"
+  },
+  "clearCategoriesDesc": {
+    "message": "全カスタムウェブサイトカテゴリタグをデフォルトに戻します。"
+  },
+  "clearCategoriesBtn": {
+    "message": "カテゴリを消去"
+  },
+  "idleTimeoutTitle": {
+    "message": "アイドルタイムアウト"
+  },
+  "after30Secs": {
+    "message": "30秒後"
+  },
+  "after2Mins": {
+    "message": "2分後"
+  },
+  "after5Mins": {
+    "message": "5分後"
+  },
+  "sleepGapTitle": {
+    "message": "コンピュータのスリープ間隔"
+  },
+  "sleepGapDesc": {
+    "message": "コンピュータをスリープ状態にした場合にアクティブ時間の計算を上限設定します。"
+  },
+  "never": {
+    "message": "なし"
+  },
+  "mediaTrackingTitle": {
+    "message": "メディア再生トラッキング"
+  },
+  "mediaTrackingDesc": {
+    "message": "音声や動画が再生中の場合は（アイドル時でも）追跡を継続します。"
+  },
+  "ignoreQuickVisitsTitle": {
+    "message": "短い訪問を無視"
+  },
+  "trackLocalFilesTitle": {
+    "message": "ローカルファイルを追跡"
+  },
+  "alwaysTrackTitle": {
+    "message": "常に追跡 (アイドル時も含む)"
+  },
+  "alwaysTrackDesc": {
+    "message": "席を外しても常に時間を追跡するサイト (例: pw.live)"
+  },
+  "addExceptionBtn": {
+    "message": "+ 例外を追加"
+  },
+  "noExceptionsAdded": {
+    "message": "例外は追加されていません。"
+  },
+  "showTimeOnBadgeTitle": {
+    "message": "拡張機能バッジに経過時間を表示"
+  },
+  "showTimeOnBadgeDesc": {
+    "message": "現在のサイトで費やした時間を分単位で表示します。"
+  },
+  "showIdlTitle": {
+    "message": "アイドル/非追跡時に「idl」を表示"
+  },
+  "showIdlDesc": {
+    "message": "時間追跡が停止中または非アクティブな場合にバッジに「idl」と表示します。"
+  },
+  "timeLimitWarningTitle": {
+    "message": "ブロック前の時間制限警告"
+  },
+  "tabLimiterTitle": {
+    "message": "ドメインごとのタブ数制限"
+  },
+  "dataAndRollover": {
+    "message": "データと日更新"
+  },
+  "nightOwlTitle": {
+    "message": "ナイトフクロウの日更新時間"
+  },
+  "nightOwlDesc": {
+    "message": "新しい追跡日の開始時間を設定します。夜遅くまで仕事をする場合に便利です。"
+  },
+  "midnight12am": {
+    "message": "深夜 (00:00)"
+  },
+  "dataRetentionTitle": {
+    "message": "データ履歴の保持期間"
+  },
+  "dataRetentionDesc": {
+    "message": "容量を節約するため、この期間より古い詳細な追跡ログを自動削除します。"
+  },
+  "tracked": {
+    "message": "追跡済み"
+  },
+  "langAuto": {
+    "message": "システムデフォルト"
+  },
+  "lockRulesMod": {
+    "message": "ルールの作成・削除をロック"
+  },
+  "lockRulesModDesc": {
+    "message": "ブロックルールを追加、編集、削除するにはPINが必要です。"
+  },
+  "lockSettingsPage": {
+    "message": "設定と制限をロック"
+  },
+  "lockSettingsPageDesc": {
+    "message": "デイリー制限、緊急休憩、拡張設定を変更するにはPINが必要です。"
+  },
+  "lockAnalytics": {
+    "message": "分析タブをロック"
+  },
+  "lockAnalyticsDesc": {
+    "message": "詳細な閲覧分析やウェブサイト使用内訳を表示するにはPINが必要です。"
+  },
+  "lockFocusScheds": {
+    "message": "フォーカススケジュールをロック"
+  },
+  "clearAllData": {
+    "message": "追跡されたすべてのデータを消去"
+  },
+  "clearAllDataDesc": {
+    "message": "毎日の時間記録、トレンド、上位サイトリストをリセットします。"
+  },
+  "btnClearData": {
+    "message": "データを消去"
+  },
+  "clearFocusHistory": {
+    "message": "フォーカス履歴を消去"
+  },
+  "clearFocusHistoryDesc": {
+    "message": "記録されたすべてのフォーカスセッション履歴を削除します。"
+  },
+  "btnClearFocus": {
+    "message": "履歴を消去"
+  },
+  "noSitesTracked": {
+    "message": "この期間に追跡されたウェブサイトはありません。"
+  },
+  "allSites": {
+    "message": "すべてのサイト"
+  },
+  "cat": {
+    "message": "カテゴリー"
+  },
+  "focus": {
+    "message": "フォーカス"
+  },
+  "pin4to6Digits": {
+    "message": "PINは4〜6桁である必要があります。"
+  },
+  "statsReset": {
+    "message": "追跡統計情報がリセットされました。"
+  },
+  "clearFocusConfirm": {
+    "message": "フォーカス履歴をすべて消去してもよろしいですか？"
+  },
+  "dataRetentionSaved": {
+    "message": "データ保持設定が保存されました。"
+  },
+  "restoreFailed": {
+    "message": "復元に失敗しました。"
+  },
+  "importLogs": {
+    "message": "ログをインポート"
+  },
+  "deleteBackup": {
+    "message": "バックアップを削除"
+  },
+  "deletePreset": {
+    "message": "プリセットを削除"
+  },
+  "blockedMsg": {
+    "message": "集中を維持しましょう"
+  },
+  "quote": {
+    "message": "忙しさよりも生産性に集中しましょう。"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "settings": {
+    "minVisitSecs": 5,
+    "idleTimeout": 60,
+    "showIdleBadge": true,
+    "dayRolloverHour": 4,
+    "timeWarningSecs": 120
+  },
+  "categories": {
+    "productivity": [
+      "deepseek.com",
+      "chat.deepseek.com",
+      "doubao.com"
+    ],
+    "blockedAreDistraction": true
+  },
+  "groups": [
+    {
+      "name": "视频·社交·直播",
+      "instantBlock": true,
+      "domains": [
+        "youku.com",
+        "iqiyi.com",
+        "v.qq.com",
+        "mgtv.com",
+        "tv.sohu.com",
+        "letv.com",
+        "pptv.com",
+        "yangshipin.cn",
+        "miguvideo.com",
+        "acfun.cn",
+        "douyu.com",
+        "huya.com",
+        "haokan.baidu.com",
+        "ixigua.com",
+        "douyin.com",
+        "kuaishou.com",
+        "weibo.com",
+        "weibo.cn",
+        "xiaohongshu.com",
+        "zhihu.com",
+        "tieba.baidu.com",
+        "douban.com",
+        "live.bilibili.com"
+      ]
+    },
+    {
+      "name": "搜索引擎（除必应）",
+      "instantBlock": true,
+      "redirect": "https://www.bing.com",
+      "domains": [
+        "www.baidu.com",
+        "m.baidu.com",
+        "zhidao.baidu.com",
+        "wenku.baidu.com",
+        "map.baidu.com",
+        "fanyi.baidu.com",
+        "xueshu.baidu.com",
+        "image.baidu.com",
+        "v.baidu.com",
+        "jingyan.baidu.com",
+        "news.baidu.com",
+        "b2b.baidu.com",
+        "health.baidu.com",
+        "live.baidu.com",
+        "sogou.com",
+        "so.com",
+        "sm.cn",
+        "so.toutiao.com",
+        "chinaso.com",
+        "duckduckgo.com",
+        "search.yahoo.com",
+        "yandex.com"
+      ]
+    },
+    {
+      "name": "成人站点",
+      "instantBlock": true,
+      "domains": [
+        "pornhub.com",
+        "xvideos.com",
+        "xnxx.com",
+        "xhamster.com",
+        "redtube.com",
+        "youporn.com",
+        "spankbang.com",
+        "beeg.com",
+        "txxx.com",
+        "eporner.com",
+        "hqporner.com",
+        "porntrex.com",
+        "pornone.com",
+        "porn300.com",
+        "pornhat.com",
+        "porn.com",
+        "pornhd.com",
+        "drtuber.com",
+        "tnaflix.com",
+        "tube8.com",
+        "sunporno.com",
+        "sexvid.xxx",
+        "xfantazy.com",
+        "4tube.com",
+        "porndig.com",
+        "fuq.com",
+        "gotporn.com",
+        "pornmd.com",
+        "chaturbate.com",
+        "stripchat.com",
+        "livejasmin.com",
+        "bongacams.com",
+        "cam4.com",
+        "camsoda.com",
+        "myfreecams.com",
+        "flirt4free.com",
+        "streamate.com",
+        "xhamsterlive.com",
+        "jerkmate.com",
+        "cherry.tv",
+        "onlyfans.com",
+        "fansly.com",
+        "manyvids.com",
+        "justfor.fans",
+        "loyalfans.com",
+        "fanvue.com",
+        "hanime.tv",
+        "nhentai.net",
+        "e-hentai.org",
+        "exhentai.org",
+        "hentaihaven.xxx",
+        "rule34.xxx",
+        "rule34video.com",
+        "gelbooru.com",
+        "e621.net",
+        "18comic.org",
+        "18comic.vip",
+        "javbus.com",
+        "javdb.com",
+        "missav.com",
+        "missav.ws",
+        "javhd.com",
+        "supjav.com",
+        "avgle.com",
+        "javmost.com",
+        "sehuatang.net",
+        "91porn.com",
+        "91porny.com",
+        "t66y.com"
+      ]
+    },
+    {
+      "name": "B站",
+      "instantBlock": false,
+      "schedule": [
+        [
+          "00:00",
+          "22:00"
+        ],
+        [
+          "22:30",
+          "00:00"
+        ]
+      ],
+      "dailyLimitSecs": 1800,
+      "domains": [
+        "bilibili.com"
+      ]
+    }
+  ],
+  "nightBlock": {
+    "enabled": true,
+    "start": "23:30",
+    "end": "08:00",
+    "impl": "extension",
+    "allow": [
+      "localhost",
+      "127.0.0.1"
+    ]
+  }
+}
