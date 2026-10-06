@@ -79,7 +79,7 @@
       bottom: 40px !important;
       left: 50% !important;
       transform: translateX(-50%) translateY(0) !important;
-      background: var(--green) !important;
+      background: var(--accent) !important;
       color: #000000 !important;
       padding: 12px 24px !important;
       border-radius: var(--btn-radius) !important;
@@ -754,7 +754,7 @@
     }
 
     .acv.g {
-      color: var(--green)
+      color: var(--accent)
     }
 
     .acv.r {
@@ -1030,9 +1030,9 @@
       transition: var(--trans);
     }
     .stat-trend-pill.positive {
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--green);
-      border-color: rgba(16, 185, 129, 0.28);
+      background: rgba(59, 155, 255, 0.12);
+      color: var(--accent);
+      border-color: rgba(59, 155, 255, 0.28);
     }
     .stat-trend-pill.negative {
       background: rgba(239, 68, 68, 0.12);
@@ -1377,7 +1377,7 @@
       display: none;
       width: 18px;
       height: 18px;
-      accent-color: var(--green);
+      accent-color: var(--accent);
       cursor: pointer
     }
 
@@ -1636,8 +1636,8 @@
     }
 
     .pdots span.on {
-      background: var(--green);
-      border-color: var(--green)
+      background: var(--accent);
+      border-color: var(--accent)
     }
 
 
@@ -1744,7 +1744,7 @@
     }
 
     .c-checkbox-lbl input {
-      accent-color: var(--green);
+      accent-color: var(--accent);
       width: 16px;
       height: 16px;
       cursor: pointer
@@ -1752,9 +1752,9 @@
 
     label:has(.m-day-cb:checked),
     .nsched-day-lbl:has(input:checked) {
-      background: var(--green-bg) !important;
-      border-color: var(--green-bd) !important;
-      color: var(--green) !important;
+      background: var(--accent-bg) !important;
+      border-color: var(--accent-bd) !important;
+      color: var(--accent) !important;
     }
 
     /* Premium Clickable Capsule Card Checkboxes for Goals */
@@ -1819,7 +1819,7 @@
     }
 
     .goal-cb-lbl input {
-      accent-color: var(--green);
+      accent-color: var(--accent);
       width: 16px;
       height: 16px;
       cursor: pointer;
@@ -2059,9 +2059,9 @@
       border: none !important;
     }
 
-    /* Accent Emerald Card */
-    .figma-stat-card.accent-emerald {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    /* Accent amber Card */
+    .figma-stat-card.accent-amber {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
       color: #ffffff;
       border: none !important;
     }
@@ -2143,13 +2143,17 @@
       background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
     }
-    .figma-stat-card.accent-emerald .figma-icon-pill {
+    .figma-stat-card.accent-amber .figma-icon-pill {
       background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
     }
-    .figma-stat-card.dark-slate .figma-icon-pill.icon-emerald {
-      background: rgba(16, 185, 129, 0.2);
-      color: #10b981;
+    .figma-stat-card.dark-slate .figma-icon-pill.icon-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    html.light .figma-stat-card.dark-slate .figma-icon-pill.icon-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
     }
     .figma-stat-card.dark-slate .figma-icon-pill.icon-red {
       background: rgba(239, 68, 68, 0.2);
@@ -2196,8 +2200,8 @@
       border: none !important;
     }
     .figma-stat-card.dark-slate .figma-trend-badge.positive {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
+      background: rgba(59, 155, 255, 0.15);
+      color: var(--accent);
       border: none !important;
     }
     .figma-stat-card.dark-slate .figma-trend-badge.negative {
@@ -2271,10 +2275,10 @@
     }
 
     .pdots span.on {
-      background: var(--green);
-      border-color: var(--green);
+      background: var(--accent);
+      border-color: var(--accent);
       transform: scale(1.18);
-      box-shadow: 0 0 12px rgba(5, 213, 129, 0.4);
+      box-shadow: 0 0 12px rgba(59,155,255, 0.4);
     }
 
     .pk {
@@ -2310,7 +2314,7 @@
     }
 
     #pcok {
-      background: var(--green) !important;
+      background: var(--accent) !important;
       color: #000000 !important;
       border: none !important;
       font-weight: 800;
@@ -2350,9 +2354,9 @@
     }
 
     html.light .pdots span.on {
-      background: #05D581 !important;
-      border-color: #05D581 !important;
-      box-shadow: 0 0 10px rgba(5, 213, 129, 0.35) !important;
+      background: #3B9BFF !important;
+      border-color: #3B9BFF !important;
+      box-shadow: 0 0 10px rgba(59,155,255, 0.35) !important;
     }
 
     html.light .pk {
@@ -2371,7 +2375,7 @@
     }
 
     html.light #pcok {
-      background: #05D581 !important;
+      background: #3B9BFF !important;
       color: #ffffff !important;
     }
 

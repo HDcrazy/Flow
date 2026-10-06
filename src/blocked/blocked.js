@@ -108,7 +108,7 @@ if (reason === "time_limit" && limit > 0) {
     var diff = Math.max(0, Math.round((cooldownEnds - Date.now()) / 1000));
     if (diff <= 0) {
       badge.textContent = t_("cooldownOver");
-      badge.style.color = "var(--green)";
+      badge.style.color = "var(--accent)";
     } else {
       var m = Math.floor(diff / 60);
       var s = diff % 60;
@@ -123,13 +123,11 @@ if (reason === "time_limit" && limit > 0) {
 badge.className = "badge " + (RULE_LABELS[reason] ? reason : "");
 
 // ── Rule detail ───────────────────────────────────────────────────────────────
+// 说明句只在能补充信息时才显示：排程拦截的截止时间已经印在 badge 上，
+// 再重复一遍反而啰嗦，所以这里统一用通用说明。
 var ruleDetail = document.getElementById("rule-detail");
 if (ruleDetail) {
-  if (reason === "schedule" && schedEnd) {
-    ruleDetail.textContent = t_("blockedUntilSchedule", [formatTime12(schedEnd)]);
-  } else {
-    ruleDetail.textContent = RULE_DETAIL[reason] || t_("defaultRuleDetail");
-  }
+  ruleDetail.textContent = RULE_DETAIL[reason] || t_("defaultRuleDetail");
 }
 
 // ── Last productive site suggestion ──────────────────────────────────────────

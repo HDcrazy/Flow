@@ -140,12 +140,12 @@
           <div class="figma-stat-card dark-slate">
             <div class="figma-stat-top">
               <span class="figma-stat-title" data-i18n="catProductivity">Productivity</span>
-              <div class="figma-icon-pill icon-emerald">
+              <div class="figma-icon-pill icon-accent">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
               </div>
             </div>
             <div class="figma-stat-bottom">
-              <div class="figma-stat-val" id="an-prod" style="color:var(--green);">0m</div>
+              <div class="figma-stat-val" id="an-prod" style="color:var(--accent);">0m</div>
               <div class="figma-trend-badge positive" id="trend-prod">
                 <span class="trend-icon">↑</span>
                 <span class="trend-text">0%</span>
@@ -170,8 +170,8 @@
             </div>
           </div>
 
-          <!-- Card 4: Best Streak (Accent Emerald) -->
-          <div class="figma-stat-card accent-emerald">
+          <!-- Card 4: Best Streak (Accent amber) -->
+          <div class="figma-stat-card accent-amber">
             <div class="figma-stat-top">
               <span class="figma-stat-title" data-i18n="bestStreak">Best Streak</span>
               <div class="figma-icon-pill">
@@ -197,11 +197,11 @@
             <!-- Focus vs Distraction Ratio Bar -->
             <div style="display:flex; flex-direction:column; gap:6px;">
               <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">
-                <span id="ov-ratio-bar-focus-lbl" style="color:var(--green)">Focus: 0%</span>
+                <span id="ov-ratio-bar-focus-lbl" style="color:var(--accent)">Focus: 0%</span>
                 <span id="ov-ratio-bar-dist-lbl" style="color:var(--red)">Distraction: 0%</span>
               </div>
               <div style="width:100%; height:8px; border-radius:99px; background:var(--bg4); overflow:hidden; display:flex;">
-                <div id="ov-ratio-bar-focus" style="height:100%; background:var(--green); width:0%; transition:width 0.3s ease;"></div>
+                <div id="ov-ratio-bar-focus" style="height:100%; background:var(--accent); width:0%; transition:width 0.3s ease;"></div>
                 <div id="ov-ratio-bar-dist" style="height:100%; background:var(--red); width:0%; transition:width 0.3s ease;"></div>
               </div>
             </div>
@@ -232,8 +232,8 @@
 
         <!-- Insights Summary Grid -->
         <div class="compact-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 16px; gap: 16px;">
-          <div class="at-card" style="border-color:var(--green-bd)">
-            <div class="at-val" style="color:var(--green)" id="ins-good-days">0</div>
+          <div class="at-card" style="border-color:var(--accent-bd)">
+            <div class="at-val" style="color:var(--accent)" id="ins-good-days">0</div>
             <div class="at-lbl" data-i18n="goodDays365d">Good Days (365d)</div>
           </div>
           <div class="at-card" style="border-color:var(--red-bd)">
@@ -256,10 +256,10 @@
               <span data-icon="gear" data-size="14" style="color:var(--tx3);"></span>
               <span data-i18n="less">Less</span>
               <span style="display:inline-block;width:10px;height:10px;background:var(--bg4);border-radius:3px"></span>
-              <span style="display:inline-block;width:10px;height:10px;background:rgba(5,213,129,0.3);border-radius:3px"></span>
-              <span style="display:inline-block;width:10px;height:10px;background:rgba(5,213,129,0.55);border-radius:3px"></span>
-              <span style="display:inline-block;width:10px;height:10px;background:rgba(5,213,129,0.8);border-radius:3px"></span>
-              <span style="display:inline-block;width:10px;height:10px;background:#05D581;border-radius:3px"></span>
+              <span style="display:inline-block;width:10px;height:10px;background:rgba(59,155,255,0.3);border-radius:3px"></span>
+              <span style="display:inline-block;width:10px;height:10px;background:rgba(59,155,255,0.55);border-radius:3px"></span>
+              <span style="display:inline-block;width:10px;height:10px;background:rgba(59,155,255,0.8);border-radius:3px"></span>
+              <span style="display:inline-block;width:10px;height:10px;background:#3B9BFF;border-radius:3px"></span>
               <span data-i18n="more">More</span>
               <span style="margin-left:8px;display:inline-block;width:10px;height:10px;background:#F46B7A;border-radius:3px"></span>
               <span data-i18n="wasted">Wasted</span>
@@ -435,7 +435,7 @@
           <div class="chart-hdr">
             <div class="chart-toggles" id="trend-toggles">
               <label class="chart-tog-lbl"><input type="checkbox" id="tog-trend-prod" checked><span
-                  class="chart-tog-dot" style="background:var(--green)"></span><span
+                  class="chart-tog-dot" style="background:var(--accent)"></span><span
                   class="chart-tog-text" id="tog-trend-prod-lbl" data-i18n="catProductivity">Productivity</span></label>
               <label class="chart-tog-lbl"><input type="checkbox" id="tog-trend-lrn" checked><span class="chart-tog-dot"
                   style="background:var(--purple)"></span><span class="chart-tog-text" id="tog-trend-lrn-lbl" data-i18n="catLearning">Learning</span></label>
@@ -449,7 +449,7 @@
                   style="background:var(--tx4)"></span><span class="chart-tog-text" id="tog-trend-unc-lbl" data-i18n="catUncategorized">Uncategorized</span></label>
               <label class="chart-tog-lbl" style="border-left: 1px solid var(--bd); padding-left: 12px; margin-left: 4px;">
                 <input type="checkbox" id="tog-trend-avg" checked>
-                <span class="chart-tog-dot" style="background:transparent; border: 1.5px dashed var(--green); border-radius: 0;"></span>
+                <span class="chart-tog-dot" style="background:transparent; border: 1.5px dashed var(--accent); border-radius: 0;"></span>
                 <span class="chart-tog-text" id="tog-trend-avg-lbl" data-i18n="averageLine">Average Line</span>
               </label>
             </div>
@@ -534,10 +534,10 @@
               style="padding:16px;background:var(--bg3);border-radius:12px;border:1px solid var(--bd)">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span
                   style="font-size:13px;font-weight:700;color:var(--tx)" data-i18n="weekProgress">Week Progress</span><span class="goal-pct"
-                  style="font-size:14px;font-weight:800;color:var(--green)" id="goal-preview-pct">—</span></div>
+                  style="font-size:14px;font-weight:800;color:var(--accent)" id="goal-preview-pct">—</span></div>
               <div style="height:10px;background:var(--bg4);border-radius:99px;overflow:hidden;margin-bottom:12px">
                 <div id="goal-preview-bar"
-                  style="height:100%;border-radius:99px;background:var(--green);width:0%;transition:width .5s ease;">
+                  style="height:100%;border-radius:99px;background:var(--accent);width:0%;transition:width .5s ease;">
                 </div>
               </div>
               <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--tx3)">
@@ -1038,7 +1038,7 @@
 
             <!-- Backup & Restore Card -->
             <div class="card">
-              <div class="ctit" style="color:var(--green)" data-i18n="backupRestoreHeader">Backup &amp; Restore</div>
+              <div class="ctit" style="color:var(--accent)" data-i18n="backupRestoreHeader">Backup &amp; Restore</div>
               <div class="trow" style="border-top:none;padding-top:0">
                 <div>
                   <div class="tlbl" data-i18n="exportDataJson">Export all data as JSON</div>
@@ -1062,8 +1062,8 @@
             </div>
 
             <!-- Migration & Imports Card -->
-            <div class="card" style="border-color: var(--green-bd) !important;">
-              <div class="ctit" style="color:var(--green)" data-i18n="migrationImportsHeader">Migration &amp; Imports</div>
+            <div class="card" style="border-color: var(--accent-bd) !important;">
+              <div class="ctit" style="color:var(--accent)" data-i18n="migrationImportsHeader">Migration &amp; Imports</div>
               <div class="trow" style="border-top:none;padding-top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;">
                 <div style="display:flex;align-items:center;gap:16px;">
                   <img class="mig-icon" src="../assets/icons/web-activity.svg" width="36" height="36" style="flex-shrink:0;" alt="Web Activity Time Tracker logo" />
@@ -1109,7 +1109,7 @@
               <div id="migration-status" style="display:none; font-size:13px; margin-top:12px; padding:12px 16px; border-radius:12px; background:var(--bg3); border:1px solid var(--bd);">
                 <div id="migration-status-text" style="font-weight:700; margin-bottom:8px; color:var(--tx)"></div>
                 <div id="migration-progress" style="width:100%; height:6px; background:var(--bd2); border-radius:3px; overflow:hidden;">
-                  <div id="migration-progress-bar" style="width:0%; height:100%; background:var(--green); border-radius:3px; transition:width 0.1s ease;"></div>
+                  <div id="migration-progress-bar" style="width:0%; height:100%; background:var(--accent); border-radius:3px; transition:width 0.1s ease;"></div>
                 </div>
               </div>
               

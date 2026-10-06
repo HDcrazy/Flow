@@ -23,7 +23,7 @@ function toast(e, t) {
     a.style.bottom = "20px";
     a.style.left = "50%";
     a.style.transform = "translateX(-50%) translateY(0)";
-    a.style.background = isError ? "#ef4444" : "#05D581";
+    a.style.background = isError ? "#ef4444" : "#3B9BFF";
     a.style.color = "#000000";
     a.style.padding = "10px 18px";
     a.style.borderRadius = "10px";
@@ -430,7 +430,7 @@ function renderDonut(e, t) {
         var a = 2 * Math.PI * 50,
             n = [{
                 cat: "productivity",
-                color: (typeof getCatColor === "function" ? getCatColor("productivity") : "var(--green)")
+                color: (typeof getCatColor === "function" ? getCatColor("productivity") : "var(--accent)")
             }, {
                 cat: "learning",
                 color: (typeof getCatColor === "function" ? getCatColor("learning") : "var(--purple)")
@@ -458,7 +458,7 @@ function renderDonut(e, t) {
                 [{
                     label: (typeof getCatLabel === "function" ? getCatLabel("productivity") : (CAT_LABELS?.productivity || t_("catProductivity"))),
                     secs: t.prod,
-                    color: (typeof getCatColor === "function" ? getCatColor("productivity") : "var(--green)")
+                    color: (typeof getCatColor === "function" ? getCatColor("productivity") : "var(--accent)")
                 }, {
                     label: (typeof getCatLabel === "function" ? getCatLabel("learning") : (CAT_LABELS?.learning || t_("catLearning"))),
                     secs: t.lrn,
@@ -681,7 +681,7 @@ async function loadWeeklyGoal() {
     if (e && e.goalHours || 0) {
         $("goal-section") && ($("goal-section").style.display = "block");
         var a = Math.min(1, s > 0 ? t / s : 0);
-        $("goal-fill") && ($("goal-fill").style.width = Math.round(100 * a) + "%", $("goal-fill").style.background = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-pct") && ($("goal-pct").textContent = a >= 1 ? "🏆" : Math.round(100 * a) + "%", $("goal-pct").style.color = a >= 1 ? "var(--amber)" : "var(--green)"), $("goal-done") && ($("goal-done").textContent = Math.floor(t / 3600) + "h " + Math.floor(t % 3600 / 60) + "m done");
+        $("goal-fill") && ($("goal-fill").style.width = Math.round(100 * a) + "%", $("goal-fill").style.background = a >= 1 ? "var(--amber)" : "var(--accent)"), $("goal-pct") && ($("goal-pct").textContent = a >= 1 ? "🏆" : Math.round(100 * a) + "%", $("goal-pct").style.color = a >= 1 ? "var(--amber)" : "var(--accent)"), $("goal-done") && ($("goal-done").textContent = Math.floor(t / 3600) + "h " + Math.floor(t % 3600 / 60) + "m done");
         var n = Math.max(0, s - t);
         $("goal-target") && ($("goal-target").textContent = a >= 1 ? t_("goalHit") : Math.floor(n / 3600) + "h " + Math.floor(n % 3600 / 60) + "m " + t_("hLeft").split('$')[0])
     } else $("goal-section") && ($("goal-section").style.display = "none");

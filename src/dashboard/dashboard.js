@@ -164,7 +164,7 @@ function toast(e, t) {
     a.style.setProperty("bottom", "40px", "important");
     a.style.setProperty("left", "50%", "important");
     a.style.setProperty("transform", "translateX(-50%) translateY(0)", "important");
-    a.style.setProperty("background", isError ? "#ef4444" : "#05D581", "important");
+    a.style.setProperty("background", isError ? "#ef4444" : "#3B9BFF", "important");
     a.style.setProperty("color", "#000000", "important");
     a.style.setProperty("padding", "12px 24px", "important");
     a.style.setProperty("border-radius", "12px", "important");
@@ -250,7 +250,7 @@ function showConfirm(title, message, options = {}) {
         yesBtn.style.color = "#ffffff";
     } else {
         if (iconWrap) iconWrap.style.color = "var(--amber)";
-        yesBtn.style.background = "var(--green)";
+        yesBtn.style.background = "var(--accent)";
         yesBtn.style.borderColor = "rgba(255,255,255,.08)";
         yesBtn.style.color = "#0a0a0a";
     }
@@ -529,7 +529,7 @@ async function renderCombined() {
         allowList.forEach(function (t) {
             var a = document.createElement("div");
             const _sa = sanitizeDomain(t);
-            a.className = "brow brow-rules allow-row", setSafeHTML(a, `\n      <input type="checkbox" class="bulk-cb" data-d="${_sa}">\n      <span class="dom" style="display:flex;align-items:center;gap:8px;">${getFav(t)} ${_sa}</span>\n      <span><span class="cbadge" style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)">Allowed</span></span>\n      <span class="mtxt" style="color:var(--tx3)">Always accessible</span><span class="ltxt">—</span><span class="stxt">—</span>\n      <span class="ract"><button class="bic del del-a" data-d="${_sa}" title="Delete Rule"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></span>`), document.getElementById("combined-list-rows").appendChild(a)
+            a.className = "brow brow-rules allow-row", setSafeHTML(a, `\n      <input type="checkbox" class="bulk-cb" data-d="${_sa}">\n      <span class="dom" style="display:flex;align-items:center;gap:8px;">${getFav(t)} ${_sa}</span>\n      <span><span class="cbadge" style="background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent-bd)">Allowed</span></span>\n      <span class="mtxt" style="color:var(--tx3)">Always accessible</span><span class="ltxt">—</span><span class="stxt">—</span>\n      <span class="ract"><button class="bic del del-a" data-d="${_sa}" title="Delete Rule"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></span>`), document.getElementById("combined-list-rows").appendChild(a)
         });
     } else if (window.activeRuleTab === "never") {
         neverTrackDomains.forEach(function (t) {
@@ -718,16 +718,16 @@ function openModal(e) {
         cb.checked = _activeDays.includes(parseInt(cb.value));
         const _lbl = cb.closest('label') || cb.parentElement;
         if (_lbl) {
-            _lbl.style.background = cb.checked ? 'var(--green-bg)' : '';
-            _lbl.style.borderColor = cb.checked ? 'var(--green-bd)' : '';
-            _lbl.style.color = cb.checked ? 'var(--green)' : '';
+            _lbl.style.background = cb.checked ? 'var(--accent-bg)' : '';
+            _lbl.style.borderColor = cb.checked ? 'var(--accent-bd)' : '';
+            _lbl.style.color = cb.checked ? 'var(--accent)' : '';
         }
         cb.addEventListener('change', function () {
             const _l = this.closest('label') || this.parentElement;
             if (_l) {
-                _l.style.background = this.checked ? 'var(--green-bg)' : '';
-                _l.style.borderColor = this.checked ? 'var(--green-bd)' : '';
-                _l.style.color = this.checked ? 'var(--green)' : '';
+                _l.style.background = this.checked ? 'var(--accent-bg)' : '';
+                _l.style.borderColor = this.checked ? 'var(--accent-bd)' : '';
+                _l.style.color = this.checked ? 'var(--accent)' : '';
             }
         });
     });
@@ -844,7 +844,7 @@ function openEditCategoryModal(catKey) {
 
     const currentLabel = CAT_LABELS[catKey] || catKey;
     const currentEmoji = CAT_EMOJI[catKey] || "🏷️";
-    const currentColor = CAT_COLORS[catKey] || "#05D581";
+    const currentColor = CAT_COLORS[catKey] || "#3B9BFF";
 
     const overlay = document.createElement("div");
     overlay.id = "edit-cat-modal-overlay";
@@ -854,7 +854,7 @@ function openEditCategoryModal(catKey) {
     overlay.setAttribute("aria-modal", "true");
 
     const colorSwatches = [
-        "#05D581", "#A855F7", "#F46B7A", "#5C9CFC",
+        "#3B9BFF", "#A855F7", "#F46B7A", "#5C9CFC",
         "#F59E0B", "#EC4899", "#14B8A6", "#3B82F6",
         "#8B5CF6", "#64748B"
     ];
@@ -863,7 +863,7 @@ function openEditCategoryModal(catKey) {
       <div class="overlay-card cat-edit-modal-card" style="max-width: 420px; padding: 24px; border-radius: var(--radius-lg, 16px); box-shadow: 0 16px 40px rgba(0,0,0,0.3);">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 20px;">
           <h3 style="margin:0; font-size: 18px; font-weight: 800; display:flex; align-items:center; gap: 8px; color:var(--tx);">
-            ${FlowIcons.get("edit", { size: 20, style: "color:var(--green);" })}
+            ${FlowIcons.get("edit", { size: 20, style: "color:var(--accent);" })}
             ${t_("editCategory") || "Edit Category"}
           </h3>
           <button id="cat-edit-close" style="background:none; border:none; color:var(--tx3); cursor:pointer; padding: 4px; display:inline-flex; align-items:center; justify-content:center;">
@@ -909,7 +909,7 @@ function openEditCategoryModal(catKey) {
 
           <div style="display:flex; gap: 8px;">
             <button id="cat-edit-cancel" type="button" style="background:var(--bg3); border:1px solid var(--bd); color:var(--tx); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor:pointer;">${t_("cancel") || "Cancel"}</button>
-            <button id="cat-edit-save" type="button" style="background:var(--green); border:none; color:#000; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor:pointer; display:inline-flex; align-items:center; gap: 6px;">
+            <button id="cat-edit-save" type="button" style="background:var(--accent); border:none; color:#000; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor:pointer; display:inline-flex; align-items:center; gap: 6px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               ${t_("save") || "Save"}
             </button>
@@ -1433,17 +1433,17 @@ async function renderInsights() {
     const isLight = document.documentElement.classList.contains("light");
     const COLORS = isLight ? {
         empty: "rgba(0,0,0,0.05)",
-        ok: "rgba(2,133,78,0.15)",
-        good: "rgba(2,133,78,0.35)",
-        great: "rgba(2,133,78,0.65)",
-        best: "#02854e",
+        ok: "rgba(29, 111, 232,0.15)",
+        good: "rgba(29, 111, 232,0.35)",
+        great: "rgba(29, 111, 232,0.65)",
+        best: "#1D6FE8",
         wasted: "#d94152"
     } : {
         empty: "rgba(255,255,255,0.05)",
-        ok: "rgba(5,213,129,0.30)",
-        good: "rgba(5,213,129,0.55)",
-        great: "rgba(5,213,129,0.80)",
-        best: "#05D581",
+        ok: "rgba(59,155,255,0.30)",
+        good: "rgba(59,155,255,0.55)",
+        great: "rgba(59,155,255,0.80)",
+        best: "#3B9BFF",
         wasted: "#F46B7A"
     };
     const textStyle = isLight ? "rgba(0,0,0,0.45)" : "rgba(255,255,255,0.45)";
@@ -1510,7 +1510,7 @@ async function renderInsights() {
     const wkdAvg = wkdSecs / Math.max(1, dowCount.slice(1, 6).reduce((a, b) => a + b, 0));
     const wknAvg = wknSecs / Math.max(1, dowCount[0] + dowCount[6]);
     $("ins-wkd-split") && setSafeHTML($("ins-wkd-split"),
-        `Weekdays avg: <strong style="color:var(--green)">${fmt(wkdAvg)}</strong>/day<br>Weekends avg: <strong style="color:var(--green)">${fmt(wknAvg)}</strong>/day`);
+        `Weekdays avg: <strong style="color:var(--accent)">${fmt(wkdAvg)}</strong>/day<br>Weekends avg: <strong style="color:var(--accent)">${fmt(wknAvg)}</strong>/day`);
     const dowNames = [t_("sunday"), t_("monday"), t_("tuesday"), t_("wednesday"), t_("thursday"), t_("friday"), t_("saturday")];
     let bestDow = 0, bestAvg = 0;
     for (let i = 0; i < 7; i++) {
@@ -1570,7 +1570,7 @@ async function renderInsights() {
             dateLabel = dObj.toLocaleDateString(getLocale(), { weekday: "short", month: "short", day: "numeric" });
         } catch (e) {}
         setSafeHTML(tip, `<div style="font-weight:800;margin-bottom:8px;border-bottom:1px solid var(--bd2);padding-bottom:6px">${dateLabel}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:4px;color:#05D581"><span>Productivity:</span> <span class="num">${fmt(hit.prod)}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:4px;color:#3B9BFF"><span>Productivity:</span> <span class="num">${fmt(hit.prod)}</span></div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:4px;color:#A855F7"><span>Learning:</span> <span class="num">${fmt(hit.learn)}</span></div>
             <div style="display:flex;justify-content:space-between;align-items:center;color:#F46B7A"><span>Distraction:</span> <span class="num">${fmt(hit.distract)}</span></div>`);
         tip.style.display = "flex";
@@ -1650,7 +1650,7 @@ async function renderInsights() {
                     <div class="c-checkbox-group" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
                       ${["productivity", "learning", "communication", "distraction", "uncategorized"].map(c => `
                         <label class="c-checkbox-lbl" style="padding:10px;font-size:13px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid var(--bd);border-radius:10px;background:var(--bg3);">
-                          <input type="checkbox" class="hm-cat-cb" value="${c}" ${goalCats.includes(c) ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--green);cursor:pointer;"/>
+                          <input type="checkbox" class="hm-cat-cb" value="${c}" ${goalCats.includes(c) ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;"/>
                           <span>${catEmoji(c)} ${catLabel(c, false)}</span>
                         </label>
                       `).join('')}
@@ -2514,7 +2514,7 @@ function drawTrendChart(canvasId, yAxisId, scrollId, labels, prod, learn, comm, 
 
             // Area fill gradient
             const grad = ctx.createLinearGradient(0, topPad, 0, topPad + plotH);
-            const fadeColor = (typeof hexToRgba === "function") ? hexToRgba(cat.color, 0.15) : 'rgba(5, 213, 129, 0.15)';
+            const fadeColor = (typeof hexToRgba === "function") ? hexToRgba(cat.color, 0.15) : 'rgba(59,155,255, 0.15)';
             grad.addColorStop(0, fadeColor);
             grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
 
@@ -3010,7 +3010,7 @@ async function renderDailyBreakdown() {
                       </div>
                     </div>
                     <!-- Productivity -->
-                    <div class="db-stat-box" style="--glow-color: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.15) : "rgba(5, 213, 129, 0.15)")}; --glow-border: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.2) : "rgba(5, 213, 129, 0.2)")}; --glow-shadow: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.1) : "rgba(5, 213, 129, 0.1)")}; opacity: ${s > 0 ? "1" : "0.35"};">
+                    <div class="db-stat-box" style="--glow-color: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.15) : "rgba(59,155,255, 0.15)")}; --glow-border: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.2) : "rgba(59,155,255, 0.2)")}; --glow-shadow: ${(typeof hexToRgba === "function" ? hexToRgba(catColor("productivity"), 0.1) : "rgba(59,155,255, 0.1)")}; opacity: ${s > 0 ? "1" : "0.35"};">
                       <div class="db-stat-info">
                         <span class="db-stat-title">${catLabel("productivity", false)}</span>
                         <span class="db-stat-value num" style="color: ${catColor("productivity")};">${fmt(s)}</span>
@@ -3457,13 +3457,13 @@ async function renderTrend() {
                 momDescEl.textContent = t_("noActiveTimeTracked") || "No active time tracked yet.";
             } else if (lastMonthSecs === 0) {
                 momValEl.textContent = t_("activeHrs", [thisMonthHrs]);
-                const incSpan = `<span style="color:var(--green); font-weight:700;">↗ ${t_("increase") || "increase"}</span>`;
+                const incSpan = `<span style="color:var(--accent); font-weight:700;">↗ ${t_("increase") || "increase"}</span>`;
                 momDescEl.innerHTML = t_("vsLastMonth", ["0.0h", incSpan]) || `vs <span style="font-weight:700;">0.0h</span> last month (${incSpan})`;
             } else {
                 const diffPct = Math.round(((thisMonthSecs - lastMonthSecs) / lastMonthSecs) * 100);
                 if (diffPct > 0) {
                     momValEl.textContent = t_("activeHrs", [thisMonthHrs]);
-                    const incSpan = `<span style="color:var(--green); font-weight:700;">↗ ${diffPct}% ${t_("increase") || "increase"}</span>`;
+                    const incSpan = `<span style="color:var(--accent); font-weight:700;">↗ ${diffPct}% ${t_("increase") || "increase"}</span>`;
                     momDescEl.innerHTML = t_("vsLastMonth", [lastMonthHrs, incSpan]) || `vs <span style="font-weight:700;">${lastMonthHrs}</span> last month (${incSpan})`;
                 } else if (diffPct < 0) {
                     momValEl.textContent = t_("activeHrs", [thisMonthHrs]);
@@ -3687,7 +3687,7 @@ async function renderGoalPreview(e) {
         a = t?.studySecs || 0,
         n = 3600 * e,
         i = Math.min(1, n > 0 ? a / n : 0);
-    $("goal-preview-bar") && ($("goal-preview-bar").style.width = Math.round(100 * i) + "%", $("goal-preview-bar").style.background = i >= 1 ? "var(--amber)" : "var(--green)"), $("goal-preview-pct") && ($("goal-preview-pct").textContent = n > 0 ? i >= 1 ? "🏆" : Math.round(100 * i) + "%" : "—", $("goal-preview-pct").style.color = i >= 1 ? "var(--amber)" : "var(--green)"), $("goal-preview-done") && ($("goal-preview-done").textContent = Math.floor(a / 3600) + "h " + Math.floor(a % 3600 / 60) + "m done"), $("goal-preview-left") && ($("goal-preview-left").textContent = n > 0 ? i >= 1 ? "Goal hit! ✓" : fmt(Math.max(0, n - a)) + " remaining" : "No goal")
+    $("goal-preview-bar") && ($("goal-preview-bar").style.width = Math.round(100 * i) + "%", $("goal-preview-bar").style.background = i >= 1 ? "var(--amber)" : "var(--accent)"), $("goal-preview-pct") && ($("goal-preview-pct").textContent = n > 0 ? i >= 1 ? "🏆" : Math.round(100 * i) + "%" : "—", $("goal-preview-pct").style.color = i >= 1 ? "var(--amber)" : "var(--accent)"), $("goal-preview-done") && ($("goal-preview-done").textContent = Math.floor(a / 3600) + "h " + Math.floor(a % 3600 / 60) + "m done"), $("goal-preview-left") && ($("goal-preview-left").textContent = n > 0 ? i >= 1 ? "Goal hit! ✓" : fmt(Math.max(0, n - a)) + " remaining" : "No goal")
 }
 
 // Storage Usage Indicator Helper
@@ -3886,8 +3886,8 @@ async function loadExtendedSettings(preloadedSettings) {
                     <div style="font-size:13px; font-weight:800; color:var(--tx3);">${t_("addFreetime") || "Add Free-time"}</div>
                 `);
                 a.addEventListener("mouseover", () => {
-                    a.style.borderColor = "var(--green)";
-                    a.querySelector("div:nth-child(2)").style.color = "var(--green)";
+                    a.style.borderColor = "var(--accent)";
+                    a.querySelector("div:nth-child(2)").style.color = "var(--accent)";
                 });
                 a.addEventListener("mouseout", () => {
                     a.style.borderColor = "var(--bd)";
@@ -3916,9 +3916,9 @@ async function loadExtendedSettings(preloadedSettings) {
                         align-items: center;
                         justify-content: center;
                         border-radius: 50%;
-                        background: ${isActive ? 'var(--green-bg)' : 'var(--bg4)'};
-                        color: ${isActive ? 'var(--green)' : 'var(--tx3)'};
-                        border: 1px solid ${isActive ? 'var(--green-bd)' : 'var(--bd)'};
+                        background: ${isActive ? 'var(--accent-bg)' : 'var(--bg4)'};
+                        color: ${isActive ? 'var(--accent)' : 'var(--tx3)'};
+                        border: 1px solid ${isActive ? 'var(--accent-bd)' : 'var(--bd)'};
                     ">${name}</span>`;
                 }).join("");
 
@@ -4177,7 +4177,7 @@ btnRemovePin && btnRemovePin.addEventListener("click", async () => {
     const _fab = document.createElement("button");
     _fab.id = "floating-save-btn";
     _fab.textContent = t_("saveAllSettings") || "Save All Settings";
-    _fab.style.cssText = "display:none;position:fixed;bottom:28px;right:28px;z-index:9000;background:var(--green);color:#000;font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:none;cursor:pointer;box-shadow:var(--shadow-md);transition:opacity .2s,transform .2s;font-family:inherit;";
+    _fab.style.cssText = "display:none;position:fixed;bottom:28px;right:28px;z-index:9000;background:var(--accent);color:#000;font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:none;cursor:pointer;box-shadow:var(--shadow-md);transition:opacity .2s,transform .2s;font-family:inherit;";
     document.body.appendChild(_fab);
     _fab.addEventListener("click", () => {
         if ($("btn-save-set")) {
@@ -4236,7 +4236,7 @@ document.addEventListener("visibilitychange", () => {
         const _fab = document.createElement("button");
         _fab.id = "floating-save-btn";
         _fab.textContent = t_("saveAllSettings");
-        _fab.style.cssText = "display:none;position:fixed;bottom:28px;right:28px;z-index:9000;background:var(--green);color:#000;font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:none;cursor:pointer;box-shadow:var(--shadow-md);transition:opacity .2s,transform .2s;font-family:inherit;";
+        _fab.style.cssText = "display:none;position:fixed;bottom:28px;right:28px;z-index:9000;background:var(--accent);color:#000;font-weight:800;font-size:16px;padding:12px 22px;border-radius:14px;border:none;cursor:pointer;box-shadow:var(--shadow-md);transition:opacity .2s,transform .2s;font-family:inherit;";
         document.body.appendChild(_fab);
         _fab.addEventListener("click", () => { $("btn-save-set") && $("btn-save-set").click(); });
         // Show only on settings tab
@@ -5538,7 +5538,7 @@ if ($("file-migrate-wt")) $("file-migrate-wt").addEventListener("change", async 
             
             setSafeHTML(row, `
                 <div style="display:flex; align-items:center; gap:12px;">
-                    ${FlowIcons.get("lock", { size: 20, style: "color:var(--green); flex-shrink:0;" })}
+                    ${FlowIcons.get("lock", { size: 20, style: "color:var(--accent); flex-shrink:0;" })}
                     <div>
                         <div style="font-size:14px; font-weight:700; color:var(--tx);">${backup.label}</div>
                         <div style="font-size:12px; color:var(--tx3); margin-top:2px;">${dateStr} &bull; ${sizeStr}</div>
@@ -5686,8 +5686,8 @@ listContainer.appendChild(row);
                 setSafeHTML(slot, `<span data-i18n="addPreset">${t_("addPreset") || "+ Preset"}</span>`);
 // Add hover style changes
                 slot.addEventListener("mouseover", () => {
-                    slot.style.borderColor = "var(--green)";
-                    slot.style.color = "var(--green)";
+                    slot.style.borderColor = "var(--accent)";
+                    slot.style.color = "var(--accent)";
                 });
                 slot.addEventListener("mouseout", () => {
                     slot.style.borderColor = "var(--bd)";
@@ -5904,9 +5904,9 @@ listContainer.appendChild(row);
     function updateCheckboxLabelStyle(cb) {
         const lbl = cb.closest('label') || cb.parentElement;
         if (lbl) {
-            lbl.style.background = cb.checked ? 'var(--green-bg)' : '';
-            lbl.style.borderColor = cb.checked ? 'var(--green-bd)' : '';
-            lbl.style.color = cb.checked ? 'var(--green)' : '';
+            lbl.style.background = cb.checked ? 'var(--accent-bg)' : '';
+            lbl.style.borderColor = cb.checked ? 'var(--accent-bd)' : '';
+            lbl.style.color = cb.checked ? 'var(--accent)' : '';
         }
     }
 
@@ -6110,9 +6110,9 @@ slot.querySelector(".btn-del-p-sched").addEventListener("click", () => {
                     cb.checked = activeDays.includes(parseInt(cb.value));
                     const lbl = cb.closest('label') || cb.parentElement;
                     if (lbl) {
-                        lbl.style.background = cb.checked ? 'var(--green-bg)' : '';
-                        lbl.style.borderColor = cb.checked ? 'var(--green-bd)' : '';
-                        lbl.style.color = cb.checked ? 'var(--green)' : '';
+                        lbl.style.background = cb.checked ? 'var(--accent-bg)' : '';
+                        lbl.style.borderColor = cb.checked ? 'var(--accent-bd)' : '';
+                        lbl.style.color = cb.checked ? 'var(--accent)' : '';
                     }
                 });
 

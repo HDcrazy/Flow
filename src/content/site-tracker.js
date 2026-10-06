@@ -557,12 +557,12 @@
       if (n <= 0) {
         clearInterval(tick);
         num.textContent = "✓";
-        num.style.color = "#05D581";
+        num.style.color = "#3B9BFF";
         go.style.setProperty("cursor", "pointer", "important");
         go.style.setProperty("opacity", "1", "important");
-        go.style.setProperty("background", "rgba(5,213,129,0.15)", "important");
-        go.style.setProperty("color", "#05D581", "important");
-        go.style.setProperty("border-color", "rgba(5,213,129,0.3)", "important");
+        go.style.setProperty("background", "rgba(59,155,255,0.15)", "important");
+        go.style.setProperty("color", "#3B9BFF", "important");
+        go.style.setProperty("border-color", "rgba(59,155,255,0.3)", "important");
       }
     }, 1000);
 

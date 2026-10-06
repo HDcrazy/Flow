@@ -11,10 +11,10 @@
   };
 
   root.DEFAULT_CAT_COLORS = {
-    productivity: "#05D581",
+    productivity: "#3B9BFF",
     learning: "#A855F7",
     distraction: "#F46B7A",
-    communication: "#5C9CFC",
+    communication: "#22D3EE",
     uncategorized: "#555555",
   };
 
