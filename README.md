@@ -119,18 +119,23 @@ Flow is a free, local-first browser extension that blocks distracting websites, 
 
 ## 📸 Screenshots
 
+> 下面这些是**本 fork 自己的界面**（亮蓝主题，已不含番茄钟）：由无头 Chrome 直接渲染 `dist/chrome` 的真实页面拍摄，不是设计稿。
+
 <div align="center">
-  <h3>Popup Focus Timer & Quick Controls</h3>
-  <img src="media/flow_preview2.png" width="85%" alt="Flow Popup Overview">
+  <h3>Popup — 当前站点与界面精简开关（B站 26 个）</h3>
+  <img src="media/flow_preview2.png" width="45%" alt="Flow Popup with per-site interface tweaks">
   <br><br>
-  <h3>Smart Rule Manager & Site Limits</h3>
-  <img src="media/flow_preview3.png" width="85%" alt="Flow Block Rules">
+  <h3>Site Manager — 拦截名单 / 豁免名单</h3>
+  <img src="media/flow_preview3.jpg" width="85%" alt="Flow Block List and Allowlist">
   <br><br>
-  <h3>Domain Categorization</h3>
-  <img src="media/flow_preview4.png" width="85%" alt="Flow Website Categories">
+  <h3>Site Manager — 网站分类（决定统计怎么归类）</h3>
+  <img src="media/flow_preview4.jpg" width="85%" alt="Flow Website Categories">
   <br><br>
-  <h3>Usage Analytics & Trend Dashboard</h3>
-  <img src="media/flow_preview5.png" width="85%" alt="Flow Analytics Dashboard">
+  <h3>Analytics — 用时统计、专注/分心占比、365 天一致性热图</h3>
+  <img src="media/flow_preview5.jpg" width="85%" alt="Flow Analytics Dashboard">
+  <br><br>
+  <h3>拦截页 — 反摩擦设计：只有「关闭此页面」与一句格言，没有跳设置的入口</h3>
+  <img src="media/flow_preview1.png" width="42%" alt="Flow blocked page">
 </div>
 
 ---

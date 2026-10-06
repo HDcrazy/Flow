@@ -696,7 +696,7 @@
     "message": "365天持續度"
   },
   "heatmapHelp": {
-    "message": "每個方格就是一天。更環保=更多的專注時間。紅色=浪費了一天。",
+    "message": "每個方格代表一天。藍色越深 = 專注時間越多。紅色 = 浪費的一天。",
     "description": "Description of yearly heatmap."
   },
   "clickToCustomizeThresholds": {
@@ -1199,7 +1199,7 @@
     "description": "Config setting label."
   },
   "ratioThresholdDesc": {
-    "message": "如果您的聚焦比率低於此百分比，則這一天就浪費了（紅色）。否則，它處於活動狀態（綠色）。",
+    "message": "如果你的專注比率低於這個百分比，這天算作浪費（紅色）；否則算作活躍（藍色）。",
     "description": "Config option helper text."
   },
   "showWastedDays": {
@@ -2651,7 +2651,7 @@
     "message": "溝通"
   },
   "consistencyDesc": {
-    "message": "每格代表一天。綠色越深 = 專注時間越多。紅色 = 浪費的一天。"
+    "message": "每個方格代表一天。藍色越深 = 專注時間越多。紅色 = 浪費的一天。"
   },
   "legendLess": {
     "message": "少"

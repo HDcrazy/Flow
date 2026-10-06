@@ -642,7 +642,7 @@
     "message": "365-DAY CONSISTENCY"
   },
   "heatmapHelp": {
-    "message": "Each square is one day. Greener = more focus time. Red = wasted day.",
+    "message": "Each square is one day. Deeper blue = more focus time. Red = wasted day.",
     "description": "Description of yearly heatmap."
   },
   "clickToCustomizeThresholds": {
@@ -1145,7 +1145,7 @@
     "description": "Config setting label."
   },
   "ratioThresholdDesc": {
-    "message": "If your focus ratio is below this %, the day is Wasted (Red). Otherwise, it is Active (Green).",
+    "message": "If your focus ratio is below this %, the day is Wasted (Red). Otherwise, it is Active (Blue).",
     "description": "Config option helper text."
   },
   "showWastedDays": {
@@ -2596,7 +2596,7 @@
     "message": "COMMUNICATION"
   },
   "consistencyDesc": {
-    "message": "Each square is one day. Greener = more focus time. Red = wasted day."
+    "message": "Each square is one day. Deeper blue = more focus time. Red = wasted day."
   },
   "legendLess": {
     "message": "LESS"
