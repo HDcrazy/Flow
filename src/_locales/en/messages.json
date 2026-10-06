@@ -254,11 +254,11 @@
     "description": "Emoji for blocked message variant 3."
   },
   "blockedMsg3Head": {
-    "message": "Big Brain Move.",
+    "message": "Big brain move.",
     "description": "Heading for blocked message variant 3."
   },
   "blockedMsg3Sub": {
-    "message": "You blocked this. Past-you was smarter than you right now.",
+    "message": "You set this up. Past-you was smarter than present-you.",
     "description": "Subtext for blocked message variant 3."
   },
   "blockedMsg4Emoji": {
@@ -270,7 +270,7 @@
     "description": "Heading for blocked message variant 4."
   },
   "blockedMsg4Sub": {
-    "message": "You put the lock there. You gave me the key. Not giving it back.",
+    "message": "You put the lock there. You gave me the key. I'm not giving it back.",
     "description": "Subtext for blocked message variant 4."
   },
   "blockedMsg5Emoji": {
@@ -294,7 +294,7 @@
     "description": "Heading for blocked message variant 6."
   },
   "blockedMsg6Sub": {
-    "message": "Come back when you earned it. You know what to do.",
+    "message": "Come back when you've earned it. You know what to do.",
     "description": "Subtext for blocked message variant 6."
   },
   "blockedMsg7Emoji": {
@@ -318,7 +318,7 @@
     "description": "Heading for blocked message variant 8."
   },
   "blockedMsg8Sub": {
-    "message": "That is the sound of procrastination. Don't be a chicken.",
+    "message": "That's the sound of procrastination. Don't be a chicken.",
     "description": "Subtext for blocked message variant 8."
   },
   "neutralBlockHead": {
@@ -330,35 +330,35 @@
     "description": "Neutral subtext for blocked site."
   },
   "ruleInstantBlock": {
-    "message": "Instant Block Active",
+    "message": "Permanently blocked",
     "description": "Badge text for an instant block rule."
   },
   "ruleScheduleBlock": {
-    "message": "Schedule Block Active",
+    "message": "Scheduled block",
     "description": "Badge text for a schedule-based block rule."
   },
   "ruleTimeLimitReached": {
-    "message": "Daily Limit Reached",
+    "message": "Daily limit reached",
     "description": "Badge text when the daily time limit is reached."
   },
   "ruleSessionLimitReached": {
-    "message": "Session Limit Reached",
+    "message": "Session limit reached",
     "description": "Badge text when the per-session time limit is reached."
   },
   "ruleManuallyBlocked": {
-    "message": "Manually Blocked",
+    "message": "Manually blocked",
     "description": "Badge text when a site was manually blocked by the user."
   },
   "ruleTweakBlocked": {
-    "message": "Distracting Section Blocked",
+    "message": "Distracting section blocked",
     "description": "Badge text when a specific section of a site is blocked via advanced tweaks."
   },
   "ruleDetailInstant": {
-    "message": "This site is set to always block.",
+    "message": "This site is set to always be blocked.",
     "description": "Detail text explaining an instant block rule."
   },
   "ruleDetailSchedule": {
-    "message": "This site is blocked during your scheduled block hours.",
+    "message": "This site is inside your scheduled block hours.",
     "description": "Detail text explaining a schedule block rule."
   },
   "ruleDetailTimeLimit": {
@@ -366,7 +366,7 @@
     "description": "Detail text explaining the daily time limit was reached."
   },
   "ruleDetailSessionLimit": {
-    "message": "You have hit your per-session limit for this site. Take a break!",
+    "message": "You have hit your per-session limit for this site. Take a break.",
     "description": "Detail text explaining the session limit was reached."
   },
   "ruleDetailManual": {
@@ -374,11 +374,11 @@
     "description": "Detail text explaining the site was manually blocked."
   },
   "ruleDetailTweak": {
-    "message": "Access to this specific section is blocked by your Advanced Site Tweaks.",
+    "message": "Your Advanced Site Tweaks block this section.",
     "description": "Detail text explaining a site tweak block."
   },
   "blockRuleActive": {
-    "message": "Block Rule Active",
+    "message": "Rule active",
     "description": "Generic badge for any active block rule."
   },
   "blockedByFlow": {
@@ -406,11 +406,11 @@
     }
   },
   "cooldownOver": {
-    "message": "Cooldown over! Refresh page to visit.",
+    "message": "Break over — refresh to continue.",
     "description": "Message shown when the cooldown timer has expired."
   },
   "takeABreak": {
-    "message": "Take a break · unblocking in $time$",
+    "message": "On a break · unblocks in $time$",
     "description": "Cooldown message showing time until unblock.",
     "placeholders": {
       "time": {
@@ -430,7 +430,7 @@
     }
   },
   "defaultRuleDetail": {
-    "message": "This site has been blocked by one of your rules.",
+    "message": "One of your rules blocks this site.",
     "description": "Fallback detail text for an unknown block rule."
   },
   "goDoSomethingUseful": {
@@ -2951,5 +2951,11 @@
   },
   "quote": {
     "message": "Focus on being productive instead of busy."
+  },
+  "closePageBtn": {
+    "message": "Close this page"
+  },
+  "motto": {
+    "message": "Self-discipline is freedom."
   }
 }

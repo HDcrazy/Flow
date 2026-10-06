@@ -6,15 +6,17 @@
 <link rel="stylesheet" href="../styles/global.css">
 <style>
 /* ── 拦截页：干净的单卡片布局 ──────────────────────────────────
-   一条顶部状态条 + 居中卡片（图标 → 域名 → 标题 → 说明 → 按钮）+ 底部引言。
-   主色走 --accent（亮蓝），红色只用来标注"永久拦截 / 超时"这类语义。 */
+   一条顶部状态条 + 居中卡片（图标 → 域名 → 标题 → 说明 → 关闭按钮）+ 底部格言。
+   主色走 --accent（亮蓝），红色只用来标注"永久拦截 / 超时"这类语义。
+   刻意不提供任何跳转：没有"去做点有用的事"的外链，也没有直达设置的入口，
+   唯一动作是关闭本页 —— 想改规则得自己去开插件，给冲动加一点摩擦。 */
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;padding:4.5rem 1.5rem 3rem;position:relative;background:var(--bg)}
 /* 顶部状态条 */
 .bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.5rem;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
 .brand{font-size:.66rem;color:var(--tx3);letter-spacing:.24em;font-family:'Manrope',system-ui,sans-serif;font-weight:800}
 .bar-reason{font-size:.66rem;color:var(--tx3);letter-spacing:.16em;text-transform:uppercase;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 卡片 */
-.card{position:relative;z-index:1;width:100%;max-width:430px;padding:2.25rem 2rem 1.75rem;text-align:center;border:1px solid var(--bd2);border-radius:20px;background:var(--bg2);box-shadow:var(--shadow-md)}
+.card{position:relative;z-index:1;width:100%;max-width:430px;padding:2.25rem 2rem 1.9rem;text-align:center;border:1px solid var(--bd2);border-radius:20px;background:var(--bg2);box-shadow:var(--shadow-md)}
 .icon-ring{width:56px;height:56px;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;border-radius:18px;background:var(--accent-bg);border:1px solid var(--accent-bd);color:var(--accent)}
 .pill{display:inline-flex;align-items:center;max-width:100%;font-size:.72rem;color:var(--tx2);background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:.35rem .9rem;margin-bottom:1.1rem;font-weight:700}
 .pill #domain-pill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -28,20 +30,12 @@ h1 em{font-style:italic;color:var(--accent)}
 .badge.schedule::before{background:var(--amber)}
 .badge.session_limit::before{background:var(--accent)}
 .rule-detail{font-size:.8rem;color:var(--tx3);line-height:1.5;margin:0;max-width:34ch}
-.prod-suggestion{font-size:.82rem;color:var(--tx2);margin:.15rem 0 0}
-.prod-link{color:var(--accent);font-weight:700;text-decoration:none}
-.prod-link:hover{text-decoration:underline}
-/* 按钮：一个主按钮 + 一个次级文字按钮 */
-.actions{display:flex;flex-direction:column;align-items:center;gap:.35rem}
-.btn-back{display:block;width:100%;padding:13px 20px;font-size:14px}
-.btn-set{display:inline-block;background:none;border:none;color:var(--tx3);font-size:.79rem;font-weight:700;padding:.5rem .85rem;cursor:pointer;border-radius:var(--btn-radius);transition:var(--trans-fast)}
-.btn-set:hover{color:var(--tx);background:var(--bg3)}
-.emoji-span{display:none}
-/* 底部引言 */
-.quote{margin:0;z-index:1;position:relative;font-family:var(--display-font);font-style:italic;font-size:.86rem;color:var(--tx4);max-width:330px;line-height:1.6;text-align:center}
+.btn-close{display:block;width:100%;padding:13px 20px;font-size:14px}
+/* 底部格言：只有这一句，不再轮播 */
+.quote{margin:0;z-index:1;position:relative;font-family:var(--display-font);font-style:italic;font-size:.92rem;color:var(--tx3);max-width:330px;line-height:1.6;text-align:center;letter-spacing:.02em}
 @media (max-width:430px){
   h1{font-size:1.75rem}
-  .card{padding:1.75rem 1.35rem 1.35rem}
+  .card{padding:1.75rem 1.35rem 1.45rem}
   body{gap:1.35rem;padding:4rem 1.15rem 2.5rem}
 }
 </style>
@@ -56,7 +50,6 @@ h1 em{font-style:italic;color:var(--accent)}
   <div class="icon-ring"><span data-icon="shield" data-icon-size="26"></span></div>
 
   <div class="pill"><span id="domain-pill" data-i18n="thisSite">this site</span></div>
-  <span id="emoji" class="emoji-span">⛔</span>
 
   <h1 id="headline">Not <em>today.</em></h1>
   <p class="sub" id="sub">You blocked this. Past-you was smarter than you right now.</p>
@@ -64,16 +57,12 @@ h1 em{font-style:italic;color:var(--accent)}
   <div class="meta">
     <div class="badge" id="badge" data-i18n="blockedByFlow">Blocked by Flow</div>
     <p class="rule-detail" id="rule-detail"></p>
-    <div class="prod-suggestion" id="productive-suggestion"></div>
   </div>
 
-  <div class="actions">
-    <button class="bp btn-back" id="btn-back" data-i18n="takeBackBtn">← Take me back</button>
-    <button class="btn-set" id="btn-set" data-i18n="manageBlockRules">Manage block rules →</button>
-  </div>
+  <button class="bp btn-close" id="btn-close" data-i18n="closePageBtn">Close this page</button>
 </main>
 
-<p class="quote">"Discipline is choosing between what you want now and what you want most."</p>
+<p class="quote" data-i18n="motto">自律给我自由</p>
 <script src="../lib/constants.js"></script>
 <script src="../lib/i18n.js"></script>
 <script src="../lib/icons.js"></script>

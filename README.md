@@ -18,6 +18,8 @@
    - **支持通配规则**：`*.*`（全网，可替代 Night Block 扩展）、`*porn*`、`*.baidu.com` 等。普通域名仍用 `urlFilter: "||domain"`，含 `*` 的模式改用 DNR `regexFilter`（RE2），因为 `urlFilter` 对 `*.*` 的语义不可靠。
    - 顺带修正：每日限时按"规则覆盖的所有主机"合计用时（原来只统计裸域，子域的时间没算进去）；规则挑选统一为**精确 > 最长后缀 > 最长通配**。
    - 匹配语义集中在 `src/lib/constants.js`（`domainMatches` / `findMatchingPattern` / `domainToDnrCondition`），`node tools/test-domain-match.js` 有 45 项断言；Service Worker、内容脚本、弹窗共用同一套语义。
+5. **拦截页（`src/blocked/`）改成"反摩擦"设计**：只有一个「关闭此页面」动作 + 底部固定一句格言（`motto`，中文「自律给我自由」）。**刻意删掉了**"去做点有用的事"外链和"管理拦截规则"入口——想改规则得自己打开插件。时间跟随浏览器语言格式化（中文 24 小时制）。别当成缺功能补回去。
+6. **主题主色由绿改亮蓝**：CSS 变量 `--green*` → `--accent*`（深色 `#3B9BFF` / 浅色 `#1D6FE8`），productivity 分类色、图表与 Best Streak 卡片（改琥珀）一并去绿；`--blue` 保持不变（白字按钮对比度）。
 
 ## 构建与加载
 

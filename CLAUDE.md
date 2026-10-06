@@ -44,6 +44,7 @@ npm run zip                # 再出 release/*.zip（商店上架包）
 - **番茄钟 / 专注计时已彻底删除**：计时状态机与 `FOCUS_*` / `PRESETS_*` 消息、focus alarms / 通知、弹窗计时卡与预设栏、仪表盘专注预设/日程/历史、11 种语言里的 72 条相关文案、相关 CSS；`src/manifest.json` 不再申请 `notifications`；`src/dashboard/modules/preset-editor.js` 已删除。
   - 遗留接口：`category-helpers.js` 的 `getPresetName()` 是 `return name || id` 的空壳（`dashboard.js` 仍 import）；规则里的 `focusOnly` 字段仍保留但永远不会触发。**不要清理这两处**，除非同时改所有引用点。
 - **B站界面精简 26 个开关**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 里的 `bilibili.com` 段；17 个默认开启的开关由 Service Worker 启动时"只补齐不存在的键"（并删掉历史残留键 `bb-topbar-center`、对该开关注入过的旧样式表做 `removeCSS` 清理）；顶栏一律用 `visibility:hidden` 保留占位（`display:none` 会改变 B站原有排列），内容类用 `display:none`。选择器失效的排查与改法见 `配置文档.md`。
+- **拦截页是"反摩擦"设计**：`src/blocked/` 只有「关闭此页面」按钮 + 底部格言（`motto`），**没有**外链建议、没有直达设置的入口——这是刻意的，别补回去。文案大改后 `en` / `zh_CN` / `zh_HK` / `zh_TW` 已重写；`motto` 与 `closePageBtn` 目前只有这 4 种语言有键，其余 7 种会回退到 `index.html` 的静态文本（构建出现"locale 缺 2 个 key"的黄色警告属预期）。
 
 ## 规则引擎（域名匹配）
 

@@ -276,7 +276,7 @@
     }
   },
   "blockedPageTitle": {
-    "message": "阻塞 — 流量",
+    "message": "已拦截 — Flow",
     "description": "Page title for the blocked site page."
   },
   "blockedMsg1Emoji": {
@@ -284,11 +284,11 @@
     "description": "Emoji for blocked message variant 1."
   },
   "blockedMsg1Head": {
-    "message": "不是今天，冠军。",
+    "message": "今天不行。",
     "description": "Heading for blocked message variant 1."
   },
   "blockedMsg1Sub": {
-    "message": "未来的你说“不”。他们对此非常坚定。",
+    "message": "未来的你说：不。语气非常坚定。",
     "description": "Subtext for blocked message variant 1."
   },
   "blockedMsg2Emoji": {
@@ -300,7 +300,7 @@
     "description": "Heading for blocked message variant 2."
   },
   "blockedMsg2Sub": {
-    "message": "生产力机器人已经说话了。抵抗是徒劳的。",
+    "message": "效率机器人已经发话，反抗无效。",
     "description": "Subtext for blocked message variant 2."
   },
   "blockedMsg3Emoji": {
@@ -308,11 +308,11 @@
     "description": "Emoji for blocked message variant 3."
   },
   "blockedMsg3Head": {
-    "message": "大脑动。",
+    "message": "真·大聪明。",
     "description": "Heading for blocked message variant 3."
   },
   "blockedMsg3Sub": {
-    "message": "你阻止了这个。过去的你比现在的你聪明。",
+    "message": "这是你自己设的。过去的你比现在的你清醒。",
     "description": "Subtext for blocked message variant 3."
   },
   "blockedMsg4Emoji": {
@@ -320,11 +320,11 @@
     "description": "Emoji for blocked message variant 4."
   },
   "blockedMsg4Head": {
-    "message": "门是锁着的。",
+    "message": "门锁上了。",
     "description": "Heading for blocked message variant 4."
   },
   "blockedMsg4Sub": {
-    "message": "你把锁放在那里。你给了我钥匙。不还给它。",
+    "message": "锁是你上的，钥匙也是你给的——现在不还了。",
     "description": "Subtext for blocked message variant 4."
   },
   "blockedMsg5Emoji": {
@@ -332,11 +332,11 @@
     "description": "Emoji for blocked message variant 5."
   },
   "blockedMsg5Head": {
-    "message": "你的纪律召唤了。",
+    "message": "自律来电了。",
     "description": "Heading for blocked message variant 5."
   },
   "blockedMsg5Sub": {
-    "message": "它想要你回来。它想念你。去做事吧。",
+    "message": "它想你了，快回去干活。",
     "description": "Subtext for blocked message variant 5."
   },
   "blockedMsg6Emoji": {
@@ -344,11 +344,11 @@
     "description": "Emoji for blocked message variant 6."
   },
   "blockedMsg6Head": {
-    "message": "没有。绝对不是。",
+    "message": "不行，绝对不行。",
     "description": "Heading for blocked message variant 6."
   },
   "blockedMsg6Sub": {
-    "message": "等你赚到了就回来吧。你知道该怎么做。",
+    "message": "等你挣到了再回来，你知道该做什么。",
     "description": "Subtext for blocked message variant 6."
   },
   "blockedMsg7Emoji": {
@@ -356,11 +356,11 @@
     "description": "Emoji for blocked message variant 7."
   },
   "blockedMsg7Head": {
-    "message": "保持努力。",
+    "message": "别松劲。",
     "description": "Heading for blocked message variant 7."
   },
   "blockedMsg7Sub": {
-    "message": "这项工作不会自行完成。回到它。",
+    "message": "活不会自己干完，回去干。",
     "description": "Subtext for blocked message variant 7."
   },
   "blockedMsg8Emoji": {
@@ -368,79 +368,79 @@
     "description": "Emoji for blocked message variant 8."
   },
   "blockedMsg8Head": {
-    "message": "博克博克博克！",
+    "message": "咯咯咯！",
     "description": "Heading for blocked message variant 8."
   },
   "blockedMsg8Sub": {
-    "message": "那是拖延的声音。别当一只鸡。",
+    "message": "这是拖延的叫声。别当缩头鸡。",
     "description": "Subtext for blocked message variant 8."
   },
   "neutralBlockHead": {
-    "message": "该网站已被屏蔽",
+    "message": "该网站已被拦截",
     "description": "Neutral heading when a site is blocked without a fun message."
   },
   "neutralBlockSub": {
-    "message": "访问受到您的 Flow 规则的限制。",
+    "message": "你的 Flow 规则限制了这次访问。",
     "description": "Neutral subtext for blocked site."
   },
   "ruleInstantBlock": {
-    "message": "即时封锁激活",
+    "message": "永久拦截",
     "description": "Badge text for an instant block rule."
   },
   "ruleScheduleBlock": {
-    "message": "计划块活动",
+    "message": "时段拦截",
     "description": "Badge text for a schedule-based block rule."
   },
   "ruleTimeLimitReached": {
-    "message": "已达到每日限额",
+    "message": "已达每日额度",
     "description": "Badge text when the daily time limit is reached."
   },
   "ruleSessionLimitReached": {
-    "message": "已达到会话限制",
+    "message": "已达单次时长上限",
     "description": "Badge text when the per-session time limit is reached."
   },
   "ruleManuallyBlocked": {
-    "message": "手动阻止",
+    "message": "手动拦截",
     "description": "Badge text when a site was manually blocked by the user."
   },
   "ruleTweakBlocked": {
-    "message": "分散注意力的部分已被阻止",
+    "message": "已精简该区块",
     "description": "Badge text when a specific section of a site is blocked via advanced tweaks."
   },
   "ruleDetailInstant": {
-    "message": "该网站被设置为始终阻止。",
+    "message": "该网站被设为永久拦截。",
     "description": "Detail text explaining an instant block rule."
   },
   "ruleDetailSchedule": {
-    "message": "该网站在您预定的封锁时间内被封锁。",
+    "message": "当前正处于你设置的拦截时段。",
     "description": "Detail text explaining a schedule block rule."
   },
   "ruleDetailTimeLimit": {
-    "message": "您已达到每日访问此网站的时间限制。",
+    "message": "该网站今天的可用时间已经用完。",
     "description": "Detail text explaining the daily time limit was reached."
   },
   "ruleDetailSessionLimit": {
-    "message": "您已达到此网站的每次会话限制。休息一下吧！",
+    "message": "这次连续使用时间过长，先休息一下。",
     "description": "Detail text explaining the session limit was reached."
   },
   "ruleDetailManual": {
-    "message": "您已将此网站添加到您的阻止列表中。",
+    "message": "你把这个网站加进了拦截名单。",
     "description": "Detail text explaining the site was manually blocked."
   },
   "ruleDetailTweak": {
-    "message": "您的高级站点调整阻止了对此特定部分的访问。",
+    "message": "你的「站点界面精简」开关拦下了这个区块。",
     "description": "Detail text explaining a site tweak block."
   },
   "blockRuleActive": {
-    "message": "阻止规则处于活动状态",
+    "message": "规则生效中",
     "description": "Generic badge for any active block rule."
   },
   "blockedByFlow": {
-    "message": "被流量阻塞",
+    "message": "由 Flow 拦截",
     "description": "Generic blocked indicator."
   },
   "dailyLimitBadge": {
-    "message": "每日限额·花费$mins$分钟",
+    "message": "每日额度 · 已用 $mins$ 分钟",
     "description": "Badge showing daily limit and time spent.",
     "placeholders": {
       "mins": {
@@ -450,7 +450,7 @@
     }
   },
   "blockedUntil": {
-    "message": "被阻止直到 $time$",
+    "message": "拦截至 $time$",
     "description": "Shows when the block will be lifted.",
     "placeholders": {
       "time": {
@@ -460,11 +460,11 @@
     }
   },
   "cooldownOver": {
-    "message": "冷却结束！刷新页面即可访问。",
+    "message": "休息结束，刷新页面即可继续。",
     "description": "Message shown when the cooldown timer has expired."
   },
   "takeABreak": {
-    "message": "休息一下·在$time$解锁",
+    "message": "休息中 · $time$ 后解锁",
     "description": "Cooldown message showing time until unblock.",
     "placeholders": {
       "time": {
@@ -474,7 +474,7 @@
     }
   },
   "blockedUntilSchedule": {
-    "message": "根据您的日程安排，该网站将被阻止直到 $time$。",
+    "message": "按你的时段设置，该网站拦截至 $time$。",
     "description": "Tells user when the schedule block lifts.",
     "placeholders": {
       "time": {
@@ -484,7 +484,7 @@
     }
   },
   "defaultRuleDetail": {
-    "message": "该网站已被您的一项规则屏蔽。",
+    "message": "该网站被你的某条规则拦下。",
     "description": "Fallback detail text for an unknown block rule."
   },
   "goDoSomethingUseful": {
@@ -500,7 +500,7 @@
     "description": "Link to the dashboard to manage block rules."
   },
   "thisSite": {
-    "message": "这个网站",
+    "message": "此网站",
     "description": "Generic label referring to the current site."
   },
   "quote1": {
@@ -3006,5 +3006,11 @@
   },
   "quote": {
     "message": "专注于保持高效，而非单纯忙碌。"
+  },
+  "closePageBtn": {
+    "message": "关闭此页面"
+  },
+  "motto": {
+    "message": "自律给我自由"
   }
 }
