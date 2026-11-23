@@ -23,41 +23,12 @@
     "message": "ОК"
   },
   "analytics": {
-    "message": "Аналитика",
+    "message": "Аналитика данных",
     "description": "Label for the analytics section or button."
-  },
-  "toggleTheme": {
-    "message": "Переключить тему",
-    "description": "Tooltip for the theme toggle button."
-  },
-  "privacyMode": {
-    "message": "Режим конфиденциальности / отслеживание паузы",
-    "description": "Label for the privacy mode toggle that pauses tracking."
   },
   "settings": {
     "message": "Настройки",
     "description": "Label for the settings button or section."
-  },
-  "pauseTrackingBlocking": {
-    "message": "Отслеживание и блокировка паузы"
-  },
-  "pauseFor30Min": {
-    "message": "Пауза на 30 минут"
-  },
-  "pauseFor1Hour": {
-    "message": "Пауза на 1 час"
-  },
-  "pauseUntilResumed": {
-    "message": "Пауза до возобновления"
-  },
-  "privacyModeActive": {
-    "message": "Режим конфиденциальности активен"
-  },
-  "trackingBlockingPaused": {
-    "message": "Отслеживание и блокировка приостановлены"
-  },
-  "resume": {
-    "message": "Резюме"
   },
   "tabToday": {
     "message": "Сегодня"
@@ -119,7 +90,7 @@
     "message": "Отвлечение"
   },
   "catUncategorized": {
-    "message": "Без категории"
+    "message": "Другое"
   },
   "allSitesToday": {
     "message": "Все сайты сегодня"
@@ -191,18 +162,6 @@
   },
   "active": {
     "message": "Активный"
-  },
-  "trackingPausedFor": {
-    "message": "Отслеживание приостановлено на $time$",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "5m 30s"
-      }
-    }
-  },
-  "trackingPausedIndefinitely": {
-    "message": "Отслеживание приостановлено на неопределенный срок"
   },
   "hDone": {
     "message": "$h$ч $m$м готово",
@@ -458,7 +417,7 @@
     "description": "Motivational quote 2."
   },
   "quote3": {
-    "message": "«Углубленная работа лучше напряженной работы».",
+    "message": "Кто победил себя — силён.",
     "description": "Motivational quote 3."
   },
   "quote4": {
@@ -466,7 +425,7 @@
     "description": "Motivational quote 4."
   },
   "quote5": {
-    "message": "«Вам не нужно больше времени. Вам нужно больше внимания».",
+    "message": "Кто знает, где остановиться, обретает покой.",
     "description": "Motivational quote 5."
   },
   "quote6": {
@@ -474,7 +433,7 @@
     "description": "Motivational quote 6."
   },
   "quote7": {
-    "message": "«Препятствие – это путь».",
+    "message": "Кто режет неустанно, пробьёт и камень.",
     "description": "Motivational quote 7."
   },
   "quote8": {
@@ -482,7 +441,7 @@
     "description": "Motivational quote 8."
   },
   "quote9": {
-    "message": "«Ваш фокус определяет вашу реальность».",
+    "message": "Ни один труд не пропадает даром.",
     "description": "Motivational quote 9."
   },
   "quote10": {
@@ -490,25 +449,11 @@
     "description": "Motivational quote 10."
   },
   "quote11": {
-    "message": "«Дисциплина равна свободе».",
+    "message": "Быть честным и наедине с собой.",
     "description": "Motivational quote 11."
   },
-  "privacyModeTitle": {
-    "message": "Режим конфиденциальности / отслеживание паузы",
-    "description": "Tooltip for privacy mode toggle."
-  },
-  "pausedTime": {
-    "message": "Приостановлено: $time$",
-    "description": "Paused timer display.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "29:30"
-      }
-    }
-  },
   "siteManager": {
-    "message": "Менеджер сайта",
+    "message": "Блокировка",
     "description": "Label for the site manager button or section."
   },
   "settingsLocked": {
@@ -581,7 +526,7 @@
     "description": "Sum of tracked minutes."
   },
   "bestStreak": {
-    "message": "ЛУЧШАЯ СТРИК"
+    "message": "ЛУЧШАЯ СЕРИЯ"
   },
   "bestDay": {
     "message": "ЛУЧШИЙ ДЕНЬ"
@@ -678,7 +623,7 @@
     "description": "Focus section subtitle."
   },
   "goalsStreak": {
-    "message": "Голы и серия",
+    "message": "Цели и серия",
     "description": "Group title."
   },
   "weeklyGoalHrs": {
@@ -714,6 +659,205 @@
     "message": "0ч 0м готово",
     "description": "No progress yet."
   },
+  "goalProgressDone": {
+    "message": "$time$ выполнено",
+    "description": "Goal progress: time already accumulated this week.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "3h 30m"
+      }
+    }
+  },
+  "goalProgressLeft": {
+    "message": "осталось $time$",
+    "description": "Goal progress: time still needed to reach the weekly goal.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "3h 30m"
+      }
+    }
+  },
+  "movedToUncategorized": {
+    "message": "Перемещено в «Без категории»"
+  },
+  "siteRemoved": {
+    "message": "Сайт удалён"
+  },
+  "siteNotVisited": {
+    "message": "Пока нет посещённых сайтов."
+  },
+  "enterNewPin": {
+    "message": "Введите новый PIN из 4–6 цифр"
+  },
+  "reportIssue": {
+    "message": "Сообщить о проблеме"
+  },
+  "peakBadge": {
+    "message": "Пик"
+  },
+  "paceBadge": {
+    "message": "Среднее"
+  },
+  "daysSuffix": {
+    "message": "дней"
+  },
+  "streakRecordBadge": {
+    "message": "$count$ дней подряд",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "streakNoRecordBadge": {
+    "message": "Нет серии"
+  },
+  "streakDaysShort": {
+    "message": "$count$ дн.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratioFocusLabel": {
+    "message": "Фокус: $pct$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratioDistractionLabel": {
+    "message": "Отвлечения: $pct$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "peakDescTotal": {
+    "message": "Ваше самое продуктивное время (всего $time$ фокуса)",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "peakDescNone": {
+    "message": "С накоплением данных появятся часы пик"
+  },
+  "chartAvgLabel": {
+    "message": "СРЕДНЕЕ: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedBadge": {
+    "message": "Заблокировано"
+  },
+  "pausedBadge": {
+    "message": "На паузе"
+  },
+  "allowedBadge": {
+    "message": "Разрешено"
+  },
+  "alwaysAccessible": {
+    "message": "Всегда доступно"
+  },
+  "privacyNeverTracked": {
+    "message": "Приватность: не отслеживается"
+  },
+  "pauseRuleTitle": {
+    "message": "Приостановить правило"
+  },
+  "resumeRuleTitle": {
+    "message": "Возобновить правило"
+  },
+  "editRuleTitle": {
+    "message": "Изменить правило"
+  },
+  "deleteRuleTitle": {
+    "message": "Удалить правило"
+  },
+  "allowRuleRemoved": {
+    "message": "Правило разрешения удалено"
+  },
+  "neverTrackRemoved": {
+    "message": "Исключение из отслеживания удалено"
+  },
+  "ruleDeleted": {
+    "message": "Правило удалено"
+  },
+  "weekdaysAvg": {
+    "message": "Будни в среднем: $time$/день",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekendsAvg": {
+    "message": "Выходные в среднем: $time$/день",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpecificSites": {
+    "message": "Конкретные сайты не отслеживались."
+  },
+  "noMajorActivity": {
+    "message": "Заметной активности на сайтах нет."
+  },
+  "noChangeBadge": {
+    "message": "Без изменений"
+  },
+  "editPresetSlot": {
+    "message": "Изменить слот пресета"
+  },
+  "deletePresetSlot": {
+    "message": "Удалить слот пресета"
+  },
+  "deleteTimeWindow": {
+    "message": "Удалить временное окно"
+  },
+  "secondsBeforeBlock": {
+    "message": "Секунд до блокировки"
+  },
+  "sec30": {
+    "message": "30 секунд"
+  },
+  "siteTimeWarning": {
+    "message": "Flow: на этом сайте осталось $time$. Заканчивайте!",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "cooldownTitle": {
+    "message": "Сделайте вдох…"
+  },
+  "cooldownPrompt": {
+    "message": "Для $domain$ задана пауза. Всё равно продолжить?",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "cooldownBack": {
+    "message": "← Назад"
+  },
+  "cooldownContinue": {
+    "message": "Всё равно продолжить"
+  },
   "noGoal": {
     "message": "Нет цели",
     "description": "Missing goal config text."
@@ -730,7 +874,7 @@
     "description": "Empty state label."
   },
   "siteManagerDesc": {
-    "message": "Пометьте сайты для аналитики или полностью заблокируйте их.",
+    "message": "Блокировка сайтов по правилам: временные окна, исключения, лимиты обхода, досрочная разблокировка.",
     "description": "Site manager subtitle."
   },
   "ruleManager": {
@@ -830,8 +974,14 @@
     "description": "Card sub-title."
   },
   "filterByCategory": {
-    "message": "🔍 Фильтровать по категориям",
+    "message": "Фильтровать по категориям",
     "description": "Card title."
+  },
+  "expandAllCategories": {
+    "message": "Развернуть все"
+  },
+  "collapseAllCategories": {
+    "message": "Свернуть все"
   },
   "searchSitesInCategories": {
     "message": "Поиск сайтов по категориям…",
@@ -844,15 +994,6 @@
   "settingsDesc": {
     "message": "Настройте свой опыт Flow.",
     "description": "Settings section subtitle."
-  },
-  "saveAllSettings": {
-    "message": "Сохранить все настройки"
-  },
-  "securitySystem": {
-    "message": "Безопасность и система"
-  },
-  "trackingBlocking": {
-    "message": "Отслеживание и блокировка"
   },
   "trackingEngine": {
     "message": "МОДУЛЬ СЛЕЖЕНИЯ"
@@ -1222,83 +1363,11 @@
   "whatToLock": {
     "message": "Что заблокировать"
   },
-  "lockEditingRules": {
-    "message": "Блокировка правил редактирования/удаления"
-  },
-  "lockEditingRulesDesc": {
-    "message": "Требовать PIN-код для изменения, удаления или очистки списков и правил блокировки веб-сайтов."
-  },
-  "lockFreeTime": {
-    "message": "Блокировка часов свободного времени"
-  },
-  "lockFreeTimeDesc": {
-    "message": "Требовать PIN-код для добавления, редактирования или удаления запланированных интервалов свободного времени."
-  },
-  "lockFocusPresets": {
-    "message": "Блокировка предустановок фокуса редактирования"
-  },
-  "lockFocusPresetsDesc": {
-    "message": "Требовать PIN-код для изменения или удаления пользовательских предустановок фокуса."
-  },
-  "lockFocusSchedules": {
-    "message": "Блокировка редактирования/удаления расписаний фокуса"
-  },
-  "lockFocusSchedulesDesc": {
-    "message": "Требовать PIN-код для изменения или удаления конфигураций расписания фокусировки."
-  },
-  "lockAdvancedTweaks": {
-    "message": "Заблокировать расширенные настройки сайта"
-  },
-  "lockAdvancedTweaksDesc": {
-    "message": "Требовать PIN-код для доступа к пользовательским стилям, внедрению скриптов или расширенным настройкам."
-  },
-  "lockPrivacyMode": {
-    "message": "Блокировка режима конфиденциальности (пауза отслеживания)"
-  },
-  "lockPrivacyModeDesc": {
-    "message": "Требовать PIN-код, чтобы приостановить отслеживание или включить режим конфиденциальности."
-  },
-  "lockAdjustTime": {
-    "message": "Время настройки блокировки (дневная разбивка)"
-  },
-  "lockAdjustTimeDesc": {
-    "message": "Требовать PIN-код для ручной настройки или очистки отслеживаемого времени в ежедневной разбивке."
-  },
-  "lockDangerZone": {
-    "message": "Заблокировать опасную зону (очистить данные)"
-  },
-  "lockDangerZoneDesc": {
-    "message": "Требовать PIN-код для сброса статистики, правил или пользовательских категорий."
-  },
-  "dangerZone": {
-    "message": "Опасная зона"
-  },
-  "resetAllStats": {
-    "message": "Сбросить всю статистику"
-  },
   "resetAllStatsDesc": {
     "message": "Сотрите всю записанную историю отслеживания и аналитику веб-сайта. Это невозможно отменить."
   },
   "btnResetStats": {
     "message": "Сбросить статистику"
-  },
-  "clearAllRules": {
-    "message": "Очистить все правила блокировки и разрешения"
-  },
-  "clearAllRulesDesc": {
-    "message": "Удалите все пользовательские списки блокировки веб-сайтов, расписания, ограничения и списки разрешений."
-  },
-  "btnClearRules": {
-    "message": "Четкие правила"
-  },
-  "clearAllCategories": {
-    "message": "Очистить все категории руководства"
-  },
-  "clearAllCategoriesDesc": {
-    "message": "Сбросьте все теги пользовательских категорий веб-сайта до значений по умолчанию."
-  },
-  "btnClearCategories": {
-    "message": "Очистить категории"
   },
   "supportFeedbackHeader": {
     "message": "Поддержка и обратная связь"
@@ -1344,40 +1413,6 @@
   },
   "chooseFile": {
     "message": "Выберите файл…"
-  },
-  "localStorageUsage": {
-    "message": "Использование локального хранилища"
-  },
-  "localStorageUsageDesc": {
-    "message": "Пространство, используемое настройками, правилами и базой данных истории."
-  },
-  "migrationImportsHeader": {
-    "message": "Миграция и импорт"
-  },
-  "importFromWatt": {
-    "message": "Импорт из трекера времени веб-активности"
-  },
-  "importFromWattDesc": {
-    "message": "Загрузите экспортированный файл CSV, чтобы объединить историю отслеживания.",
-    "description": "Settings config option description."
-  },
-  "importFromTt": {
-    "message": "Импорт из Time Tracker — Web Habit Builder"
-  },
-  "importFromTtDesc": {
-    "message": "Загрузите экспортированный файл JSON, чтобы объединить историю отслеживания."
-  },
-  "importFromWt": {
-    "message": "Импорт из Webtime Tracker"
-  },
-  "importFromWtDesc": {
-    "message": "Загрузите экспортированный файл CSV, чтобы объединить историю отслеживания."
-  },
-  "backupHistory": {
-    "message": "История резервного копирования"
-  },
-  "btnCreateLocalBackup": {
-    "message": "+ Создать локальную резервную копию"
   },
   "editFreeTime": {
     "message": "Редактировать Свободное время",
@@ -1484,23 +1519,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ Отвлечение",
+    "message": "Отвлечение",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 Производительность",
+    "message": "Производительность",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚 Обучение",
+    "message": "Обучение",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 Общение",
+    "message": "Общение",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ Без категории",
+    "message": "Без категории",
     "description": "Category choice."
   },
   "assignCategoryDesc": {
@@ -1522,10 +1557,6 @@
   "confirm": {
     "message": "Подтвердить",
     "description": "Action button."
-  },
-  "privacyModalDesc": {
-    "message": "Приостановите отслеживание времени и блокировку на уровне сети. Выберите, как долго вы хотите сделать паузу:",
-    "description": "Modal sub-text warning."
   },
   "createBlockPreset": {
     "message": "Создать предустановку блока",
@@ -1669,42 +1700,6 @@
     "message": "PIN-код удален",
     "description": "Toast notice."
   },
-  "resetStatsConfirm": {
-    "message": "Удалить ВСЮ статистику? Это невозможно отменить.",
-    "description": "Confirm body."
-  },
-  "resetConfirmBtn": {
-    "message": "Сбросить",
-    "description": "Confirm action."
-  },
-  "clearRules": {
-    "message": "Четкие правила",
-    "description": "Confirm title."
-  },
-  "clearRulesConfirm": {
-    "message": "Удалить все правила блокировки/разрешения?",
-    "description": "Confirm body."
-  },
-  "clearConfirmBtn": {
-    "message": "Очистить",
-    "description": "Confirm action."
-  },
-  "rulesCleared": {
-    "message": "Правила удалены",
-    "description": "Toast notice."
-  },
-  "clearCategories": {
-    "message": "Очистить категории",
-    "description": "Confirm title."
-  },
-  "clearCategoriesConfirm": {
-    "message": "Удалить все пользовательские категории?",
-    "description": "Confirm body."
-  },
-  "categoriesCleared": {
-    "message": "Категории очищены",
-    "description": "Toast notice."
-  },
   "clearHistoryConfirm": {
     "message": "Очистить историю?",
     "description": "Confirm body."
@@ -1741,46 +1736,6 @@
     "message": "Неверный файл JSON",
     "description": "Toast notice."
   },
-  "importLogsWattConfirm": {
-    "message": "Это позволит объединить журналы отслеживания времени веб-активности с историей Flow.\n\nПредупреждение. Если вы импортируете одну и ту же таблицу дважды, отслеживаемое время будет добавлено дважды. Нажмите ОК, чтобы продолжить.",
-    "description": "Confirm body."
-  },
-  "importConfirmBtn": {
-    "message": "Импорт",
-    "description": "Confirm action."
-  },
-  "successfullyImportedDays": {
-    "message": "Успешно импортировано $count$ дней! Перезагрузка...",
-    "description": "Toast notice.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "50"
-      }
-    }
-  },
-  "importFailedErr": {
-    "message": "Не удалось импортировать: $error$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "error": {
-        "content": "$1",
-        "example": "File missing"
-      }
-    }
-  },
-  "invalidFile": {
-    "message": "Неверный файл",
-    "description": "Default error."
-  },
-  "importLogsTtConfirm": {
-    "message": "Это позволит объединить журналы Time Tracker JSON с историей Flow.\n\nПредупреждение. Если вы дважды импортируете один и тот же файл JSON, отслеживаемое время будет добавлено дважды. Нажмите ОК, чтобы продолжить.",
-    "description": "Confirm body."
-  },
-  "importLogsWtConfirm": {
-    "message": "Это позволит объединить журналы Webtime Tracker CSV с историей Flow.\n\nПредупреждение. Если вы импортируете один и тот же файл CSV дважды, отслеживаемое время будет добавлено дважды. Нажмите ОК, чтобы продолжить.",
-    "description": "Confirm body."
-  },
   "enterValidDomain": {
     "message": "Пожалуйста, введите действительный домен",
     "description": "Toast notice."
@@ -1815,14 +1770,6 @@
     "message": "Отслеживание возобновлено",
     "description": "Toast notice."
   },
-  "privacyModeEnabled": {
-    "message": "Режим конфиденциальности включен",
-    "description": "Toast notice."
-  },
-  "backupRestoredReloading": {
-    "message": "Резервная копия восстановлена ​​— перезагрузка...",
-    "description": "Toast notice."
-  },
   "downloadStarted": {
     "message": "Загрузка началась",
     "description": "Toast notice."
@@ -1831,28 +1778,12 @@
     "message": "Не удалось загрузить данные",
     "description": "Toast notice."
   },
-  "deleteBackupConfirm": {
-    "message": "Удалить эту резервную копию из истории навсегда?",
-    "description": "Confirm body."
-  },
   "deleteConfirmBtn": {
     "message": "Удалить",
     "description": "Confirm action."
   },
-  "backupDeleted": {
-    "message": "Резервная копия удалена",
-    "description": "Toast notice."
-  },
   "deleteFailed": {
     "message": "Удалить не удалось",
-    "description": "Toast notice."
-  },
-  "localBackupCreated": {
-    "message": "Локальная резервная копия создана",
-    "description": "Toast notice."
-  },
-  "backupCreationFailed": {
-    "message": "Не удалось создать резервную копию",
     "description": "Toast notice."
   },
   "enterDomainFirstToBlockInstantly": {
@@ -1935,61 +1866,9 @@
     "message": "PIN-коды не совпадают",
     "description": "PIN configuration error."
   },
-  "readingFile": {
-    "message": "Чтение файла...",
-    "description": "Migration progress status."
-  },
-  "parsingCsvData": {
-    "message": "Анализ данных CSV...",
-    "description": "Migration progress status."
-  },
-  "mergingDaysOfHistory": {
-    "message": "Объединение $count$ дней истории...",
-    "description": "Migration progress status.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "50"
-      }
-    }
-  },
-  "finalizingAndReloading": {
-    "message": "Завершение работы и перезагрузка...",
-    "description": "Migration progress status."
-  },
-  "importingDataDayOf": {
-    "message": "Импорт данных: День $current$ из $total$...",
-    "description": "Migration progress status.",
-    "placeholders": {
-      "current": {
-        "content": "$1",
-        "example": "10"
-      },
-      "total": {
-        "content": "$2",
-        "example": "100"
-      }
-    }
-  },
-  "creatingPreImportBackup": {
-    "message": "Создание резервной копии перед импортом...",
-    "description": "Migration progress status."
-  },
-  "parsingJsonData": {
-    "message": "Анализ данных JSON...",
-    "description": "Migration progress status."
-  },
-  "creating": {
-    "message": "Создание...",
-    "description": "Button progress indicator."
-  },
   "editBlockPreset": {
     "message": "Редактировать предустановку блока",
     "description": "Modal title."
-  },
-  "pausedAlways": {
-    "message": "Приостановлено (всегда)",
-    "description": "Indefinite pause status."
   },
   "delete": {
     "message": "Удалить",
@@ -1998,18 +1877,6 @@
   "edit": {
     "message": "Редактировать",
     "description": "Generic tooltip or button."
-  },
-  "restoreThisBackup": {
-    "message": "Восстановите эту резервную копию",
-    "description": "Tooltip."
-  },
-  "downloadJsonFile": {
-    "message": "Скачать файл JSON",
-    "description": "Tooltip."
-  },
-  "deleteThisBackup": {
-    "message": "Удалить эту резервную копию",
-    "description": "Tooltip."
   },
   "egMorningFocus": {
     "message": "например Утренний фокус",
@@ -2237,7 +2104,7 @@
     "description": "Tab title."
   },
   "smartPresetsAndCategories": {
-    "message": "Умные пресеты и категории",
+    "message": "Категории сайтов",
     "description": "Tab title."
   },
   "advancedTweaks": {
@@ -2319,6 +2186,56 @@
   "categoryName": {
     "message": "Название категории",
     "description": "Label for category name input field."
+  },
+  "addCategory": {
+    "message": "New Category",
+    "description": "Button to create a custom category."
+  },
+  "newCategoryName": {
+    "message": "New category",
+    "description": "Placeholder name for a new category."
+  },
+  "categoryType": {
+    "message": "Category type",
+    "description": "Label for the category bucket selector."
+  },
+  "categoryTypeFocus": {
+    "message": "Focus",
+    "description": "Category bucket: counts as focus time."
+  },
+  "categoryTypeDistraction": {
+    "message": "Distraction",
+    "description": "Category bucket: counts as distraction time."
+  },
+  "categoryTypeNeutral": {
+    "message": "Neutral",
+    "description": "Category bucket: only counts as screen time."
+  },
+  "categoryTypeDesc": {
+    "message": "Focus and distraction categories feed the big numbers; neutral only counts screen time.",
+    "description": "Helper text under the category type selector."
+  },
+  "deleteCategory": {
+    "message": "Delete Category",
+    "description": "Button to delete a custom category."
+  },
+  "deleteCategoryConfirm": {
+    "message": "Удалить категорию «$label$»? Её сайты станут нераспределёнными.",
+    "description": "Confirmation body when deleting a category.",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "Work"
+      }
+    }
+  },
+  "categoryAdded": {
+    "message": "Category added",
+    "description": "Toast after creating a category."
+  },
+  "categoryDeleted": {
+    "message": "Category deleted",
+    "description": "Toast after deleting a category."
   },
   "emojiIcon": {
     "message": "Значок эмодзи",
@@ -2614,7 +2531,7 @@
     "message": "Зафиксируйте, отслеживайте цели и наращивайте свою серию."
   },
   "goalsAndStreak": {
-    "message": "ЦЕЛИ И ПОЛИЯ"
+    "message": "Цели и серия"
   },
   "minActiveTimeM": {
     "message": "Минимальное активное время (м)"
@@ -2678,84 +2595,6 @@
   },
   "settingsTitle": {
     "message": "設定"
-  },
-  "tabSecurityAndSystem": {
-    "message": "Безопасность и система"
-  },
-  "tabTrackingAndBlocking": {
-    "message": "Отслеживание и блокировка"
-  },
-  "lockStopTitle": {
-    "message": "Блокировка кнопки остановки таймера"
-  },
-  "lockStopDesc": {
-    "message": "Требовать PIN-код, чтобы остановить или приостановить активный сеанс фокусировки."
-  },
-  "lockRulesTitle": {
-    "message": "Блокировка правил редактирования/удаления"
-  },
-  "lockRulesDesc": {
-    "message": "Требовать PIN-код для изменения, удаления или очистки списков и правил блокировки веб-сайтов."
-  },
-  "lockFreetimeTitle": {
-    "message": "Блокировка часов свободного времени"
-  },
-  "lockFocusPresetsTitle": {
-    "message": "Блокировка настроек фокуса редактирования"
-  },
-  "lockFocusSchedsTitle": {
-    "message": "Lock Editing/Deleting Focus Schedules"
-  },
-  "lockTweaksTitle": {
-    "message": "Блокировка расширенных настроек сайта"
-  },
-  "lockTweaksDesc": {
-    "message": "Требовать PIN-код для доступа к пользовательским стилям, внедрению скриптов или расширенным настройкам."
-  },
-  "lockPrivacyTitle": {
-    "message": "Блокировка режима конфиденциальности (пауза отслеживания)"
-  },
-  "lockPrivacyDesc": {
-    "message": "Требовать PIN-код, чтобы приостановить отслеживание или включить режим конфиденциальности."
-  },
-  "lockAdjustTimeTitle": {
-    "message": "Время настройки блокировки (дневная разбивка)"
-  },
-  "lockDangerTitle": {
-    "message": "Заблокировать опасную зону (очистить данные)"
-  },
-  "lockDangerDesc": {
-    "message": "Требовать PIN-код для сброса статистики, правил или пользовательских категорий."
-  },
-  "extStorageUsage": {
-    "message": "РАСШИРЕНИЕ ИСПОЛЬЗОВАНИЕ ХРАНЕНИЯ"
-  },
-  "extStorageDesc": {
-    "message": "Пространство, используемое настройками, правилами и базой данных истории."
-  },
-  "migrationAndImports": {
-    "message": "МИГРАЦИЯ И ИМПОРТ"
-  },
-  "importWebActivityTitle": {
-    "message": "Импорт из трекера времени веб-активности"
-  },
-  "importWebActivityDesc": {
-    "message": "Загрузите экспортированный файл CSV, чтобы объединить историю отслеживания."
-  },
-  "importHabitBuilderTitle": {
-    "message": "Импорт из Time Tracker – Web Habit Builder"
-  },
-  "importHabitBuilderDesc": {
-    "message": "Загрузите экспортированный файл JSON, чтобы объединить историю отслеживания."
-  },
-  "importWebtimeTrackerTitle": {
-    "message": "Импорт из Webtime Tracker"
-  },
-  "importWebtimeTrackerDesc": {
-    "message": "Загрузите экспортированный файл CSV, чтобы объединить историю отслеживания."
-  },
-  "createLocalBackupBtn": {
-    "message": "+ Создать локальную резервную копию"
   },
   "resetStatsTitle": {
     "message": "Сбросить всю статистику"
@@ -2871,36 +2710,6 @@
   "langAuto": {
     "message": "По умолчанию"
   },
-  "lockRulesMod": {
-    "message": "Заблокировать создание/удаление правил"
-  },
-  "lockRulesModDesc": {
-    "message": "Требовать PIN для добавления, изменения или удаления правил блокировки."
-  },
-  "lockSettingsPage": {
-    "message": "Заблокировать настройки и лимиты"
-  },
-  "lockSettingsPageDesc": {
-    "message": "Требовать PIN для изменения дневных лимитов, экстренных перерывов и настроек расширения."
-  },
-  "lockAnalytics": {
-    "message": "Заблокировать вкладку аналитики"
-  },
-  "lockAnalyticsDesc": {
-    "message": "Требовать PIN для просмотра подробной аналитики посещений и статистики сайтов."
-  },
-  "lockFocusScheds": {
-    "message": "Заблокировать расписания концентрации"
-  },
-  "clearAllData": {
-    "message": "Очистить все отслеживаемые данные"
-  },
-  "clearAllDataDesc": {
-    "message": "Сбросить ежедневные записи времени, тренды и список популярных сайтов."
-  },
-  "btnClearData": {
-    "message": "Очистить данные"
-  },
   "clearFocusHistory": {
     "message": "Очистить историю концентрации"
   },
@@ -2925,9 +2734,6 @@
   "pin4to6Digits": {
     "message": "PIN должен состоять из 4–6 цифр."
   },
-  "statsReset": {
-    "message": "Статистика отслеживания сброшена."
-  },
   "clearFocusConfirm": {
     "message": "Вы уверены, что хотите очистить всю историю концентрации?"
   },
@@ -2937,12 +2743,6 @@
   "restoreFailed": {
     "message": "Сбой восстановления."
   },
-  "importLogs": {
-    "message": "Импорт журналов"
-  },
-  "deleteBackup": {
-    "message": "Удалить резервную копию"
-  },
   "deletePreset": {
     "message": "Удалить пресет"
   },
@@ -2951,5 +2751,592 @@
   },
   "quote": {
     "message": "Сосредоточьтесь на продуктивности, а не на занятости."
+  },
+  "closePageBtn": {
+    "message": "Закрыть эту страницу"
+  },
+  "quickTools": {
+    "message": "Quick Tools"
+  },
+  "batchDomains": {
+    "message": "Batch add domains (one per line, or comma separated)"
+  },
+  "batchDomainsPlaceholder": {
+    "message": "youtube.com, x.com"
+  },
+  "batchAdd": {
+    "message": "Add all"
+  },
+  "batchPreview": {
+    "message": "$new$ new · $existing$ already covered",
+    "placeholders": {
+      "new": {
+        "content": "$1",
+        "example": "3"
+      },
+      "existing": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "batchAdded": {
+    "message": "Added $n$ rules",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "batchSkipped": {
+    "message": "skipped $n$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "batchNothingAdded": {
+    "message": "Those domains already have rules"
+  },
+  "modeInstant": {
+    "message": "Block always"
+  },
+  "modeLimit30": {
+    "message": "30 min/day"
+  },
+  "modeScheduleNight": {
+    "message": "Block 22:00–23:59 daily (jittered)"
+  },
+  "modeCooldown": {
+    "message": "10s cool-down, every visit, doubling"
+  },
+  "modeSession": {
+    "message": "5 min, then 10 min break"
+  },
+  "modeHop": {
+    "message": "Block after 5 visits in 10 min"
+  },
+  "modeTemp1h": {
+    "message": "Block for 1 hour"
+  },
+  "modeFeed": {
+    "message": "Blackhole feed (path /)"
+  },
+  "modeReset": {
+    "message": "Clear all modes"
+  },
+  "modeApplied": {
+    "message": "Mode applied — check the fields below"
+  },
+  "pickMode": {
+    "message": "Start from a mode"
+  },
+  "categoryRules": {
+    "message": "Category rules"
+  },
+  "categoryRulesDesc": {
+    "message": "One rule blocks every domain in a category (specific domain rules always win)."
+  },
+  "categoryRuleExists": {
+    "message": "This category already has a rule"
+  },
+  "categoryRuleAdded": {
+    "message": "Category rule added"
+  },
+  "noCategoryRules": {
+    "message": "No category rules yet."
+  },
+  "domainsShort": {
+    "message": "domains"
+  },
+  "contentLayer": {
+    "message": "Content-layer blocking (every site)"
+  },
+  "contentLayerDesc": {
+    "message": "Hide cards whose text contains a keyword; add friction to endless scrolling."
+  },
+  "contentKeywordsOn": {
+    "message": "Hide matching cards"
+  },
+  "contentKeywordsPlaceholder": {
+    "message": "short, recommended, guess you like"
+  },
+  "scrollFrictionOn": {
+    "message": "Endless-scroll friction"
+  },
+  "scrollFrictionScreens": {
+    "message": "Screens before friction"
+  },
+  "scrollFrictionBlock": {
+    "message": "Go to blocked page"
+  },
+  "scrollFrictionOverlay": {
+    "message": "Show a reminder overlay"
+  },
+  "frictionOverlayTip": {
+    "message": "You have scrolled deep enough. Go do the thing you came for."
+  },
+  "frictionOverlayBtn": {
+    "message": "Continue (resets the counter)"
+  },
+  "unlockReasonChars": {
+    "message": "Unlock needs a typed reason"
+  },
+  "unlockReasonCharsDesc": {
+    "message": "Characters you must type on the blocked page to get a pass. 0 = no unlock button."
+  },
+  "charsShort": {
+    "message": "chars"
+  },
+  "minutesShort": {
+    "message": "min"
+  },
+  "unlockHint": {
+    "message": "Still need it? Write $n$ characters and you get $m$ minutes.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "20"
+      },
+      "m": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "unlockPlaceholder": {
+    "message": "I need it because…"
+  },
+  "unlockBtn": {
+    "message": "Unlock for a few minutes"
+  },
+  "allowWindow": {
+    "message": "Or: when MAY you use it?"
+  },
+  "allowWindowDesc": {
+    "message": "We write the complement into the blocked windows above."
+  },
+  "allowWindowApply": {
+    "message": "Fill blocked windows"
+  },
+  "allowWindowFilled": {
+    "message": "Blocked windows filled in"
+  },
+  "advancedOptions": {
+    "message": "Advanced options"
+  },
+  "urlPaths": {
+    "message": "Only these paths (optional)"
+  },
+  "urlPathsDesc": {
+    "message": "Comma separated, substring match (e.g. /shorts, /explore). Empty = whole site."
+  },
+  "expiresAt": {
+    "message": "Temporary block"
+  },
+  "expiresNever": {
+    "message": "Never expires"
+  },
+  "expires1h": {
+    "message": "1 hour"
+  },
+  "expiresTonight": {
+    "message": "Until 23:00 tonight"
+  },
+  "expiresTomorrow": {
+    "message": "Until 08:00 tomorrow"
+  },
+  "expiresKeep": {
+    "message": "Keep the current expiry"
+  },
+  "scheduleJitter": {
+    "message": "Schedule jitter (minutes)"
+  },
+  "scheduleJitterDesc": {
+    "message": "Shifts the window a little each day, so the end minute cannot be camped."
+  },
+  "cooldownEscalate": {
+    "message": "Cool-down doubles every unlock"
+  },
+  "hopGuard": {
+    "message": "Anti-hopping guard"
+  },
+  "hopGuardDesc": {
+    "message": "If you keep bouncing back to this site, block it for a while."
+  },
+  "hopGuardVisits": {
+    "message": "Visits allowed"
+  },
+  "hopGuardWindow": {
+    "message": "Per window (min)"
+  },
+  "hopGuardBlock": {
+    "message": "Block for (min)"
+  },
+  "hopGuardActive": {
+    "message": "Come back in $t$",
+    "placeholders": {
+      "t": {
+        "content": "$1",
+        "example": "5m 00s"
+      }
+    }
+  },
+  "rulePaused": {
+    "message": "Pause this rule (keep it, stop enforcing it)"
+  },
+  "rulePausedToast": {
+    "message": "Rule paused"
+  },
+  "ruleResumedToast": {
+    "message": "Rule resumed"
+  },
+  "ruleDetailFriction": {
+    "message": "You scrolled past your limit."
+  },
+  "tabLimitHit": {
+    "message": "Too many tabs open for this site (limit $n$).",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "quickLimit": {
+    "message": "Daily limit"
+  },
+  "quickSchedule": {
+    "message": "Schedule"
+  },
+  "quickCooldown": {
+    "message": "Cool-down"
+  },
+  "quickTemp": {
+    "message": "Temporary"
+  },
+  "quickLimit15": {
+    "message": "15 min/day"
+  },
+  "quickLimit30": {
+    "message": "30 min/day"
+  },
+  "quickLimit60": {
+    "message": "60 min/day"
+  },
+  "quickSession": {
+    "message": "5 min, then 10 min break"
+  },
+  "quickScheduleNight": {
+    "message": "Daily 22:00–23:59"
+  },
+  "quickScheduleWork": {
+    "message": "Weekdays 09:00–18:00"
+  },
+  "quickScheduleMorning": {
+    "message": "Every morning 06:00–09:00"
+  },
+  "quickCooldownVisit": {
+    "message": "10s wait · every visit (doubling)"
+  },
+  "quickCooldown10min": {
+    "message": "15s wait · every 10 min"
+  },
+  "quickCooldownDaily": {
+    "message": "20s wait · once a day"
+  },
+  "quickHopGuard": {
+    "message": "Block after 5 visits in 10 min"
+  },
+  "quickTemp1h": {
+    "message": "Block for 1 hour"
+  },
+  "quickTempTonight": {
+    "message": "Block until 23:00 tonight"
+  },
+  "quickTempTomorrow": {
+    "message": "Block until 08:00 tomorrow"
+  },
+  "quickHomepage": {
+    "message": "Blackhole the homepage feed"
+  },
+  "quickBlockNow": {
+    "message": "Block now (always)"
+  },
+  "quickBlocked": {
+    "message": "Blocked $d$",
+    "placeholders": {
+      "d": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "ruleExistsOpened": {
+    "message": "Rule already exists — opened it"
+  },
+  "exportPresets": {
+    "message": "Export presets"
+  },
+  "importPresets": {
+    "message": "Import presets"
+  },
+  "presetsImported": {
+    "message": "Imported $n$ presets",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "blockPresets": {
+    "message": "Presets"
+  },
+  "azDay": {
+    "message": "Day"
+  },
+  "azWeek": {
+    "message": "Week"
+  },
+  "azMonth": {
+    "message": "Month"
+  },
+  "azYear": {
+    "message": "Year"
+  },
+  "azToday": {
+    "message": "Today"
+  },
+  "azPrev": {
+    "message": "Previous period"
+  },
+  "azNext": {
+    "message": "Next period"
+  },
+  "azThisPeriod": {
+    "message": "Current"
+  },
+  "focusTime": {
+    "message": "Focus Time"
+  },
+  "distractionTime": {
+    "message": "Distraction Time"
+  },
+  "azVsUsual": {
+    "message": "vs usual"
+  },
+  "azChangeVs": {
+    "message": "$value$ vs previous",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azPerDay": {
+    "message": "$value$ / day",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azPeakHour": {
+    "message": "Peak $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "20m"
+      }
+    }
+  },
+  "hourlyActivity": {
+    "message": "Hourly activity"
+  },
+  "periodTrend": {
+    "message": "Trend"
+  },
+  "azTopSites": {
+    "message": "Top sites"
+  },
+  "azSitesToday": {
+    "message": "Sites today"
+  },
+  "azShowAll": {
+    "message": "Show all"
+  },
+  "azShowLess": {
+    "message": "Show less"
+  },
+  "azActiveDays": {
+    "message": "Активные дни"
+  },
+  "azGoalDone": {
+    "message": "$value$ done",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azGoalLeft": {
+    "message": "$value$ to go",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azNoGoal": {
+    "message": "No goal set"
+  },
+  "azInsightDay": {
+    "message": "$value$ vs your usual day",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azInsightPeriod": {
+    "message": "Focus ratio $a$, $b$ vs previous period",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "1"
+      },
+      "b": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "azInsightYear": {
+    "message": "$value$ vs last year",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azNoData": {
+    "message": "No data in this period"
+  },
+  "azEmptyRange": {
+    "message": "No screen time recorded in this range"
+  },
+  "azSearchNoMatch": {
+    "message": "No site matches “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "20m"
+      }
+    }
+  },
+  "azDayOf": {
+    "message": "$a$ of $b$",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "1"
+      },
+      "b": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "azVsUsualValue": {
+    "message": "vs usual $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azMore": {
+    "message": "more"
+  },
+  "azLess": {
+    "message": "less"
+  },
+  "azTodayOnly": {
+    "message": "Today only"
+  },
+  "azThisWeekOnly": {
+    "message": "This week"
+  },
+  "azThisMonthOnly": {
+    "message": "This month"
+  },
+  "azThisYearOnly": {
+    "message": "This year"
+  },
+  "totalScreenTime": {
+    "message": "Screen Time"
+  },
+  "catFocusTime": {
+    "message": "Focus Time"
+  },
+  "catDistractionTime": {
+    "message": "Distraction Time"
+  },
+  "unlockDenied": {
+    "message": "Unlock request was refused — staying on this page"
+  },
+  "incognitoTracking": {
+    "message": "Incognito Tracking"
+  },
+  "incognitoTrackingDesc": {
+    "message": "Also count time spent in Incognito windows, merged into your normal stats. Off by default."
+  },
+  "incognitoAccessAllowed": {
+    "message": "Incognito access is allowed for this extension."
+  },
+  "incognitoAccessNeeded": {
+    "message": "To use this, open chrome://extensions, choose Details, and turn on “Allow in Incognito”."
+  },
+  "azOther": {
+    "message": "Другое"
+  },
+  "azGoalWeek": {
+    "message": "Цель на эту неделю"
+  },
+  "azTrendHourlyTitle": {
+    "message": "Экранное время по категориям (по часам)"
+  },
+  "azTrendDailyTitle": {
+    "message": "Экранное время по категориям (по дням)"
+  },
+  "azHeatSummary": {
+    "message": "Активных дней: $a$ · в среднем $b$ в день",
+    "placeholders": {
+      "a": { "content": "$1" },
+      "b": { "content": "$2" }
+    }
+  },
+  "azAvgPerDay": {
+    "message": "Среднее в день"
+  },
+  "siteUnassigned": {
+    "message": "Удалено из категории"
+  },
+  "restoreDefaultCategories": {
+    "message": "Восстановить категории по умолчанию"
+  },
+  "azHeatTitle": {
+    "message": "Экранное время по дням (365 дней)"
   }
 }

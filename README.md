@@ -18,8 +18,9 @@
    - **支持通配规则**：`*.*`（全网，可替代 Night Block 扩展）、`*porn*`、`*.baidu.com` 等。普通域名仍用 `urlFilter: "||domain"`，含 `*` 的模式改用 DNR `regexFilter`（RE2），因为 `urlFilter` 对 `*.*` 的语义不可靠。
    - 顺带修正：每日限时按"规则覆盖的所有主机"合计用时（原来只统计裸域，子域的时间没算进去）；规则挑选统一为**精确 > 最长后缀 > 最长通配**。
    - 匹配语义集中在 `src/lib/constants.js`（`domainMatches` / `findMatchingPattern` / `domainToDnrCondition`），`node tools/test-domain-match.js` 有 45 项断言；Service Worker、内容脚本、弹窗共用同一套语义。
-5. **拦截页（`src/blocked/`）改成"反摩擦"设计**：只有一个「关闭此页面」动作 + 底部固定一句格言（`motto`，中文「自律给我自由」）。**刻意删掉了**"去做点有用的事"外链和"管理拦截规则"入口——想改规则得自己打开插件。时间跟随浏览器语言格式化（中文 24 小时制）。别当成缺功能补回去。
+5. **拦截页（`src/blocked/`）极简 + "反摩擦"**：整页只有自己的 logo、**一句随机格言**（Manrope 500、行高放宽、不带引号）、**一条拦截策略**，以及「关闭此页面」蓝色按钮——标题、副标题、域名、顶部状态条全删了。格言从 `quote3` / `quote5` / `quote7` / `quote9` / `quote11` 里随机取（都是短句，11 种语言都有译文），这 5 句全是有出处的雅句 ——「自胜者强」（《道德经》）、「知止而后有定」（《礼记·大学》）、「锲而不舍，金石可镂」（《荀子·劝学》）、「功不唐捐」（佛典「福不唐捐」，胡适写作「功不唐捐」）、「君子慎独」（《礼记》），11 个语言包都配了对应译文；策略按拦截原因显示，例如「每日额度 · 已用 15 分钟」「拦截至 23:00」「休息中 · 2m30s 后解锁」；"显示搞笑拦截页"关掉时走 `neutralBlockHead`；旧的 `motto` 键（只有 4 种语言有）已删。**刻意没有**任何外链和"管理拦截规则"入口——想改规则得自己打开插件。别当成缺功能补回去。
 6. **主题主色由绿改亮蓝**：CSS 变量 `--green*` → `--accent*`（深色 `#3B9BFF` / 浅色 `#1D6FE8`），productivity 分类色、图表与 Best Streak 卡片（改琥珀）一并去绿；`--blue` 保持不变（白字按钮对比度）。
+7. **品牌与链接换成自己的**：图标 `src/assets/icons/icon{16,48,128}.png` 换成自己的标记（源文件 `logo.svg`：蓝色渐变圆角方块 + 斜体白 F），弹窗 / 仪表盘 / README 一起生效。外链整改：上游官网、Google 表单、应用商店评价一律**失效灰掉**（去掉 `href`，加 `aria-disabled` + `opacity:.45; cursor:not-allowed`），等自己的站点建好再指向；GitHub / CHANGELOG / TRANSLATING 改指 [`HDcrazy/Flow`](https://github.com/HDcrazy/Flow)，`Report Issue` 指向本仓库 issues；卸载后不跳任何落地页（`setUninstallURL("")` 清空，上游的 Google 卸载问卷已撤掉）。
 
 ## 构建与加载
 
@@ -112,7 +113,7 @@ Flow is a free, local-first browser extension that blocks distracting websites, 
 | 📅 **365-Day Consistency Heatmap** | GitHub-style annual heatmap showing productive days versus distraction-heavy days over the course of the year. |
 | 🏷️ **Domain Categorization** | Automatically and manually groups websites into Productivity, Learning, Communication, Distraction, or Uncategorized. Supports custom categories with user-defined colors and emoji. |
 | 🌐 **11 Languages (i18n)** | Fully localized UI supporting English, Spanish, Simplified Chinese, Traditional Chinese (HK/TW), Japanese, German, Brazilian Portuguese, French, Korean, and Russian. |
-| 💾 **Data Backup & Migration** | Full JSON data export/import with one-click migration from legacy extensions (Webtime Tracker, Web Activity Time Tracker). |
+| 💾 **Data Backup & Restore** | Full JSON data export/import. Backups save straight to a local `Flow Backups <date>.json` file — no hidden copies kept inside the extension. |
 | 🌙 **Dark & Light Theme** | OLED-friendly dark mode and light mode, switchable from the popup. |
 
 ---
@@ -222,7 +223,7 @@ Flow/
 │    ├── background/             ← Service worker (tab tracking, DNR rules, alarms, idle)
 │    ├── blocked/                ← Block overlay page shown when a domain is blocked
 │    ├── content/                ← Content script (active heartbeats, nudges, site tweaks)
-│    ├── dashboard/              ← Full-page analytics, settings, PIN security, heatmap, migration
+│    ├── dashboard/              ← Full-page analytics, settings, heatmap, JSON backup/restore
 │    │    └── modules/           ← Dashboard sub-modules (categories, PIN, presets, utils)
 │    ├── lib/                    ← Shared modules
 │    │    ├── constants.js       ← Default categories, site tweak maps, auto-categorization
@@ -295,7 +296,7 @@ All data stays on your device. Read the full [Privacy Policy](PRIVACY.md).
 <details>
   <summary><b>How can I transfer my data to another computer?</b></summary>
   <br>
-  Open the Flow Dashboard, go to <b>Migration & Imports</b>, and click <b>Export Backup (JSON)</b>. Import that file on any other computer running Flow.
+  Open the Flow Dashboard, go to <b>Settings → Backup &amp; Restore</b>, and click <b>Download JSON</b>. Import that file on any other computer running Flow.
 </details>
 
 <details>

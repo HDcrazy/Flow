@@ -10,22 +10,39 @@
     return String(d).toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c]));
   };
 
+  root.DEFAULT_CATS = ["productivity", "learning", "communication", "distraction", "uncategorized"];
+
+  // 分类靠颜色区分：一组色相拉开、深浅主题都能读的柔和亮色。
+  // 改动这里会同步到「网站分类」色块、选择器圆点、统计构成条与弹窗色板。
   root.DEFAULT_CAT_COLORS = {
-    productivity: "#3B9BFF",
-    learning: "#A855F7",
-    distraction: "#F46B7A",
-    communication: "#22D3EE",
-    uncategorized: "#555555",
+    productivity: "#4C8DFF",
+    learning: "#A78BFA",
+    communication: "#2DD4BF",
+    distraction: "#FB7185",
+    uncategorized: "#94A3B8",
   };
+
+  // 分类编辑弹窗里的预设色板（12 色，避免只有几个默认分类时颜色撞车）。
+  root.CAT_COLOR_PRESETS = [
+    "#4C8DFF", "#6366F1", "#A78BFA", "#D946EF",
+    "#FB7185", "#F97316", "#F59E0B", "#34D399",
+    "#2DD4BF", "#22D3EE", "#94A3B8", "#F43F5E",
+  ];
+
+  // 「未分类」不再是用户分类，只是内部兜底桶：没归类 / 已删除分类的时长都算
+  // 到它，统计里统一显示成灰色「其他」。它不在 CAT_ORDER 里，也没有编辑入口。
+  root.UNCATEGORIZED_CAT = "uncategorized";
 
   root.DEFAULT_CAT_LABELS = {
     productivity: "Productivity",
     learning: "Learning",
     distraction: "Distraction",
     communication: "Communication",
-    uncategorized: "Uncategorized",
+    uncategorized: "Other",
   };
 
+  // 旧版用 emoji 区分分类；2026-10 起 UI 改成颜色标识，这组 emoji 只为兼容
+  // 历史 customCategories 数据保留，界面不再显示。
   root.DEFAULT_CAT_EMOJI = {
     productivity: "💻",
     learning: "📚",
@@ -34,41 +51,75 @@
     uncategorized: "❓",
   };
 
+  root.DEFAULT_CAT_ORDER = root.DEFAULT_CATS.filter((k) => k !== "uncategorized");
   root.CAT_COLORS = { ...root.DEFAULT_CAT_COLORS };
   root.CAT_LABELS = { ...root.DEFAULT_CAT_LABELS };
   root.CAT_EMOJI = { ...root.DEFAULT_CAT_EMOJI };
+  root.CAT_ORDER = [...root.DEFAULT_CAT_ORDER];
+  root.CAT_LABEL_OVERRIDES = {};
 
   root.rebuildCatMeta = function () {
     root.CAT_META = {};
-    for (const k of Object.keys(root.CAT_LABELS)) {
+    root.CAT_ORDER.forEach((k) => {
       root.CAT_META[k] = {
-        label: root.CAT_LABELS[k],
-        color: root.CAT_COLORS[k],
+        label: root.CAT_LABELS[k] || k,
+        color: root.CAT_COLORS[k] || "#94A3B8",
         emoji: root.CAT_EMOJI[k],
       };
-    }
+    });
+  };
+
+  root.allCats = function () {
+    return root.CAT_ORDER.slice();
   };
 
   root.applyCustomCategories = function (customMap) {
-    // Reset to defaults first
+    // Reset to defaults first, then apply overrides + user-created categories.
     root.CAT_COLORS = { ...root.DEFAULT_CAT_COLORS };
     root.CAT_LABELS = { ...root.DEFAULT_CAT_LABELS };
     root.CAT_EMOJI = { ...root.DEFAULT_CAT_EMOJI };
+    root.CAT_LABEL_OVERRIDES = {};
+    const customKeys = [];
+    const hiddenDefaults = new Set();
 
     if (customMap && typeof customMap === "object") {
       for (const [key, meta] of Object.entries(customMap)) {
-        if (key === "uncategorized" || key === "all") continue;
-        if (meta && typeof meta === "object") {
-          if (meta.label && typeof meta.label === "string") root.CAT_LABELS[key] = meta.label.trim();
-          if (meta.emoji && typeof meta.emoji === "string") root.CAT_EMOJI[key] = meta.emoji.trim();
-          if (meta.color && typeof meta.color === "string") root.CAT_COLORS[key] = meta.color.trim();
+        if (!key || key === "uncategorized" || key === "all" || key === "sites" || key === "timeline") continue;
+        const metaObj = (meta && typeof meta === "object") ? meta : null;
+        const isCustom = !root.DEFAULT_CATS.includes(key);
+        if (isCustom) {
+          if (!metaObj) continue;
+          if (!customKeys.includes(key)) customKeys.push(key);
+          if (!root.CAT_LABELS[key]) root.CAT_LABELS[key] = key;
+          if (!root.CAT_COLORS[key]) root.CAT_COLORS[key] = "#94A3B8";
+        } else if (metaObj && metaObj.hidden === true) {
+          // 默认分类被删除：只记 hidden，名字 / 颜色下次恢复时回到默认。
+          hiddenDefaults.add(key);
+          continue;
+        }
+        if (metaObj) {
+          if (metaObj.label && typeof metaObj.label === "string") {
+            root.CAT_LABELS[key] = metaObj.label.trim() || key;
+            root.CAT_LABEL_OVERRIDES[key] = true;
+          }
+          if (metaObj.emoji && typeof metaObj.emoji === "string") root.CAT_EMOJI[key] = metaObj.emoji.trim();
+          if (metaObj.color && typeof metaObj.color === "string") root.CAT_COLORS[key] = metaObj.color.trim();
         }
       }
     }
+
+    // 默认分类顺序不动，自定义分类排在默认分类后面；未分类只是内部兜底桶，不进列表。
+    root.CAT_ORDER = root.DEFAULT_CATS
+      .filter((k) => k !== "uncategorized" && !hiddenDefaults.has(k))
+      .concat(customKeys);
     root.rebuildCatMeta();
   };
 
   root.getCatLabel = function (key) {
+    // 用户显式改过分类名：优先用自定义名称，再走语言包。
+    if (root.CAT_LABEL_OVERRIDES && root.CAT_LABEL_OVERRIDES[key] && root.CAT_LABELS && root.CAT_LABELS[key]) {
+      return root.CAT_LABELS[key];
+    }
     if (typeof t_ === "function") {
       var k = "cat" + key.charAt(0).toUpperCase() + key.slice(1);
       var tr = t_(k);
@@ -85,7 +136,7 @@
 
   root.getCatColor = function (key) {
     if (root.CAT_COLORS && root.CAT_COLORS[key]) return root.CAT_COLORS[key];
-    return "#555555";
+    return "#94A3B8";
   };
 
   root.hexToRgba = function (hex, alpha) {
@@ -99,8 +150,6 @@
   };
 
   root.rebuildCatMeta();
-
-  root.DEFAULT_CATS = ["productivity", "learning", "distraction", "communication", "uncategorized"];
 
   // Per-site "advanced tweak" definitions. Used by both the popup (current-site
   // toggles) and the dashboard (Advanced Site Tweaks panel).
@@ -369,18 +418,26 @@
     const cats = customCats || root.siteCategories || root.siteCats || (typeof siteCategories !== "undefined" ? siteCategories : (typeof siteCats !== "undefined" ? siteCats : {}));
     const hidden = hiddenSites || root.hiddenDefaultSites || (typeof hiddenDefaultSites !== "undefined" ? hiddenDefaultSites : []);
     const auto = root.AUTO_CATEGORIES || {};
+    // 已删除 / 未注册的分类统一落到内部兜底桶，UI 上显示成「其他」。
+    const finish = (cat, isAuto) => {
+      const key = (typeof cat === "string" && cat) ? cat : "uncategorized";
+      if (key !== "uncategorized" && root.CAT_ORDER.indexOf(key) < 0) {
+        return { cat: "uncategorized", auto: false };
+      }
+      return { cat: key, auto: !!isAuto };
+    };
 
     if (!domainStr) return { cat: "uncategorized", auto: false };
     const cleanDom = domainStr.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
 
     // 1. Prioritize clean/apex domain custom category overrides
-    if (cats[cleanDom]) return { cat: cats[cleanDom], auto: false };
-    if (cats[domainStr]) return { cat: cats[domainStr], auto: false };
+    if (cats[cleanDom]) return finish(cats[cleanDom], false);
+    if (cats[domainStr]) return finish(cats[domainStr], false);
 
     const parts = cleanDom.split(".");
     for (let i = 1; i < parts.length - 1; i++) {
         const sub = parts.slice(i).join(".");
-        if (cats[sub]) return { cat: cats[sub], auto: false };
+        if (cats[sub]) return finish(cats[sub], false);
     }
 
     if (hidden.includes(cleanDom) || hidden.includes(domainStr)) return { cat: "uncategorized", auto: false };
@@ -390,10 +447,10 @@
     }
 
     // 2. Built-in dictionary fallbacks
-    if (auto[cleanDom]) return { cat: auto[cleanDom], auto: true };
-    if (auto[domainStr]) return { cat: auto[domainStr], auto: true };
+    if (auto[cleanDom]) return finish(auto[cleanDom], true);
+    if (auto[domainStr]) return finish(auto[domainStr], true);
     const subAuto = parts.length > 2 ? parts.slice(1).join(".") : cleanDom;
-    if (auto[subAuto]) return { cat: auto[subAuto], auto: true };
+    if (auto[subAuto]) return finish(auto[subAuto], true);
 
     return { cat: "uncategorized", auto: false };
   };
@@ -460,5 +517,128 @@
       .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
       .replace(/\*/g, "[^/?#]*");
     return "^https?://" + body + "(?::[0-9]+)?(?:[/?#]|$)";
+  };
+
+  // ── 规则增强（路径 / 时段抖动 / 类别展开） ──────────────────────────────
+  // SW、内容脚本、仪表盘预览共用这一套，别在别处再写一遍。
+
+  // urlPaths：纯字面量子串（刻意不支持正则，正则写坏会连累整批 DNR 规则），
+  // 小写后比对整条 URL。空数组 = 不限路径。
+  root.normalizeUrlPaths = function (input) {
+    const out = [];
+    const push = (v) => {
+      let s = String(v == null ? "" : v).trim().toLowerCase();
+      if (!s) return;
+      if (s.startsWith("http")) return;              // 整条 URL 不该塞进这里
+      if (!s.startsWith("/")) s = "/" + s;
+      if (!out.includes(s)) out.push(s);
+    };
+    if (Array.isArray(input)) input.forEach(push);
+    else if (typeof input === "string") input.split(/[\s,;]+/).forEach(push);
+    return out;
+  };
+
+  // 无路径限制时一律返回 true（调用方只关心「这条规则现在算不算数」）。
+  root.urlPathMatches = function (paths, url) {
+    const list = root.normalizeUrlPaths(paths);
+    if (!list.length) return true;
+    const u = String(url || "").toLowerCase();
+    if (!u) return true;
+    return list.some((p) => {
+      // "/" 单独判：子串匹配下任何 http URL 都含 "/"，写 "/" 会退化成整站拦截，
+      // 而写 "/" 的人要的是「只拦首页 / 推荐流」。这里只看 pathname 是不是根路径。
+      if (p === "/") {
+        const rest = u.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/?#]*/, "");
+        return rest === "" || rest === "/" || rest.startsWith("/?") || rest.startsWith("/#");
+      }
+      return u.indexOf(p) !== -1;
+    });
+  };
+
+  // 时段抖动：同一天、同一规则得到同一个偏移（分钟，落在 [-j, +j]），
+  // 所以 DNR 静态规则与 JS 判定在同一天里完全一致；跨天自动换一个漂移值。
+  // 目的：让人没法卡着 22:30 这个整点蹲守。
+  root.dayJitterOffset = function (seed, jitterMins, now) {
+    const j = Math.max(0, Math.min(120, Number(jitterMins) || 0));
+    if (!j) return 0;
+    const d = now instanceof Date ? now : new Date();
+    const dayKey = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    const s = String(seed || "") + "|" + dayKey;
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return ((h >>> 0) % (j * 2 + 1)) - j;
+  };
+
+  // 与 SW 里的 inSchedule 同一语义（r <= u 判断，跨零点走或），只是先把两个
+  // 边界一起平移 jitter 分钟。jitterMins 为 0 时结果与 inSchedule 完全一致。
+  root.inScheduleJittered = function (startStr, endStr, jitterMins, seed, now) {
+    if (!startStr || !endStr) return false;
+    const d = now instanceof Date ? now : new Date();
+    const s = d.getHours() * 60 + d.getMinutes();
+    const [o, i] = String(startStr).split(":").map(Number);
+    const [n, c] = String(endStr).split(":").map(Number);
+    const off = root.dayJitterOffset(seed, jitterMins, d);
+    const norm = (x) => ((x % 1440) + 1440) % 1440;
+    const r = norm(o * 60 + i + off);
+    const u = norm(n * 60 + c + off);
+    return r <= u ? s >= r && s < u : s >= r || s < u;
+  };
+
+  // 类别级规则：把「某分类下的全部域名」展开出来（内置词典 + 用户分类，去掉被
+  // hiddenDefaultSites 藏起来的条目）。返回去重后的域名数组。
+  root.domainsForCategory = function (cat, siteCategories, hiddenDefaultSites) {
+    if (!cat) return [];
+    const out = new Set();
+    const auto = root.AUTO_CATEGORIES || {};
+    const want = String(cat).toLowerCase();
+    Object.keys(auto).forEach((d) => {
+      if (root.getEffectiveCat(d, siteCategories, hiddenDefaultSites).cat === want) out.add(d);
+    });
+    Object.keys(siteCategories || {}).forEach((d) => {
+      if (String(siteCategories[d]).toLowerCase() === want) out.add(root.sanitizeDomain(d));
+    });
+    out.delete("");
+    return Array.from(out);
+  };
+
+  // 无痕追踪模式：只有 settings.trackIncognito === true 才把无痕窗口的用时并入统计。
+  // 普通窗口不受影响；无痕窗口只在用户到 chrome://extensions 打开「允许在无痕模式运行」
+  // 之后才会注入内容脚本。内容脚本里有一份等价的 `_sync.trackIncognito !== true` 判断
+  // （content script 不能 importScripts），改语义时两处一起改。
+  root.isIncognitoTrackingEnabled = function (settings) {
+    return !!(settings && settings.trackIncognito === true);
+  };
+
+  // DNR 条件：在 domainToDnrCondition 之上支持单条路径（SW 对每条路径生成一条规则）。
+  // 普通域名走 urlFilter（||domain*<path>*），通配域名走 regexFilter。
+  root.ruleToDnrCondition = function (domainPattern, urlPath, extra) {
+    const p = String(domainPattern || "").toLowerCase().trim();
+    if (!p) return null;
+    const path = String(urlPath || "").toLowerCase().trim();
+    if (!path) return root.domainToDnrCondition(p, extra);
+    const base = Object.assign({ resourceTypes: ["main_frame"] }, extra || {});
+    // "/" = 只拦根路径。子串式 urlFilter 表达不出来（||dom*/* 会整站命中），
+    // 换成锚定 pathname 的 regexFilter，语义跟 urlPathMatches 的 "/" 分支对齐。
+    if (path === "/") {
+      const esc = (s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+      const host = p.indexOf("*") === -1
+        ? "(?:[^/?#]*\\.)?" + esc(p)
+        : esc(p).replace(/\*/g, "[^/?#]*");
+      base.regexFilter = "^https?://" + host + "(?::[0-9]+)?(?:/(?:[?#]|$)|$)";
+      base.isUrlFilterCaseSensitive = false;
+      return base;
+    }
+    if (p.indexOf("*") === -1) {
+      base.urlFilter = "||" + p + "*" + path + "*";
+      return base;
+    }
+    const glob = p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/?#]*");
+    const esc = path.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+    base.regexFilter = "^https?://" + glob + "(?::[0-9]+)?.*" + esc;
+    base.isUrlFilterCaseSensitive = false;
+    return base;
   };
 })(typeof self !== "undefined" ? self : this);

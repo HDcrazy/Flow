@@ -1,7 +1,10 @@
 {
   "scripts": {
     "build": "node tools/build.js",
-    "zip": "node tools/build.js --zip"
+    "zip": "node tools/build.js --zip",
+    "seed:analytics": "node tools/analytics-seed.js",
+    "test:categories": "node tools/test-categories.js",
+    "test:rules": "node tools/test-rule-model.js && node tools/test-rule-time.js && node tools/test-rule-unlock.js && node tools/test-rule-compose.js && node tools/test-rule-summary.js && node tools/test-rule-host.js && node tools/test-engine-runtime.js && node tools/rule-engine-walkthrough.js"
   },
   "dependencies": {
     "esbuild": "^0.28.1",

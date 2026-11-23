@@ -16,10 +16,14 @@ export function sanitizeDomain(d) {
 export function formatTime12(time24) {
     if (!time24) return "—";
     const parts = time24.split(":");
-    let h = parseInt(parts[0], 10);
-    const m = parts[1] || "00";
+    const h = parseInt(parts[0], 10);
+    const m = parseInt(parts[1] || "0", 10);
     if (isNaN(h)) return "—";
-    const ampm = h >= 12 ? "PM" : "AM";
-    h = h % 12 || 12;
-    return `${h}:${m} ${ampm}`;
+    try {
+        // 交给浏览器按当前语言格式化（中文出 24 小时制，英文出 AM/PM）
+        return new Date(2000, 0, 1, h, isNaN(m) ? 0 : m).toLocaleTimeString(navigator.language || undefined, { hour: "numeric", minute: "2-digit" });
+    } catch (_) {
+        const displayH = h % 12 || 12;
+        return displayH + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
+    }
 }

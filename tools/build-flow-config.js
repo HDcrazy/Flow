@@ -23,8 +23,59 @@ const RULE_DEFAULTS = {
   category: 'distraction', redirectUrl: null, instantBlock: false,
   timeLimitEnabled: false, dailyLimitSecs: 0, scheduleEnabled: false, schedules: [],
   activeDays: null, cooldownEnabled: false, cooldownTimer: 10, cooldownFrequency: 'always',
-  sessionLimitEnabled: false
+  sessionLimitEnabled: false,
+  // v10.2 新策略的默认值
+  urlPaths: [], scheduleJitterMins: 0, cooldownEscalate: false, paused: false,
+  hopGuardEnabled: false, hopGuardVisits: 5, hopGuardWindowMins: 10, hopGuardBlockMins: 10,
+  expiresAt: 0
 };
+
+// 分组里可以带的扩展字段（不写就用默认值）
+function applyGroupExtras(rule, g) {
+  if (g.urlPaths !== undefined) {
+    rule.urlPaths = Array.isArray(g.urlPaths)
+      ? g.urlPaths.map(String)
+      : String(g.urlPaths).split(/[\s,;]+/).filter(Boolean);
+    rule.urlPaths = rule.urlPaths.map(p => {
+      const s = String(p).trim().toLowerCase();
+      return s && s[0] !== '/' ? '/' + s : s;
+    }).filter(Boolean);
+  }
+  if (g.scheduleJitterMins !== undefined) rule.scheduleJitterMins = Math.max(0, Number(g.scheduleJitterMins) || 0);
+
+  const cd = g.cooldown || {};
+  const cdOn = g.cooldownEnabled === true || cd.enabled === true || Number(g.cooldownTimer) > 0;
+  if (cdOn) {
+    rule.cooldownEnabled = true;
+    rule.cooldownTimer = Number(g.cooldownTimer || cd.timer) || 10;
+    rule.cooldownFrequency = String(g.cooldownFrequency || cd.frequency || 'everyVisit');
+    rule.cooldownEscalate = (g.cooldownEscalate !== undefined ? g.cooldownEscalate : cd.escalate) === true;
+  }
+
+  const sess = g.session || g.sessionLimit || {};
+  const sessLimit = Number(g.sessionLimitSecs || sess.limitSecs) || 0;
+  if (sessLimit > 0) {
+    rule.sessionLimitEnabled = true;
+    rule.sessionLimitSecs = sessLimit;
+    rule.sessionCooldownSecs = Number(g.sessionCooldownSecs || sess.cooldownSecs) || 600;
+  }
+
+  const hop = g.hopGuard || {};
+  const hopOn = g.hopGuardEnabled === true || hop.enabled === true;
+  if (hopOn) {
+    rule.hopGuardEnabled = true;
+    rule.hopGuardVisits = Math.max(2, Number(hop.visits) || 5);
+    rule.hopGuardWindowMins = Math.max(1, Number(hop.windowMins) || 10);
+    rule.hopGuardBlockMins = Math.max(1, Number(hop.blockMins) || 10);
+  }
+
+  // 临时屏蔽：expiresInHours 是相对时间，每次导入都会重算
+  const hours = Number(g.expiresInHours) || 0;
+  if (hours > 0) rule.expiresAt = Date.now() + hours * 3600000;
+  if (g.paused === true) rule.paused = true;
+  if (Array.isArray(g.activeDays)) rule.activeDays = g.activeDays.length ? g.activeDays : [0, 1, 2, 3, 4, 5, 6];
+  return rule;
+}
 
 function fail(msg) { console.error('✗ ' + msg); process.exit(1); }
 
@@ -59,7 +110,7 @@ function buildRules(spec) {
     for (const raw of g.domains) {
       const domain = String(raw).trim().toLowerCase();
       if (!domain) fail('分组里有空域名：' + g.name);
-      rules.push({
+      rules.push(applyGroupExtras({
         ...RULE_DEFAULTS,
         id: domain,
         domain,
@@ -69,9 +120,11 @@ function buildRules(spec) {
         scheduleEnabled: sched.length > 0,
         schedules: sched,
         redirectUrl: g.redirect || null
-      });
+      }, g));
     }
   }
+
+  // v10.2 类别级规则单独成表（domain 为空，不能混进按域名索引的 blockRules）
 
   const nb = spec.nightBlock || {};
   if (nb.enabled && nb.impl === 'flow') {
@@ -126,7 +179,56 @@ function buildAllowList(spec, base) {
   return list;
 }
 
-function buildJsonPayload(spec, rules, cats, base, allowList) {
+/*
+ * v10.2 类别级规则：flow.config.json 里写
+ *   "categoryRules": [{ "category": "distraction", "instantBlock": true }]
+ * 生成器只原样带进 local.categoryRules，展开成具体域名由 Service Worker 负责
+ * （因为它才知道 siteCategories 与 hiddenDefaultSites 的当前状态）。
+ */
+function buildCategoryRules(spec) {
+  const out = [];
+  for (const cr of (spec.categoryRules || [])) {
+    if (!cr || !cr.category) fail('categoryRules 条目缺少 category');
+    const base = applyGroupExtras({
+      id: 'catrule_' + String(cr.category).toLowerCase(),
+      category: String(cr.category).toLowerCase(),
+      enabled: cr.enabled !== false
+    }, cr);
+    delete base.domain;
+    out.push(base);
+  }
+  return out;
+}
+
+/*
+ * v10.2 内容层通用屏蔽（关键词隐藏 + 无限流摩擦），整块进 local.contentBlock。
+ */
+function buildContentBlock(spec) {
+  const cb = spec.contentBlock;
+  if (!cb || typeof cb !== 'object') return null;
+  const sf = cb.scrollFriction || {};
+  return {
+    enabled: cb.enabled === true,
+    keywords: (Array.isArray(cb.keywords) ? cb.keywords : []).map(k => String(k).trim().toLowerCase()).filter(k => k.length >= 2),
+    scrollFriction: {
+      enabled: sf.enabled === true,
+      screens: Math.max(1, Math.min(50, Number(sf.screens) || 3)),
+      mode: sf.mode === 'overlay' ? 'overlay' : 'block'
+    }
+  };
+}
+
+// v10.2 预设统一：仪表盘导出的 generated/block-presets.json 会原样并入导入产物
+function readPresets() {
+  const p = path.join(OUT, 'block-presets.json');
+  if (!fs.existsSync(p)) return null;
+  const data = readJson(p, 'block-presets.json');
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data.blockPresets)) return data.blockPresets;
+  fail('block-presets.json 形状不对（应为预设数组或 {blockPresets: [...]}）');
+}
+
+function buildJsonPayload(spec, rules, cats, base, allowList, extra) {
   const baseLocal = (base && base.local) || {};
   const managed = new Set(rules.map(r => r.domain));
   const keptRules = (Array.isArray(baseLocal.blockRules) ? baseLocal.blockRules : [])
@@ -147,17 +249,24 @@ function buildJsonPayload(spec, rules, cats, base, allowList) {
     siteCategories: Object.assign({}, baseLocal.siteCategories || {}, cats),
     allowList: allowList || []
   });
+  // v10.2：类别级规则 / 内容层通用屏蔽 / 预设 一起带上
+  if (extra && extra.categoryRules && extra.categoryRules.length) payload.local.categoryRules = extra.categoryRules;
+  if (extra && extra.contentBlock) payload.local.contentBlock = extra.contentBlock;
+  if (extra && extra.presets && extra.presets.length) payload.local.blockPresets = extra.presets;
   payload._keptManualRules = keptRules.length;
   return payload;
 }
 
-function buildApplyScript(spec, rules, cats, allowList) {
+function buildApplyScript(spec, rules, cats, allowList, extra) {
   const body = {
     settings: spec.settings || {},
     categories: cats,
     rules,
     allowList: allowList || []
   };
+  if (extra && extra.categoryRules && extra.categoryRules.length) body.categoryRules = extra.categoryRules;
+  if (extra && extra.contentBlock) body.contentBlock = extra.contentBlock;
+  if (extra && extra.presets && extra.presets.length) body.blockPresets = extra.presets;
   return [
     '/* 由 tools/build-flow-config.js 从 flow.config.json 生成 —— 请勿手改，改配置后重新生成。',
     ' * 用法：chrome://extensions/ → Flow → Service Worker → Console，整段粘贴回车。',
@@ -185,11 +294,24 @@ function buildApplyScript(spec, rules, cats, allowList) {
     '  const al = REPLACE_ALL ? P.allowList.slice() : Array.from(new Set(curAl.concat(P.allowList)));',
     '  await chrome.storage.local.set({ allowList: al });',
     '',
+    '  // v10.2 类别级规则 / 内容层通用屏蔽 / 预设（预设按 name 去重后并入）',
+    '  if (P.categoryRules) await chrome.storage.local.set({ categoryRules: P.categoryRules });',
+    '  if (P.contentBlock) await chrome.storage.local.set({ contentBlock: P.contentBlock });',
+    '  if (P.blockPresets) {',
+    "    const cur2 = ((await chrome.storage.local.get('blockPresets')).blockPresets) || [];",
+    '    const names = new Set(cur2.map(p => p && p.name));',
+    '    const merged = cur2.concat(P.blockPresets.filter(p => p && !names.has(p.name)));',
+    '    await chrome.storage.local.set({ blockPresets: merged });',
+    '  }',
+    '',
     "  const chk = await chrome.storage.local.get(['blockRules', 'siteCategories', 'allowList']);",
     "  console.log('✅ 规则总数:', chk.blockRules.length, '｜本次目标:', P.rules.length);",
     "  console.log('✅ 豁免名单:', chk.allowList.length, '条 ->', chk.allowList.join(', '));",
     "  console.log('✅ 重定向到必应:', chk.blockRules.filter(r => r.redirectUrl).length, '条');",
     "  console.log('✅ B站:', JSON.stringify(chk.blockRules.find(r => r.domain === 'bilibili.com')));",
+    "  console.log('✅ 路径级规则:', chk.blockRules.filter(r => r.urlPaths && r.urlPaths.length).length, '条');",
+    "  console.log('✅ 类别级规则:', (P.categoryRules || []).length, '条');",
+    "  console.log('✅ 内容层:', JSON.stringify(P.contentBlock || null));",
     "  console.log('✅ settings:', (await chrome.storage.sync.get('settings')).settings);",
     "  console.log('下一步：切一次标签页让 Chrome 重建 DNR 规则。');",
     '})();',
@@ -197,7 +319,7 @@ function buildApplyScript(spec, rules, cats, allowList) {
   ].join('\n');
 }
 
-function buildPreview(spec, rules, cats, base, allowList) {
+function buildPreview(spec, rules, cats, base, allowList, extra) {
   const now = new Date();
   const pad = n => String(n).padStart(2, '0');
   const stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
@@ -224,9 +346,36 @@ function buildPreview(spec, rules, cats, base, allowList) {
     const modes = [];
     if (g.instantBlock) modes.push('永久拦截');
     if (g.redirect) modes.push('→ ' + g.redirect);
-    if (Array.isArray(g.schedule) && g.schedule.length) modes.push('时段 ' + g.schedule.map(p => p[0] + '–' + p[1]).join(' / '));
+    if (Array.isArray(g.schedule) && g.schedule.length) modes.push('时段 ' + g.schedule.map(p => p[0] + '–' + p[1]).join(' / ') + (Number(g.scheduleJitterMins) > 0 ? '（±' + g.scheduleJitterMins + 'm 抖动）' : ''));
     if (Number(g.dailyLimitSecs) > 0) modes.push('每日 ' + Math.round(g.dailyLimitSecs / 60) + ' 分钟');
+    if (g.urlPaths) modes.push('路径 ' + (Array.isArray(g.urlPaths) ? g.urlPaths.join(' ') : g.urlPaths));
+    if (g.cooldown || g.cooldownEnabled || Number(g.cooldownTimer) > 0) modes.push('冷却 ' + (Number(g.cooldownTimer || (g.cooldown && g.cooldown.timer)) || 10) + 's' + ((g.cooldownEscalate || (g.cooldown && g.cooldown.escalate)) ? '（递增）' : ''));
+    if (Number(g.expiresInHours) > 0) modes.push('临时 ' + g.expiresInHours + ' 小时');
+    if (g.hopGuard || g.hopGuardEnabled) {
+      const hop = g.hopGuard || {};
+      modes.push('反跳跃 ' + (Number(hop.visits) || 5) + '次/' + (Number(hop.windowMins) || 10) + '分钟');
+    }
     L.push('| ' + g.name + ' | ' + g.domains.length + ' | ' + (modes.join('，') || '—') + ' |');
+  }
+  if (extra && extra.categoryRules && extra.categoryRules.length) {
+    L.push('');
+    L.push('## 类别级规则');
+    L.push('');
+    extra.categoryRules.forEach(cr => L.push('- **' + cr.category + '**：' + [cr.instantBlock ? '永久拦截' : '', cr.timeLimitEnabled ? '每日 ' + Math.round(cr.dailyLimitSecs / 60) + ' 分钟' : '', cr.cooldownEnabled ? '冷却 ' + cr.cooldownTimer + 's' : '', cr.hopGuardEnabled ? '反跳跃' : ''].filter(Boolean).join('，') + '（域名由插件按当前分类展开）'));
+  }
+  if (extra && extra.contentBlock) {
+    L.push('');
+    L.push('## 内容层通用屏蔽');
+    L.push('');
+    L.push('- 关键词隐藏：' + (extra.contentBlock.enabled ? '开' : '关') + (extra.contentBlock.keywords.length ? '（' + extra.contentBlock.keywords.join('、') + '）' : ''));
+    const sf = extra.contentBlock.scrollFriction || {};
+    L.push('- 滚动摩擦：' + (sf.enabled ? '开' : '关') + '（滚 ' + (sf.screens || 3) + ' 屏后 ' + (sf.mode === 'overlay' ? '盖提示层' : '跳拦截页') + '）');
+  }
+  if (extra && extra.presets && extra.presets.length) {
+    L.push('');
+    L.push('## 预设（来自 generated/block-presets.json）');
+    L.push('');
+    extra.presets.forEach(p => L.push('- ' + p.name));
   }
   const nb = spec.nightBlock || {};
   if (nb.enabled) {
@@ -271,18 +420,29 @@ function main() {
   const rules = buildRules(spec);
   const cats = buildCategories(spec, rules);
   const allowList = buildAllowList(spec, base);
+  // v10.2：类别级规则 / 内容层通用屏蔽 / 预设
+  const categoryRules = buildCategoryRules(spec);
+  const contentBlock = buildContentBlock(spec);
+  const presets = readPresets();
+  const extra = { categoryRules, contentBlock, presets };
   fs.mkdirSync(OUT, { recursive: true });
 
-  const payload = buildJsonPayload(spec, rules, cats, base, allowList);
+  const payload = buildJsonPayload(spec, rules, cats, base, allowList, extra);
   fs.writeFileSync(path.join(OUT, 'flow-config.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(path.join(OUT, 'apply-console.js'), buildApplyScript(spec, rules, cats, allowList), 'utf8');
-  fs.writeFileSync(path.join(OUT, '规则清单.md'), buildPreview(spec, rules, cats, base, allowList), 'utf8');
+  fs.writeFileSync(path.join(OUT, 'apply-console.js'), buildApplyScript(spec, rules, cats, allowList, extra), 'utf8');
+  fs.writeFileSync(path.join(OUT, '规则清单.md'), buildPreview(spec, rules, cats, base, allowList, extra), 'utf8');
 
   const redirects = rules.filter(r => r.redirectUrl).length;
   const wildcards = rules.filter(r => r.domain.indexOf('*') !== -1).length;
-  console.log('✓ 规则 ' + rules.length + ' 条（其中 ' + redirects + ' 条重定向到必应' + (wildcards ? '，' + wildcards + ' 条通配' : '') + '）');
+  const pathRules = rules.filter(r => Array.isArray(r.urlPaths) && r.urlPaths.length).length;
+  const tempRules = rules.filter(r => Number(r.expiresAt) > 0).length;
+  const hopRules = rules.filter(r => r.hopGuardEnabled === true).length;
+  console.log('✓ 规则 ' + rules.length + ' 条（其中 ' + redirects + ' 条重定向到必应' + (wildcards ? '，' + wildcards + ' 条通配' : '') + (pathRules ? '，' + pathRules + ' 条路径级' : '') + (tempRules ? '，' + tempRules + ' 条临时' : '') + (hopRules ? '，' + hopRules + ' 条反跳跃' : '') + '）');
   console.log('✓ 分类映射 ' + Object.keys(cats).length + ' 条');
   console.log('✓ 豁免名单 ' + allowList.length + ' 条' + (allowList.length ? '（' + allowList.join(', ') + '）' : ''));
+  if (categoryRules.length) console.log('✓ 类别级规则 ' + categoryRules.length + ' 条');
+  if (contentBlock) console.log('✓ 内容层：关键词 ' + contentBlock.keywords.length + ' 个，滚动摩擦 ' + (contentBlock.scrollFriction.enabled ? '开' : '关'));
+  if (presets) console.log('✓ 预设 ' + presets.length + ' 个（来自 generated/block-presets.json）');
   console.log('✓ 已生成 generated/flow-config.json、generated/apply-console.js、generated/规则清单.md');
   console.log(base
     ? '✓ 已并入 base-export.json：历史不清空，手工规则保留 ' + (payload._keptManualRules || 0) + ' 条'

@@ -28,48 +28,12 @@
     "description": "Label for the OK/confirm button."
   },
   "analytics": {
-    "message": "分析",
+    "message": "数据分析",
     "description": "Label for the analytics section or button."
-  },
-  "toggleTheme": {
-    "message": "切换主题",
-    "description": "Tooltip for the theme toggle button."
-  },
-  "privacyMode": {
-    "message": "隐私模式/暂停跟踪",
-    "description": "Label for the privacy mode toggle that pauses tracking."
   },
   "settings": {
     "message": "设置",
     "description": "Label for the settings button or section."
-  },
-  "pauseTrackingBlocking": {
-    "message": "暂停跟踪和阻止",
-    "description": "Title for the pause tracking and blocking panel."
-  },
-  "pauseFor30Min": {
-    "message": "暂停30分钟",
-    "description": "Option to pause tracking for 30 minutes."
-  },
-  "pauseFor1Hour": {
-    "message": "暂停1小时",
-    "description": "Option to pause tracking for 1 hour."
-  },
-  "pauseUntilResumed": {
-    "message": "暂停直至恢复",
-    "description": "Option to pause tracking indefinitely until manually resumed."
-  },
-  "privacyModeActive": {
-    "message": "隐私模式激活",
-    "description": "Status indicator when privacy mode is currently on."
-  },
-  "trackingBlockingPaused": {
-    "message": "跟踪和阻止已暂停",
-    "description": "Status message when tracking and blocking are paused."
-  },
-  "resume": {
-    "message": "恢复",
-    "description": "Label for the resume button to restart tracking."
   },
   "tabToday": {
     "message": "今天",
@@ -146,7 +110,7 @@
     "description": "Display name for the Distraction category."
   },
   "catUncategorized": {
-    "message": "未分类",
+    "message": "其他",
     "description": "Display name for the Uncategorized category."
   },
   "allSitesToday": {
@@ -180,11 +144,11 @@
     "description": "Link to send feedback about the extension."
   },
   "unblock": {
-    "message": "解锁",
+    "message": "解除拦截",
     "description": "Button to unblock a currently blocked site."
   },
   "blockSite": {
-    "message": "块站点",
+    "message": "拦截此站点",
     "description": "Button to block the current site."
   },
   "defaultInstant": {
@@ -232,20 +196,6 @@
   "active": {
     "message": "积极的",
     "description": "Status label indicating something is currently active."
-  },
-  "trackingPausedFor": {
-    "message": "跟踪和阻止已暂停 $time$",
-    "description": "Status message showing how long tracking is paused.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "5m 30s"
-      }
-    }
-  },
-  "trackingPausedIndefinitely": {
-    "message": "跟踪和阻止无限期暂停",
-    "description": "Status message when tracking is paused with no time limit."
   },
   "hDone": {
     "message": "$h$小时$m$分钟完成",
@@ -512,7 +462,7 @@
     "description": "Motivational quote 2."
   },
   "quote3": {
-    "message": "“深度工作胜过忙碌工作。”",
+    "message": "自胜者强",
     "description": "Motivational quote 3."
   },
   "quote4": {
@@ -520,7 +470,7 @@
     "description": "Motivational quote 4."
   },
   "quote5": {
-    "message": "“你不需要更多的时间。你需要更多的专注。”",
+    "message": "知止而后有定",
     "description": "Motivational quote 5."
   },
   "quote6": {
@@ -528,7 +478,7 @@
     "description": "Motivational quote 6."
   },
   "quote7": {
-    "message": "“障碍就是道路。”",
+    "message": "锲而不舍，金石可镂",
     "description": "Motivational quote 7."
   },
   "quote8": {
@@ -536,7 +486,7 @@
     "description": "Motivational quote 8."
   },
   "quote9": {
-    "message": "“你的注意力决定了你的现实。”",
+    "message": "功不唐捐",
     "description": "Motivational quote 9."
   },
   "quote10": {
@@ -544,25 +494,11 @@
     "description": "Motivational quote 10."
   },
   "quote11": {
-    "message": "“纪律等于自由。”",
+    "message": "君子慎独",
     "description": "Motivational quote 11."
   },
-  "privacyModeTitle": {
-    "message": "隐私模式/暂停跟踪",
-    "description": "Tooltip for privacy mode toggle."
-  },
-  "pausedTime": {
-    "message": "暂停：$time$",
-    "description": "Paused timer display.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "29:30"
-      }
-    }
-  },
   "siteManager": {
-    "message": "现场经理",
+    "message": "锁定",
     "description": "Label for the site manager button or section."
   },
   "settingsLocked": {
@@ -635,7 +571,7 @@
     "description": "Sum of tracked minutes."
   },
   "bestStreak": {
-    "message": "最佳连续"
+    "message": "最佳连续记录"
   },
   "bestDay": {
     "message": "最佳单日"
@@ -732,14 +668,14 @@
     "description": "Focus section subtitle."
   },
   "goalsStreak": {
-    "message": "进球数和连胜数",
+    "message": "目标与连续记录",
     "description": "Group title."
   },
   "weeklyGoalHrs": {
     "message": "每周目标 (小时)"
   },
   "dailyStreakMin": {
-    "message": "每日最少连续行走距离（米）",
+    "message": "每日最少活跃时间（分钟）",
     "description": "Config label."
   },
   "startWeekOn": {
@@ -768,6 +704,205 @@
     "message": "0 小时 0 分钟完成",
     "description": "No progress yet."
   },
+  "goalProgressDone": {
+    "message": "已完成 $time$",
+    "description": "Goal progress: time already accumulated this week.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "3h 30m"
+      }
+    }
+  },
+  "goalProgressLeft": {
+    "message": "还差 $time$",
+    "description": "Goal progress: time still needed to reach the weekly goal.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "3h 30m"
+      }
+    }
+  },
+  "movedToUncategorized": {
+    "message": "已移到「未分类」"
+  },
+  "siteRemoved": {
+    "message": "已移除该网站"
+  },
+  "siteNotVisited": {
+    "message": "还没有访问记录。"
+  },
+  "enterNewPin": {
+    "message": "请输入新的 4–6 位 PIN 码"
+  },
+  "reportIssue": {
+    "message": "反馈问题"
+  },
+  "peakBadge": {
+    "message": "高峰"
+  },
+  "paceBadge": {
+    "message": "均值"
+  },
+  "daysSuffix": {
+    "message": "天"
+  },
+  "streakRecordBadge": {
+    "message": "连续 $count$ 天",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "streakNoRecordBadge": {
+    "message": "暂无记录"
+  },
+  "streakDaysShort": {
+    "message": "$count$ 天",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratioFocusLabel": {
+    "message": "专注：$pct$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "ratioDistractionLabel": {
+    "message": "分心：$pct$%",
+    "placeholders": {
+      "pct": {
+        "content": "$1"
+      }
+    }
+  },
+  "peakDescTotal": {
+    "message": "你最专注的时段（共 $time$）",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "peakDescNone": {
+    "message": "开始记录后即可看到高峰时段"
+  },
+  "chartAvgLabel": {
+    "message": "均值：$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedBadge": {
+    "message": "已阻止"
+  },
+  "pausedBadge": {
+    "message": "已暂停"
+  },
+  "allowedBadge": {
+    "message": "已允许"
+  },
+  "alwaysAccessible": {
+    "message": "始终可访问"
+  },
+  "privacyNeverTracked": {
+    "message": "隐私：永不追踪"
+  },
+  "pauseRuleTitle": {
+    "message": "暂停此规则"
+  },
+  "resumeRuleTitle": {
+    "message": "恢复此规则"
+  },
+  "editRuleTitle": {
+    "message": "编辑规则"
+  },
+  "deleteRuleTitle": {
+    "message": "删除规则"
+  },
+  "allowRuleRemoved": {
+    "message": "已移除允许规则"
+  },
+  "neverTrackRemoved": {
+    "message": "已移除永不追踪"
+  },
+  "ruleDeleted": {
+    "message": "规则已删除"
+  },
+  "weekdaysAvg": {
+    "message": "工作日平均：每天 $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "weekendsAvg": {
+    "message": "周末平均：每天 $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpecificSites": {
+    "message": "没有追踪到具体网站。"
+  },
+  "noMajorActivity": {
+    "message": "没有明显的网站活动记录。"
+  },
+  "noChangeBadge": {
+    "message": "无变化"
+  },
+  "editPresetSlot": {
+    "message": "编辑预设槽"
+  },
+  "deletePresetSlot": {
+    "message": "删除预设槽"
+  },
+  "deleteTimeWindow": {
+    "message": "删除时间段"
+  },
+  "secondsBeforeBlock": {
+    "message": "拦截前提示秒数"
+  },
+  "sec30": {
+    "message": "30 秒"
+  },
+  "siteTimeWarning": {
+    "message": "Flow：本站还剩 $time$，收个尾吧！",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "cooldownTitle": {
+    "message": "先喘口气…"
+  },
+  "cooldownPrompt": {
+    "message": "你给 $domain$ 设了冷却。还想继续吗？",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "cooldownBack": {
+    "message": "← 返回"
+  },
+  "cooldownContinue": {
+    "message": "仍然继续"
+  },
   "noGoal": {
     "message": "没有目标",
     "description": "Missing goal config text."
@@ -784,11 +919,11 @@
     "description": "Empty state label."
   },
   "siteManagerDesc": {
-    "message": "标记网站以进行分析，或完全阻止它们。",
+    "message": "按时间拦截网站：时段、例外对象、突破限制、提前解锁。",
     "description": "Site manager subtitle."
   },
   "ruleManager": {
-    "message": "规则管理器",
+    "message": "锁定规则",
     "description": "Block page inner card title."
   },
   "blockList": {
@@ -884,8 +1019,14 @@
     "description": "Card sub-title."
   },
   "filterByCategory": {
-    "message": "🔍 按类别过滤",
+    "message": "按类别过滤",
     "description": "Card title."
+  },
+  "expandAllCategories": {
+    "message": "展开全部"
+  },
+  "collapseAllCategories": {
+    "message": "全部收起"
   },
   "searchSitesInCategories": {
     "message": "按类别搜索网站...",
@@ -898,15 +1039,6 @@
   "settingsDesc": {
     "message": "定制您的 Flow 体验。",
     "description": "Settings section subtitle."
-  },
-  "saveAllSettings": {
-    "message": "保存所有设置"
-  },
-  "securitySystem": {
-    "message": "安全与系统"
-  },
-  "trackingBlocking": {
-    "message": "跟踪与拦截"
   },
   "trackingEngine": {
     "message": "跟踪引擎"
@@ -1276,83 +1408,11 @@
   "whatToLock": {
     "message": "锁定内容"
   },
-  "lockEditingRules": {
-    "message": "锁定编辑/删除规则"
-  },
-  "lockEditingRulesDesc": {
-    "message": "需要 PIN 才能修改、删除或清除网站拦截列表和规则。"
-  },
-  "lockFreeTime": {
-    "message": "锁定空闲时间段"
-  },
-  "lockFreeTimeDesc": {
-    "message": "需要 PIN 才能添加、编辑或删除计划的空闲时间段。"
-  },
-  "lockFocusPresets": {
-    "message": "锁定编辑专注预设"
-  },
-  "lockFocusPresetsDesc": {
-    "message": "需要 PIN 才能修改或删除自定义的专注预设。"
-  },
-  "lockFocusSchedules": {
-    "message": "锁定编辑/删除专注计划"
-  },
-  "lockFocusSchedulesDesc": {
-    "message": "需要 PIN 才能更改或删除专注计划配置。"
-  },
-  "lockAdvancedTweaks": {
-    "message": "锁定高级网站微调"
-  },
-  "lockAdvancedTweaksDesc": {
-    "message": "需要 PIN 才能访问自定义样式、脚本注入或高级微调。"
-  },
-  "lockPrivacyMode": {
-    "message": "锁定隐私模式 (暂停跟踪)"
-  },
-  "lockPrivacyModeDesc": {
-    "message": "需要 PIN 才能暂停跟踪或启用隐私模式。"
-  },
-  "lockAdjustTime": {
-    "message": "锁定时间调整 (每日明细)"
-  },
-  "lockAdjustTimeDesc": {
-    "message": "需要 PIN 才能在每日明细中手动调整或清理记录的时间。"
-  },
-  "lockDangerZone": {
-    "message": "锁定危险区域 (清除数据)"
-  },
-  "lockDangerZoneDesc": {
-    "message": "需要 PIN 才能重置统计数据、规则或自定义分类。"
-  },
-  "dangerZone": {
-    "message": "危险区域"
-  },
-  "resetAllStats": {
-    "message": "重置所有统计数据"
-  },
   "resetAllStatsDesc": {
     "message": "清除所有记录的网站跟踪历史和分析数据。此操作无法撤销。"
   },
   "btnResetStats": {
     "message": "重置统计"
-  },
-  "clearAllRules": {
-    "message": "清除所有拦截与允许规则"
-  },
-  "clearAllRulesDesc": {
-    "message": "移除所有自定义网站拦截列表、计划排期、限制和允许列表。"
-  },
-  "btnClearRules": {
-    "message": "清除规则"
-  },
-  "clearAllCategories": {
-    "message": "清除所有手动分类"
-  },
-  "clearAllCategoriesDesc": {
-    "message": "将所有自定义网站分类标签重置为默认值。"
-  },
-  "btnClearCategories": {
-    "message": "清除分类"
   },
   "supportFeedbackHeader": {
     "message": "支持与反馈"
@@ -1398,40 +1458,6 @@
   },
   "chooseFile": {
     "message": "选择文件…"
-  },
-  "localStorageUsage": {
-    "message": "本地存储使用量"
-  },
-  "localStorageUsageDesc": {
-    "message": "设置、规则和历史数据库占用的空间。"
-  },
-  "migrationImportsHeader": {
-    "message": "迁移与导入"
-  },
-  "importFromWatt": {
-    "message": "从 Web Activity Time Tracker 导入"
-  },
-  "importFromWattDesc": {
-    "message": "上传导出的 CSV 文件以合并您过去的跟踪历史记录。",
-    "description": "Settings config option description."
-  },
-  "importFromTt": {
-    "message": "从 Time Tracker - Web Habit Builder 导入"
-  },
-  "importFromTtDesc": {
-    "message": "上传您导出的 JSON 文件以合并您过去的跟踪历史。"
-  },
-  "importFromWt": {
-    "message": "从 Webtime Tracker 导入"
-  },
-  "importFromWtDesc": {
-    "message": "上传您导出的 CSV 文件以合并您过去的跟踪历史。"
-  },
-  "backupHistory": {
-    "message": "备份历史"
-  },
-  "btnCreateLocalBackup": {
-    "message": "+ 创建本地备份"
   },
   "editFreeTime": {
     "message": "编辑空闲时间",
@@ -1538,23 +1564,23 @@
     "description": "Option choice."
   },
   "optDistraction": {
-    "message": "⚡ 分散注意力",
+    "message": "分散注意力",
     "description": "Category choice."
   },
   "optProductivity": {
-    "message": "💻 生产力",
+    "message": "生产力",
     "description": "Category choice."
   },
   "optLearning": {
-    "message": "📚学习",
+    "message": "学习",
     "description": "Category choice."
   },
   "optCommunication": {
-    "message": "💬 通讯",
+    "message": "通讯",
     "description": "Category choice."
   },
   "optUncategorized": {
-    "message": "❓ 未分类",
+    "message": "未分类",
     "description": "Category choice."
   },
   "assignCategoryDesc": {
@@ -1576,10 +1602,6 @@
   "confirm": {
     "message": "确认",
     "description": "Action button."
-  },
-  "privacyModalDesc": {
-    "message": "暂停所有时间跟踪和网络级阻止。选择您要暂停的时间：",
-    "description": "Modal sub-text warning."
   },
   "createBlockPreset": {
     "message": "创建块预设",
@@ -1723,42 +1745,6 @@
     "message": "PIN 码已删除",
     "description": "Toast notice."
   },
-  "resetStatsConfirm": {
-    "message": "删除所有统计数据？此操作无法撤消。",
-    "description": "Confirm body."
-  },
-  "resetConfirmBtn": {
-    "message": "重置",
-    "description": "Confirm action."
-  },
-  "clearRules": {
-    "message": "明确的规则",
-    "description": "Confirm title."
-  },
-  "clearRulesConfirm": {
-    "message": "删除所有阻止/允许规则？",
-    "description": "Confirm body."
-  },
-  "clearConfirmBtn": {
-    "message": "清除",
-    "description": "Confirm action."
-  },
-  "rulesCleared": {
-    "message": "规则已清除",
-    "description": "Toast notice."
-  },
-  "clearCategories": {
-    "message": "清除类别",
-    "description": "Confirm title."
-  },
-  "clearCategoriesConfirm": {
-    "message": "删除所有自定义类别？",
-    "description": "Confirm body."
-  },
-  "categoriesCleared": {
-    "message": "类别已清除",
-    "description": "Toast notice."
-  },
   "clearHistoryConfirm": {
     "message": "清除历史记录？",
     "description": "Confirm body."
@@ -1795,46 +1781,6 @@
     "message": "JSON 文件无效",
     "description": "Toast notice."
   },
-  "importLogsWattConfirm": {
-    "message": "这会将 Web Activity Time Tracker 日志合并到 Flow 的历史记录中。\n\n警告：如果您导入同一电子表格两次，则会将跟踪时间添加两次。单击“确定”继续。",
-    "description": "Confirm body."
-  },
-  "importConfirmBtn": {
-    "message": "进口",
-    "description": "Confirm action."
-  },
-  "successfullyImportedDays": {
-    "message": "已成功导入 $count$ 天！正在重新加载...",
-    "description": "Toast notice.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "50"
-      }
-    }
-  },
-  "importFailedErr": {
-    "message": "导入失败：$error$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "error": {
-        "content": "$1",
-        "example": "File missing"
-      }
-    }
-  },
-  "invalidFile": {
-    "message": "文件无效",
-    "description": "Default error."
-  },
-  "importLogsTtConfirm": {
-    "message": "这会将 Time Tracker JSON 日志合并到 Flow 的历史记录中。\n\n警告：如果两次导入同一个 JSON 文件，则会将跟踪时间添加两次。单击“确定”继续。",
-    "description": "Confirm body."
-  },
-  "importLogsWtConfirm": {
-    "message": "这会将 Webtime Tracker CSV 日志合并到 Flow 的历史记录中。\n\n警告：如果您两次导入同一个 CSV 文件，则会将跟踪时间添加两次。单击“确定”继续。",
-    "description": "Confirm body."
-  },
   "enterValidDomain": {
     "message": "请输入有效域名",
     "description": "Toast notice."
@@ -1869,14 +1815,6 @@
     "message": "追踪已恢复",
     "description": "Toast notice."
   },
-  "privacyModeEnabled": {
-    "message": "隐私模式已启用",
-    "description": "Toast notice."
-  },
-  "backupRestoredReloading": {
-    "message": "备份已恢复 — 正在重新加载...",
-    "description": "Toast notice."
-  },
   "downloadStarted": {
     "message": "下载开始",
     "description": "Toast notice."
@@ -1885,28 +1823,12 @@
     "message": "下载数据失败",
     "description": "Toast notice."
   },
-  "deleteBackupConfirm": {
-    "message": "从历史记录中永久删除此备份？",
-    "description": "Confirm body."
-  },
   "deleteConfirmBtn": {
     "message": "删除",
     "description": "Confirm action."
   },
-  "backupDeleted": {
-    "message": "备份已删除",
-    "description": "Toast notice."
-  },
   "deleteFailed": {
     "message": "删除失败",
-    "description": "Toast notice."
-  },
-  "localBackupCreated": {
-    "message": "已创建本地备份",
-    "description": "Toast notice."
-  },
-  "backupCreationFailed": {
-    "message": "备份创建失败",
     "description": "Toast notice."
   },
   "enterDomainFirstToBlockInstantly": {
@@ -1989,61 +1911,9 @@
     "message": "PIN 码不匹配",
     "description": "PIN configuration error."
   },
-  "readingFile": {
-    "message": "正在读取文件...",
-    "description": "Migration progress status."
-  },
-  "parsingCsvData": {
-    "message": "正在解析 CSV 数据...",
-    "description": "Migration progress status."
-  },
-  "mergingDaysOfHistory": {
-    "message": "合并 $count$ 天的历史...",
-    "description": "Migration progress status.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "50"
-      }
-    }
-  },
-  "finalizingAndReloading": {
-    "message": "完成并重新加载...",
-    "description": "Migration progress status."
-  },
-  "importingDataDayOf": {
-    "message": "导入数据：第 $current$ 天 $total$...",
-    "description": "Migration progress status.",
-    "placeholders": {
-      "current": {
-        "content": "$1",
-        "example": "10"
-      },
-      "total": {
-        "content": "$2",
-        "example": "100"
-      }
-    }
-  },
-  "creatingPreImportBackup": {
-    "message": "创建导入前备份...",
-    "description": "Migration progress status."
-  },
-  "parsingJsonData": {
-    "message": "正在解析 JSON 数据...",
-    "description": "Migration progress status."
-  },
-  "creating": {
-    "message": "创造...",
-    "description": "Button progress indicator."
-  },
   "editBlockPreset": {
     "message": "编辑块预设",
     "description": "Modal title."
-  },
-  "pausedAlways": {
-    "message": "暂停（始终）",
-    "description": "Indefinite pause status."
   },
   "delete": {
     "message": "删除",
@@ -2052,18 +1922,6 @@
   "edit": {
     "message": "编辑",
     "description": "Generic tooltip or button."
-  },
-  "restoreThisBackup": {
-    "message": "恢复此备份",
-    "description": "Tooltip."
-  },
-  "downloadJsonFile": {
-    "message": "下载 JSON 文件",
-    "description": "Tooltip."
-  },
-  "deleteThisBackup": {
-    "message": "删除此备份",
-    "description": "Tooltip."
   },
   "egMorningFocus": {
     "message": "例如晨间焦点",
@@ -2292,11 +2150,11 @@
     "description": "Tab title."
   },
   "smartPresetsAndCategories": {
-    "message": "智能预设和类别",
+    "message": "网站分类",
     "description": "Tab title."
   },
   "advancedTweaks": {
-    "message": "高级调整",
+    "message": "页面微调",
     "description": "Tab title."
   },
   "addFreetime": {
@@ -2328,7 +2186,7 @@
     }
   },
   "minActiveTimeShort": {
-    "message": "最短活动时间（米）",
+    "message": "最短活跃时间（分钟）",
     "description": "Short label for sidebar settings."
   },
   "ratioThresholdShort": {
@@ -2374,6 +2232,56 @@
   "categoryName": {
     "message": "分类名称",
     "description": "Label for category name input field."
+  },
+  "addCategory": {
+    "message": "新建分类",
+    "description": "创建自定义分类的按钮。"
+  },
+  "newCategoryName": {
+    "message": "新分类",
+    "description": "新分类的占位名称。"
+  },
+  "categoryType": {
+    "message": "分类类型",
+    "description": "分类归属选择器的标签。"
+  },
+  "categoryTypeFocus": {
+    "message": "专注",
+    "description": "分类归属：计入专注时间。"
+  },
+  "categoryTypeDistraction": {
+    "message": "分心",
+    "description": "分类归属：计为分心时间。"
+  },
+  "categoryTypeNeutral": {
+    "message": "中性",
+    "description": "分类归属：只计入屏幕时间。"
+  },
+  "categoryTypeDesc": {
+    "message": "专注和分心分类会进入大数卡；中性只计入屏幕时间。",
+    "description": "分类类型选择器的说明。"
+  },
+  "deleteCategory": {
+    "message": "删除分类",
+    "description": "删除自定义分类的按钮。"
+  },
+  "deleteCategoryConfirm": {
+    "message": "删除分类「$label$」？该分类下的网站将变为未分配。",
+    "description": "删除分类时的确认文案。",
+    "placeholders": {
+      "label": {
+        "content": "$1",
+        "example": "工作"
+      }
+    }
+  },
+  "categoryAdded": {
+    "message": "分类已创建",
+    "description": "创建分类后的 toast。"
+  },
+  "categoryDeleted": {
+    "message": "分类已删除",
+    "description": "删除分类后的 toast。"
   },
   "emojiIcon": {
     "message": "表情符号图标",
@@ -2666,13 +2574,13 @@
     "message": "浪费天数 (365天)"
   },
   "focusSubtitle": {
-    "message": "保持专注，跟踪目标，建立连胜记录。"
+    "message": "保持专注，跟踪目标，建立连续记录。"
   },
   "goalsAndStreak": {
-    "message": "目标与连胜"
+    "message": "目标与连续记录"
   },
   "minActiveTimeM": {
-    "message": "最短活动时间 (分钟)"
+    "message": "最短活跃时间（分钟）"
   },
   "ratioThreshold": {
     "message": "比例阈值 (%)"
@@ -2733,84 +2641,6 @@
   },
   "settingsTitle": {
     "message": "設定"
-  },
-  "tabSecurityAndSystem": {
-    "message": "安全与系统"
-  },
-  "tabTrackingAndBlocking": {
-    "message": "跟踪与拦截"
-  },
-  "lockStopTitle": {
-    "message": "锁定定时器停止按钮"
-  },
-  "lockStopDesc": {
-    "message": "需要 PIN 才能停止或暂停活动的专注会话。"
-  },
-  "lockRulesTitle": {
-    "message": "锁定编辑/删除规则"
-  },
-  "lockRulesDesc": {
-    "message": "需要 PIN 才能修改、删除或清除网站拦截列表和规则。"
-  },
-  "lockFreetimeTitle": {
-    "message": "锁定空闲时间段"
-  },
-  "lockFocusPresetsTitle": {
-    "message": "锁定编辑专注预设"
-  },
-  "lockFocusSchedsTitle": {
-    "message": "锁定编辑/删除专注计划"
-  },
-  "lockTweaksTitle": {
-    "message": "锁定高级网站微调"
-  },
-  "lockTweaksDesc": {
-    "message": "需要 PIN 才能访问自定义样式、脚本注入或高级微调。"
-  },
-  "lockPrivacyTitle": {
-    "message": "锁定隐私模式 (暂停跟踪)"
-  },
-  "lockPrivacyDesc": {
-    "message": "需要 PIN 才能暂停跟踪或启用隐私模式。"
-  },
-  "lockAdjustTimeTitle": {
-    "message": "锁定时间调整 (每日明细)"
-  },
-  "lockDangerTitle": {
-    "message": "锁定危险区域 (清除数据)"
-  },
-  "lockDangerDesc": {
-    "message": "需要 PIN 才能重置统计数据、规则或自定义分类。"
-  },
-  "extStorageUsage": {
-    "message": "扩展存储使用量"
-  },
-  "extStorageDesc": {
-    "message": "设置、规则和历史数据库占用的空间。"
-  },
-  "migrationAndImports": {
-    "message": "迁移与导入"
-  },
-  "importWebActivityTitle": {
-    "message": "从 Web Activity Time Tracker 导入"
-  },
-  "importWebActivityDesc": {
-    "message": "上传您导出的 CSV 文件以合并您过去的跟踪历史。"
-  },
-  "importHabitBuilderTitle": {
-    "message": "从 Time Tracker - Web Habit Builder 导入"
-  },
-  "importHabitBuilderDesc": {
-    "message": "上传您导出的 JSON 文件以合并您过去的跟踪历史。"
-  },
-  "importWebtimeTrackerTitle": {
-    "message": "从 Webtime Tracker 导入"
-  },
-  "importWebtimeTrackerDesc": {
-    "message": "上传您导出的 CSV 文件以合并您过去的跟踪历史。"
-  },
-  "createLocalBackupBtn": {
-    "message": "+ 创建本地备份"
   },
   "resetStatsTitle": {
     "message": "重置所有统计数据"
@@ -2926,36 +2756,6 @@
   "langAuto": {
     "message": "系统默认"
   },
-  "lockRulesMod": {
-    "message": "锁定规则创建/删除"
-  },
-  "lockRulesModDesc": {
-    "message": "添加、编辑或删除屏蔽规则需要输入 PIN 码。"
-  },
-  "lockSettingsPage": {
-    "message": "锁定设置与限额"
-  },
-  "lockSettingsPageDesc": {
-    "message": "修改每日限额、紧急休息和扩展设置需要输入 PIN 码。"
-  },
-  "lockAnalytics": {
-    "message": "锁定分析标签页"
-  },
-  "lockAnalyticsDesc": {
-    "message": "查看详细的浏览分析和网站使用明细需要输入 PIN 码。"
-  },
-  "lockFocusScheds": {
-    "message": "锁定专注计划"
-  },
-  "clearAllData": {
-    "message": "清除所有追踪数据"
-  },
-  "clearAllDataDesc": {
-    "message": "重置每日时间记录、趋势和热门网站列表。"
-  },
-  "btnClearData": {
-    "message": "清除数据"
-  },
   "clearFocusHistory": {
     "message": "清除专注历史记录"
   },
@@ -2980,9 +2780,6 @@
   "pin4to6Digits": {
     "message": "PIN 码必须为 4 到 6 位数字。"
   },
-  "statsReset": {
-    "message": "追踪统计数据已重置。"
-  },
   "clearFocusConfirm": {
     "message": "您确定要清除所有专注历史记录吗？"
   },
@@ -2991,12 +2788,6 @@
   },
   "restoreFailed": {
     "message": "恢复失败。"
-  },
-  "importLogs": {
-    "message": "导入日志"
-  },
-  "deleteBackup": {
-    "message": "删除备份"
   },
   "deletePreset": {
     "message": "删除预设"
@@ -3010,7 +2801,588 @@
   "closePageBtn": {
     "message": "关闭此页面"
   },
-  "motto": {
-    "message": "自律给我自由"
+  "quickTools": {
+    "message": "快捷工具"
+  },
+  "batchDomains": {
+    "message": "批量加域名（每行一个，或用逗号隔开）"
+  },
+  "batchDomainsPlaceholder": {
+    "message": "youtube.com, x.com"
+  },
+  "batchAdd": {
+    "message": "全部添加"
+  },
+  "batchPreview": {
+    "message": "$new$ 条新增 · $existing$ 条已被覆盖",
+    "placeholders": {
+      "new": {
+        "content": "$1",
+        "example": "3"
+      },
+      "existing": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "batchAdded": {
+    "message": "新增 $n$ 条规则",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "batchSkipped": {
+    "message": "跳过 $n$ 条",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "batchNothingAdded": {
+    "message": "这些域名都已经有规则了"
+  },
+  "modeInstant": {
+    "message": "永久拦截"
+  },
+  "modeLimit30": {
+    "message": "每天 30 分钟"
+  },
+  "modeScheduleNight": {
+    "message": "每天 22:00–23:59 拦截（带随机漂移）"
+  },
+  "modeCooldown": {
+    "message": "每次访问等 10 秒，逐次翻倍"
+  },
+  "modeSession": {
+    "message": "用 5 分钟，强制休息 10 分钟"
+  },
+  "modeHop": {
+    "message": "10 分钟内来 5 次就拦"
+  },
+  "modeTemp1h": {
+    "message": "临时拦 1 小时"
+  },
+  "modeFeed": {
+    "message": "推荐流黑洞（路径 /）"
+  },
+  "modeReset": {
+    "message": "清空全部模式"
+  },
+  "modeApplied": {
+    "message": "模式已套用 —— 检查下面的选项"
+  },
+  "pickMode": {
+    "message": "从一个模式开始"
+  },
+  "categoryRules": {
+    "message": "类别级规则"
+  },
+  "categoryRulesDesc": {
+    "message": "一条规则罩住整个分类的所有域名（具体域名的规则优先）。"
+  },
+  "categoryRuleExists": {
+    "message": "这个类别已经有规则了"
+  },
+  "categoryRuleAdded": {
+    "message": "类别规则已添加"
+  },
+  "noCategoryRules": {
+    "message": "还没有类别规则。"
+  },
+  "domainsShort": {
+    "message": "个域名"
+  },
+  "contentLayer": {
+    "message": "内容层通用屏蔽（所有站点）"
+  },
+  "contentLayerDesc": {
+    "message": "把文字含关键词的卡片藏掉；给无限流加摩擦。"
+  },
+  "contentKeywordsOn": {
+    "message": "隐藏命中关键词的卡片"
+  },
+  "contentKeywordsPlaceholder": {
+    "message": "短视频, 推荐, 猜你喜欢"
+  },
+  "scrollFrictionOn": {
+    "message": "无限流滚动摩擦"
+  },
+  "scrollFrictionScreens": {
+    "message": "滚几屏后开始摩擦"
+  },
+  "scrollFrictionBlock": {
+    "message": "跳到拦截页"
+  },
+  "scrollFrictionOverlay": {
+    "message": "盖一层提醒"
+  },
+  "frictionOverlayTip": {
+    "message": "你滚得够深了。去干你本来要干的事。"
+  },
+  "frictionOverlayBtn": {
+    "message": "继续（计数清零）"
+  },
+  "unlockReasonChars": {
+    "message": "解锁要先打字写理由"
+  },
+  "unlockReasonCharsDesc": {
+    "message": "在拦截页要打够多少字才换到放行。0 = 不显示解锁按钮。"
+  },
+  "charsShort": {
+    "message": "字"
+  },
+  "minutesShort": {
+    "message": "分钟"
+  },
+  "unlockHint": {
+    "message": "还是要用？写满 $n$ 个字，换 $m$ 分钟。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "20"
+      },
+      "m": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "unlockPlaceholder": {
+    "message": "我需要它，因为……"
+  },
+  "unlockBtn": {
+    "message": "解锁几分钟"
+  },
+  "allowWindow": {
+    "message": "或者：哪些时候「可以」用？"
+  },
+  "allowWindowDesc": {
+    "message": "我们会把补集写进上面的拦截时段。"
+  },
+  "allowWindowApply": {
+    "message": "生成拦截时段"
+  },
+  "allowWindowFilled": {
+    "message": "拦截时段已填好"
+  },
+  "advancedOptions": {
+    "message": "高级选项"
+  },
+  "urlPaths": {
+    "message": "只管这些路径（可选）"
+  },
+  "urlPathsDesc": {
+    "message": "逗号分隔，按子串匹配（例：/shorts, /explore）。\"/\" = 只拦首页。留空 = 整个站点。"
+  },
+  "expiresAt": {
+    "message": "临时屏蔽"
+  },
+  "expiresNever": {
+    "message": "永不失效"
+  },
+  "expires1h": {
+    "message": "1 小时"
+  },
+  "expiresTonight": {
+    "message": "到今晚 23:00"
+  },
+  "expiresTomorrow": {
+    "message": "到明天 08:00"
+  },
+  "expiresKeep": {
+    "message": "保持当前到期时间"
+  },
+  "scheduleJitter": {
+    "message": "时段随机漂移（分钟）"
+  },
+  "scheduleJitterDesc": {
+    "message": "每天把时段挪一点，让人没法卡着结束那一分钟蹲守。"
+  },
+  "cooldownEscalate": {
+    "message": "冷却时间每次解锁翻倍"
+  },
+  "hopGuard": {
+    "message": "反横跳守卫"
+  },
+  "hopGuardDesc": {
+    "message": "老是来回跳回这个站点，就先拦一段时间。"
+  },
+  "hopGuardVisits": {
+    "message": "允许次数"
+  },
+  "hopGuardWindow": {
+    "message": "窗口（分钟）"
+  },
+  "hopGuardBlock": {
+    "message": "拦多久（分钟）"
+  },
+  "hopGuardActive": {
+    "message": "$t$ 后再来",
+    "placeholders": {
+      "t": {
+        "content": "$1",
+        "example": "5m 00s"
+      }
+    }
+  },
+  "rulePaused": {
+    "message": "暂停这条规则（保留但不执行）"
+  },
+  "rulePausedToast": {
+    "message": "规则已暂停"
+  },
+  "ruleResumedToast": {
+    "message": "规则已恢复"
+  },
+  "ruleDetailFriction": {
+    "message": "你滚过了自己定的上限。"
+  },
+  "tabLimitHit": {
+    "message": "这个站点开的标签太多了（上限 $n$）。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "quickLimit": {
+    "message": "每日限时"
+  },
+  "quickSchedule": {
+    "message": "时段"
+  },
+  "quickCooldown": {
+    "message": "冷却"
+  },
+  "quickTemp": {
+    "message": "临时"
+  },
+  "quickLimit15": {
+    "message": "每天 15 分钟"
+  },
+  "quickLimit30": {
+    "message": "每天 30 分钟"
+  },
+  "quickLimit60": {
+    "message": "每天 60 分钟"
+  },
+  "quickSession": {
+    "message": "用 5 分钟，休息 10 分钟"
+  },
+  "quickScheduleNight": {
+    "message": "每天 22:00–23:59"
+  },
+  "quickScheduleWork": {
+    "message": "工作日 09:00–18:00"
+  },
+  "quickScheduleMorning": {
+    "message": "每天早上 06:00–09:00"
+  },
+  "quickCooldownVisit": {
+    "message": "每次访问等 10 秒（逐次翻倍）"
+  },
+  "quickCooldown10min": {
+    "message": "每 10 分钟等 15 秒"
+  },
+  "quickCooldownDaily": {
+    "message": "每天一次等 20 秒"
+  },
+  "quickHopGuard": {
+    "message": "10 分钟内 5 次就拦"
+  },
+  "quickTemp1h": {
+    "message": "拦 1 小时"
+  },
+  "quickTempTonight": {
+    "message": "拦到今晚 23:00"
+  },
+  "quickTempTomorrow": {
+    "message": "拦到明天 08:00"
+  },
+  "quickHomepage": {
+    "message": "首页推荐流黑洞"
+  },
+  "quickBlockNow": {
+    "message": "立刻永久拦"
+  },
+  "quickBlocked": {
+    "message": "已拦住 $d$",
+    "placeholders": {
+      "d": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "ruleExistsOpened": {
+    "message": "规则已存在 —— 已打开"
+  },
+  "exportPresets": {
+    "message": "导出预设"
+  },
+  "importPresets": {
+    "message": "导入预设"
+  },
+  "presetsImported": {
+    "message": "导入了 $n$ 个预设",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "blockPresets": {
+    "message": "预设"
+  },
+  "azDay": {
+    "message": "天"
+  },
+  "azWeek": {
+    "message": "周"
+  },
+  "azMonth": {
+    "message": "月"
+  },
+  "azYear": {
+    "message": "年"
+  },
+  "azToday": {
+    "message": "今天"
+  },
+  "azPrev": {
+    "message": "上一段"
+  },
+  "azNext": {
+    "message": "下一段"
+  },
+  "azThisPeriod": {
+    "message": "本段"
+  },
+  "focusTime": {
+    "message": "专注时间"
+  },
+  "distractionTime": {
+    "message": "分心时间"
+  },
+  "azVsUsual": {
+    "message": "平时"
+  },
+  "azChangeVs": {
+    "message": "较上期 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azPerDay": {
+    "message": "日均 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azPeakHour": {
+    "message": "高峰 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "20m"
+      }
+    }
+  },
+  "hourlyActivity": {
+    "message": "24 小时活跃"
+  },
+  "periodTrend": {
+    "message": "变化曲线"
+  },
+  "azTopSites": {
+    "message": "网站榜"
+  },
+  "azSitesToday": {
+    "message": "今天用过的网站"
+  },
+  "azShowAll": {
+    "message": "展开全部"
+  },
+  "azShowLess": {
+    "message": "收起"
+  },
+  "azActiveDays": {
+    "message": "活跃天数"
+  },
+  "azGoalDone": {
+    "message": "已完成 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azGoalLeft": {
+    "message": "还差 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azNoGoal": {
+    "message": "未设目标"
+  },
+  "azInsightDay": {
+    "message": "比平时 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azInsightPeriod": {
+    "message": "专注占比 $a$，$b$ 较上一期",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "1"
+      },
+      "b": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "azInsightYear": {
+    "message": "比去年 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azNoData": {
+    "message": "这一段没有数据"
+  },
+  "azEmptyRange": {
+    "message": "这一段还没有记录到屏幕使用时间"
+  },
+  "azSearchNoMatch": {
+    "message": "没有匹配「$value$」的网站",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "20m"
+      }
+    }
+  },
+  "azDayOf": {
+    "message": "第 $a$ / $b$ 天",
+    "placeholders": {
+      "a": {
+        "content": "$1",
+        "example": "1"
+      },
+      "b": {
+        "content": "$2",
+        "example": "1"
+      }
+    }
+  },
+  "azVsUsualValue": {
+    "message": "平时 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "4h 10m"
+      }
+    }
+  },
+  "azMore": {
+    "message": "多"
+  },
+  "azLess": {
+    "message": "少"
+  },
+  "azTodayOnly": {
+    "message": "仅今天"
+  },
+  "azThisWeekOnly": {
+    "message": "本周"
+  },
+  "azThisMonthOnly": {
+    "message": "本月"
+  },
+  "azThisYearOnly": {
+    "message": "今年"
+  },
+  "totalScreenTime": {
+    "message": "屏幕时间"
+  },
+  "catFocusTime": {
+    "message": "专注时间"
+  },
+  "catDistractionTime": {
+    "message": "分心时间"
+  },
+  "unlockDenied": {
+    "message": "解锁请求被拒绝，留在本页"
+  },
+  "incognitoTracking": {
+    "message": "无痕窗口追踪"
+  },
+  "incognitoTrackingDesc": {
+    "message": "同时统计无痕窗口里的用时，并计入普通统计。默认不统计无痕时间。"
+  },
+  "incognitoAccessAllowed": {
+    "message": "已允许此扩展在无痕模式运行。"
+  },
+  "incognitoAccessNeeded": {
+    "message": "要使用此模式：打开 chrome://extensions，进入本扩展详情，开启「在无痕模式中允许」。"
+  },
+  "azOther": {
+    "message": "其他"
+  },
+  "azGoalWeek": {
+    "message": "本周目标"
+  },
+  "azTrendHourlyTitle": {
+    "message": "按小时 · 分类构成"
+  },
+  "azTrendDailyTitle": {
+    "message": "按天 · 分类构成"
+  },
+  "azHeatSummary": {
+    "message": "有记录 $a$ 天 · 日均 $b$",
+    "placeholders": {
+      "a": { "content": "$1" },
+      "b": { "content": "$2" }
+    }
+  },
+  "azAvgPerDay": {
+    "message": "日均"
+  },
+  "siteUnassigned": {
+    "message": "已移出分类"
+  },
+  "restoreDefaultCategories": {
+    "message": "恢复默认分类"
+  },
+  "azHeatTitle": {
+    "message": "每日屏幕时间（365 天）"
   }
 }

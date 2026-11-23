@@ -1,7 +1,6 @@
 node_modules/
 dist/
 release/
-docs/
 *.zip
 .DS_Store
 .vscode/
@@ -11,6 +10,6 @@ CHROMEWEBSTORE.md
 # 本 fork 追加
 generated/
 backup/
-release/
 CLAUDE.local.md
+
 

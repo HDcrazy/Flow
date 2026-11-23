@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Flow">
+  <!-- Flow 自己的标记：蓝色渐变圆角方块 + 略带倾斜的白色 F（速度感）。
+       这是图标源文件；icon16/48/128.png 由它渲染（本机用脚本按同一套几何参数出图）。 -->
+  <defs>
+    <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63B2FF"/>
+      <stop offset="0.55" stop-color="#2F86F6"/>
+      <stop offset="1" stop-color="#1257D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#flowGrad)"/>
+  <g fill="#ffffff" transform="translate(64 64) skewX(-10) translate(-64 -64)">
+    <rect x="42" y="29" width="17" height="70" rx="5"/>
+    <rect x="42" y="29" width="54" height="17" rx="5"/>
+    <rect x="42" y="55" width="42" height="17" rx="5"/>
+  </g>
+</svg>

@@ -9,6 +9,16 @@
   if (href.startsWith(chrome.runtime.getURL(""))) return;
   const host = location.hostname.replace(/^www\./, "");
 
+  // 页面内提示走扩展语言包（content script 同样能读 chrome.i18n）
+  const ffT = (key, subs) => {
+    try {
+      return chrome.i18n.getMessage(key, subs) || key;
+    } catch (e) {
+      return key;
+    }
+  };
+  const ffEsc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   const safeBtoa = (str) => {
     try {
       return btoa(str);
@@ -35,25 +45,65 @@
   };
   const matchesAny = (list, name) => (list || []).some((d) => domainMatchesLocal(d, name));
 
+  // 路径级拦截（与 lib/constants.js 的 urlPathMatches 同一套语义，同样是因为内容脚本
+  // 不能 importScripts 才留的第二份实现 —— 改那边必须同时改这里）：纯字面量子串比对；
+  // "/" 是特例，只算根路径（子串匹配下任何 http URL 都含 "/"，写 "/" 会变成整站）。
+  const pathMatchesLocal = (paths, href) => {
+    const list = (paths || []).map((p) => String(p || "").toLowerCase().trim()).filter(Boolean);
+    if (!list.length) return true;
+    const u = String(href || "").toLowerCase();
+    if (!u) return true;
+    return list.some((p) => {
+      if (p === "/") {
+        const rest = u.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/?#]*/, "");
+        return rest === "" || rest === "/" || rest.startsWith("/?") || rest.startsWith("/#");
+      }
+      return u.indexOf(p) !== -1;
+    });
+  };
+
 // Bug 1 fix: guard against double-injection on fast refresh in SPAs
   if (window.__ffCooldownActive) return;
   window.__ffCooldownActive = true;
 
   // Fast check: is this current website actually tracked or governed by any rules?
   const fastCfg = await new Promise((res) =>
-    chrome.storage.local.get(["ruleDomainsCache", "neverTrackDomains", "privacyModeActive", "allowList"], (r) => res(r || {}))
+    chrome.storage.local.get(["ruleDomainsCache", "neverTrackDomains", "allowList"], (r) => res(r || {}))
   );
 
   const allowList = fastCfg.allowList || [];
   const isAllowListed = matchesAny(allowList, host);
 
-  if (fastCfg.privacyModeActive === true || isAllowListed) {
+  if (isAllowListed) {
     window.__ffCooldownActive = false;
     return;
   }
 
+  // 无痕追踪模式：无痕标签页里的内容脚本只有在用户打开「无痕窗口追踪」后才上报用时，
+  // 否则这里只保留拦截 / 界面精简逻辑，不发任何计时消息。普通窗口恒为 false。
+  // 注意：这只是省掉消息；Service Worker 侧还会按 sender.tab.incognito 再挡一道。
+  const ffIsIncognito = (() => {
+    try {
+      return !!(chrome.extension && chrome.extension.inIncognitoContext);
+    } catch (_) {
+      return false;
+    }
+  })();
+  let ffIncognitoTrackingOff = false;
+  if (ffIsIncognito) {
+    const _sync = await new Promise((res) => {
+      try {
+        chrome.storage.sync.get("settings", (r) => res((r && r.settings) || {}));
+      } catch (_) {
+        res({});
+      }
+    });
+    ffIncognitoTrackingOff = _sync.trackIncognito !== true;
+  }
+
   // FF v6.18: Notify the SW when the browser is minimized/restored (only for active tracked pages).
   const _sendVisibility = (state) => {
+    if (ffIncognitoTrackingOff) return;
     try {
       if (chrome?.runtime?.id) {
         chrome.runtime.sendMessage({ type: state === "visible" ? "TRACKING_VISIBILITY_VISIBLE" : "TRACKING_VISIBILITY_HIDDEN", domain: host }).catch(() => {});
@@ -65,6 +115,33 @@
   });
   // Fire once to establish correct visibility state on load for this tracked page.
   _sendVisibility(document.visibilityState);
+
+  // 开关改动即时生效：无痕页开着时改设置，不用刷新。
+  // 打开 → 补一次 visible 并启动心跳；关闭 → 停心跳，并直接发 hidden（绕过
+  // _sendVisibility 的新开关拦截），让 SW 只结算这一个无痕标签页的会话。
+  if (ffIsIncognito) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== "sync" || !changes.settings) return;
+      const next = changes.settings.newValue || {};
+      const off = next.trackIncognito !== true;
+      if (off === ffIncognitoTrackingOff) return;
+      ffIncognitoTrackingOff = off;
+      if (off) {
+        stopHeartbeat();
+        try {
+          if (chrome?.runtime?.id) {
+            chrome.runtime.sendMessage({ type: "TRACKING_VISIBILITY_HIDDEN", domain: host }).catch(() => {});
+          }
+        } catch (_) {}
+      } else {
+        lastHeartbeat = Date.now();
+        if (document.visibilityState === "visible") {
+          startHeartbeat();
+          _sendVisibility("visible");
+        }
+      }
+    });
+  }
 
   let hasRules = true;
   if (fastCfg.ruleDomainsCache !== undefined) {
@@ -282,8 +359,8 @@
     t.style.cssText = "position:fixed;top:0;left:0;width:100%;background:#121212;color:#f8fafc;text-align:center;padding:12px;font-family:system-ui,-apple-system,sans-serif;font-weight:600;font-size:14px;z-index:2147483647;border-bottom:2px solid #F46B7A;box-shadow:0 4px 12px rgba(0,0,0,0.3);animation:ff-slide 0.5s ease;";
     const e = document.createElement("span");
     
-    let timeText = seconds >= 60 ? `${Math.round(seconds / 60)} minute${Math.round(seconds / 60) > 1 ? "s" : ""}` : `${seconds} seconds`;
-    e.textContent = `Flow: ${timeText} remaining for this site. Wrap it up!`;
+    let timeText = seconds >= 60 ? `${Math.round(seconds / 60)} ${ffT("minutesShort")}` : `${seconds} ${ffT("sec")}`;
+    e.textContent = ffT("siteTimeWarning", [timeText]);
     
     const a = document.createElement("button");
     a.id = "ff-nudge-x";
@@ -307,7 +384,6 @@
 
   const neverTrack = fastCfg.neverTrackDomains || [];
   let isNeverTracked = neverTrack.some((d) => host === d.toLowerCase() || host.endsWith("." + d.toLowerCase()));
-  let isPrivacyActive = fastCfg.privacyModeActive === true;
 
   chrome.storage.onChanged.addListener((changes, area) => {
     let changed = false;
@@ -317,12 +393,8 @@
         isNeverTracked = newNever.some((d) => host === d.toLowerCase() || host.endsWith("." + d.toLowerCase()));
         changed = true;
       }
-      if (changes.privacyModeActive) {
-        isPrivacyActive = changes.privacyModeActive.newValue === true;
-        changed = true;
-      }
       if (changed) {
-        if (isNeverTracked || isPrivacyActive) {
+        if (isNeverTracked) {
           stopHeartbeat();
         } else if (document.visibilityState === "visible") {
           startHeartbeat();
@@ -348,10 +420,10 @@
 
   let heartbeatTimer = null;
   const startHeartbeat = () => {
-    if (isNeverTracked || isPrivacyActive) return;
+    if (isNeverTracked || ffIncognitoTrackingOff) return;
     if (heartbeatTimer) return;
     heartbeatTimer = setInterval(() => {
-      if (isNeverTracked || isPrivacyActive) {
+      if (isNeverTracked) {
         stopHeartbeat();
         return;
       }
@@ -387,7 +459,7 @@
   }
 
   document.addEventListener("visibilitychange", () => {
-    if (isNeverTracked) return;
+    if (isNeverTracked || ffIncognitoTrackingOff) return;
     if (document.visibilityState === "visible") {
       lastHeartbeat = Date.now();
       startHeartbeat();
@@ -399,7 +471,7 @@
   // ---- Media Playback Detection (Passive Tab Tracking) ----
   let lastMediaPingTime = 0;
   const sendMediaPing = () => {
-    if (isNeverTracked) return;
+    if (isNeverTracked || ffIncognitoTrackingOff) return;
     try {
       if (chrome?.runtime?.id) {
         chrome.runtime.sendMessage({ type: "MEDIA_PING" }).catch(() => {});
@@ -422,7 +494,12 @@
   }, { capture: true, passive: true });
 
   // ---- 2. Cool-down overlay (Isolated check) ----
-  const matchedBlockDomain = Object.keys(cdConf1.blockActive || {}).find(d => host === d || host.endsWith("." + d));
+  // v10.2：blockActive 的值仍是「跳哪个 URL」，但走了 urlPaths 的规则要把 blockPaths
+  // 也算进去 —— 路径不匹配就当这条规则管不到当前页面。
+  const cdPaths = cdConf1.blockPaths || {};
+  const pathAllows = (dom) => pathMatchesLocal(cdPaths[dom], location.href);
+  const matchedBlockDomain = Object.keys(cdConf1.blockActive || {})
+    .find(d => (host === d || host.endsWith("." + d)) && pathAllows(d));
   if (matchedBlockDomain) {
     let blockTarget = cdConf1.blockActive[matchedBlockDomain];
     if (blockTarget) {
@@ -452,7 +529,14 @@
   const blockActive = cdConf2.blockActive || {};
 
   const siteCfg   = allSettings[matchedDomain] || {};
-  const timerSecs = Math.max(1, Math.min(120, Number(siteCfg.timer) || 10));
+  // v10.2 递增冷却：SW 把「今天第几次解锁」换算成 escalatedTimer 写进来，优先用它。
+  const baseTimer = Number(siteCfg.escalatedTimer) || Number(siteCfg.timer) || 10;
+  const timerSecs = Math.max(1, Math.min(1800, baseTimer));
+  // 同一份路径限制：冷却规则也可能只管某些路径
+  const cdPaths2 = cdConf2.blockPaths || {};
+  if (cdPaths2[matchedDomain] && cdPaths2[matchedDomain].length) {
+    if (!pathMatchesLocal(cdPaths2[matchedDomain], location.href)) return;
+  }
   let frequency = siteCfg.frequency || "every10min";
   if (frequency === "always") frequency = "everyVisit";
   if (frequency === "daily") frequency = "oncePerDay";
@@ -500,9 +584,9 @@
 
     const htmlString =
       '<div style="font-size:64px;margin-bottom:16px;">⏳</div>' +
-      '<div style="font-size:28px;font-weight:800;margin-bottom:12px;">Take a breath…</div>' +
+      '<div style="font-size:28px;font-weight:800;margin-bottom:12px;">' + ffT("cooldownTitle") + '</div>' +
       '<div style="font-size:16px;color:#a1a1aa;margin-bottom:20px;max-width:420px;line-height:1.5;">' +
-        'You set a cool-down on <strong style="color:#fff" id="ff-cd-host"></strong>. Still want to continue?' +
+        ffT("cooldownPrompt", [ffEsc(host)]) +
       '</div>' +
       '<div id="ff-cd-num" style="font-size:88px;font-weight:900;color:#F46B7A;line-height:1;' +
         'margin-bottom:24px;font-variant-numeric:tabular-nums;"></div>' +
@@ -512,13 +596,13 @@
           'background:#282828 !important;color:#fff !important;border:1px solid rgba(255,255,255,0.1) !important;' +
           'padding:14px 28px !important;border-radius:12px !important;font-size:15px !important;font-weight:700 !important;' +
           'cursor:pointer !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;' +
-          'line-height:1.2 !important;height:auto !important;min-height:unset !important;user-select:none !important;">← Go back</div>' +
+          'line-height:1.2 !important;height:auto !important;min-height:unset !important;user-select:none !important;">' + ffT("cooldownBack") + '</div>' +
         '<div id="ff-cd-go" role="button" tabindex="0" style="' +
           'all:initial !important;box-sizing:border-box !important;font-family:system-ui,-apple-system,sans-serif !important;' +
           'background:rgba(244,107,122,0.15) !important;color:#F46B7A !important;border:1px solid rgba(244,107,122,0.3) !important;' +
           'padding:14px 28px !important;border-radius:12px !important;font-size:15px !important;font-weight:700 !important;' +
           'cursor:not-allowed !important;opacity:0.4 !important;display:inline-flex !important;align-items:center !important;' +
-          'justify-content:center !important;line-height:1.2 !important;height:auto !important;min-height:unset !important;user-select:none !important;">Continue anyway</div>' +
+          'justify-content:center !important;line-height:1.2 !important;height:auto !important;min-height:unset !important;user-select:none !important;">' + ffT("cooldownContinue") + '</div>' +
       '</div>';
 
     const parser = new DOMParser();
@@ -580,6 +664,10 @@
         };
         chrome.storage.local.set(updates, () => {
           wrap.remove();
+          // v10.2 递增冷却：告诉 SW「这次解锁了」，下次等待时间翻倍
+          try {
+            if (chrome?.runtime?.id) chrome.runtime.sendMessage({ type: "NOTE_COOLDOWN_PASSED", host }).catch(() => {});
+          } catch (_) {}
           let blockTarget = blockActive[matchedDomain];
           if (blockTarget) {
             if (blockTarget.startsWith("/blocked/")) {

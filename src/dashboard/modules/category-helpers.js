@@ -13,7 +13,7 @@ export function catColor(e) {
     const colors = (typeof CAT_COLORS !== "undefined" && CAT_COLORS) ? CAT_COLORS : null;
     const meta = (typeof CAT_META !== "undefined" && CAT_META) ? CAT_META : {};
     if (colors && colors[e]) return colors[e];
-    return (meta[e] || { color: "#555555" }).color || "#555555";
+    return (meta[e] || { color: "#94A3B8" }).color || "#94A3B8";
 }
 
 export function catEmoji(e) {
@@ -24,12 +24,14 @@ export function catEmoji(e) {
 }
 
 export function catLabel(e, t) {
+    const overrides = (typeof CAT_LABEL_OVERRIDES !== "undefined" && CAT_LABEL_OVERRIDES) ? CAT_LABEL_OVERRIDES : null;
+    const labels = (typeof CAT_LABELS !== "undefined" && CAT_LABELS) ? CAT_LABELS : null;
+    if (overrides && overrides[e] && labels && labels[e]) return t ? labels[e] + " ✨" : labels[e];
     const tr = (typeof t_ === "function") ? t_ : (k => k);
     var key = "cat" + e.charAt(0).toUpperCase() + e.slice(1);
     var trans = tr(key);
     var label = (trans && trans !== key) ? trans : null;
     if (!label) {
-        const labels = (typeof CAT_LABELS !== "undefined" && CAT_LABELS) ? CAT_LABELS : null;
         if (labels && labels[e]) label = labels[e];
     }
     if (!label) {
@@ -40,5 +42,7 @@ export function catLabel(e, t) {
 }
 
 export function allCats() {
-    return ["productivity", "learning", "distraction", "communication", "uncategorized"];
+    const order = (typeof CAT_ORDER !== "undefined" && Array.isArray(CAT_ORDER)) ? CAT_ORDER : null;
+    if (order) return order.slice();
+    return ["productivity", "learning", "communication", "distraction"];
 }

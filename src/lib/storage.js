@@ -103,13 +103,18 @@
               s.trackMedia = typeof s.trackMedia === "boolean" ? s.trackMedia : true;
               s.minVisitSecs = typeof s.minVisitSecs === "number" ? s.minVisitSecs : 0;
               s.trackLocalFiles = typeof s.trackLocalFiles === "boolean" ? s.trackLocalFiles : false;
+              // 无痕追踪默认关闭；打开后无痕窗口的用时并进同一份统计（见 SW 的
+              // isIncognitoTrackingDisabled）。无痕下拦截/DNR 不受这个开关影响。
+              s.trackIncognito = typeof s.trackIncognito === "boolean" ? s.trackIncognito : false;
               s.dayRolloverHour = typeof s.dayRolloverHour === "number" ? s.dayRolloverHour : 0;
               s.dataRetentionDays = typeof s.dataRetentionDays === "number" ? s.dataRetentionDays : 365;
               s.autoBackupEnabled = typeof s.autoBackupEnabled === "boolean" ? s.autoBackupEnabled : false;
               s.showIdleBadge = typeof s.showIdleBadge === "boolean" ? s.showIdleBadge : false;
-              s.lockPrivacy = typeof s.lockPrivacy === "boolean" ? s.lockPrivacy : true;
+              // v10.2：拦截页「打字写理由才解锁」——解锁需要输入的字数 + 放行分钟数
+              s.unlockReasonChars = typeof s.unlockReasonChars === "number" ? s.unlockReasonChars : 20;
+              s.unlockReasonMins = typeof s.unlockReasonMins === "number" ? s.unlockReasonMins : 5;
               s.lockAdjustTime = typeof s.lockAdjustTime === "boolean" ? s.lockAdjustTime : true;
-              const lockFlags = ["lockDash", "lockSettings", "lockRules", "lockFreetime", "lockDanger", "lockTweaks", "lockPrivacy", "lockAdjustTime"];
+              const lockFlags = ["lockDash", "lockSettings", "lockRules", "lockFreetime", "lockTweaks", "lockAdjustTime"];
               lockFlags.forEach(f => { s[f] = typeof s[f] === "boolean" ? s[f] : (f !== "lockDash" && f !== "lockSettings"); });
               data.settings = s;
             }
@@ -187,11 +192,40 @@
           cc.reasons = (typeof cc.reasons === "object" && cc.reasons !== null && !Array.isArray(cc.reasons)) ? cc.reasons : {};
           data.cooldownConfig = cc;
         }
-        if (data.privacyModeActive === undefined) data.privacyModeActive = false;
-        if (data.privacyModeUntil === undefined) data.privacyModeUntil = 0;
         if (data.lastBackupAt === undefined) data.lastBackupAt = 0;
         if (data.blockPresets === undefined) {
           data.blockPresets = [];
+        }
+        // v10.2：新策略的存储兜底（SW / 内容脚本 / 三个页面都靠这里拿到可用形状）
+        if (!Array.isArray(data.categoryRules)) data.categoryRules = [];
+        // 旧「锁」功能已删除；遗留 locks 键由 SW 启动时清理。
+        if (typeof data.hopGuardState !== "object" || data.hopGuardState === null || Array.isArray(data.hopGuardState)) data.hopGuardState = {};
+        if (typeof data.unlockWindows !== "object" || data.unlockWindows === null || Array.isArray(data.unlockWindows)) data.unlockWindows = {};
+        if (typeof data.cooldownEscalation !== "object" || data.cooldownEscalation === null || Array.isArray(data.cooldownEscalation)) data.cooldownEscalation = {};
+        if (typeof data.tabLimitSeen !== "object" || data.tabLimitSeen === null || Array.isArray(data.tabLimitSeen)) data.tabLimitSeen = {};
+        if (typeof data.contentBlock !== "object" || data.contentBlock === null || Array.isArray(data.contentBlock)) {
+          data.contentBlock = { enabled: false, keywords: [], scrollFriction: { enabled: false, screens: 3 }, targets: { mode: "all", domains: [] } };
+        } else {
+          if (typeof data.contentBlock.enabled !== "boolean") data.contentBlock.enabled = false;
+          if (!Array.isArray(data.contentBlock.keywords)) data.contentBlock.keywords = [];
+          const sf = data.contentBlock.scrollFriction;
+          if (typeof sf !== "object" || sf === null || Array.isArray(sf)) {
+            data.contentBlock.scrollFriction = { enabled: false, screens: 3 };
+          } else {
+            if (typeof sf.enabled !== "boolean") sf.enabled = false;
+            sf.screens = typeof sf.screens === "number" && sf.screens > 0 ? Math.min(50, sf.screens) : 3;
+          }
+          // v10.3：适用范围（所有网站 / 指定网站）；老配置没有 targets = 所有网站
+          const tg = data.contentBlock.targets;
+          if (typeof tg !== "object" || tg === null || Array.isArray(tg)) {
+            data.contentBlock.targets = { mode: "all", domains: [] };
+          } else {
+            tg.mode = tg.mode === "list" ? "list" : "all";
+            tg.domains = (Array.isArray(tg.domains) ? tg.domains : [])
+              .map(d => String(d || "").trim().toLowerCase())
+              .filter(Boolean)
+              .slice(0, 500);
+          }
         }
         if (data.sessionLimitsState === undefined) data.sessionLimitsState = {};
         res(data);

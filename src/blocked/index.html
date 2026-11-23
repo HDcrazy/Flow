@@ -5,67 +5,140 @@
 <title data-i18n="blockedPageTitle">Blocked — Flow</title>
 <link rel="stylesheet" href="../styles/global.css">
 <style>
-/* ── 拦截页：干净的单卡片布局 ──────────────────────────────────
-   一条顶部状态条 + 居中卡片（图标 → 域名 → 标题 → 说明 → 关闭按钮）+ 底部格言。
-   主色走 --accent（亮蓝），红色只用来标注"永久拦截 / 超时"这类语义。
-   刻意不提供任何跳转：没有"去做点有用的事"的外链，也没有直达设置的入口，
-   唯一动作是关闭本页 —— 想改规则得自己去开插件，给冲动加一点摩擦。 */
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;padding:4.5rem 1.5rem 3rem;position:relative;background:var(--bg)}
-/* 顶部状态条 */
-.bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.5rem;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
-.brand{font-size:.66rem;color:var(--tx3);letter-spacing:.24em;font-family:'Manrope',system-ui,sans-serif;font-weight:800}
-.bar-reason{font-size:.66rem;color:var(--tx3);letter-spacing:.16em;text-transform:uppercase;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 卡片 */
-.card{position:relative;z-index:1;width:100%;max-width:430px;padding:2.25rem 2rem 1.9rem;text-align:center;border:1px solid var(--bd2);border-radius:20px;background:var(--bg2);box-shadow:var(--shadow-md)}
-.icon-ring{width:56px;height:56px;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;border-radius:18px;background:var(--accent-bg);border:1px solid var(--accent-bd);color:var(--accent)}
-.pill{display:inline-flex;align-items:center;max-width:100%;font-size:.72rem;color:var(--tx2);background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:.35rem .9rem;margin-bottom:1.1rem;font-weight:700}
-.pill #domain-pill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-h1{font-family:var(--display-font);font-size:2.1rem;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0 0 .6rem;color:var(--tx)}
-h1 em{font-style:italic;color:var(--accent)}
-.sub{font-size:.92rem;color:var(--tx2);line-height:1.55;margin:0 auto 1.35rem;max-width:32ch}
-.meta{display:flex;flex-direction:column;align-items:center;gap:.45rem;margin-bottom:1.6rem}
-.badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.68rem;font-weight:700;letter-spacing:.04em;color:var(--tx2);background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:.32rem .85rem}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tx3);flex:0 0 auto}
-.badge.instant::before,.badge.time_limit::before{background:var(--red)}
-.badge.schedule::before{background:var(--amber)}
-.badge.session_limit::before{background:var(--accent)}
-.rule-detail{font-size:.8rem;color:var(--tx3);line-height:1.5;margin:0;max-width:34ch}
-.btn-close{display:block;width:100%;padding:13px 20px;font-size:14px}
-/* 底部格言：只有这一句，不再轮播 */
-.quote{margin:0;z-index:1;position:relative;font-family:var(--display-font);font-style:italic;font-size:.92rem;color:var(--tx3);max-width:330px;line-height:1.6;text-align:center;letter-spacing:.02em}
+/* ── 拦截页：logo + 一句格言 + 一条拦截策略 + 蓝色出口按钮 ──────────
+   格言从 quote3 / quote5 / quote7 / quote9 / quote11 里随机挑一句（都是短句，
+   11 种语言都有译文），语言包自带的引号会去掉；字体用 Manrope（原先是 Georgia 斜体）。
+   这 5 句由 fork 定稿：有出处的短句（《道德经》自胜者强 /《大学》知止而后有定 /
+   《荀子》锲而不舍，金石可镂 / 功不唐捐 /《礼记》君子慎独），雅而不训话。
+   策略那条按拦截原因变：限时 →「每日额度 · 已用 15 分钟」、时段 →「拦截至 23:00」等。
+   刻意不提供任何跳转：没有"去做点有用的事"外链，也没有直达设置的入口，
+   唯一动作是离开本页 —— 想改规则得自己去开插件，给冲动加一点摩擦。 */
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:3.5rem 1.5rem;background:var(--bg)}
+.mark{width:54px;height:54px;display:block}
+.quote{margin:0;max-width:24ch;text-align:center;font-family:'Manrope',system-ui,-apple-system,sans-serif;font-size:1.45rem;font-weight:500;line-height:1.55;letter-spacing:.02em;color:var(--tx)}
+.policy{margin:0;max-width:34ch;text-align:center;font-size:.82rem;font-weight:600;line-height:1.45;color:var(--tx2);background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:.45rem 1.1rem}
+.btn-exit{padding:14px 40px;font-size:15px}
+/* 解锁垫：默认藏起来。解锁要求"写一句理由"，所以这块刻意不好用 —— 想进去就得动手打字。 */
+.unlockpad{width:100%;max-width:26rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;font-family:'Manrope',system-ui,-apple-system,sans-serif}
+.unlockhint{margin:0;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--tx2);text-align:center}
+.unlockinp{width:100%;box-sizing:border-box;background:var(--bg3);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-family:inherit;font-size:.9rem;line-height:1.5;padding:.7rem .9rem;resize:none;outline:none}
+.unlockinp:focus{border-color:var(--accent)}
+.unlockbtn{padding:10px 22px;font-size:13px;font-weight:700}
+.unlockbtn[disabled]{opacity:.4;cursor:not-allowed}
+.unlockmeta{font-size:.72rem;font-weight:700;color:var(--tx3);font-variant-numeric:tabular-nums}
+.hide{display:none !important}
+/* ── 规则引擎拦截页（?r=engine&req=<id>）────────────────────────────────
+   多规则合并成一页；不可突破的规则只留自然解锁 / 提前解锁，不出现任何「继续访问」入口。
+   视觉沿用本页的深色卡片 + 蓝色按钮，不引入外链字体/样式。 */
+.engine{width:100%;max-width:34rem;display:flex;flex-direction:column;align-items:stretch;gap:.9rem;font-family:'Manrope',system-ui,-apple-system,sans-serif}
+.engine-head{display:flex;flex-direction:column;gap:.35rem}
+.engine-title{margin:0;text-align:center;font-size:1.05rem;font-weight:800;line-height:1.4;color:var(--tx)}
+.engine-sub{margin:0;text-align:center;font-size:.82rem;font-weight:600;line-height:1.5;color:var(--tx2);font-variant-numeric:tabular-nums}
+.engine-alert{margin:0;display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;font-size:.82rem;font-weight:700;line-height:1.55;color:var(--tx);background:var(--red-bg);border:1px solid var(--red-bd);border-radius:12px;padding:.7rem .9rem}
+.engine-alert-text{margin:0;text-align:center}
+.engine-card{background:var(--bg3);border:1px solid var(--bd);border-radius:16px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.6rem}
+.engine-card-title{margin:0;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:var(--tx2)}
+/* 闸门（lockType=GATE）：先等 N 秒再出「继续」。showDigits=false 时不显示数字，只给进度条。 */
+.engine-gate-body{display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.engine-gate-count{font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--tx)}
+.engine-gate-wait{font-size:1.35rem;font-weight:800;letter-spacing:.14em;color:var(--tx2)}
+.engine-gate-progress{width:100%;height:8px;border-radius:999px;background:var(--bg2);border:1px solid var(--bd2);overflow:hidden}
+.engine-gate-bar{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .25s linear}
+.engine-rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.engine-rule{display:flex;flex-direction:column;gap:.22rem;padding:.55rem .7rem;border:1px solid var(--bd);border-radius:12px;background:var(--bg2)}
+.engine-rule-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.engine-badge{font-size:.66rem;font-weight:800;letter-spacing:.04em;padding:.16rem .5rem;border-radius:999px;background:var(--bg3);border:1px solid var(--bd2);color:var(--tx2);white-space:nowrap}
+.engine-badge.is-locked{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}
+.engine-badge.is-gate{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+.engine-rule-name{flex:1 1 auto;min-width:0;font-size:.88rem;font-weight:700;color:var(--tx);overflow-wrap:anywhere}
+.engine-rule-state{font-size:.72rem;font-weight:800;color:var(--accent);white-space:nowrap}
+.engine-rule-meta{font-size:.74rem;font-weight:600;line-height:1.45;color:var(--tx2);font-variant-numeric:tabular-nums}
+.engine-override-body{display:flex;flex-direction:column;gap:.6rem}
+.engine-btn{padding:10px 20px;font-size:13px;font-weight:700;align-self:center}
+.engine-btn[disabled]{opacity:.4;cursor:not-allowed}
+.engine-btn-wide{width:100%;align-self:stretch}
+.engine-input{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;color:var(--tx);font-family:inherit;font-size:.88rem;line-height:1.5;padding:.65rem .85rem;outline:none}
+.engine-input:focus{border-color:var(--accent)}
+.engine-textarea{resize:vertical;min-height:4.4rem}
+.engine-unlock-rule{display:flex;flex-direction:column;gap:.5rem;padding:.55rem .65rem;border:1px solid var(--bd);border-radius:12px;background:var(--bg2)}
+.engine-unlock-rule+.engine-unlock-rule{margin-top:.1rem}
+.engine-unlock-name{margin:0;font-size:.78rem;font-weight:800;color:var(--tx2)}
+.engine-fields{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.engine-fields .engine-input{flex:1 1 12rem;width:auto}
+.engine-hint{margin:0;font-size:.72rem;font-weight:600;line-height:1.5;color:var(--tx3)}
+.engine-count{text-align:center;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tx)}
+.engine-reason-meta{display:flex;justify-content:space-between;gap:.75rem;font-size:.72rem;font-weight:700;color:var(--tx3);font-variant-numeric:tabular-nums}
+.engine-inline{margin:0;font-size:.78rem;font-weight:700;line-height:1.5;color:var(--red);text-align:center;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:12px;padding:.5rem .75rem}
+.engine-note{margin:0;font-size:.78rem;font-weight:700;line-height:1.5;color:var(--accent);text-align:center}
+.engine-load{display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center}
+.engine-loadtext{margin:0;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--tx2)}
+.engine-actions-buttons{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
 @media (max-width:430px){
-  h1{font-size:1.75rem}
-  .card{padding:1.75rem 1.35rem 1.45rem}
-  body{gap:1.35rem;padding:4rem 1.15rem 2.5rem}
+  body{gap:1.6rem;padding:2.75rem 1.25rem}
+  .quote{font-size:1.28rem}
+  .engine-btn{padding:9px 16px}
 }
 </style>
 </head>
 <body>
-<div class="bar">
-  <span class="brand">FLOW</span>
-  <span id="bar-reason" class="bar-reason"></span>
+<img class="mark" src="../assets/icons/icon128.png" width="54" height="54" alt="Flow">
+
+<p class="quote" id="quote" data-i18n="quote11">Be upright even when no one is watching.</p>
+
+<p class="policy" id="policy" data-i18n="defaultRuleDetail">One of your rules blocks this site.</p>
+
+<!-- 临时解锁：只有设置里 unlockReasonChars > 0 才显示。打字够字数才换到 N 分钟。 -->
+<div class="unlockpad hide" id="unlock-pad">
+  <p class="unlockhint" id="unlock-hint" data-i18n="unlockHint">Still need it? Write down why and you get a few minutes.</p>
+  <textarea id="unlock-reason" class="unlockinp" rows="2" maxlength="200" data-i18n-placeholder="unlockPlaceholder"
+    placeholder="I need it because…"></textarea>
+  <button class="bs unlockbtn" id="btn-unlock" disabled data-i18n="unlockBtn">Unlock for a few minutes</button>
+  <div class="unlockmeta"><span id="unlock-count">0</span>/<span id="unlock-need">20</span></div>
 </div>
 
-<main class="card scale-in">
-  <div class="icon-ring"><span data-icon="shield" data-icon-size="26"></span></div>
-
-  <div class="pill"><span id="domain-pill" data-i18n="thisSite">this site</span></div>
-
-  <h1 id="headline">Not <em>today.</em></h1>
-  <p class="sub" id="sub">You blocked this. Past-you was smarter than you right now.</p>
-
-  <div class="meta">
-    <div class="badge" id="badge" data-i18n="blockedByFlow">Blocked by Flow</div>
-    <p class="rule-detail" id="rule-detail"></p>
+<!-- 规则引擎拦截页：?r=engine&req=<id> 时显示，同时隐藏上面的策略条与解锁垫。
+     内容全部由 blocked.js 按 view 渲染；默认隐藏，避免非引擎模式闪一下空壳。
+     关闭按钮放在最后：引擎页先看完规则/解锁/动作区，出口始终在底部同一位置。 -->
+<div class="engine hide" id="engine-root">
+  <div class="engine-head">
+    <p class="engine-title" id="engine-title"></p>
+    <p class="engine-sub" id="engine-sub"></p>
   </div>
+  <div class="engine-alert hide" id="engine-anomaly"></div>
+  <div class="engine-load hide" id="engine-load">
+    <p class="engine-loadtext" id="engine-loadtext"></p>
+    <button class="bs engine-btn" id="engine-retry" type="button"></button>
+  </div>
+  <div class="engine-card hide" id="engine-rules-card">
+    <p class="engine-card-title" id="engine-rules-title"></p>
+    <ul class="engine-rules" id="engine-rules"></ul>
+  </div>
+  <!-- 闸门卡：view.gate 存在时显示，替代突破卡 / 解锁卡（等够时间本来就能进）。 -->
+  <div class="engine-card hide" id="engine-gate-card">
+    <p class="engine-card-title" id="engine-gate-title"></p>
+    <div class="engine-gate-body" id="engine-gate-body"></div>
+  </div>
+  <div class="engine-card hide" id="engine-override-card">
+    <p class="engine-card-title" id="engine-override-title"></p>
+    <div class="engine-override-body" id="engine-override-body"></div>
+  </div>
+  <div class="engine-card hide" id="engine-unlock-card">
+    <p class="engine-card-title" id="engine-unlock-title"></p>
+    <div class="engine-unlock-body" id="engine-unlock-body"></div>
+  </div>
+  <div class="engine-card hide" id="engine-actions-card">
+    <p class="engine-card-title" id="engine-actions-title"></p>
+    <div class="engine-actions-body" id="engine-actions-body"></div>
+  </div>
+  <p class="engine-inline hide" id="engine-inline" role="alert"></p>
+  <p class="engine-note hide" id="engine-note"></p>
+</div>
 
-  <button class="bp btn-close" id="btn-close" data-i18n="closePageBtn">Close this page</button>
-</main>
+<button class="bp btn-exit" id="btn-exit" data-i18n="closePageBtn">Close this page</button>
 
-<p class="quote" data-i18n="motto">自律给我自由</p>
+<!-- constants.js 留着：utils.js 的图片兜底要读 FALLBACK_ICON。icons.js 不用了（页面没有 data-icon）。 -->
 <script src="../lib/constants.js"></script>
 <script src="../lib/i18n.js"></script>
-<script src="../lib/icons.js"></script>
 <script src="../lib/storage.js"></script>
 <script src="../lib/utils.js"></script>
 <script src="blocked.js"></script>

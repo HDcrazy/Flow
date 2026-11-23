@@ -257,35 +257,6 @@
       });
     },
 
-    async getLocalBackupsList() {
-      return await FFDB.getMeta("backup_list", []);
-    },
-
-    async saveLocalBackup(id, label, payload) {
-      const list = await FFDB.getLocalBackupsList();
-      const sizeBytes = JSON.stringify(payload).length;
-      const filtered = list.filter(item => item.id !== id);
-      filtered.push({
-        id,
-        timestamp: Date.now(),
-        label: label || "Manual Backup",
-        size: sizeBytes
-      });
-      await FFDB.setMeta("backup_list", filtered);
-      await FFDB.setMeta("backup_data_" + id, payload);
-    },
-
-    async deleteLocalBackup(id) {
-      const list = await FFDB.getLocalBackupsList();
-      const filtered = list.filter(item => item.id !== id);
-      await FFDB.setMeta("backup_list", filtered);
-      await FFDB.deleteMeta("backup_data_" + id);
-    },
-
-    async getLocalBackupData(id) {
-      return await FFDB.getMeta("backup_data_" + id, null);
-    },
-
     async optimizeTimelines() {
       try {
         const allDays = await FFDB.getAllDays();

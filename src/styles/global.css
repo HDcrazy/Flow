@@ -201,7 +201,6 @@ html.light .sm-pane .card .card {
 #free-time-modal .card,
 #add-rule-modal .card,
 #confirm-modal .card,
-#privacy-modal .card,
 #add-preset-modal .card,
 #block-confirm-modal > div,
 #heatmap-config-modal .card,
@@ -222,7 +221,6 @@ html.light .sm-pane .card .card {
 #free-time-modal .card,
 #add-rule-modal .card,
 #confirm-modal .card,
-#privacy-modal .card,
 #add-preset-modal .card,
 #block-confirm-modal > div,
 #heatmap-config-modal .card,
@@ -249,7 +247,6 @@ html.light .sm-pane .card .card {
 #free-time-modal .card:hover,
 #add-rule-modal .card:hover,
 #confirm-modal .card:hover,
-#privacy-modal .card:hover,
 #add-preset-modal .card:hover,
 #block-confirm-modal > div:hover,
 #heatmap-config-modal .card:hover,
@@ -284,7 +281,6 @@ html.light #ff-preset-edit-modal .card,
 html.light #free-time-modal .card,
 html.light #add-rule-modal .card,
 html.light #confirm-modal .card,
-html.light #privacy-modal .card,
 html.light #add-preset-modal .card,
 html.light #block-confirm-modal > div,
 html.light #heatmap-config-modal .card,
@@ -313,7 +309,6 @@ html.light #ff-preset-edit-modal .card:hover,
 html.light #free-time-modal .card:hover,
 html.light #add-rule-modal .card:hover,
 html.light #confirm-modal .card:hover,
-html.light #privacy-modal .card:hover,
 html.light #add-preset-modal .card:hover,
 html.light #block-confirm-modal > div:hover,
 html.light #heatmap-config-modal .card:hover,
@@ -358,8 +353,11 @@ html.light #ft-days-grid label {
 }
 
 /* buttons */
-.bp{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+/* NOTE: 每个 `-sm` 小号变体都必须自己带完整基样式。
+   只写 `class="bs-sm"`（不带 `bs`）的地方不少（弹窗当前站点卡、确认弹窗），
+   缺了基样式就会退回浏览器默认的白底按钮，暗色页里非常扎眼。 */
+.bp,.bp-sm{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:var(--btn-radius);padding:11px 22px;
   font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;
   cursor:pointer;transition:var(--trans);white-space:nowrap;
@@ -367,32 +365,43 @@ html.light #ft-days-grid label {
   border:1px solid rgba(255,255,255,.08);
   box-shadow:var(--shadow-xs);
 }
-.bp:hover{filter:brightness(1.06)}
-.bp:active{filter:brightness(.95)}
+html.light .bp,html.light .bp-sm{border-color:rgba(0,0,0,.08)}
+.bp:hover,.bp-sm:hover{filter:brightness(1.06)}
+.bp:active,.bp-sm:active{filter:brightness(.95)}
 /* FF v6.18: small pill variant for compact contexts (popup block button etc.) */
-.bp-sm{padding:5px 14px;font-size:11px;border-radius:99px;letter-spacing:.02em}
+.bp-sm{padding:6px 14px;font-size:12px;font-weight:700;border-radius:99px;letter-spacing:.01em;box-shadow:none}
 
-.bs{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+.bs,.bs-sm{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:var(--btn-radius);padding:11px 22px;
   font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;
   cursor:pointer;transition:var(--trans);white-space:nowrap;
   background:transparent;color:var(--tx);border:1px solid var(--bd);
 }
-.bs:hover{background:rgba(255, 255, 255, 0.04);border-color:var(--bd2)}
-html.light .bs:hover{background:rgba(0, 0, 0, 0.04);border-color:var(--bd2)}
-.bs:active{filter:brightness(.95)}
-.bs-sm{padding:5px 14px;font-size:11px;border-radius:99px;letter-spacing:.02em}
-.bs-danger{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+.bs:hover,.bs-sm:hover{background:rgba(255, 255, 255, 0.04);border-color:var(--bd2)}
+html.light .bs:hover,html.light .bs-sm:hover{background:rgba(0, 0, 0, 0.04);border-color:var(--bd2)}
+.bs:active,.bs-sm:active{filter:brightness(.95)}
+.bs-sm{padding:6px 14px;font-size:12px;border-radius:99px;letter-spacing:.01em}
+.bs-danger,.bs-danger-sm{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:var(--btn-radius);padding:11px 22px;
   font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;
   cursor:pointer;transition:var(--trans);white-space:nowrap;
   background:rgba(244,107,122,.15);color:var(--red);border:1px solid rgba(244,107,122,.3);
 }
-.bs-danger:hover{background:rgba(244,107,122,.25);border-color:rgba(244,107,122,.5)}
-.bs-danger:active{filter:brightness(.95)}
-.bs-danger-sm{padding:5px 14px;font-size:11px;border-radius:99px;letter-spacing:.02em}
+.bs-danger:hover,.bs-danger-sm:hover{background:rgba(244,107,122,.25);border-color:rgba(244,107,122,.5)}
+.bs-danger:active,.bs-danger-sm:active{filter:brightness(.95)}
+.bs-danger-sm{padding:6px 14px;font-size:12px;border-radius:99px;letter-spacing:.01em}
+
+/* 弹窗「当前站点」快捷工具条：主按钮 + 一排等宽图标 chip */
+.qb-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%}
+.qb-chip{padding:0;width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:1px solid var(--bd);background:var(--bg3);color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;transition:var(--trans)}
+.qb-chip svg{width:15px;height:15px;display:block}
+.qb-chip:hover{background:var(--bg4);border-color:var(--bd2);color:var(--tx)}
+.qb-chip:active{transform:scale(.94)}
+.qb-chip[aria-expanded="true"]{background:var(--accent-bg);border-color:var(--accent-bd);color:var(--accent)}
+html.light .qb-chip{background:#fff;border-color:rgba(0,0,0,.09);color:var(--tx2)}
+html.light .qb-chip:hover{background:#F4F4F5;color:var(--tx)}
 
 .bp svg, .bs svg, .bs-danger svg {
   flex-shrink: 0;
@@ -751,46 +760,6 @@ html.light .icon-btn:hover {
   box-shadow: none !important;
   filter: none !important;
   opacity: 1 !important;
-}
-
-/* Report Issue button polish & responsive collapse for small screens */
-.report-issue-btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  height: 38px !important;
-  padding: 0 16px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  border-radius: 10px !important;
-  box-sizing: border-box !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  transition: var(--trans-fast) !important;
-  background: transparent !important;
-  border: 1px solid var(--bd) !important;
-  color: var(--tx2) !important;
-}
-.report-issue-btn:hover {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border-color: var(--bd2) !important;
-  color: var(--tx) !important;
-}
-html.light .report-issue-btn:hover {
-  background: rgba(0, 0, 0, 0.04) !important;
-  border-color: var(--bd2) !important;
-  color: #0C0A09 !important;
-}
-
-@media (max-width: 768px) {
-  .report-issue-btn .report-btn-text {
-    display: none;
-  }
-  .report-issue-btn {
-    padding: 0 10px !important;
-    height: 38px !important;
-  }
 }
 
 /* smoother toggles for popup / dashboard */

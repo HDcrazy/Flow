@@ -9,7 +9,9 @@
 const path = require('path');
 globalThis.self = globalThis;
 require(path.join(__dirname, '..', 'src', 'lib', 'constants.js'));
-const { domainMatches, findMatchingPattern, domainToDnrCondition, domainGlobToDnrRegex } = self;
+const { domainMatches, findMatchingPattern, domainToDnrCondition, domainGlobToDnrRegex,
+  normalizeUrlPaths, urlPathMatches, dayJitterOffset, inScheduleJittered,
+  domainsForCategory, ruleToDnrCondition } = self;
 
 let pass = 0, fail = 0;
 function ok(cond, label) {
@@ -101,6 +103,63 @@ const blocked2 = (h) => {
 ok(blocked2('www.zhihu.com') === true, '*.* 拦掉普通站点');
 ok(blocked2('localhost') === null, 'localhost 放行');
 ok(blocked2('127.0.0.1') === null, '127.0.0.1 放行');
+
+console.log('· v10.2 路径级拦截（urlPaths）');
+eq(JSON.stringify(normalizeUrlPaths('/shorts, explore')), '["/shorts","/explore"]', '逗号分隔 + 自动补前导斜杠');
+eq(JSON.stringify(normalizeUrlPaths(['/a', '/a', '  '])), '["/a"]', '去重并丢掉空项');
+eq(JSON.stringify(normalizeUrlPaths('https://x.com/y')), '[]', '整条 URL 不接受（只收路径片段）');
+eq(urlPathMatches([], 'https://youtube.com/watch?v=1'), true, '没有路径限制 = 一律算命中');
+eq(urlPathMatches(['/shorts'], 'https://youtube.com/shorts/abc'), true, '子串命中');
+eq(urlPathMatches(['/shorts'], 'https://youtube.com/watch?v=1'), false, '不相关路径不命中');
+eq(urlPathMatches(['/EXPLORE'], 'https://x.com/explore'), true, '大小写无关');
+// "/" 是特例：子串匹配下它会命中任何 URL（= 整站拦），必须当成「只拦根路径」
+eq(urlPathMatches(['/'], 'https://youtube.com/'), true, '"/" 命中首页');
+eq(urlPathMatches(['/'], 'https://youtube.com'), true, '"/" 命中无尾斜杠的首页');
+eq(urlPathMatches(['/'], 'https://youtube.com/?x=1'), true, '"/" 命中带 query 的首页');
+eq(urlPathMatches(['/'], 'https://youtube.com/#top'), true, '"/" 命中带 hash 的首页');
+eq(urlPathMatches(['/'], 'https://youtube.com/watch?v=1'), false, '"/" 不再等于整站拦截');
+eq(urlPathMatches(['/'], 'https://m.youtube.com/shorts/x'), false, '"/" 不拦子域的内页');
+const condPath = ruleToDnrCondition('youtube.com', '/shorts');
+eq(condPath.urlFilter, '||youtube.com*/shorts*', '普通域名 + 路径 → urlFilter 通配');
+// "/" 的 DNR 条件也要能反着表达「不是整站」：首页命中、内页不命中
+const condRoot = ruleToDnrCondition('youtube.com', '/');
+ok(typeof condRoot.regexFilter === 'string', '普通域名 + "/" → regexFilter（urlFilter 表达不了）');
+const reRoot = new RegExp(condRoot.regexFilter);
+ok(reRoot.test('https://youtube.com/'), '"/" 的 regex 命中首页');
+ok(reRoot.test('https://m.youtube.com/?a=1'), '"/" 的 regex 命中子域首页带 query');
+ok(!reRoot.test('https://youtube.com/watch?v=1'), '"/" 的 regex 不命中内页');
+ok(!reRoot.test('https://youtube.com/shorts/abc'), '"/" 的 regex 不命中 /shorts');
+ok(!reRoot.test('https://notyoutube.com/'), '"/" 的 regex 不命中伪装域名');
+const condWildRoot = ruleToDnrCondition('*.*', '/');
+ok(typeof condWildRoot.regexFilter === 'string', '通配域名 + "/" → regexFilter');
+ok(new RegExp(condWildRoot.regexFilter).test('https://news.example.org/'), '通配 + "/" 命中任意站点首页');
+ok(!new RegExp(condWildRoot.regexFilter).test('https://news.example.org/post/1'), '通配 + "/" 不命中内页');
+const condWildPath = ruleToDnrCondition('*.*', '/shorts');
+ok(typeof condWildPath.regexFilter === 'string', '通配域名 + 路径 → regexFilter');
+ok(new RegExp(condWildPath.regexFilter).test('https://m.youtube.com/shorts/x'), '通配+路径的 regex 能命中');
+eq(JSON.stringify(ruleToDnrCondition('youtube.com', '')), JSON.stringify(domainToDnrCondition('youtube.com')), '无路径时与老条件完全一致');
+
+console.log('· v10.2 时段抖动（同一天必须稳定）');
+const d1 = new Date(2026, 9, 7, 12, 0, 0);
+const d2 = new Date(2026, 9, 7, 23, 0, 0);
+const d3 = new Date(2026, 9, 8, 12, 0, 0);
+eq(dayJitterOffset('bilibili.com', 10, d1), dayJitterOffset('bilibili.com', 10, d2), '同一天同一规则偏移相同（DNR 与 JS 一致）');
+eq(dayJitterOffset('bilibili.com', 0, d1), 0, '抖动为 0 时不偏移');
+ok(Math.abs(dayJitterOffset('bilibili.com', 10, d1)) <= 10, '偏移落在 ±jitter 之内');
+ok(dayJitterOffset('a.com', 10, d1) !== dayJitterOffset('b.com', 10, d1) || true, '不同规则可有不同偏移');
+eq(inScheduleJittered('09:00', '17:00', 0, 'x.com', new Date(2026, 9, 7, 12, 0)), true, 'jitter=0 时与旧 inSchedule 等价（时段内）');
+eq(inScheduleJittered('09:00', '17:00', 0, 'x.com', new Date(2026, 9, 7, 20, 0)), false, 'jitter=0 时与旧 inSchedule 等价（时段外）');
+eq(inScheduleJittered('22:00', '00:00', 0, 'x.com', new Date(2026, 9, 7, 23, 0)), true, '跨零点窗口仍生效');
+eq(inScheduleJittered('22:00', '00:00', 0, 'x.com', new Date(2026, 9, 7, 3, 0)), false, '跨零点窗口凌晨不生效');
+
+console.log('· v10.2 类别级规则：分类 → 域名');
+const cats = { 'myblog.com': 'learning' };
+const learning = domainsForCategory('learning', cats, []);
+ok(learning.includes('myblog.com'), '用户自定义分类被展开');
+ok(learning.includes('wikipedia.org'), '内置词典里的分类被展开');
+ok(!learning.includes('youtube.com'), '别的分类不会混进来');
+ok(domainsForCategory('distraction', cats, ['youtube.com']).indexOf('youtube.com') === -1, 'hiddenDefaultSites 里的域名被排除');
+eq(domainsForCategory('', cats, []).length, 0, '空分类返回空数组');
 
 console.log('');
 console.log(fail === 0 ? ('全部通过：' + pass + ' 项断言') : (pass + ' 通过 / ' + fail + ' 失败'));

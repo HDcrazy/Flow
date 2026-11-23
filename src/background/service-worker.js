@@ -5,6 +5,14 @@ if (typeof importScripts !== "undefined") {
     try {
         importScripts(
             "../lib/constants.js",
+            "../lib/rule-model.js",
+            "../lib/rule-time.js",
+            "../lib/rule-unlock.js",
+            "../lib/rule-compose.js",
+            "../lib/rule-summary.js",
+            "../lib/rule-host.js",
+            "../lib/rule-content.js",
+            "../lib/engine-runtime.js",
             "../lib/storage.js",
             "../lib/db.js"
         );
@@ -20,6 +28,8 @@ const SSO_EXCLUSIONS = [
     "login.microsoftonline.com",
     "appleid.apple.com"
 ];
+// 规则引擎运行时（engine-runtime.js）也要用同一份 SSO 名单做全局豁免。
+try { globalThis.SSO_EXCLUSIONS = SSO_EXCLUSIONS; } catch (_) { }
 
 function safeBtoa(str) {
     try {
@@ -185,7 +195,7 @@ const _storCache = {
     local: { data: null, ts: 0 },
 };
 const _CACHE_TTL_MS = 3600000; // 1 hour (invalidated instantly on storage change)
-const _LOCAL_CACHE_KEYS = ["blockRules", "allowList", "siteCategories", "granularRules", "hiddenDefaultSites", "neverTrackDomains", "privacyModeActive", "privacyModeUntil", "lastBackupAt"];
+const _LOCAL_CACHE_KEYS = ["blockRules", "allowList", "siteCategories", "granularRules", "hiddenDefaultSites", "neverTrackDomains", "lastBackupAt", "categoryRules", "contentBlock", "unlockWindows", "hopGuardState", "cooldownEscalation", "cooldownConfig"];
 const _SYNC_CACHE_KEYS = ["settings"];
 
 async function getCachedLocal() {
@@ -210,7 +220,9 @@ try {
 // Visited sites are computed dynamically from IndexedDB log keys now
 
 async function getAllCats() {
-    return DEFAULT_CATS;
+    return (typeof CAT_ORDER !== "undefined" && Array.isArray(CAT_ORDER))
+        ? CAT_ORDER.slice()
+        : DEFAULT_CATS.filter((k) => k !== "uncategorized");
 }
 
 async function safeFlush(t, e, a = Date.now() - 1e3 * e) {
@@ -301,7 +313,7 @@ async function safeFlush(t, e, a = Date.now() - 1e3 * e) {
               const blockRules = localData.blockRules || [];
               const _sessAllow = localData.allowList || [];
               const rule = (!_sessAllow.length || !findMatchingPattern(domainStr, _sessAllow))
-                ? blockRules.find(r => r.domain && r.sessionLimitEnabled && domainMatches(r.domain, domainStr))
+                ? blockRules.find(r => r.domain && r.sessionLimitEnabled && !r.paused && domainMatches(r.domain, domainStr))
                 : null;
               if (rule) {
                 const sessionLimitsState = (await gSession(["sessionLimitsState"])).sessionLimitsState || {};
@@ -358,6 +370,24 @@ function isNeverTrack(domainStr, neverTrackDomains) {
     });
 }
 
+// 无痕追踪模式（默认关闭）：只有用户明确打开 settings.trackIncognito，才把无痕标签页
+// 的用时并进同一份统计。普通窗口永远照常计时；无痕下的拦截 / DNR 不受这个开关影响。
+// 内容脚本会先挡一道，但 SW 这边必须按 sender.tab.incognito / Tab.incognito 再挡一道
+// （内容脚本探测不到时、或页面脚本被跳过时，事件照样会到 SW）。
+async function incognitoTrackingBlocked(isIncognito) {
+    if (!isIncognito) return false;
+    // 无痕路径直接读一次 sync，绕开 gSync 的内存缓存：用户刚打开开关时，
+    // 内容脚本补发的 visible / 心跳可能早于 SW 的 storage.onChanged 缓存失效。
+    let settings = (await getCachedSync()).settings || {};
+    try {
+        const fresh = await new Promise((res) => {
+            chrome.storage.sync.get("settings", (r) => res((r && r.settings) || null));
+        });
+        if (fresh && typeof fresh === "object") settings = fresh;
+    } catch (_) {}
+    return !isIncognitoTrackingEnabled(settings);
+}
+
 // 从规则表里找出命中该主机的规则：精确 > 最长后缀 > 最长通配（见 lib/constants.js）。
 // allowList 命中的主机一律豁免 —— 这样「拦 baidu.com、放行 baike.baidu.com」在
 // JS 侧和 DNR 侧（高优先级 allow 规则）行为一致。支持 *.* 这类通配模式。
@@ -367,7 +397,254 @@ function resolveRuleForHost(host, ruleMap, allowList) {
     if (!h) return null;
     if (allowList && allowList.length && findMatchingPattern(h, allowList)) return null;
     const key = findMatchingPattern(h, Object.keys(ruleMap));
-    return key ? { domain: key, target: ruleMap[key] } : null;
+    if (!key) return null;
+    // v10.2：规则表的值升级成 { target, urlPaths, reason }；这里摊平，老的
+    // `_hit.target` 调用点就不用逐个改。urlPaths 交给 hitMatchesUrl 判断。
+    const entry = ruleMap[key];
+    if (entry && typeof entry === "object") {
+        return { domain: key, target: entry.target, urlPaths: entry.urlPaths || null, reason: entry.reason || "" };
+    }
+    return { domain: key, target: entry, urlPaths: null, reason: "" };
+}
+
+// v10.2 临时屏蔽：expiresAt 到点后整条规则失效（SW 顺手把它从存储里删掉）。
+function ruleIsExpired(rule, now) {
+    if (!rule || !rule.expiresAt) return false;
+    const t = Number(rule.expiresAt);
+    return t > 0 && (now || Date.now()) >= t;
+}
+
+// v10.2 路径级拦截：命中项带 urlPaths 时，只有 URL 里出现其中一个路径子串才算命中。
+// 没有 urlPaths（旧规则）一律视为命中，行为与以前完全一致。
+function hitMatchesUrl(hit, url) {
+    if (!hit) return false;
+    const paths = hit && typeof hit === "object" ? hit.urlPaths : null;
+    if (typeof urlPathMatches === "function") return urlPathMatches(paths, url);
+    return true;
+}
+
+// allowList / 临时解锁窗口里的主机一律豁免：规则引擎、界面精简跳转、横向跳跃
+// 计数都用这一份判断，别再各写一遍 endsWith。
+function isHostExempt(host, loc, now) {
+    try {
+        const h = String(host || "").toLowerCase().trim();
+        if (!h) return false;
+        const allowList = (loc && loc.allowList) || [];
+        if (allowList.length && findMatchingPattern(h, allowList)) return true;
+        const unlockWindows = (loc && loc.unlockWindows) || {};
+        const t = now || Date.now();
+        return Object.keys(unlockWindows).some(k => Number(unlockWindows[k]) > t && (h === k || h.endsWith("." + k)));
+    } catch (_) {
+        return false;
+    }
+}
+
+// v10.2 类别级规则展开：把「某个分类」摊成具体域名，具体域名规则优先，同一域名只留
+// 第一条。updateDNRRulesInternal / handleNavPolicies / NOTE_COOLDOWN_PASSED 共用这一份 ——
+// 只在 updateDNRRulesInternal 里展开的话，「主机 → 规则」的查找（hopGuard 计数、递增
+// 冷却计数）永远对不上类别规则，那些新策略在类别规则上就是死的。
+function expandCategoryRules(list, categoryRules, siteCategories, hiddenDefaultSites) {
+    const out = (list || []).slice();
+    if (!Array.isArray(categoryRules) || !categoryRules.length) return out;
+    const seen = new Set();
+    out.forEach(r => { if (r && r.domain) seen.add(String(r.domain).toLowerCase().trim()); });
+    categoryRules.forEach(cr => {
+        if (!cr || cr.enabled === false || !cr.category) return;
+        let doms = [];
+        try { doms = domainsForCategory(cr.category, siteCategories, hiddenDefaultSites); } catch (_) { doms = []; }
+        doms.forEach(d => {
+            const key = String(d || "").toLowerCase().trim();
+            // 重复展开会生成重复的 DNR 规则 id（id 是 <规则id>::<域名>），
+            // updateDynamicRules 整批抛错、DNR 静默停在旧版本 —— 必须去重。
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            out.push(Object.assign({}, cr, {
+                domain: d,
+                id: String(cr.id || "cat") + "::" + d,
+                _fromCategory: cr.category,
+                redirectUrl: cr.redirectUrl || null
+            }));
+        });
+    });
+    return out;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// 一次性清理：旧「锁」功能 / 破戒账本已整体删除（不保留备份）。
+// 清掉遗留存储键、锁物化出来的 blockRules、以及旧书签标记；下个版本可删本函数。
+// ══════════════════════════════════════════════════════════════════════════
+async function purgeRemovedLockFeature() {
+    try {
+        await chrome.storage.local.remove(["locks", "lockSnapshot", "hardLock", "hardLockSnapshot", "ruleLockSnapshot", "bypassLog"]).catch(() => { });
+        if (chrome.storage.session) {
+            await chrome.storage.session.remove(["lockAuth"]).catch(() => { });
+        }
+        const { blockRules = [] } = await gLocal(["blockRules"]);
+        const next = (Array.isArray(blockRules) ? blockRules : []).filter((r) => {
+            if (!r) return false;
+            if (r.lockId || r.lock) return false;
+            return true;
+        });
+        if (next.length !== blockRules.length) await sLocal({ blockRules: next });
+        if (chrome.bookmarks) {
+            for (const q of ["flow-lock.invalid", "flow-hardlock.invalid", "flow-rulelock.invalid"]) {
+                const hits = await chrome.bookmarks.search({ query: q }).catch(() => []);
+                for (const b of hits || []) {
+                    if (String(b.url || "").indexOf(q) !== -1) {
+                        await chrome.bookmarks.remove(b.id).catch(() => { });
+                    }
+                }
+            }
+        }
+    } catch (err) {
+        console.warn("[FF] purgeRemovedLockFeature", err);
+    }
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// 一次性迁移：旧「内容层通用屏蔽」全局配置（contentBlock）→ 一条 CONTENT 规则。
+// 内容屏蔽现在是 lockType=CONTENT 的普通规则（和倒计时等平行），不再有全局配置。
+// ══════════════════════════════════════════════════════════════════════════
+async function migrateContentBlockToRule() {
+    try {
+        const flags = await gLocal(["contentBlockMigratedV1", "contentBlock", "blockRules"]);
+        if (flags.contentBlockMigratedV1) return;
+        const cb = flags.contentBlock;
+        const rules = Array.isArray(flags.blockRules) ? flags.blockRules.slice() : [];
+        let migrated = false;
+        if (cb && typeof cb === "object") {
+            const keywords = (Array.isArray(cb.keywords) ? cb.keywords : [])
+                .map((k) => String(k || "").trim().toLowerCase())
+                .filter((k) => k.length >= 2);
+            const sf = cb.scrollFriction && typeof cb.scrollFriction === "object" ? cb.scrollFriction : {};
+            const frictionOn = sf.enabled === true;
+            if (keywords.length || frictionOn) {
+                const tg = cb.targets && typeof cb.targets === "object" ? cb.targets : {};
+                const domains = (Array.isArray(tg.domains) ? tg.domains : [])
+                    .map((d) => String(d || "").trim().toLowerCase()).filter(Boolean);
+                const targets = (tg.mode === "list" && domains.length)
+                    ? domains.map((d) => ({ kind: "domain", value: d }))
+                    : [{ kind: "domain", value: "*.*" }];
+                const now = Date.now();
+                const draft = {
+                    id: "engine_content_" + now.toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+                    name: "内容屏蔽（原快捷工具）",
+                    enabled: cb.enabled === true || frictionOn,
+                    lockType: "CONTENT",
+                    targets: targets,
+                    exceptions: [],
+                    timeModel: "BLACKLIST",
+                    defaultState: "ALLOW",
+                    segments: [],
+                    content: {
+                        keywords: keywords,
+                        scrollFriction: {
+                            enabled: frictionOn,
+                            screens: Math.max(1, Math.min(50, Number(sf.screens) || 3)),
+                        },
+                    },
+                    overrideConfig: { mode: "open", reasonMinChars: 0 },
+                    unlockConfig: { enabled: false, methods: [], dailyLimit: 1, cooldownMins: 0, exemptionMins: 5, scope: "segment", password: null },
+                    actionConfig: { countdownSeconds: 0, countdownScope: "block" },
+                    createdAt: now,
+                    updatedAt: now,
+                };
+                let normalized = null;
+                try { normalized = normalizeRule(draft); } catch (_) { normalized = null; }
+                if (normalized) {
+                    delete normalized._configErrors;
+                    delete normalized._engineV2;
+                    rules.push(normalized);
+                    migrated = true;
+                }
+            }
+        }
+        await sLocal({ blockRules: rules, contentBlockMigratedV1: true });
+        if (cb) await chrome.storage.local.remove(["contentBlock"]).catch(() => { });
+        if (migrated) console.log("[FF] 内容层屏蔽已迁移成 CONTENT 规则");
+    } catch (err) {
+        console.warn("[FF] migrateContentBlockToRule", err);
+    }
+}
+// v10.2 时段抖动：把显示用的结束时间也平移同一个偏移，拦截页上写的「拦截至 X」
+// 才和实际判定一致。
+function jitterShiftTime(hhmm, jitterMins, seed, now) {
+    if (!hhmm) return "";
+    const off = (typeof dayJitterOffset === "function") ? dayJitterOffset(seed, jitterMins, now || new Date()) : 0;
+    if (!off) return hhmm;
+    const parts = String(hhmm).split(":").map(Number);
+    const total = (((parts[0] * 60 + (parts[1] || 0) + off) % 1440) + 1440) % 1440;
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+}
+
+// ── v10.2 导航策略：横向跳跃计数 + 每域名标签数上限 ─────────────────────────
+// 返回 true = 这个标签页已经被重定向走，调用方必须 return（别再往下跑注入逻辑）。
+const _navSeen = {}; // tabId -> 最近处理过的 URL，避免同一次导航被 onUpdated 记多笔
+async function handleNavPolicies(tabId, dom, url) {
+    if (!dom || !url || !/^https?:/i.test(url)) return false;
+    if (_navSeen[tabId] === url) return false;
+    _navSeen[tabId] = url;
+
+    const _loc = await getCachedLocal();
+    const now = Date.now();
+
+    // 豁免名单 / 临时解锁窗口里的站点：不计数、不拦
+    if (isHostExempt(dom, _loc, now)) return false;
+
+    // 类别级规则要展开成具体域名，才能和下面读的 _hopState[<具体域名>] 对上键
+    const rules = expandCategoryRules(_loc.blockRules || [], _loc.categoryRules || [], _loc.siteCategories || [], _loc.hiddenDefaultSites || [])
+        .filter(r => !ruleIsExpired(r, now) && !r.paused);
+
+    // 1) 每域名标签数上限（settings.tabLimit，0 = 关）
+    try {
+        const settings = (await getCachedSync()).settings || {};
+        const limit = Number(settings.tabLimit) || 0;
+        if (limit > 0) {
+            const all = await chrome.tabs.query({});
+            const sameHost = all.filter(t => t.url && domain(t.url) === dom);
+            if (sameHost.length > limit) {
+                await chrome.tabs.update(tabId, {
+                    url: chrome.runtime.getURL("blocked/index.html") + "?r=tab_limit&d=" + safeBtoa(dom) + "&l=" + limit
+                }).catch(() => {});
+                // 直接返回：不然下面 hop 段还会再 tabs.update 一次，把理由覆盖成 hop_guard
+                return true;
+            }
+        }
+    } catch (_) {}
+
+    // 2) 横向跳跃检测（hop guard）：窗口内反复回到同一站点 → 拦一段时间
+    const hopKeys = rules.filter(r => r.hopGuardEnabled && r.domain).map(r => String(r.domain).toLowerCase());
+    const hopKey = hopKeys.length ? findMatchingPattern(dom, hopKeys) : null;
+    const hopRule = hopKey ? rules.find(r => String(r.domain).toLowerCase() === hopKey && r.hopGuardEnabled) : null;
+    if (hopRule) {
+        const winMs = Math.max(1, Number(hopRule.hopGuardWindowMins) || 10) * 60000;
+        const state = Object.assign({}, (_loc.hopGuardState || {}));
+        const st = Object.assign({ windowStart: now, count: 0, blockedUntil: 0 }, state[hopKey] || {});
+        if (!st.windowStart || now - st.windowStart > winMs) {
+            st.windowStart = now;
+            st.count = 0;
+        }
+        st.count = (Number(st.count) || 0) + 1;
+        const maxVisits = Math.max(2, Number(hopRule.hopGuardVisits) || 5);
+        let justBlocked = false;
+        if (st.count > maxVisits) {
+            st.blockedUntil = now + Math.max(1, Number(hopRule.hopGuardBlockMins) || 10) * 60000;
+            st.windowStart = now;
+            st.count = 0;
+            justBlocked = true;
+            console.log("[FF] hop guard 触发 " + hopKey + " → 拦到 " + new Date(st.blockedUntil).toLocaleTimeString());
+        }
+        state[hopKey] = st;
+        await sLocal({ hopGuardState: state });
+        if (st.blockedUntil > now) {
+            if (justBlocked) await updateDNRRules();
+            await chrome.tabs.update(tabId, {
+                url: chrome.runtime.getURL("blocked/index.html") + "?r=hop_guard&d=" + safeBtoa(dom) + "&hop_ends=" + st.blockedUntil
+            }).catch(() => {});
+            return true;
+        }
+    }
+    return false;
 }
 
 async function handleTabChange() {
@@ -376,7 +653,8 @@ async function handleTabChange() {
         const t = await chrome.windows.getLastFocused().catch(() => null),
             e = t && t.focused && t.id !== chrome.windows.WINDOW_ID_NONE;
         let a = null,
-            s = null;
+            s = null,
+            incognitoTab = false;
         if (e) {
             const e = await chrome.tabs.query({
                 active: !0,
@@ -385,6 +663,7 @@ async function handleTabChange() {
             if (e && e.length && e[0].url) {
                 a = domain(e[0].url);
                 s = e[0].id;
+                incognitoTab = !!e[0].incognito;
                 if (e[0].favIconUrl) {
                     saveFavicon(a, e[0].favIconUrl);
                 }
@@ -392,18 +671,11 @@ async function handleTabChange() {
         }
         
         let localData = await getCachedLocal();
-        let isPrivacyActive = localData.privacyModeActive === true;
-        if (isPrivacyActive && localData.privacyModeUntil > 0) {
-            if (Date.now() >= localData.privacyModeUntil) {
-                isPrivacyActive = false;
-                await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-                await updateDNRRules();
-            }
-        }
         const neverTrack = localData.neverTrackDomains || [];
-        const trackingDomain = (isPrivacyActive || isNeverTrack(a, neverTrack)) ? null : a;
+        const incognitoBlocked = await incognitoTrackingBlocked(incognitoTab);
+        const trackingDomain = (incognitoBlocked || isNeverTrack(a, neverTrack)) ? null : a;
 
-        if (a && s && !isPrivacyActive) {
+        if (a && s) {
             if (!_injectedCSSTabs[s] || _injectedCSSTabs[s].domain !== a) {
                 _injectedCSSTabs[s] = { domain: a, rules: {} };
             }
@@ -450,11 +722,6 @@ async function handleTabChange() {
                 }
             }
             if (trackingDomain) {
-                // Bug#4 fix: write lastProductiveSite when domain is a productive/learning category
-                const _domCat = await categorize(trackingDomain);
-                if (_domCat === "productivity" || _domCat === "learning") {
-                    await sLocal({ lastProductiveSite: trackingDomain });
-                }
                 await ensureHeartbeatAlarm();
                 await sSession({
                     activeSession: {
@@ -646,20 +913,31 @@ function isTimeWindowActive(startStr, endStr, days, now = new Date()) {
 }
 async function updateRuleDomainsCache() {
     try {
-        const _loc = await gLocal(["blockRules", "cooldownConfig", "granularRules"]);
+        const _loc = await gLocal(["blockRules", "cooldownConfig", "granularRules", "categoryRules", "siteCategories", "hiddenDefaultSites"]);
         const blockRules = _loc.blockRules || [];
         const cooldownConfig = _loc.cooldownConfig || {};
         const granularRules = _loc.granularRules || {};
-        
+        const _now = Date.now();
+
         const domains = new Set();
-        
-        // 1. Add block rule domains
+
+        // 1. Add block rule domains（过期的临时规则 / 暂停的规则不算）
         blockRules.forEach(r => {
-            if (r.domain) {
+            if (r.domain && !ruleIsExpired(r, _now) && !r.paused) {
                 domains.add(r.domain.toLowerCase().trim());
             }
         });
-        
+
+        // 1.5 v10.2 类别级规则：把成员域名也算进来，内容脚本才肯在这些站点上干活
+        const _cats = _loc.siteCategories || {};
+        const _hidden = _loc.hiddenDefaultSites || [];
+        (_loc.categoryRules || []).forEach(cr => {
+            if (!cr || cr.enabled === false || !cr.category) return;
+            try {
+                domainsForCategory(cr.category, _cats, _hidden).forEach(d => domains.add(d));
+            } catch (_) {}
+        });
+
         // 2. Add active cooldown domains
         const cooldowns = cooldownConfig.activeDomains || [];
         cooldowns.forEach(d => {
@@ -722,16 +1000,47 @@ for (const [dom, state] of Object.entries(sessionLimitsState)) {
 if (sessionLimitsChanged) {
   await sSession({ sessionLimitsState });
 }
-let isPrivacyActive = _loc.privacyModeActive === true;
-    if (isPrivacyActive && _loc.privacyModeUntil > 0 && Date.now() >= _loc.privacyModeUntil) {
-        isPrivacyActive = false;
-        await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-    }
-    const t = isPrivacyActive ? [] : (_loc.blockRules || []);
+    // v10.2：注意用 slice 复制 —— 下面会把「类别级规则」展开后 push 进来，
+    // 直接改 getCachedLocal() 返回的对象会污染缓存，下一轮就会重复展开。
+    const t = (_loc.blockRules || []).slice();
     const e = _loc.allowList || [];
-    const effectiveAllowList = [...e];
     const a = _loc.siteCategories || {};
     const hiddenDefaultSites = _loc.hiddenDefaultSites || [];
+    const categoryRules = _loc.categoryRules || [];
+    const _nowTs = Date.now();
+
+    // ── v10.2 临时屏蔽：到点的规则整条删掉（只在真有变化时写一次存储） ──
+    if (t.length) {
+        const _live = t.filter(r => !ruleIsExpired(r, _nowTs));
+        if (_live.length !== t.length) {
+            t.length = 0;
+            _live.forEach(r => t.push(r));
+            await sLocal({ blockRules: t });
+            console.log("[FF] 清理过期临时规则 " + (_live.length) + " 条剩余");
+        }
+    }
+
+    // ── v10.2 类别级规则：展开成具体域名。已被具体规则覆盖的域名不动（具体优先），
+    //     同一域名只留第一条（重复会让 DNR id 撞车） ──
+    const _expanded = expandCategoryRules(t, categoryRules, a, hiddenDefaultSites);
+    if (_expanded.length !== t.length) {
+        t.length = 0;
+        _expanded.forEach(r => t.push(r));
+    }
+
+    // ── v10.2 临时放行窗口（拦截页打字写理由换来的 N 分钟）：过期的顺手清掉 ──
+    const _unlockRaw = _loc.unlockWindows || {};
+    const _unlockHosts = [];
+    const _unlockNext = {};
+    let _unlockPruned = false;
+    Object.keys(_unlockRaw).forEach(h => {
+        const until = Number(_unlockRaw[h]) || 0;
+        if (until > _nowTs) { _unlockNext[h] = until; _unlockHosts.push(h); }
+        else _unlockPruned = true;
+    });
+    if (_unlockPruned) await sLocal({ unlockWindows: _unlockNext });
+
+    const effectiveAllowList = [...e, ..._unlockHosts];
 
     const isHiddenDefault = (dom) => {
         if (!dom || !hiddenDefaultSites.length) return false;
@@ -759,8 +1068,13 @@ let isPrivacyActive = _loc.privacyModeActive === true;
     let i = {};
     let activeCooldowns = [];
     let cooldownBlockActive = {};
+    let cooldownPaths = {};
+    // v10.2 递增冷却：同一域名今天解锁次数越多，下次等得越久
+    const _escalation = _loc.cooldownEscalation || {};
+    const _cdSettings = {};
+    const _hopState = _loc.hopGuardState || {};
     // FF v6.8: free-time now supports per-window day-of-week
-    if (!isPrivacyActive && !(o.freeTimeHours || []).some(t => {
+    if (!(o.freeTimeHours || []).some(t => {
         return isTimeWindowActive(t.start, t.end, t.days);
     })) {
 
@@ -768,7 +1082,19 @@ let isPrivacyActive = _loc.privacyModeActive === true;
         lastWarnDate !== e && (warnedSitesMemory = {}, lastWarnDate = e);
         const n = s[e]?.sites || {};
         await Promise.all(t.map(async rule => {
+            // 新规则引擎（v2）自己处理导航与时间层；不生成 DNR，避免两套判定打架。
+            if (typeof isEngineV2Rule === "function" && isEngineV2Rule(rule)) {
+                return;
+            }
             if (rule.domain && isAllowListed(rule.domain)) {
+                return;
+            }
+            // v10.2 临时屏蔽：到点即失效
+            if (ruleIsExpired(rule, _nowTs)) {
+                return;
+            }
+            // v10.2 行内暂停：规则留着但不执行（原来只画了个暂停徽章，DNR 照样拦）
+            if (rule.paused) {
                 return;
             }
             let shouldBlock = false; // Prevent clashing with outer 'e' constant scope variable!
@@ -782,15 +1108,18 @@ let isPrivacyActive = _loc.privacyModeActive === true;
 
             if (!shouldBlock && (rule.scheduleEnabled || "schedule" === rule.mode)) {
                 let activeSchedEnd = "";
+                // v10.2 时段抖动：同一天、同规则偏移固定，DNR 静态规则与 JS 判定一致
+                const _jit = rule.scheduleJitterMins;
+                const _jnow = new Date();
                 const isScheduled = Array.isArray(rule.schedules) && rule.schedules.length
                     ? rule.schedules.some(s => {
-                        if (inSchedule(s.start, s.end)) {
-                            activeSchedEnd = s.end;
+                        if (inScheduleJittered(s.start, s.end, _jit, rule.domain, _jnow)) {
+                            activeSchedEnd = jitterShiftTime(s.end, _jit, rule.domain, _jnow);
                             return true;
                         }
                         return false;
                     })
-                    : inSchedule(rule.scheduleStart, rule.scheduleEnd || "23:59") && (activeSchedEnd = rule.scheduleEnd || "23:59", true);
+                    : inScheduleJittered(rule.scheduleStart, rule.scheduleEnd || "23:59", _jit, rule.domain, _jnow) && (activeSchedEnd = jitterShiftTime(rule.scheduleEnd || "23:59", _jit, rule.domain, _jnow), true);
                 if (isScheduled) {
                     shouldBlock = !0;
                     reason = "schedule";
@@ -834,6 +1163,34 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                 }
             }
 
+            // v10.2 横向跳跃检测（hop guard）：窗口内来来回回回到同一个站点 →
+            // 硬拦一段时间。计数在 noteHopVisit()（tabs.onUpdated）里做，这里只读状态。
+            if (!shouldBlock && rule.hopGuardEnabled) {
+                const _hs = _hopState[rule.domain];
+                if (_hs && Number(_hs.blockedUntil) > Date.now()) {
+                    shouldBlock = !0;
+                    reason = "hop_guard";
+                }
+            }
+
+            // v10.2 递增冷却：把「今天第几次解锁」算成有效等待秒数写进 cooldownConfig，
+            // 内容脚本的覆盖层直接读 escalatedTimer。
+            if (rule.cooldownEnabled && rule.domain) {
+                const _esc = _escalation[rule.domain];
+                const _cnt = (_esc && _esc.day === todayKey()) ? Math.max(0, Number(_esc.count) || 0) : 0;
+                const _base = Math.max(1, Math.min(600, Number(rule.cooldownTimer) || 10));
+                const _grown = rule.cooldownEscalate
+                    ? Math.min(1800, Math.round(_base * Math.pow(2, Math.min(_cnt, 6))))
+                    : _base;
+                _cdSettings[rule.domain] = {
+                    timer: _base,
+                    frequency: rule.cooldownFrequency || "everyVisit",
+                    escalate: rule.cooldownEscalate === true,
+                    escalatedCount: _cnt,
+                    escalatedTimer: _grown
+                };
+            }
+
             let cooldownShouldApply = rule.cooldownEnabled;
             if (cooldownShouldApply && Array.isArray(rule.activeDays) && rule.activeDays.length > 0) {
                 const _todayDow = new Date().getDay();
@@ -856,6 +1213,10 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                 // If it is hard-blocked, we skip the cool-down and let the DNR rule block it immediately.
                 if (!isRuleBlocked) {
                     activeCooldowns.push(rule.domain);
+                    // 冷却型规则也要带路径限制：blockPaths 只在 shouldBlock 分支写的话，
+                    // 纯冷却规则在内容脚本里查不到路径 → 任何页面都弹冷却覆盖层。
+                    const _cdPaths = typeof normalizeUrlPaths === "function" ? normalizeUrlPaths(rule.urlPaths) : [];
+                    if (_cdPaths.length) cooldownPaths[rule.domain] = _cdPaths;
                 }
             }
 
@@ -866,8 +1227,11 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                 shouldBlock = false; // Bug fix: empty activeDays = no days selected — never fire
             }
             if (shouldBlock && rule.domain) {
-                const tgt = rule.redirectUrl || (BLOCKED_PAGE + "?r=" + reason + (reason === "time_limit" ? "&l=" + rule.dailyLimitSecs : "") + (reason === "session_limit" ? "&cooldown_ends=" + (sessionLimitsState[rule.domain]?.cooldownActiveUntil || 0) : "") + (reason === "schedule" && schedEnd ? "&sched_end=" + schedEnd : ""));
-                i[rule.domain] = tgt;
+                const tgt = rule.redirectUrl || (BLOCKED_PAGE + "?r=" + reason + (reason === "time_limit" ? "&l=" + rule.dailyLimitSecs : "") + (reason === "session_limit" ? "&cooldown_ends=" + (sessionLimitsState[rule.domain]?.cooldownActiveUntil || 0) : "") + (reason === "hop_guard" ? "&hop_ends=" + ((_hopState[rule.domain] && _hopState[rule.domain].blockedUntil) || 0) : "") + (reason === "schedule" && schedEnd ? "&sched_end=" + schedEnd : ""));
+                const _paths = typeof normalizeUrlPaths === "function" ? normalizeUrlPaths(rule.urlPaths) : [];
+                // v10.2：值升级成对象，带上路径限制与理由；resolveRuleForHost 会摊平。
+                i[rule.domain] = { target: tgt, urlPaths: _paths, reason: reason };
+                if (_paths.length) cooldownPaths[rule.domain] = _paths;
                 cooldownBlockActive[rule.domain] = tgt;
             }
         }))
@@ -879,56 +1243,52 @@ let isPrivacyActive = _loc.privacyModeActive === true;
     });
     _activeRedirects = { ...i };
     _activeAllowList = effectiveAllowList.slice();
-    const n = Object.entries(i).map(([t, e], a) => {
-        const isLocal = e.startsWith(BLOCKED_PAGE);
-        const exclusions = SSO_EXCLUSIONS.filter(ex => ex === t.toLowerCase().trim() || domainMatches(t, ex));
-        const condition = domainToDnrCondition(t, exclusions.length > 0 ? { excludedRequestDomains: exclusions } : null);
-        if (isLocal) {
-            const [path, query] = e.split("?");
-            const relativePath = path.startsWith("/") ? path : "/" + path;
-            const separator = query ? "&" : "?";
-            const fullPath = relativePath + (query ? "?" + query : "") + separator + "d=" + safeBtoa(t);
-            return {
-                id: a + 1,
-                priority: 1,
-                action: {
-                    type: "redirect",
-                    redirect: {
-                        extensionPath: fullPath
-                    }
-                },
-                condition
-            };
-        } else {
-            let targetUrl = e;
-            if (!e.startsWith("http")) {
-                targetUrl = "https://" + e;
+    // v10.2：一条规则的 urlPaths 会产生多条 DNR 规则，所以 id 改用递增计数器
+    //（以前用 map 索引，多路径会撞 id）。allow 规则仍占 ALLOW_RULE_ID_BASE 以上。
+    let _dnrId = 0;
+    const _dnrRules = [];
+    Object.entries(i).forEach(([dom, hit]) => {
+        const target = (hit && typeof hit === "object") ? hit.target : hit;
+        const paths = (hit && typeof hit === "object" && Array.isArray(hit.urlPaths)) ? hit.urlPaths : [];
+        if (!target) return;
+        const isLocal = String(target).startsWith(BLOCKED_PAGE);
+        const exclusions = SSO_EXCLUSIONS.filter(ex => ex === dom.toLowerCase().trim() || domainMatches(dom, ex));
+        const extra = exclusions.length > 0 ? { excludedRequestDomains: exclusions } : null;
+        const variants = paths.length ? paths : [null];
+        variants.forEach(p => {
+            const condition = ruleToDnrCondition(dom, p, extra);
+            if (!condition) return;
+            if (isLocal) {
+                const [path, query] = String(target).split("?");
+                const relativePath = path.startsWith("/") ? path : "/" + path;
+                const separator = query ? "&" : "?";
+                const fullPath = relativePath + (query ? "?" + query : "") + separator + "d=" + safeBtoa(dom);
+                _dnrRules.push({
+                    id: ++_dnrId,
+                    priority: 1,
+                    action: { type: "redirect", redirect: { extensionPath: fullPath } },
+                    condition
+                });
+            } else {
+                const targetUrl = String(target).startsWith("http") ? target : ("https://" + target);
+                _dnrRules.push({
+                    id: ++_dnrId,
+                    priority: 1,
+                    action: { type: "redirect", redirect: { url: targetUrl } },
+                    condition
+                });
             }
-            return {
-                id: a + 1,
-                priority: 1,
-                action: {
-                    type: "redirect",
-                    redirect: {
-                        url: targetUrl
-                    }
-                },
-                condition
-            }
-        }
-    }).filter(r => r && r.condition).concat(
-        // allowList → 高优先级 allow 规则。DNR 里优先级高的规则获胜，所以
-        // 「拦 baidu.com、放行 baike.baidu.com」靠这条把子域从父域规则里摘出来；
-        // 含通配的模式（*.*、*porn* 等）在 domainToDnrCondition 里走 regexFilter。
-        effectiveAllowList.map((pattern, a) => ({
-            id: ALLOW_RULE_ID_BASE + a + 1,
-            priority: 2,
-            action: {
-                type: "allow"
-            },
-            condition: domainToDnrCondition(pattern)
-        })).filter(r => r.condition)
-    ),
+        });
+    });
+    effectiveAllowList.map((pattern, a) => ({
+        id: ALLOW_RULE_ID_BASE + a + 1,
+        priority: 2,
+        action: {
+            type: "allow"
+        },
+        condition: domainToDnrCondition(pattern)
+    })).filter(r => r.condition).forEach(r => _dnrRules.push(r));
+    const n = _dnrRules,
         c = await chrome.declarativeNetRequest.getDynamicRules();
 
     const areRulesIdentical = (oldRules, newRules) => {
@@ -970,7 +1330,7 @@ let isPrivacyActive = _loc.privacyModeActive === true;
                     ? null
                     : resolveRuleForHost(e, i, effectiveAllowList);
                 const a = _hit && _hit.domain;
-                if (a && !t.url.includes(chrome.runtime.id)) {
+                if (a && hitMatchesUrl(_hit, t.url) && !t.url.includes(chrome.runtime.id)) {
                     let redirectUrl = _hit.target;
                     if (redirectUrl.startsWith(BLOCKED_PAGE)) {
                         const [path, query] = redirectUrl.split("?");
@@ -1044,10 +1404,17 @@ let isPrivacyActive = _loc.privacyModeActive === true;
             return false;
         };
 
+        // v10.2：settings 里带上递增冷却的有效等待秒数；blockPaths 让内容脚本自己判路径
+        const settingsChanged = JSON.stringify(cooldownConfig.settings || {}) !== JSON.stringify(_cdSettings);
+        const pathsChanged = JSON.stringify(cooldownConfig.blockPaths || {}) !== JSON.stringify(cooldownPaths);
+
         if (activeDomainsChanged(cooldownConfig.activeDomains, activeCooldowns) ||
-            blockActiveChanged(cooldownConfig.blockActive, cooldownBlockActive)) {
+            blockActiveChanged(cooldownConfig.blockActive, cooldownBlockActive) ||
+            settingsChanged || pathsChanged) {
             cooldownConfig.activeDomains = activeCooldowns;
             cooldownConfig.blockActive = cooldownBlockActive;
+            cooldownConfig.settings = _cdSettings;
+            cooldownConfig.blockPaths = cooldownPaths;
             await sLocal({ cooldownConfig });
         }
     } catch (_) {}
@@ -1055,25 +1422,31 @@ let isPrivacyActive = _loc.privacyModeActive === true;
 }
 async function categorize(t) {
     if (!t) return "uncategorized";
+    // 已删除 / 未注册的分类统一落到内部兜底桶（统计里的「其他」）。
+    const normalize = (cat) => {
+        if (!cat || cat === "uncategorized") return "uncategorized";
+        return (typeof CAT_ORDER !== "undefined" && Array.isArray(CAT_ORDER) && CAT_ORDER.indexOf(cat) >= 0)
+            ? cat
+            : "uncategorized";
+    };
     // FF v6.16 perf: cached reads (was 1 storage round-trip per tab switch).
     const _loc = await getCachedLocal();
     const e = _loc.siteCategories || {};
-    const a = _loc.blockRules || [];
     const hidden = _loc.hiddenDefaultSites || [];
     const s = t.split(".");
-    if (e[t]) return e[t];
+    if (e[t]) return normalize(e[t]);
     for (let t = 1; t < s.length - 1; t++) {
         const a = s.slice(t).join(".");
-        if (e[a]) return e[a]
+        if (e[a]) return normalize(e[a])
     }
     if (hidden.includes(t)) return "uncategorized";
     for (let t = 1; t < s.length - 1; t++) {
         const a = s.slice(t).join(".");
         if (hidden.includes(a)) return "uncategorized";
     }
-    if (AUTO_CATEGORIES[t]) return AUTO_CATEGORIES[t];
+    if (AUTO_CATEGORIES[t]) return normalize(AUTO_CATEGORIES[t]);
     const i = s.length > 2 ? s.slice(1).join(".") : t;
-    if (AUTO_CATEGORIES[i]) return AUTO_CATEGORIES[i];
+    if (AUTO_CATEGORIES[i]) return normalize(AUTO_CATEGORIES[i]);
     return "uncategorized";
 }
 chrome.tabs.onActivated.addListener(handleTabChange);
@@ -1095,7 +1468,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
                 ? null
                 : resolveRuleForHost(dom, _activeRedirects, _activeAllowList);
             const matchedDom = _hit && _hit.domain;
-            if (matchedDom && !url.includes(chrome.runtime.id)) {
+            if (matchedDom && hitMatchesUrl(_hit, url) && !url.includes(chrome.runtime.id)) {
                 let redirectUrl = _hit.target;
                 if (redirectUrl.startsWith(BLOCKED_PAGE)) {
                     const [path, query] = redirectUrl.split("?");
@@ -1111,26 +1484,37 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
         }
     }
 
+    // 0.6 v10.2 横向跳跃检测 + 标签数上限：都在真实导航时记一笔
+    if ((changeInfo.status === "loading" || changeInfo.url) && !url.includes(chrome.runtime.id)) {
+        const _handled = await handleNavPolicies(tabId, dom, url);
+        if (_handled) return;
+    }
+
     // 1. Dynamic path blocking/redirection for tweaks (Shorts & Reels)
     if (changeInfo.status === "loading" || changeInfo.url) {
         if (dom === "youtube.com" && url.includes("/shorts")) {
             let r = await getCachedLocal();
-            let gr = r.granularRules || {};
-            if (gr["youtube.com"] && gr["youtube.com"]["yt-shorts"] === true) {
-                chrome.tabs.update(tabId, {
-                    url: chrome.runtime.getURL("blocked/index.html") + "?r=tweak&d=" + safeBtoa("youtube.com")
-                }).catch(() => {});
-                return;
+            // 豁免名单 / 临时解锁的站点不该被界面精简跳转拦走（与规则引擎口径一致）
+            if (!isHostExempt(dom, r)) {
+                let gr = r.granularRules || {};
+                if (gr["youtube.com"] && gr["youtube.com"]["yt-shorts"] === true) {
+                    chrome.tabs.update(tabId, {
+                        url: chrome.runtime.getURL("blocked/index.html") + "?r=tweak&d=" + safeBtoa("youtube.com")
+                    }).catch(() => {});
+                    return;
+                }
             }
         }
         if (dom === "instagram.com" && url.includes("/reels")) {
             let r = await getCachedLocal();
-            let gr = r.granularRules || {};
-            if (gr["instagram.com"] && gr["instagram.com"]["ig-reels"] === true) {
-                chrome.tabs.update(tabId, {
-                    url: chrome.runtime.getURL("blocked/index.html") + "?r=tweak&d=" + safeBtoa("instagram.com")
-                }).catch(() => {});
-                return;
+            if (!isHostExempt(dom, r)) {
+                let gr = r.granularRules || {};
+                if (gr["instagram.com"] && gr["instagram.com"]["ig-reels"] === true) {
+                    chrome.tabs.update(tabId, {
+                        url: chrome.runtime.getURL("blocked/index.html") + "?r=tweak&d=" + safeBtoa("instagram.com")
+                    }).catch(() => {});
+                    return;
+                }
             }
         }
     }
@@ -1166,6 +1550,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
 });
 chrome.tabs.onRemoved.addListener((tabId) => {
     delete _injectedCSSTabs[tabId];
+    delete _navSeen[tabId];
 });
 chrome.windows.onFocusChanged.addListener(async (windowId) => {
     await restoreState();
@@ -1313,50 +1698,27 @@ async function updateBadge() {
 async function computeStreak(dat) {
     const _ss = await getCachedSync();
     const st = _ss.settings || {};
-    const cats = st.goalCats || ["productivity", "learning"];
-    const showWasted = st.showWastedDays !== false;
     const minActiveSecs = 60 * (st.heatmapMinActive || 10);
-    const ratioThresh = (st.heatmapRatioThresh || 50) / 100;
     const days = Object.keys(dat).sort();
 
-    const checkActiveDay = async (dKey) => {
+    // 没有分类类型后，连续记录 = 连续有记录（当天总时长 >= 阈值）的天数。
+    const dayTotal = (entry) => {
+        if (!entry) return 0;
+        let total = 0;
+        if (entry.sites) {
+            for (const s of Object.values(entry.sites)) total += (typeof s === "number" ? s : 0);
+            return total;
+        }
+        Object.keys(entry).forEach(k => {
+            if (k === "sites" || k === "timeline") return;
+            if (typeof entry[k] === "number" && isFinite(entry[k])) total += entry[k];
+        });
+        return total;
+    };
+    const checkActiveDay = (dKey) => {
         const entry = dat[dKey];
         if (!entry) return false;
-        
-        let focus = 0;
-        let prod = 0;
-        let learn = 0;
-        let distract = 0;
-        let comm = 0;
-        let unc = 0;
-        
-        if (entry.sites) {
-            for (const [dom, s] of Object.entries(entry.sites)) {
-                const cat = await categorize(dom);
-                if (cats.includes(cat)) focus += s;
-                if (cat === "productivity") prod += s;
-                else if (cat === "learning") learn += s;
-                else if (cat === "distraction") distract += s;
-                else if (cat === "communication") comm += s;
-                else if (cat === "uncategorized") unc += s;
-            }
-        } else {
-            focus = cats.reduce((sum, c) => sum + (entry[c] || 0), 0);
-            prod = entry.productivity || 0;
-            learn = entry.learning || 0;
-            distract = entry.distraction || 0;
-            comm = entry.communication || 0;
-            unc = entry.uncategorized || 0;
-        }
-        
-        const total = prod + learn + distract + comm + unc;
-        if (total < minActiveSecs) return false;
-        
-        const denominator = focus + distract;
-        if (denominator === 0) return false;
-        
-        const ratio = focus / denominator;
-        return ratio >= ratioThresh;
+        return dayTotal(entry) >= minActiveSecs;
     };
 
     let bs = 0,
@@ -1365,24 +1727,13 @@ async function computeStreak(dat) {
         tmp = 0,
         lst = null;
     for (const d of days) {
-        let focusSecs = 0;
-        const entry = dat[d];
-        if (entry) {
-            if (entry.sites) {
-                for (const [dom, s] of Object.entries(entry.sites)) {
-                    const cat = await categorize(dom);
-                    if (cats.includes(cat)) focusSecs += s;
-                }
-            } else {
-                focusSecs = cats.reduce((sum, c) => sum + (entry[c] || 0), 0);
-            }
-        }
-        if (focusSecs > ms) {
-            ms = focusSecs;
+        const total = dayTotal(dat[d]);
+        if (total > ms) {
+            ms = total;
             bd = d;
         }
 
-        const isActive = await checkActiveDay(d);
+        const isActive = checkActiveDay(d);
         if (isActive) {
             if (!lst) tmp = 1;
             else {
@@ -1400,8 +1751,8 @@ async function computeStreak(dat) {
     yd.setDate(yd.getDate() - 1);
     let tdS = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, "0")}-${String(td.getDate()).padStart(2, "0")}`,
         ydS = `${yd.getFullYear()}-${String(yd.getMonth() + 1).padStart(2, "0")}-${String(yd.getDate()).padStart(2, "0")}`,
-        tdActive = await checkActiveDay(tdS),
-        ydActive = await checkActiveDay(ydS),
+        tdActive = checkActiveDay(tdS),
+        ydActive = checkActiveDay(ydS),
         chk = new Date;
     if (tdActive) chk = td;
     else {
@@ -1414,7 +1765,7 @@ async function computeStreak(dat) {
     }
     for (; ;) {
         let str = `${chk.getFullYear()}-${String(chk.getMonth() + 1).padStart(2, "0")}-${String(chk.getDate()).padStart(2, "0")}`;
-        const isActive = await checkActiveDay(str);
+        const isActive = checkActiveDay(str);
         if (!isActive) break;
         cur++, chk.setDate(chk.getDate() - 1);
         if (cur > 3650) break; // safety bound
@@ -1428,23 +1779,24 @@ async function computeStreak(dat) {
 
 async function handle(t, e) {
     await restoreState();
+    // 新规则引擎（v2）：所有 ENGINE_* 消息先交给运行时；不是引擎消息返回 null。
+    try {
+        if (typeof FFEngine !== "undefined" && FFEngine.handleMessage) {
+            const _engineRes = await FFEngine.handleMessage(t, e);
+            if (_engineRes !== null) return _engineRes;
+        }
+    } catch (err) {
+        console.warn("[FF] engine handle failed", err);
+    }
     switch (t.type) {
         case "TRACKING_HEARTBEAT": {
+            // 无痕追踪默认关：来自无痕标签页的心跳直接丢掉（连 lastHeartbeatReceivedAt
+            // 也不写，否则空闲检测会被无痕页吊着不触发）。
+            if (await incognitoTrackingBlocked(!!(e.tab && e.tab.incognito))) return { ok: !0, ignored: "incognito" };
             const domainStr = t.domain;
             const elapsed = Math.min(15, Math.max(1, t.elapsed || 10));
             if (!domainStr) return { ok: !1 };
             await sSession({ lastHeartbeatReceivedAt: Date.now() });
-            const localData = await getCachedLocal();
-            let isPrivacyActive = localData.privacyModeActive === true;
-            if (isPrivacyActive) {
-                if (localData.privacyModeUntil > 0 && Date.now() >= localData.privacyModeUntil) {
-                    isPrivacyActive = false;
-                    await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-                    await updateDNRRules();
-                } else {
-                    return { ok: !0 };
-                }
-            }
             const senderTabId = e.tab ? e.tab.id : null;
             await safeUpdateSession(async () => {
                 const sess = (await gSession(["activeSession"])).activeSession;
@@ -1467,6 +1819,13 @@ async function handle(t, e) {
                                 }
                             });
                             await safeFlush(domainStr, flushSecs, Date.now() - finalElapsed * 1000);
+                            // 限时锁（lockType=LIMIT）按真实前台时间累计：结算成功后 fire-and-forget，
+                            // 统计失败不影响心跳返回，更不能挡住消息（MV3 里慢一拍 SW 就被回收）。
+                            try {
+                                if (typeof FFEngine !== "undefined" && FFEngine.noteUsage) {
+                                    Promise.resolve(FFEngine.noteUsage(domainStr, flushSecs)).catch(function () { });
+                                }
+                            } catch (_) { }
                         } else {
                             await sSession({
                                 activeSession: {
@@ -1488,6 +1847,24 @@ async function handle(t, e) {
         // FF v6.18: Content script fires this the instant the browser is minimized.
         // Stops the timer immediately without waiting for the 60s heartbeat.
         case "TRACKING_VISIBILITY_HIDDEN": {
+            // 无痕页隐藏时别去清 / 结算别的窗口（普通窗口）正在跑的会话；
+            // 但如果无痕追踪刚被关掉，这个标签页自己的会话要在这里结算掉，否则
+            // 每分钟的 alarm 会继续把它算进去，直到下一次切标签。
+            if (await incognitoTrackingBlocked(!!(e.tab && e.tab.incognito))) {
+                const senderTabId = e.tab ? e.tab.id : null;
+                await safeUpdateSession(async () => {
+                    const o = (await gSession(["activeSession"])).activeSession;
+                    if (!o || !o.domain || !o.startTime) return;
+                    if (senderTabId && o.tabId !== senderTabId) return;
+                    const finalElapsed = capElapsed(Math.floor((Date.now() - o.startTime) / 1000));
+                    if (finalElapsed > 0) {
+                        await safeFlush(o.domain, finalElapsed + (o.accumulatedTime || 0), o.startTime);
+                    }
+                    await sSession({ activeSession: { domain: null, startTime: null, visitStartTime: null, accumulatedTime: 0, tabId: null } });
+                });
+                updateBadge();
+                return { ok: !0 };
+            }
             await safeUpdateSession(async () => {
                 const o = (await gSession(["activeSession"])).activeSession;
                 if (o && o.domain && o.startTime) {
@@ -1510,6 +1887,7 @@ async function handle(t, e) {
         }
 
         case "MEDIA_PING": {
+            if (await incognitoTrackingBlocked(!!(e.tab && e.tab.incognito))) return { ok: !0 };
             await sSession({ lastMediaPing: Date.now() });
             return { ok: !0 };
         }
@@ -1517,6 +1895,7 @@ async function handle(t, e) {
         // FF v6.18: Content script fires this the instant the browser is restored.
         // Restarts the session and badge immediately.
         case "TRACKING_VISIBILITY_VISIBLE": {
+            if (await incognitoTrackingBlocked(!!(e.tab && e.tab.incognito))) return { ok: !0 };
             await handleTabChange();
             return { ok: !0 };
         }
@@ -1609,9 +1988,7 @@ async function handle(t, e) {
             await sLocal({
                 lastCompressedAt: 0,
             });
-            await chrome.storage.local.remove([
-                "lastProductiveSite"
-            ]);
+
             await updateDNRRules();
             return { ok: !0 };
         }
@@ -1620,17 +1997,17 @@ async function handle(t, e) {
             const daily = await FFDB.getAllDays();
             const rollups = await FFDB.getRollups();
             const local = await gLocal(["blockRules", "allowList", "siteCategories", "granularRules",
-                "cooldownConfig"]);
-            const sync = await gSync(["settings"]);
+                "cooldownConfig", "categoryRules", "contentBlock", "blockPresets", "neverTrackDomains"]);
+            const sync = await gSync(["settings", "customCategories"]);
             const payload = {
                 version: (chrome.runtime.getManifest && chrome.runtime.getManifest().version) || "unknown",
                 exportedAt: Date.now(),
                 daily, rollups,
                 local,
-                settings: sync.settings || {}
+                settings: sync.settings || {},
+                customCategories: sync.customCategories || {}
             };
-            const id = "backup_" + Math.floor(Date.now() / 1000);
-            await FFDB.saveLocalBackup(id, "Exported Backup", payload);
+            // 备份只走「下载到本地」，扩展里不再留快照/历史。
             return {
                 ok: !0,
                 payload
@@ -1662,7 +2039,7 @@ async function handle(t, e) {
             const p = t.payload || {};
             const isPlainObj = (v) => v && typeof v === "object" && !Array.isArray(v);
             if (!isPlainObj(p)) return { ok: !1, error: "invalid payload" };
-            const fields = ["daily", "rollups", "local", "settings"];
+            const fields = ["daily", "rollups", "local", "settings", "customCategories"];
             for (const f of fields) {
                 if (p[f] !== undefined && !isPlainObj(p[f])) {
                     return { ok: !1, error: `invalid field: ${f}` };
@@ -1686,29 +2063,12 @@ async function handle(t, e) {
                 await FFDB.ensureMigrated();
 
                 // Snapshot current configuration before clearing storage
-                const snapshotSync = await gSync(["settings"]);
+                const snapshotSync = await gSync(["settings", "customCategories"]);
                 const snapshotLocal = await gLocal([
                     "blockRules", "allowList", "siteCategories", "granularRules",
-                    "cooldownConfig", "favicons", "hiddenDefaultSites"
+                    "cooldownConfig", "favicons", "hiddenDefaultSites",
+                    "categoryRules", "contentBlock", "blockPresets", "neverTrackDomains"
                 ]);
-
-                // Auto-save current state as a local backup named "Pre-Import Backup"
-                try {
-                    const preDaily = await FFDB.getAllDays();
-                    const preRollups = await FFDB.getRollups();
-                    const prePayload = {
-                        version: (chrome.runtime.getManifest && chrome.runtime.getManifest().version) || "unknown",
-                        exportedAt: Date.now(),
-                        daily: preDaily,
-                        rollups: preRollups,
-                        local: snapshotLocal,
-                        settings: snapshotSync.settings || {}
-                    };
-                    const preId = "backup_preimport_" + Math.floor(Date.now() / 1000);
-                    await FFDB.saveLocalBackup(preId, "Pre-Import Backup", prePayload);
-                } catch (errBackup) {
-                    console.warn("Failed to create pre-import backup:", errBackup);
-                }
 
                 // Wipe and import days first (if writing fails, local storage won't be cleared)
                 await FFDB.clearDays();
@@ -1727,6 +2087,10 @@ async function handle(t, e) {
                     siteCategories: p.local?.siteCategories ?? snapshotLocal.siteCategories ?? {},
                     granularRules: p.local?.granularRules ?? snapshotLocal.granularRules ?? {},
                     cooldownConfig: p.local?.cooldownConfig ?? snapshotLocal.cooldownConfig ?? {},
+                    categoryRules: p.local?.categoryRules ?? snapshotLocal.categoryRules ?? [],
+                    contentBlock: p.local?.contentBlock ?? snapshotLocal.contentBlock ?? {},
+                    blockPresets: p.local?.blockPresets ?? snapshotLocal.blockPresets ?? [],
+                    neverTrackDomains: p.local?.neverTrackDomains ?? snapshotLocal.neverTrackDomains ?? [],
                     favicons: p.local?.favicons ?? snapshotLocal.favicons ?? {},
                     hiddenDefaultSites: p.local?.hiddenDefaultSites ?? snapshotLocal.hiddenDefaultSites ?? []
                 };
@@ -1737,7 +2101,11 @@ async function handle(t, e) {
                     ...(snapshotSync.settings || {}),
                     ...(p.settings || {})
                 };
-                await sSync({ settings: mergedSettings });
+                const mergedCustomCategories = isPlainObj(p.customCategories)
+                    ? { ...(snapshotSync.customCategories || {}), ...p.customCategories }
+                    : (snapshotSync.customCategories || {});
+                await sSync({ settings: mergedSettings, customCategories: mergedCustomCategories });
+                if (typeof applyCustomCategories === "function") applyCustomCategories(mergedCustomCategories);
 
                 // Return success immediately to avoid message port timeout on heavy JSON files
                 const response = { ok: !0 };
@@ -1761,116 +2129,6 @@ async function handle(t, e) {
                 return { ok: !1, error: "import failed: " + (err && err.message || err) };
             }
         }
-        case "BACKUP_LIST_GET": {
-            const list = await FFDB.getLocalBackupsList();
-            return { ok: true, list };
-        }
-        case "BACKUP_CREATE_LOCAL": {
-            await FFDB.ensureMigrated();
-            const daily = await FFDB.getAllDays();
-            const rollups = await FFDB.getRollups();
-            const local = await gLocal(["blockRules", "allowList", "siteCategories", "granularRules",
-                "cooldownConfig"]);
-            const sync = await gSync(["settings"]);
-            const payload = {
-                version: (chrome.runtime.getManifest && chrome.runtime.getManifest().version) || "unknown",
-                exportedAt: Date.now(),
-                daily, rollups,
-                local,
-                settings: sync.settings || {}
-            };
-            const id = "backup_" + Math.floor(Date.now() / 1000);
-            await FFDB.saveLocalBackup(id, t.label || "Manual Backup", payload);
-            return { ok: true, id };
-        }
-        case "BACKUP_DELETE_LOCAL": {
-            if (!t.id) return { ok: false, error: "Missing backup ID" };
-            await FFDB.deleteLocalBackup(t.id);
-            return { ok: true };
-        }
-        case "BACKUP_RESTORE_LOCAL": {
-            if (!t.id) return { ok: false, error: "Missing backup ID" };
-            const payload = await FFDB.getLocalBackupData(t.id);
-            if (!payload) return { ok: false, error: "Backup data not found" };
-
-            // Invalidate caches
-            _streakCache = null;
-            _todayDataCache = null;
-            _todayDataCacheKey = "";
-            _allTimeTotalsCache = null;
-
-            const p = payload || {};
-            const isPlainObj = (v) => v && typeof v === "object" && !Array.isArray(v);
-            if (!isPlainObj(p)) return { ok: !1, error: "invalid payload" };
-            const fields = ["daily", "rollups", "local", "settings"];
-            for (const f of fields) {
-                if (p[f] !== undefined && !isPlainObj(p[f])) {
-                    return { ok: !1, error: `invalid field: ${f}` };
-                }
-            }
-            if (isPlainObj(p.daily)) {
-                for (const [day, entry] of Object.entries(p.daily)) {
-                    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !isPlainObj(entry)) {
-                        return { ok: !1, error: `invalid daily entry: ${day}` };
-                    }
-                }
-            }
-            if (isPlainObj(p.rollups)) {
-                for (const month of Object.keys(p.rollups)) {
-                    if (!/^\d{4}-\d{2}$/.test(month) || !isPlainObj(p.rollups[month])) {
-                        return { ok: !1, error: `invalid rollup: ${month}` };
-                    }
-                }
-            }
-
-            try {
-                await FFDB.ensureMigrated();
-                const snapshotSync = await gSync(["settings"]);
-                const snapshotLocal = await gLocal([
-                    "blockRules", "allowList", "siteCategories", "granularRules",
-                    "cooldownConfig", "favicons", "hiddenDefaultSites"
-                ]);
-
-                // Wipe and import days first (if writing fails, local storage won't be cleared)
-                await FFDB.clearDays();
-                if (isPlainObj(p.daily)) await FFDB.bulkSetDays(p.daily);
-                if (isPlainObj(p.rollups)) await FFDB.setRollups(p.rollups);
-
-                const mergedLocal = {
-                    blockRules: p.local?.blockRules ?? snapshotLocal.blockRules ?? [],
-                    allowList: p.local?.allowList ?? snapshotLocal.allowList ?? [],
-                    siteCategories: p.local?.siteCategories ?? snapshotLocal.siteCategories ?? {},
-                    granularRules: p.local?.granularRules ?? snapshotLocal.granularRules ?? {},
-                    cooldownConfig: p.local?.cooldownConfig ?? snapshotLocal.cooldownConfig ?? {},
-                    favicons: p.local?.favicons ?? snapshotLocal.favicons ?? {},
-                    hiddenDefaultSites: p.local?.hiddenDefaultSites ?? snapshotLocal.hiddenDefaultSites ?? []
-                };
-                await sLocal(mergedLocal);
-
-                const mergedSettings = {
-                    ...(snapshotSync.settings || {}),
-                    ...(p.settings || {})
-                };
-                await sSync({ settings: mergedSettings });
-
-                (async () => {
-                    try {
-                        await sLocal({ lastCompressedAt: 0 });
-                        try {
-                            await FFDB.deleteMeta("all_time_totals");
-                        } catch (_) {}
-                        await getAllTimeTotals();
-                        await updateDNRRules();
-                    } catch (err) {
-                        console.error("Post-import migration failed", err);
-                    }
-                })();
-
-                return { ok: true };
-            } catch (err) {
-                return { ok: false, error: err.message };
-            }
-        }
         case "GET_COOLDOWNS": {
             const { cooldownConfig = {} } = await gLocal(["cooldownConfig"]);
             return { cooldowns: cooldownConfig.domains || [], settings: cooldownConfig.settings || {}, reasons: cooldownConfig.reasons || {} };
@@ -1888,11 +2146,6 @@ async function handle(t, e) {
             await sLocal({ cooldownConfig });
             return { ok: !0 };
         }
-        case "GET_LAST_PRODUCTIVE": {
-            // New: return last domain visited in a productive category
-            const { lastProductiveSite = null } = await gLocal(["lastProductiveSite"]);
-            return { domain: lastProductiveSite };
-        }
         case "GET_AUTO_CATEGORIES":
             return {
                 autoCategories: AUTO_CATEGORIES
@@ -1901,6 +2154,43 @@ async function handle(t, e) {
             return await updateDNRRules(), {
                 ok: !0
             };
+        // ── v10.2 拦截页「打字写理由才解锁」：开一个 N 分钟的临时放行窗口 ──
+        case "GRANT_UNLOCK": {
+            const host = String(t.host || "").toLowerCase().trim();
+            if (!host) return { ok: !1, error: "no host" };
+            // 理由只用于拦截页摩擦，不再落库（破戒账本已删除）。
+            const _sync = await getCachedSync();
+            let mins = Math.max(1, Math.min(120, Number(t.mins) || Number((_sync.settings || {}).unlockReasonMins) || 5));
+            const now = Date.now();
+            const { unlockWindows = {} } = await gLocal(["unlockWindows"]);
+            unlockWindows[host] = now + mins * 60000;
+            await sLocal({ unlockWindows });
+            await updateDNRRules();
+            return { ok: !0, until: unlockWindows[host], mins };
+        }
+        // ── v10.2 冷却覆盖层「等完了、我要继续」：递增冷却的计数在这里 +1 ──
+        case "NOTE_COOLDOWN_PASSED": {
+            const host = String(t.host || "").toLowerCase().trim();
+            if (!host) return { ok: !1 };
+            const _loc = await getCachedLocal();
+            // 类别级规则展开后才有具体域名可查（不展开的话类别上的递增冷却永远不计数）
+            const _cdRules = expandCategoryRules(_loc.blockRules || [], _loc.categoryRules || [], _loc.siteCategories || [], _loc.hiddenDefaultSites || []);
+            const keys = _cdRules.filter(r => r.cooldownEnabled && !r.paused && r.domain).map(r => String(r.domain).toLowerCase());
+            const key = keys.length ? findMatchingPattern(host, keys) : null;
+            if (!key) return { ok: !0, escalated: false };
+            const { cooldownEscalation = {} } = await gLocal(["cooldownEscalation"]);
+            const today = todayKey();
+            const cur = cooldownEscalation[key];
+            cooldownEscalation[key] = { day: today, count: (cur && cur.day === today ? Number(cur.count) || 0 : 0) + 1 };
+            await sLocal({ cooldownEscalation });
+            await updateDNRRules();
+            return { ok: !0, escalated: true, count: cooldownEscalation[key].count };
+        }
+        case "RESET_COOLDOWN_ESCALATION": {
+            await sLocal({ cooldownEscalation: {} });
+            await updateDNRRules();
+            return { ok: !0 };
+        }
         case "STATS_GET_DAY": {
             await FFDB.ensureMigrated();
             const data = await FFDB.getDay(t.day || todayKey());
@@ -1933,49 +2223,6 @@ async function handle(t, e) {
             // New in v4.2: monthly summaries for >90 day history.
             await FFDB.ensureMigrated();
             return { rollups: await FFDB.getRollups() };
-        }
-        case "STATS_GET_WEEK": {
-            // FF v4.2: anchor to true calendar week (Mon/Sun configurable) — no more sliding 7-day window.
-            await FFDB.ensureMigrated();
-            const _ss = await getCachedSync();
-            const a = _ss.settings || {};
-            const s = a.goalCats || ["productivity", "learning"];
-            const weekStartsOn = a.weekStartsOn === "sun" ? 0 : 1; // 0=Sun, 1=Mon (default)
-            const now = new Date();
-            now.setHours(0, 0, 0, 0);
-            const dow = now.getDay();
-            const diff = (dow - weekStartsOn + 7) % 7;
-            const start = new Date(now); start.setDate(now.getDate() - diff);
-            const days = [];
-            for (let i = 0; i < 7; i++) {
-                const d = new Date(start); d.setDate(start.getDate() + i);
-                if (d > now) break; // don't include future days
-                days.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
-            }
-            const e = await FFDB.getDays(days);
-            let studySecs = 0;
-            for (const k of days) {
-                const entry = e[k];
-                if (entry) {
-                    if (entry.sites) {
-                        for (const [dom, secs] of Object.entries(entry.sites)) {
-                            const cat = await categorize(dom);
-                            if (s.includes(cat)) {
-                                studySecs += secs;
-                            }
-                        }
-                    } else {
-                        studySecs += s.reduce((u, c) => u + (entry[c] || 0), 0);
-                    }
-                }
-            }
-            return {
-                studySecs,
-                goalSecs: 3600 * (a.weeklyGoalHours || 0),
-                goalHours: a.weeklyGoalHours || 0,
-                weekStart: days[0] || null,
-                weekStartsOn: weekStartsOn === 0 ? "sun" : "mon"
-            }
         }
         case "STATS_GET_STREAK": {
             // Bug #7 fix: cache streak result to avoid expensive getAllDays() on every poll
@@ -2066,56 +2313,32 @@ async function handle(t, e) {
                 ok: !0
             }
         }
-        case "START_PRIVACY_MODE": {
-            const duration = parseInt(t.duration) || 0;
-            const until = duration > 0 ? Date.now() + duration * 60 * 1000 : 0;
-            await sLocal({ privacyModeActive: true, privacyModeUntil: until });
-            if (duration > 0) {
-                await chrome.alarms.create("privacy_mode_end", { delayInMinutes: duration });
-            } else {
-                await chrome.alarms.clear("privacy_mode_end");
+        // ── 内容屏蔽：内容脚本问「这个站现在要隐藏什么 / 滚到哪停」。
+        //    lockType=CONTENT 的规则按对象层命中，多条叠加取严格（见 lib/rule-content.js）。 ──
+        case "CONTENT_PLAN_GET": {
+            const _host = String((t && t.host) || "").trim().toLowerCase().replace(/^www\./, "");
+            if (!_host) return { ok: !1, error: "noHost" };
+            const { blockRules: _rules = [] } = await gLocal(["blockRules"]);
+            const _plan = typeof computeContentPlan === "function"
+                ? computeContentPlan(_rules, { kind: "domain", value: _host })
+                : { active: false, hideCards: false, keywords: [], scrollFriction: { enabled: false, screens: 3 }, ruleIds: [], ruleNames: [] };
+            return { ok: !0, plan: _plan };
+        }
+        // ── 内容屏蔽：当天总量 / 次数用完 → 强制跳拦截页（内容脚本自己跳可能被拦）──
+        case "CONTENT_LIMIT_BLOCK": {
+            const _limitTabId = e && e.tab && e.tab.id;
+            if (_limitTabId === undefined || _limitTabId === null || _limitTabId < 0) {
+                return { ok: !1, error: "noTab" };
             }
-            await safeUpdateSession(async () => {
-                const o = (await gSession(["activeSession"])).activeSession;
-                if (o && o.domain && o.startTime) {
-                    const elapsed = Math.floor((Date.now() - o.startTime) / 1000);
-                    const finalElapsed = capElapsed(elapsed);
-                    if (finalElapsed > 0) {
-                        const settings = (await getCachedSync()).settings || {};
-                        const minVisitSecs = settings.minVisitSecs || 0;
-                        const visitDuration = Math.floor((Date.now() - (o.visitStartTime || o.startTime)) / 1000);
-                        if (visitDuration >= minVisitSecs) {
-                            const flushSecs = finalElapsed + (o.accumulatedTime || 0);
-                            await safeFlush(o.domain, flushSecs, o.startTime);
-                        }
-                    }
-                }
-                await sSession({ activeSession: { domain: null, startTime: null, visitStartTime: null, accumulatedTime: 0 } });
-            });
-            await updateDNRRules();
-            updateBadge();
-            return { ok: true };
-        }
-        case "STOP_PRIVACY_MODE": {
-            await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-            await chrome.alarms.clear("privacy_mode_end");
-            await updateDNRRules();
-            await handleTabChange();
-            updateBadge();
-            return { ok: true };
-        }
-        case "GET_PRIVACY_STATE": {
-            const localData = await gLocal(["privacyModeActive", "privacyModeUntil"]);
-            let active = localData.privacyModeActive === true;
-            let until = localData.privacyModeUntil || 0;
-            if (active && until > 0 && Date.now() >= until) {
-                active = false;
-                until = 0;
-                await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-                await updateDNRRules();
+            const _limitUrl = chrome.runtime.getURL("blocked/index.html") + "?r=friction&d=" + safeBtoa((t && t.host) || "");
+            try {
+                await chrome.tabs.update(_limitTabId, { url: _limitUrl });
+                return { ok: !0 };
+            } catch (err) {
+                return { ok: !1, error: String((err && err.message) || err) };
             }
-            return { active, until };
         }
+        // ── 锁（已删除的旧锁功能）消息不再处理 ──
         default:
             return {
                 ok: !0
@@ -2246,13 +2469,6 @@ chrome.runtime.onMessage.addListener((t, e, a) => (handle(t, e).then(a).catch(t 
     error: t.message
 })), !0)), chrome.alarms.onAlarm.addListener(async t => {
     await restoreState();
-    if ("privacy_mode_end" === t.name) {
-        await sLocal({ privacyModeActive: false, privacyModeUntil: 0 });
-        await updateDNRRules();
-        await handleTabChange();
-        updateBadge();
-        return;
-    }
     if ("tracker_heartbeat" === t.name) {
         const _today = todayKey();
         await safeUpdateSession(async () => {
@@ -2286,6 +2502,8 @@ chrome.runtime.onMessage.addListener((t, e, a) => (handle(t, e).then(a).catch(t 
             }
         });
         await updateDNRRules(), await restoreState(), updateBadge();
+        // 新规则引擎：每分钟扫一遍已打开标签，处理时间层进入 BLOCK / 自然解锁日志。
+        try { if (typeof FFEngine !== "undefined") await FFEngine.enforceOpenTabs(); } catch (_) { }
     }
 
 });
@@ -2294,7 +2512,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
         applyCustomCategories(changes.customCategories.newValue);
     }
     if (
-        (area === "local" && (changes.allowList || changes.blockRules || changes.siteCategories)) ||
+        (area === "local" && (changes.allowList || changes.blockRules || changes.siteCategories || changes.categoryRules || changes.unlockWindows)) ||
         (area === "sync" && (changes.settings || changes.customCategories))
     ) {
         updateDNRRules();
@@ -2337,16 +2555,28 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
     }
 });
 
+// 卸载后不跳任何落地页：上游那份 Google 表单（卸载问卷）和"指到 GitHub 仓库"的过渡做法都已撤掉。
+// 空串是官方清空语义（uninstall 时不再打开新标签页）；必须显式调用，否则浏览器里存的旧 URL 仍会生效。
+// onInstalled 管重装/更新，onStartup 兜底浏览器重启的老存值。
+function clearUninstallUrl() {
+    try {
+        chrome.runtime.setUninstallURL("");
+    } catch (e) {
+        console.warn("[FF] Failed to clear uninstall URL", e);
+    }
+}
+
 // FF v6.17: a single onInstalled / onStartup pair — `init()` does all first-run seeding.
 chrome.runtime.onInstalled.addListener(async (details) => {
     try { await init(); } catch (e) { console.warn("[FF] onInstalled init failed", e); }
-    try {
-        chrome.runtime.setUninstallURL("https://docs.google.com/forms/d/e/1FAIpQLSelORGL9j0n_nudcnCKRpjQ1OctoPmTWSgZwYa6mPkGLwWm-Q/viewform?usp=publish-editor");
-    } catch (e) {
-        console.warn("[FF] Failed to set uninstall URL", e);
-    }
+    clearUninstallUrl();
+    // 旧锁功能已删除：重装后把遗留锁数据清掉（不保留备份）
+    try { await purgeRemovedLockFeature(); } catch (_) { }
+    // 旧「内容层通用屏蔽」全局配置 → CONTENT 规则（一次性）
+    try { await migrateContentBlockToRule(); } catch (_) { }
 });
 chrome.runtime.onStartup.addListener(async () => {
+    clearUninstallUrl();
     try {
         try {
             await sSession({
@@ -2434,3 +2664,12 @@ chrome.runtime.onStartup.addListener(async () => {
         }
     } catch (_) {}
 })();
+
+// 旧锁功能已删除：冷启时清理遗留数据。
+setTimeout(() => {
+    purgeRemovedLockFeature().catch(() => { });
+    migrateContentBlockToRule().catch(() => { });
+}, 0);
+
+// 新规则引擎：注册导航监听（v2 规则不生成 DNR，由 JS 统一判定）。
+try { if (typeof FFEngine !== "undefined") FFEngine.install(); } catch (_) { }
