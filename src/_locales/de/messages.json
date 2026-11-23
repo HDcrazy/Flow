@@ -6045,5 +6045,9 @@
         "content": "$1"
       }
     }
+  },
+  "close": {
+    "message": "Close",
+    "description": "Generic close button."
   }
 }

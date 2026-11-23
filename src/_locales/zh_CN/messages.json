@@ -6073,5 +6073,9 @@
         "content": "$1"
       }
     }
+  },
+  "close": {
+    "message": "关闭",
+    "description": "Generic close button."
   }
 }
