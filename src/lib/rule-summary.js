@@ -42,6 +42,7 @@
     ruleSummaryWhitelistNoSegments: "没有放行时段，全天拦截 {0}",
     ruleSummaryObjectUnknown: "（未设置对象）",
     ruleSummaryTargetUnknown: "（未指定对象）",
+    ruleSummaryExceptions: "（例外：{0} 不受此规则控制）",
     // 周期
     ruleSummaryPhaseFocus: "专注 {0} 分",
     ruleSummaryPhaseShortBreak: "短休息 {0} 分",
@@ -142,6 +143,13 @@
     }
     return s;
   }
+  // 中英文标点：默认全角；调用方用 opts.punct 传 ASCII 标点（英文界面）。
+  var PUNCT = { colon: "：", semi: "；", open: "（", close: "）", list: "、" };
+  function _p(opts, key) {
+    var p = opts && opts.punct;
+    return p && p[key] != null ? p[key] : PUNCT[key];
+  }
+
   function _norm(rule) {
     if (!rule) return null;
     if (typeof root.normalizeRule === "function") return root.normalizeRule(rule);
@@ -440,7 +448,7 @@
       var v = t && (t.label || t.value);
       if (v && out.indexOf(v) < 0) out.push(v);
     });
-    var text = out.length ? out.join("、") : _t(opts, "ruleSummaryObjectUnknown");
+    var text = out.length ? out.join(_p(opts, "list")) : _t(opts, "ruleSummaryObjectUnknown");
     var ex = Array.isArray(rule.exceptions) ? rule.exceptions : [];
     if (ex.length) {
       var exNames = [];
@@ -448,7 +456,7 @@
         var v = t && (t.label || t.value);
         if (v && exNames.indexOf(v) < 0) exNames.push(v);
       });
-      if (exNames.length) text += "（例外：" + exNames.join("、") + " 不受此规则控制）";
+      if (exNames.length) text += _t(opts, "ruleSummaryExceptions", [exNames.join(_p(opts, "list"))]);
     }
     return text;
   }
@@ -617,11 +625,11 @@
       var cPhrase = _lockTypePhrase(r, opts);
       var cType = _typeTextOf("CONTENT", opts);
       var cBadge = cType + " · " + _t(opts, "ruleSummaryBadgeNone");
-      var cTargets = (Array.isArray(r.targets) && r.targets.length) ? "（" + _targetsText(r, opts) + "）" : "";
+      var cTargets = (Array.isArray(r.targets) && r.targets.length) ? _p(opts, "open") + _targetsText(r, opts) + _p(opts, "close") : "";
       var cTail = cOn ? _t(opts, "ruleSummaryStatusContent") : _t(opts, "ruleSummaryStatusContentOff");
       return {
         badge: cBadge,
-        summary: cBadge + "：" + cPhrase + cTargets + "；" + cTail,
+        summary: cBadge + _p(opts, "colon") + cPhrase + cTargets + _p(opts, "semi") + cTail,
         status: cTail,
         nextChangeText: "",
         unlockText: _t(opts, "ruleSummaryUnlockNone"),
@@ -668,18 +676,18 @@
       nextChangeText = _t(opts, "ruleSummaryEarlyUnlock", [formatClock(earlyUntil, tz)]);
     }
 
-    var summary = badge + (phrase ? "：" + phrase : "");
+    var summary = badge + (phrase ? _p(opts, "colon") + phrase : "");
     if (lockType && Array.isArray(r.targets) && r.targets.length) {
-      summary += "（" + _targetsText(r, opts) + "）";
+      summary += _p(opts, "open") + _targetsText(r, opts) + _p(opts, "close");
     }
     if (anomaly) {
-      summary += "；" + _t(opts, "ruleSummaryAnomalyTail");
+      summary += _p(opts, "semi") + _t(opts, "ruleSummaryAnomalyTail");
     } else if (state === "INACTIVE") {
-      summary += "；" + _t(opts, "ruleSummaryInactiveTail", [_inactiveReason(r, tr, opts)]);
+      summary += _p(opts, "semi") + _t(opts, "ruleSummaryInactiveTail", [_inactiveReason(r, tr, opts)]);
     } else if (r.timeModel === "PERIODIC" && isObj(tr.phase)) {
-      summary += "；" + _phaseTail(tr.phase, now, opts);
+      summary += _p(opts, "semi") + _phaseTail(tr.phase, now, opts);
     } else {
-      summary += "；" + _t(opts, "ruleSummaryStateTail", [status, nextChangeText]);
+      summary += _p(opts, "semi") + _t(opts, "ruleSummaryStateTail", [status, nextChangeText]);
     }
 
     return {

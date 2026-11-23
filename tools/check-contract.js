@@ -197,6 +197,35 @@ function main() {
     return keys.length + " 键 × " + LOCALES.length + " 语言";
   });
 
+  check("ruleSummary i18n 键 11 语言齐全", () => {
+    // rule-summary 的默认模板不在 dashboard 的 ET()/E() 调用里，单独校验。
+    globalThis.self = globalThis;
+    require(path.join(ROOT, "src", "lib", "rule-model.js"));
+    require(path.join(ROOT, "src", "lib", "rule-summary.js"));
+    const keys = Object.keys(globalThis.RULE_SUMMARY_DEFAULT_TEXT || {});
+    if (!keys.length) throw new Error("没有解析到 rule-summary 模板键");
+    const missing = [];
+    for (const lang of LOCALES) {
+      const file = "src/_locales/" + lang + "/messages.json";
+      if (!exists(file)) { missing.push(lang + " (文件缺失)"); continue; }
+      const data = json(file);
+      for (const key of keys) {
+        if (!data[key] || !data[key].message) missing.push(lang + "/" + key);
+      }
+    }
+    if (missing.length) throw new Error("缺失 " + missing.slice(0, 8).join(", ") + (missing.length > 8 ? " …共 " + missing.length : ""));
+    return keys.length + " 键 × " + LOCALES.length + " 语言";
+  });
+
+  check("英文引擎 UI / 摘要文案不含中文", () => {
+    const en = json("src/_locales/en/messages.json");
+    const bad = Object.keys(en).filter((k) =>
+      /^(engine|ruleSummary|ruleTimeline)/.test(k) && /[\u4e00-\u9fff]/.test(en[k].message || "")
+    );
+    if (bad.length) throw new Error(bad.slice(0, 8).join(", "));
+    return "0 处";
+  });
+
   check("语言包占位符是命名式", () => {
     const bad = [];
     for (const lang of LOCALES) {

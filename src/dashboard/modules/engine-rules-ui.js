@@ -7,7 +7,7 @@
 // =====================================================================
 let deps = {};
 // 用 var 声明依赖：init() 之前的 typeof 守卫不能落进 TDZ。
-var $, toast, t_, escHTML, setSafeHTML, msg, gLocal, sLocal, showConfirm, FlowIcons;
+var $, toast, t_, escHTML, setSafeHTML, msg, gLocal, sLocal, showConfirm, FlowIcons, getLocale;
 
 /**
  * dashboard 侧依赖注入。只传真正用到的函数，避免把整个 dashboard 作用域搬进来。
@@ -26,6 +26,7 @@ export function init(d) {
     sLocal = deps.sLocal;
     showConfirm = deps.showConfirm;
     FlowIcons = deps.FlowIcons;
+    getLocale = deps.getLocale;
     return api;
 }
 
@@ -104,6 +105,13 @@ export function init(d) {
     function summaryText(key, subs) {
         var v = trans(key, subs);
         return (v && v !== key) ? v : "";
+    }
+    // 英文界面用 ASCII 标点；中文（含 HK/TW）保留全角。
+    function punctOpts() {
+        try {
+            if (/^zh/i.test(String(getLocale && getLocale() || ""))) return undefined;
+        } catch (_) {}
+        return { colon: ": ", semi: "; ", open: " (", close: ")", list: ", " };
     }
 
     function esc(v) {
@@ -613,6 +621,7 @@ export function init(d) {
                 try {
                     sum = window.buildRuleSummary(n, tr, {
                         t: summaryText,
+                        punct: punctOpts(),
                         clock: clock,
                         now: state.now,
                         unlock: unlockBudget(n)

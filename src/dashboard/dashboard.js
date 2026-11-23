@@ -2785,6 +2785,7 @@ var engineRulesUI = initEngineRulesUI({
     gLocal: typeof gLocal === "function" ? gLocal : null,
     sLocal: typeof sLocal === "function" ? sLocal : null,
     showConfirm: showConfirm,
+    getLocale: getLocale,
     FlowIcons: typeof FlowIcons !== "undefined" ? FlowIcons : (window.FlowIcons || null)
 });
 if (engineRulesUI) engineRulesUI.createCard();

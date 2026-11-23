@@ -5473,5 +5473,605 @@
   "engineNewRule": {
     "message": "新建规则",
     "description": "Engine rule card / modal (v2)."
+  },
+  "ruleSummaryBadgeOpen": {
+    "message": "可突破",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeReason": {
+    "message": "需原因",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeLocked": {
+    "message": "不可突破",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideOpen": {
+    "message": "可突破限制",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideReason": {
+    "message": "需写原因（至少 $p1$ 字）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryOverrideReasonNoMin": {
+    "message": "需写原因",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideLocked": {
+    "message": "不可突破",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusBlocking": {
+    "message": "拦截中",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusAllowing": {
+    "message": "放行中",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusInactive": {
+    "message": "未生效",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBlacklistDaily": {
+    "message": "每天 $p1$ 拦截 $p2$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryBlacklist": {
+    "message": "$p1$ 拦截 $p2$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryBlacklistNoSegments": {
+    "message": "不拦截 $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryWhitelistDaily": {
+    "message": "每天 $p1$ 允许使用 $p2$，其余时间拦截",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryWhitelist": {
+    "message": "$p1$ 允许使用 $p2$，其余时间拦截",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryWhitelistNoSegments": {
+    "message": "没有放行时段，全天拦截 $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryObjectUnknown": {
+    "message": "（未设置对象）",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTargetUnknown": {
+    "message": "（未指定对象）",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryPhaseFocus": {
+    "message": "专注 $p1$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseShortBreak": {
+    "message": "短休息 $p1$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseLongBreak": {
+    "message": "长休息 $p1$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseCustom": {
+    "message": "$p1$ $p2$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryLongBreakEvery": {
+    "message": "每 $p1$ 轮长休息 $p2$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDeadline": {
+    "message": "$p1$ 截止",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseTail": {
+    "message": "当前第 $p1$ 轮$p2$（剩 $p3$）。",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ruleSummaryPhaseTailNoRemain": {
+    "message": "当前第 $p1$ 轮$p2$。",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryStateTail": {
+    "message": "当前$p1$，$p2$。",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryAnomalyTail": {
+    "message": "系统时间异常，已暂停判定，请先校正时间。",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveTail": {
+    "message": "当前未生效（$p1$）。",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryInactiveDisabled": {
+    "message": "已关闭",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveNotStarted": {
+    "message": "未开始",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveExpired": {
+    "message": "已过期",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveConfig": {
+    "message": "配置异常",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveUnknown": {
+    "message": "未生效",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryNextUnlock": {
+    "message": "$p1$ 后自动解除（还剩 $p2$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextUnlockPlain": {
+    "message": "$p1$ 后自动解除",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNextBlock": {
+    "message": "$p1$ 起拦截（还剩 $p2$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextBlockPlain": {
+    "message": "$p1$ 起拦截",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNextChange": {
+    "message": "$p1$ 后状态变化（还剩 $p2$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextChangePlain": {
+    "message": "$p1$ 后状态变化",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseEnd": {
+    "message": "$p1$ 后阶段结束（还剩 $p2$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryPhaseEndPlain": {
+    "message": "$p1$ 后阶段结束",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNoAutoUnlock": {
+    "message": "不会自动解除",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryNoAutoChange": {
+    "message": "不会自动变化",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryAnomalyText": {
+    "message": "系统时间异常，判定已暂停",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryEarlyUnlock": {
+    "message": "提前解锁至 $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryUnlockNone": {
+    "message": "无提前解锁",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryUnlockRemaining": {
+    "message": "$p1$ · 今日剩余 $p2$ 次",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryUnlockExhausted": {
+    "message": "$p1$ · 今日次数已用完",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryUnlockCooldown": {
+    "message": "$p1$ · 冷却中（剩 $p2$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryMethodPassword": {
+    "message": "密码",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodPaymentMock": {
+    "message": "模拟缴费",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodTimedExemption": {
+    "message": "限时豁免",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodAdmin": {
+    "message": "管理员豁免",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleTimelineBlock": {
+    "message": "拦截",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleTimelineAllow": {
+    "message": "放行",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypePomodoro": {
+    "message": "番茄钟",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeGate": {
+    "message": "倒计时",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeSchedule": {
+    "message": "计划锁定",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeTimed": {
+    "message": "锁定倒计时",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeLimit": {
+    "message": "限定时间",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelPomodoro": {
+    "message": "每 $p1$ 分钟可用 $p2$ 分钟（起点 $p3$）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ruleSummaryModelGate": {
+    "message": "每次打开等 $p1$ 秒（每次 +$p2$ 秒）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelGateNoInc": {
+    "message": "每次打开等 $p1$ 秒",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryGateReopenStay": {
+    "message": "（离开网站后重新计时）",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryGateReopenOnce": {
+    "message": "（每个网站每天只拦一次）",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelSchedule": {
+    "message": "周历 $p1$ 段，$p2$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelScheduleLock": {
+    "message": "锁定选中时段",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelScheduleAllow": {
+    "message": "只放行选中时段",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelTimed": {
+    "message": "每天 $p1$ 锁 $p2$ 分钟（可立即锁定）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelTimedManual": {
+    "message": "手动「立即锁定」$p1$ 分钟",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelLimit": {
+    "message": "每天可用 $p1$ 分钟，超出锁到次日",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryTypeContent": {
+    "message": "内容屏蔽",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelContentKw": {
+    "message": "隐藏 $p1$ 组关键词卡片",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentScroll": {
+    "message": "滚 $p1$ 屏停住",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentDaily": {
+    "message": "每天 $p1$ 屏",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentLoads": {
+    "message": "每天 $p1$ 次",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentEmpty": {
+    "message": "未设置内容策略",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusContent": {
+    "message": "内容屏蔽生效中",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusContentOff": {
+    "message": "内容屏蔽已关闭",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeNone": {
+    "message": "无需突破",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryPanelNoRule": {
+    "message": "—",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryExceptions": {
+    "message": "（例外：$p1$ 不受此规则控制）",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

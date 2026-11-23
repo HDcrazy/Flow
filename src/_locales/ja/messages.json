@@ -5457,5 +5457,605 @@
   "engineNewRule": {
     "message": "New rule",
     "description": "Engine rule card / modal (v2)."
+  },
+  "ruleSummaryBadgeOpen": {
+    "message": "Override allowed",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeReason": {
+    "message": "Reason required",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeLocked": {
+    "message": "No override",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideOpen": {
+    "message": "Override allowed",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideReason": {
+    "message": "Reason required (at least $p1$ characters)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryOverrideReasonNoMin": {
+    "message": "Reason required",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryOverrideLocked": {
+    "message": "No override",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusBlocking": {
+    "message": "Blocked",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusAllowing": {
+    "message": "Allowed",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusInactive": {
+    "message": "Inactive",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBlacklistDaily": {
+    "message": "Block $p2$ daily during $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryBlacklist": {
+    "message": "Block $p2$ during $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryBlacklistNoSegments": {
+    "message": "Do not block $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryWhitelistDaily": {
+    "message": "Allow $p2$ daily during $p1$; block the rest",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryWhitelist": {
+    "message": "Allow $p2$ during $p1$; block the rest",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryWhitelistNoSegments": {
+    "message": "No allowed windows; block $p1$ all day",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryObjectUnknown": {
+    "message": "(no targets set)",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTargetUnknown": {
+    "message": "(target not specified)",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryPhaseFocus": {
+    "message": "Focus $p1$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseShortBreak": {
+    "message": "Short break $p1$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseLongBreak": {
+    "message": "Long break $p1$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseCustom": {
+    "message": "$p1$ $p2$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryLongBreakEvery": {
+    "message": "Long break $p2$ min every $p1$ rounds",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDeadline": {
+    "message": "Ends at $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseTail": {
+    "message": "Round $p1$ · $p2$ (remaining $p3$).",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ruleSummaryPhaseTailNoRemain": {
+    "message": "Round $p1$ · $p2$.",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryStateTail": {
+    "message": "Now $p1$, $p2$.",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryAnomalyTail": {
+    "message": "System clock anomaly; decisions are paused. Fix the clock first.",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveTail": {
+    "message": "Inactive ($p1$).",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryInactiveDisabled": {
+    "message": "Disabled",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveNotStarted": {
+    "message": "Not started",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveExpired": {
+    "message": "Expired",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveConfig": {
+    "message": "Invalid configuration",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryInactiveUnknown": {
+    "message": "Inactive",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryNextUnlock": {
+    "message": "Auto-unlocks in $p1$ (remaining $p2$)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextUnlockPlain": {
+    "message": "Auto-unlocks in $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNextBlock": {
+    "message": "Blocks in $p1$ (remaining $p2$)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextBlockPlain": {
+    "message": "Blocks in $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNextChange": {
+    "message": "State changes in $p1$ (remaining $p2$)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryNextChangePlain": {
+    "message": "State changes in $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryPhaseEnd": {
+    "message": "Phase ends in $p1$ (remaining $p2$)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryPhaseEndPlain": {
+    "message": "Phase ends in $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryNoAutoUnlock": {
+    "message": "Does not unlock automatically",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryNoAutoChange": {
+    "message": "Does not change automatically",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryAnomalyText": {
+    "message": "System clock anomaly; decisions paused",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryEarlyUnlock": {
+    "message": "Early unlock until $p1$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryUnlockNone": {
+    "message": "No early unlock",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryUnlockRemaining": {
+    "message": "$p1$ · $p2$ unlock(s) left today",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryUnlockExhausted": {
+    "message": "$p1$ · no unlocks left today",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryUnlockCooldown": {
+    "message": "$p1$ · cooling down ($p2$ left)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryMethodPassword": {
+    "message": "Password",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodPaymentMock": {
+    "message": "Mock payment",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodTimedExemption": {
+    "message": "Timed exemption",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryMethodAdmin": {
+    "message": "Admin exemption",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleTimelineBlock": {
+    "message": "Block",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleTimelineAllow": {
+    "message": "Allow",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypePomodoro": {
+    "message": "Pomodoro",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeGate": {
+    "message": "Countdown",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeSchedule": {
+    "message": "Schedule",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeTimed": {
+    "message": "Timed lock",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryTypeLimit": {
+    "message": "Daily limit",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelPomodoro": {
+    "message": "$p2$ min usable every $p1$ min (from $p3$)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "ruleSummaryModelGate": {
+    "message": "Wait $p1$s on each open (+$p2$s each time)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelGateNoInc": {
+    "message": "Wait $p1$s on each open",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryGateReopenStay": {
+    "message": "(restarts after leaving the site)",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryGateReopenOnce": {
+    "message": "(blocks once per site per day)",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelSchedule": {
+    "message": "$p1$ schedule window(s): $p2$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelScheduleLock": {
+    "message": "block selected hours",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelScheduleAllow": {
+    "message": "allow only selected hours",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelTimed": {
+    "message": "Lock $p2$ min daily at $p1$ (can lock now)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryModelTimedManual": {
+    "message": "Manual “lock now” for $p1$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelLimit": {
+    "message": "$p1$ min/day; locks until tomorrow after that",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryTypeContent": {
+    "message": "Content filter",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryModelContentKw": {
+    "message": "Hide cards matching $p1$ keyword group(s)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentScroll": {
+    "message": "Stop after $p1$ screens",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentDaily": {
+    "message": "$p1$ screens/day",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentLoads": {
+    "message": "$p1$ loads/day",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryModelContentEmpty": {
+    "message": "No content policy configured",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusContent": {
+    "message": "Content filtering active",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryStatusContentOff": {
+    "message": "Content filtering is off",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryBadgeNone": {
+    "message": "No override needed",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryPanelNoRule": {
+    "message": "—",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryExceptions": {
+    "message": " (exceptions: $p1$ are not governed by this rule)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }
