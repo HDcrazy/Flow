@@ -76,7 +76,7 @@ function etKeys() {
   for (const file of files) {
     if (!/\.(js|mjs)$/.test(file)) continue;
     const text = read(file);
-    const re = /\b[Ee][Tt]\(\s*["']([A-Za-z0-9_]+)["']/g;
+    const re = /\b(?:[Ee][Tt]|E)\(\s*["']([A-Za-z0-9_]+)["']/g;
     let m;
     while ((m = re.exec(text))) keys.add(m[1]);
   }

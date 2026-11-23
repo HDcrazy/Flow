@@ -4305,5 +4305,1173 @@
         "example": "10"
       }
     }
+  },
+  "engineBadgeLocked": {
+    "message": "No override",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadgeReason": {
+    "message": "Reason",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadgeOpen": {
+    "message": "Override allowed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyLocked": {
+    "message": "No override · password to disable",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyReasonMode": {
+    "message": "Reason required · no password to disable",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOpen": {
+    "message": "Override allowed · no password to disable",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLibMissing": {
+    "message": "The rules module did not load. Refresh the page.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAllWeb": {
+    "message": "All sites",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusBlocking": {
+    "message": "Blocked",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusAllowing": {
+    "message": "Allowed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusInactive": {
+    "message": "Inactive",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoro": {
+    "message": "Pomodoro",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGate": {
+    "message": "Countdown",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeSchedule": {
+    "message": "Schedule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimed": {
+    "message": "Timed lock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimit": {
+    "message": "Daily limit",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContent": {
+    "message": "Content filter",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoroDesc": {
+    "message": "Allow Y minutes out of every X minutes and block the rest, anchored at the daily start.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGateDesc": {
+    "message": "Each open waits a few seconds before “Continue”; waiting is the only exit, so there is no unlock/override.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeScheduleDesc": {
+    "message": "Drag on the weekly calendar: block the selected hours, or allow only those hours.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimedDesc": {
+    "message": "Locks for a period at a fixed time daily; the rule card also offers “Lock now”.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimitDesc": {
+    "message": "After the daily limit is reached the site stays locked until 00:00; only foreground time counts.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContentDesc": {
+    "message": "Does not block the page: hides matching cards and stops infinite scroll at the limit. The daily quota accumulates per site and survives refreshes.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLegacyDesc": {
+    "message": "Legacy rules keep their original behavior; choosing a new type replaces the old windows/cycle settings.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyWhitelist": {
+    "message": "Allow windows (legacy)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyPeriodic": {
+    "message": "Pomodoro (legacy)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyBlacklist": {
+    "message": "Block windows (legacy)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortStay": {
+    "message": "Restart after leaving the site",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortOnce": {
+    "message": "Block once per site per day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortEvery": {
+    "message": "Restart on every new tab",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllowShort": {
+    "message": "Allow only",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLockShort": {
+    "message": "Block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSummaryContentEmpty": {
+    "message": "No content policy configured",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayGateOncePassed": {
+    "message": "Already blocked today; opens directly afterwards (once per site per day)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoDigits": {
+    "message": "Hide the countdown digits",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayContentOff": {
+    "message": "Content filtering is off",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayInactive": {
+    "message": "Inactive today (rule disabled)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMessageFailed": {
+    "message": "Could not reach the background service. Try again.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefreshed": {
+    "message": "Rules refreshed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEmpty": {
+    "message": "No rules yet",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEmptyHint": {
+    "message": "Click “New rule” to start; then use “Test” above to simulate a decision.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEveryDay": {
+    "message": "Every day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWeekdays": {
+    "message": "Weekdays",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWeekend": {
+    "message": "Weekends",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDayPrefix": {
+    "message": "Week",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyNoTarget": {
+    "message": "No targets configured",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyAllBlock": {
+    "message": "Block all day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyNoBlock": {
+    "message": "Do not block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyAllow": {
+    "message": "Allow",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyBlock": {
+    "message": "Block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOtherBlock": {
+    "message": "; block the remaining time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOtherAllow": {
+    "message": "; allow the remaining time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateStrength": {
+    "message": "Gate: allows after the wait",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentStrength": {
+    "message": "Handled in-page: does not block the page",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoBadge": {
+    "message": "No override needed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerTarget": {
+    "message": "Targets",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerTime": {
+    "message": "Time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerStrength": {
+    "message": "Strength",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEdit": {
+    "message": "Edit",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDelete": {
+    "message": "Delete",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNowTitle": {
+    "message": "Lock immediately instead of waiting for the fixed time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNow": {
+    "message": "Lock now",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStateOff": {
+    "message": "Disabled",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleProtectedTitle": {
+    "message": "Password to disable",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleTitle": {
+    "message": "Enable / disable rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineTitle": {
+    "message": "24 hours",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineNow": {
+    "message": "Now",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineBlock": {
+    "message": "Block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineAllow": {
+    "message": "Allow",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseBlockNow": {
+    "message": "Blocked",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseAllowNow": {
+    "message": "Available",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineDisabled": {
+    "message": "Rule disabled",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineUnavailable": {
+    "message": "Timeline unavailable",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineAnomaly": {
+    "message": "System clock anomaly; the timeline is for reference only",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicPhase": {
+    "message": "Rounds",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRemaining": {
+    "message": "Remaining",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineInactive": {
+    "message": "Inactive, preview only",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNowFailed": {
+    "message": "Could not lock now",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggled": {
+    "message": "Rule toggled",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleFailed": {
+    "message": "Could not toggle the rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleteConfirm": {
+    "message": "Delete rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleted": {
+    "message": "Rule deleted",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleteFailed": {
+    "message": "Could not delete the rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthTitle": {
+    "message": "Unlock verification required",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthDesc": {
+    "message": "Enter the current password to confirm.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineClose": {
+    "message": "Off",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthPassword": {
+    "message": "Password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthSubmit": {
+    "message": "Test",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPassword": {
+    "message": "Enter the password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadPassword": {
+    "message": "Incorrect password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthFailed": {
+    "message": "Verification failed. Try again.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineImpactTitle": {
+    "message": "Confirm loosening the rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineImpactConfirmBtn": {
+    "message": "Confirm change",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoroTile": {
+    "message": "Allow M minutes every N minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGateTile": {
+    "message": "Wait N seconds before opening",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeScheduleTile": {
+    "message": "Block or allow by the weekly calendar",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimedTile": {
+    "message": "Scheduled lock; can lock now manually",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimitTile": {
+    "message": "Lock when the daily quota is used up",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContentTile": {
+    "message": "Hide cards and limit scrolling",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLegacy": {
+    "message": "Legacy behavior",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEditTitle": {
+    "message": "Edit rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCreateTitle": {
+    "message": "New rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineModalDesc": {
+    "message": "Takes effect immediately after saving.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLiveTitle": {
+    "message": "Rule preview",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLiveSub": {
+    "message": "Updates as you type; check it before saving.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecBasic": {
+    "message": "Basics",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldName": {
+    "message": "Rule name",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldLockType": {
+    "message": "Lock type",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecTargets": {
+    "message": "Targets",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlock": {
+    "message": "Blocked targets",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlockHint": {
+    "message": "Matched targets follow the lock type",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetPlaceholder": {
+    "message": "youtube.com, *.*, /watch, C:\\Docs\\*",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetAdd": {
+    "message": "Add",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllow": {
+    "message": "Exception targets",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowHint": {
+    "message": "Not controlled by this rule; other rules can still block it",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetAllowPlaceholder": {
+    "message": "study.example, C:\\Docs\\*",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowNote": {
+    "message": "Local files (file:// or drive paths) are excluded by default to avoid blocking documents; remove this if not needed.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecTime": {
+    "message": "Active time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldTimeModel": {
+    "message": "Legacy behavior",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelBlacklist": {
+    "message": "Block during windows (blocklist)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelWhitelist": {
+    "message": "Allow during windows (allowlist)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelPeriodic": {
+    "message": "Pomodoro (legacy)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldDefaultState": {
+    "message": "Other times",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDefaultAllow": {
+    "message": "Allow",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDefaultBlock": {
+    "message": "Block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldWindows": {
+    "message": "Time windows",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAddWindow": {
+    "message": "Add window",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDaysHint": {
+    "message": "1–7; leave empty for every day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicStartAt": {
+    "message": "Session start time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseFocus": {
+    "message": "Focus minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseShort": {
+    "message": "Break minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseLong": {
+    "message": "Long break minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLongBreakEvery": {
+    "message": "Long break interval (rounds)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCycles": {
+    "message": "Rounds",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeadline": {
+    "message": "End time (optional)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicHint": {
+    "message": "Block focus/break periods; long breaks are allowed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoPeriod": {
+    "message": "Cycle minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoAllow": {
+    "message": "Allowed minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoStart": {
+    "message": "Daily start",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoHint": {
+    "message": "Anchored at the daily start: allow M minutes, block the rest of each cycle, repeat.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateSeconds": {
+    "message": "Base wait (seconds)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateIncrement": {
+    "message": "Increment per open (seconds)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateShowDigits": {
+    "message": "Show countdown digits",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopen": {
+    "message": "When the countdown restarts",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenStay": {
+    "message": "Only after leaving the site",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenStayDesc": {
+    "message": "Stay on this site (including subdomains) and new tabs do not restart the timer; leaving and coming back does.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenEvery": {
+    "message": "Every new tab",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenEveryDesc": {
+    "message": "Each new tab restarts the timer, and the wait grows by the per-open increment.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenOnce": {
+    "message": "Block once per site per day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenOnceDesc": {
+    "message": "The first open of each site each day starts the timer; later opens that day go straight through.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateHint": {
+    "message": "Opens are counted per site, so Baidu and Bilibili do not add up; counts reset at 00:00; “Continue” appears when the wait ends. Gate pages offer no unlock or override.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleDirection": {
+    "message": "Schedule direction",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLock": {
+    "message": "Block selected hours",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLockDesc": {
+    "message": "Block selected hours; allow the rest",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllow": {
+    "message": "Allow only selected hours",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllowDesc": {
+    "message": "Allow selected hours; block the rest",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCalHour": {
+    "message": "h",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleGridHint": {
+    "message": "Drag to select hours (15-minute steps); multi-day selections merge; dragging upward across the start creates two windows; click an existing block to delete it.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleSegs": {
+    "message": "Window list (edit precisely)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedScheduled": {
+    "message": "Lock automatically at a fixed time daily",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedStartAt": {
+    "message": "Lock time",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedDuration": {
+    "message": "Lock duration (minutes)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowDays": {
+    "message": "Days",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDaysPlaceholder": {
+    "message": "Leave empty for every day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLimitDaily": {
+    "message": "Minutes available per day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLimitHint": {
+    "message": "Counts only foreground time; once used up, the site stays locked until 00:00.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywords": {
+    "message": "Hide cards matching keywords",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywordsPlaceholder": {
+    "message": "Shorts, recommended, you may like (comma / space / newline separated)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywordsHint": {
+    "message": "Cards whose text contains a keyword are hidden; overly long blocks are not treated as cards.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentScroll": {
+    "message": "Infinite-scroll friction: stop at the limit",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentScreens": {
+    "message": "Screens before stopping",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentDaily": {
+    "message": "Max screens per day (0 = unlimited)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentLoads": {
+    "message": "Max opens per day (0 = unlimited)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentUsageHint": {
+    "message": "Each load allows N screens of free scrolling; the daily max caps all loads for the site that day (default 5×N). Once exhausted, refreshes stay at the top until 00:00.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentClearUsage": {
+    "message": "Reset today’s usage",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentNoNav": {
+    "message": "Content filtering does not block the page or create a block page.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecUnlock": {
+    "message": "Early unlock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineUnlockEnabled": {
+    "message": "Enable early unlock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMethodPaymentMock": {
+    "message": "Mock payment",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMethodTimedExemption": {
+    "message": "Timed exemption",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDailyLimit": {
+    "message": "Unlocks per day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCooldown": {
+    "message": "Cooldown minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineExemption": {
+    "message": "Exemption (minutes)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePassword": {
+    "message": "Password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordKeepHint": {
+    "message": "Leave empty to keep the current password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordSetHint": {
+    "message": "Set password",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordKeptHint": {
+    "message": "Leave empty to keep the password.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordNewHint": {
+    "message": "Used to unlock and edit rules.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecOverride": {
+    "message": "Override",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpenShort": {
+    "message": "Open directly",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpenDesc": {
+    "message": "Click “Override” to open immediately",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideReasonShort": {
+    "message": "Reason required",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideReasonDesc": {
+    "message": "Opens after enough characters",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLockedShort": {
+    "message": "Hide the button",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLockedDesc": {
+    "message": "The block page only offers unlocking",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineReasonMinChars": {
+    "message": "Minimum reason length",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownSeconds": {
+    "message": "Countdown (seconds)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScope": {
+    "message": "Countdown timing",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeBlock": {
+    "message": "When blocked",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeAllow": {
+    "message": "Before allowing",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeBoth": {
+    "message": "Both",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSave": {
+    "message": "Save",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowStart": {
+    "message": "Start",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowEnd": {
+    "message": "End",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRemove": {
+    "message": "Remove",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleNoSeg": {
+    "message": "No windows yet: drag on the calendar above.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSegDeleted": {
+    "message": "Window deleted",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSegAdded": {
+    "message": "Window added",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindUrl": {
+    "message": "URL",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindFile": {
+    "message": "File",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindSite": {
+    "message": "Site",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetLocalFile": {
+    "message": "Local files · file:// / drive paths",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowEmpty": {
+    "message": "No exception targets: every target follows this rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlockEmpty": {
+    "message": "No blocked targets yet",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowBadge": {
+    "message": "Exception",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetExists": {
+    "message": "That target is already in the list",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintWhitelist": {
+    "message": "Allow only during the windows below; block the rest.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintPeriodic": {
+    "message": "Alternates focus and break: focus periods are blocked, long breaks are allowed.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintBlacklist": {
+    "message": "Block only during the windows below; allow the rest.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintLocked": {
+    "message": "The block page hides the override button; editing, deleting or disabling this rule requires the password.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintReason": {
+    "message": "The block page requires a reason of the minimum length; editing the rule needs no password.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintOpen": {
+    "message": "The block page opens directly via “Override”; editing the rule needs no password.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLeadSchedule": {
+    "message": "Selected hours are blocked or allowed according to the direction",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLocked": {
+    "message": "No override",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyReasonAny": {
+    "message": "Reason required",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpen": {
+    "message": "Override allowed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoOverride": {
+    "message": "No override on gate pages",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyDirect": {
+    "message": "Block directly",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineUnlockNone": {
+    "message": "No early unlock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerAction": {
+    "message": "Action",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerUnlock": {
+    "message": "Unlock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerOverride": {
+    "message": "Override",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSaving": {
+    "message": "Saving…",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchTitle": {
+    "message": "Switch lock type",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchMsg": {
+    "message": "Switching type clears the old windows/cycle settings. Continue?",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchBtn": {
+    "message": "Switch type",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentCleared": {
+    "message": "Today’s usage was reset",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrNoName": {
+    "message": "Enter a rule name",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrNoTarget": {
+    "message": "Add at least one domain, file path or URL path",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPeriodic": {
+    "message": "Focus duration must be greater than 0 minutes",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrLongBreakEvery": {
+    "message": "With long breaks enabled, the interval must be at least 1 round",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseFocusName": {
+    "message": "Focus",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseShortName": {
+    "message": "Short break",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseLongName": {
+    "message": "Long break",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrWindow": {
+    "message": "Time window start/end must be HH:mm",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrDays": {
+    "message": "Days must be 1–7, or empty for every day",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrSegTime": {
+    "message": "Window start/end must be HH:mm (write 00:00 for midnight)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPomodoro": {
+    "message": "Allowed minutes must be less than the cycle length",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrGate": {
+    "message": "Base wait must be at least 1 second",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrContentEmpty": {
+    "message": "Add at least one keyword or enable scroll friction",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordHashFailed": {
+    "message": "Password hashing failed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrLockedPassword": {
+    "message": "A “no override” rule needs a password first; otherwise it cannot be verified or changed back.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrUnlockMethods": {
+    "message": "Choose at least one unlock method",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrUnlockPassword": {
+    "message": "Password unlock is selected; set a password first",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrDailyLimit": {
+    "message": "Allow at least 1 unlock per day; turn off early unlock instead of using 0",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineInvalid": {
+    "message": "Invalid rule configuration",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSaved": {
+    "message": "Rule saved",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCreated": {
+    "message": "Rule created",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelWhitelist": {
+    "message": "Allow windows",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelPeriodic": {
+    "message": "Pomodoro",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelBlacklist": {
+    "message": "Block windows",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNeedUrl": {
+    "message": "Enter a URL first.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestBadUrl": {
+    "message": "Invalid URL. Try youtube.com/watch?v=...",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestFailed": {
+    "message": "Test failed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestAllow": {
+    "message": "Will allow",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestAnomaly": {
+    "message": "Will block (system clock anomaly)",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestBlock": {
+    "message": "Will block",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNoRule": {
+    "message": "No rule applies to this address (disabled rules are ignored).",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNote": {
+    "message": "Simulates the rule only; nothing is blocked and no unlock is consumed.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestGranted": {
+    "message": "Early unlock in progress",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSwitch": {
+    "message": "Switch",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNoSwitch": {
+    "message": "No automatic switching",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestUnlock": {
+    "message": "Unlock",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestRemaining": {
+    "message": "left today",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestTimes": {
+    "message": "times",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCountdown": {
+    "message": "Countdown",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSeconds": {
+    "message": "s",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestGateNoOverride": {
+    "message": "Gate pages hide the override card",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCannotOverrideAnomaly": {
+    "message": "No override during a clock anomaly",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCannotOverride": {
+    "message": "No override",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestOverrideReason": {
+    "message": "Reason required",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCanOverride": {
+    "message": "Override allowed",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestExemptNote": {
+    "message": "Global pause and SSO exemptions are not included.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestTitle": {
+    "message": "Test rule",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSub": {
+    "message": "Enter a URL and time to see how the rules decide; nothing is actually blocked.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestUrlPlaceholder": {
+    "message": "https://www.youtube.com/watch?v=...",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestRun": {
+    "message": "Test",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRulesDesc": {
+    "message": "Block sites by time; click a card to edit it.",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestOpen": {
+    "message": "Test",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefreshTitle": {
+    "message": "Reload rules and status",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefresh": {
+    "message": "Refresh",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineNewRule": {
+    "message": "New rule",
+    "description": "Engine rule card / modal (v2)."
   }
 }

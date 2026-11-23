@@ -4305,5 +4305,1173 @@
         "example": "10"
       }
     }
+  },
+  "engineBadgeLocked": {
+    "message": "不可突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadgeReason": {
+    "message": "需原因",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadgeOpen": {
+    "message": "可突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyLocked": {
+    "message": "不可突破 · 关闭需密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyReasonMode": {
+    "message": "需原因 · 关闭不要密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOpen": {
+    "message": "可突破 · 关闭不要密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLibMissing": {
+    "message": "规则模块未加载，请刷新页面",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAllWeb": {
+    "message": "全网",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusBlocking": {
+    "message": "拦截中",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusAllowing": {
+    "message": "放行中",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStatusInactive": {
+    "message": "未生效",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoro": {
+    "message": "番茄钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGate": {
+    "message": "倒计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeSchedule": {
+    "message": "计划锁定",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimed": {
+    "message": "锁定倒计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimit": {
+    "message": "限定时间",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContent": {
+    "message": "内容屏蔽",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoroDesc": {
+    "message": "每 X 分钟里可先玩 Y 分钟，其余时间拦截；按每天起点循环。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGateDesc": {
+    "message": "每次打开先等几秒才出现「继续」；等够时间就放行，所以没有解锁 / 突破设置。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeScheduleDesc": {
+    "message": "在周历上拖选时段：锁定选中时段，或只放行选中时段。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimedDesc": {
+    "message": "每天固定时刻锁一段时间；规则卡上也可以随时点「立即锁定」。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimitDesc": {
+    "message": "每天累计使用到上限就锁到次日 00:00；只算网站在前台可见的时间。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContentDesc": {
+    "message": "不拦页面：按关键词隐藏卡片；无限流滚到上限就停住。当天额度按站累计，刷新不清零。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLegacyDesc": {
+    "message": "旧规则沿用原来的判断方式；改选新类型会替换掉旧的时段 / 周期设置。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyWhitelist": {
+    "message": "时段放行（旧）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyPeriodic": {
+    "message": "番茄钟（旧）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLegacyBlacklist": {
+    "message": "时段拦截（旧）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortStay": {
+    "message": "离开网站后重新计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortOnce": {
+    "message": "每个网站每天只拦一次",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenShortEvery": {
+    "message": "每次新开标签页都重新计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllowShort": {
+    "message": "只放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLockShort": {
+    "message": "锁定",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSummaryContentEmpty": {
+    "message": "未设置内容策略",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayGateOncePassed": {
+    "message": "今天已拦过；之后直接打开（每个网站每天只拦一次）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoDigits": {
+    "message": "不显示数字",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayContentOff": {
+    "message": "内容屏蔽已关闭",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTodayInactive": {
+    "message": "今天不生效（规则已关闭）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMessageFailed": {
+    "message": "与后台通信失败，请重试",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefreshed": {
+    "message": "规则已刷新",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEmpty": {
+    "message": "还没有规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEmptyHint": {
+    "message": "点「新建规则」开始；建好后用上面的「验证」模拟一次判定。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEveryDay": {
+    "message": "每天",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWeekdays": {
+    "message": "工作日",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWeekend": {
+    "message": "周末",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDayPrefix": {
+    "message": "周",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyNoTarget": {
+    "message": "未设置对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyAllBlock": {
+    "message": "全天拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyNoBlock": {
+    "message": "不拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyAllow": {
+    "message": "放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyBlock": {
+    "message": "拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOtherBlock": {
+    "message": "；其余时间拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyOtherAllow": {
+    "message": "；其余时间放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateStrength": {
+    "message": "闸门：等够时间自动放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentStrength": {
+    "message": "页面内处理：不拦页面",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoBadge": {
+    "message": "无需突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerTarget": {
+    "message": "对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerTime": {
+    "message": "时间",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerStrength": {
+    "message": "强度",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEdit": {
+    "message": "编辑",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDelete": {
+    "message": "删除",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNowTitle": {
+    "message": "立刻从现在起锁住，不用等到固定时刻",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNow": {
+    "message": "立即锁定",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineStateOff": {
+    "message": "已关闭",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleProtectedTitle": {
+    "message": "关闭需密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleTitle": {
+    "message": "启用 / 关闭规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineTitle": {
+    "message": "24 小时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineNow": {
+    "message": "当前",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineBlock": {
+    "message": "拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineAllow": {
+    "message": "放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseBlockNow": {
+    "message": "拦截中",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseAllowNow": {
+    "message": "可用中",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineDisabled": {
+    "message": "规则已关闭",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineUnavailable": {
+    "message": "时间轴不可用",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineAnomaly": {
+    "message": "系统时间异常，时间轴仅供参考",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicPhase": {
+    "message": "轮次",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRemaining": {
+    "message": "剩余",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimelineInactive": {
+    "message": "未生效，仅预览",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockNowFailed": {
+    "message": "立即锁定失败",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggled": {
+    "message": "规则开关已更新",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineToggleFailed": {
+    "message": "开关规则失败",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleteConfirm": {
+    "message": "删除规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleted": {
+    "message": "规则已删除",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeleteFailed": {
+    "message": "删除规则失败",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthTitle": {
+    "message": "需要解锁验证",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthDesc": {
+    "message": "输入当前密码确认。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineClose": {
+    "message": "关闭",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthPassword": {
+    "message": "密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthSubmit": {
+    "message": "验证",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPassword": {
+    "message": "请输入密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineBadPassword": {
+    "message": "密码错误",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAuthFailed": {
+    "message": "验证失败，请重试",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineImpactTitle": {
+    "message": "确认放宽锁定规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineImpactConfirmBtn": {
+    "message": "确认修改",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypePomodoroTile": {
+    "message": "每 N 分钟放行 M 分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeGateTile": {
+    "message": "打开前等待 N 秒",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeScheduleTile": {
+    "message": "按周历时段锁定或放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeTimedTile": {
+    "message": "定时锁定，可手动立即锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLimitTile": {
+    "message": "每日额度用满即锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeContentTile": {
+    "message": "隐藏卡片并限制滚动",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLockTypeLegacy": {
+    "message": "旧判断方式",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineEditTitle": {
+    "message": "编辑规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCreateTitle": {
+    "message": "新建规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineModalDesc": {
+    "message": "保存后立即生效。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLiveTitle": {
+    "message": "规则预览",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLiveSub": {
+    "message": "随输入实时更新，保存前请先核对。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecBasic": {
+    "message": "基本信息",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldName": {
+    "message": "规则名称",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldLockType": {
+    "message": "锁定类型",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecTargets": {
+    "message": "作用对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlock": {
+    "message": "拦截对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlockHint": {
+    "message": "命中时按锁定类型处理",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetPlaceholder": {
+    "message": "youtube.com、*.*、/watch、C:\\Docs\\*",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetAdd": {
+    "message": "添加",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllow": {
+    "message": "例外对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowHint": {
+    "message": "不受本规则控制，其它规则仍可拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetAllowPlaceholder": {
+    "message": "study.example、C:\\Docs\\*",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowNote": {
+    "message": "默认排除本地文件（file:// 或盘符路径），避免误拦电脑中的文档；不需要可删除。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecTime": {
+    "message": "生效时间",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldTimeModel": {
+    "message": "旧判断方式",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelBlacklist": {
+    "message": "时段内拦截（黑名单）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelWhitelist": {
+    "message": "时段内放行（白名单）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeModelPeriodic": {
+    "message": "番茄钟（旧）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldDefaultState": {
+    "message": "其他时间",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDefaultAllow": {
+    "message": "放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDefaultBlock": {
+    "message": "拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineFieldWindows": {
+    "message": "时间窗",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAddWindow": {
+    "message": "添加时段",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDaysHint": {
+    "message": "1–7，留空为每天",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicStartAt": {
+    "message": "会话开始时刻",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseFocus": {
+    "message": "专注分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseShort": {
+    "message": "休息分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseLong": {
+    "message": "长休息分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLongBreakEvery": {
+    "message": "长休息间隔（轮）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCycles": {
+    "message": "周期数",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDeadline": {
+    "message": "截止时刻（可空）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePeriodicHint": {
+    "message": "专注/休息拦截，长休息放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoPeriod": {
+    "message": "周期分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoAllow": {
+    "message": "可用分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoStart": {
+    "message": "每天起点",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePomoHint": {
+    "message": "以每天起点为锚，每个周期先放行 M 分钟、其余时间拦截，循环执行。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateSeconds": {
+    "message": "基础等待（秒）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateIncrement": {
+    "message": "每次打开 +秒",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateShowDigits": {
+    "message": "显示数字倒计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopen": {
+    "message": "倒计时什么时候重新开始",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenStay": {
+    "message": "只有离开网站后",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenStayDesc": {
+    "message": "一直待在这个网站（含子域名）时，新开标签页不再计时；切到别的网站再回来才重新计时。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenEvery": {
+    "message": "每次新开标签页",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenEveryDesc": {
+    "message": "每打开一个新的标签页都要重新计时，等待时间按「每次 +秒」累加。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenOnce": {
+    "message": "每个网站每天只拦一次",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateReopenOnceDesc": {
+    "message": "每个网站每天第一次打开计时一次，之后当天直接打开。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateHint": {
+    "message": "打开次数按网站分开算，百度 / 哔哩哔哩不会互相叠加；次数每天 00:00 归零；等待结束后出现「继续」。闸门页不提供解锁或突破。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleDirection": {
+    "message": "计划锁定方向",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLock": {
+    "message": "锁定选中时段",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleLockDesc": {
+    "message": "选中的时间拦截，其余放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllow": {
+    "message": "只放行选中时段",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleAllowDesc": {
+    "message": "选中的时间放行，其余拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCalHour": {
+    "message": "时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleGridHint": {
+    "message": "按住拖选时段（15 分钟精度）；跨多天自动合并；向上拖过起点可跨午夜，自动拆为两段；单击已有色块删除。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleSegs": {
+    "message": "时段列表（可精确修改）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedScheduled": {
+    "message": "每天固定时刻自动锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedStartAt": {
+    "message": "锁定时刻",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimedDuration": {
+    "message": "锁定时长（分钟）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowDays": {
+    "message": "星期",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDaysPlaceholder": {
+    "message": "留空 = 每天",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLimitDaily": {
+    "message": "每天可用分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLimitHint": {
+    "message": "只统计页面在前台可见的时长；用满后锁到次日 00:00。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywords": {
+    "message": "隐藏命中关键词的卡片",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywordsPlaceholder": {
+    "message": "短视频, 推荐, 猜你喜欢（逗号 / 空格 / 换行分隔）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentKeywordsHint": {
+    "message": "页面中文字包含关键词的卡片会被隐藏；整段过长的不视为卡片。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentScroll": {
+    "message": "无限流滚动摩擦：滚到上限就停住",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentScreens": {
+    "message": "滚几屏后停住",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentDaily": {
+    "message": "每天最多滚几屏（0 = 不限）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentLoads": {
+    "message": "每天最多打开几次（0 = 不限）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentUsageHint": {
+    "message": "每次加载可自由滚动前 N 屏；「每天最多」为该站点当天所有加载的总上限（默认 5×N）。用量耗尽后刷新也只能停在顶部，次日 00:00 重置。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentClearUsage": {
+    "message": "清零今日统计",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentNoNav": {
+    "message": "内容屏蔽不拦截页面，不会生成拦截页。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecUnlock": {
+    "message": "提前解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineUnlockEnabled": {
+    "message": "开放提前解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMethodPaymentMock": {
+    "message": "模拟缴费",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineMethodTimedExemption": {
+    "message": "限时豁免",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineDailyLimit": {
+    "message": "每日次数上限",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCooldown": {
+    "message": "冷却分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineExemption": {
+    "message": "豁免（分钟）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePassword": {
+    "message": "密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordKeepHint": {
+    "message": "留空 = 不修改现有密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordSetHint": {
+    "message": "设置密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordKeptHint": {
+    "message": "留空 = 不改密码。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordNewHint": {
+    "message": "用于解锁和修改规则。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSecOverride": {
+    "message": "突破限制",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpenShort": {
+    "message": "直接打开",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpenDesc": {
+    "message": "点「突破限制」立即放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideReasonShort": {
+    "message": "必须写原因",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideReasonDesc": {
+    "message": "够字数才放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLockedShort": {
+    "message": "不显示按钮",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLockedDesc": {
+    "message": "拦截页只留解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineReasonMinChars": {
+    "message": "原因最少字数",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownSeconds": {
+    "message": "倒计时（秒）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScope": {
+    "message": "倒计时时机",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeBlock": {
+    "message": "拦截时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeAllow": {
+    "message": "放行前",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCountdownScopeBoth": {
+    "message": "两者",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSave": {
+    "message": "保存",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowStart": {
+    "message": "开始",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineWindowEnd": {
+    "message": "结束",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRemove": {
+    "message": "移除",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineScheduleNoSeg": {
+    "message": "还没有时段：在上面的周历里拖选。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSegDeleted": {
+    "message": "时段已删除",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSegAdded": {
+    "message": "已添加时段",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindUrl": {
+    "message": "URL",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindFile": {
+    "message": "文件",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetKindSite": {
+    "message": "网站",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetLocalFile": {
+    "message": "本地文件 · file:// / 盘符路径",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowEmpty": {
+    "message": "没有例外对象：所有对象都按这条规则处理",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsBlockEmpty": {
+    "message": "还没有拦截对象",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetsAllowBadge": {
+    "message": "例外",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTargetExists": {
+    "message": "这个对象已经在列表里",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintWhitelist": {
+    "message": "只在下面的时段放行；其余时间始终拦截。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintPeriodic": {
+    "message": "按专注 / 休息轮换：专注时段拦截，长休息放行。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTimeHintBlacklist": {
+    "message": "只在下面的时段拦截；其余时间放行。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintLocked": {
+    "message": "拦截页不显示突破按钮；改 / 删 / 关这条规则都要密码。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintReason": {
+    "message": "拦截页要写够原因才放行；修改规则不需要密码。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideHintOpen": {
+    "message": "拦截页点「突破限制」直接打开；修改规则不需要密码。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLeadSchedule": {
+    "message": "周历里选中的时段按方向拦截或放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideLocked": {
+    "message": "不可突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyReasonAny": {
+    "message": "需写原因",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineOverrideOpen": {
+    "message": "可突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineGateNoOverride": {
+    "message": "闸门页面不显示突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineAnatomyDirect": {
+    "message": "直接拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineUnlockNone": {
+    "message": "无提前解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerAction": {
+    "message": "动作",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerUnlock": {
+    "message": "解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineLayerOverride": {
+    "message": "突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSaving": {
+    "message": "保存中…",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchTitle": {
+    "message": "切换锁定类型",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchMsg": {
+    "message": "切换类型会清除旧的时段 / 周期设置，确定继续？",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTypeSwitchBtn": {
+    "message": "切换类型",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineContentCleared": {
+    "message": "今日统计已清零",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrNoName": {
+    "message": "请填写规则名称",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrNoTarget": {
+    "message": "请至少填写一个对象域名、文件路径或 URL 路径",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPeriodic": {
+    "message": "专注时长必须大于 0 分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrLongBreakEvery": {
+    "message": "设置了长休息时，间隔至少 1 轮",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseFocusName": {
+    "message": "专注",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseShortName": {
+    "message": "短休息",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePhaseLongName": {
+    "message": "长休息",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrWindow": {
+    "message": "时间窗的开始 / 结束必须是 HH:mm",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrDays": {
+    "message": "星期只能填 1–7 的数字，或留空表示每天",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrSegTime": {
+    "message": "时段的开始 / 结束必须是 HH:mm（24:00 请写 00:00）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrPomodoro": {
+    "message": "可用分钟必须小于周期分钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrGate": {
+    "message": "基础等待至少 1 秒",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrContentEmpty": {
+    "message": "请至少填一个关键词，或打开滚动摩擦",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "enginePasswordHashFailed": {
+    "message": "密码哈希失败",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrLockedPassword": {
+    "message": "「不可突破」规则要先设置密码，否则无法验证就改不回来了",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrUnlockMethods": {
+    "message": "请至少选择一种解锁方式",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrUnlockPassword": {
+    "message": "选择了密码解锁，请先设置密码",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineErrDailyLimit": {
+    "message": "每日次数至少 1；不想解锁就关掉提前解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineInvalid": {
+    "message": "规则配置不合法",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineSaved": {
+    "message": "规则已保存",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineCreated": {
+    "message": "规则已创建",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelWhitelist": {
+    "message": "时段放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelPeriodic": {
+    "message": "番茄钟",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestModelBlacklist": {
+    "message": "时段拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNeedUrl": {
+    "message": "先填一个网址。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestBadUrl": {
+    "message": "网址格式不对，试试 youtube.com/watch?v=...",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestFailed": {
+    "message": "测试失败",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestAllow": {
+    "message": "会放行",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestAnomaly": {
+    "message": "会拦截（系统时间异常）",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestBlock": {
+    "message": "会拦截",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNoRule": {
+    "message": "没有规则适用于这个地址（已关闭的规则不参与）。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNote": {
+    "message": "仅按规则模拟，不会真的拦截，也不会消耗解锁次数。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestGranted": {
+    "message": "提前解锁中",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSwitch": {
+    "message": "切换",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestNoSwitch": {
+    "message": "不会自动切换",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestUnlock": {
+    "message": "解锁",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestRemaining": {
+    "message": "今日剩",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestTimes": {
+    "message": "次",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCountdown": {
+    "message": "倒计时",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSeconds": {
+    "message": "秒",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestGateNoOverride": {
+    "message": "闸门页面不显示突破卡",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCannotOverrideAnomaly": {
+    "message": "时间异常时不能突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCannotOverride": {
+    "message": "不可突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestOverrideReason": {
+    "message": "需写原因",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestCanOverride": {
+    "message": "可以突破",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestExemptNote": {
+    "message": "不含全局免打扰与登录域名豁免。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestTitle": {
+    "message": "验证规则",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestSub": {
+    "message": "输入网址和时间，看规则会怎么判；不会真的拦截。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestUrlPlaceholder": {
+    "message": "https://www.youtube.com/watch?v=...",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestRun": {
+    "message": "测试",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRulesDesc": {
+    "message": "按时间拦截网站；点卡片可编辑。",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineTestOpen": {
+    "message": "验证",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefreshTitle": {
+    "message": "重新读取规则与状态",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineRefresh": {
+    "message": "刷新",
+    "description": "Engine rule card / modal (v2)."
+  },
+  "engineNewRule": {
+    "message": "新建规则",
+    "description": "Engine rule card / modal (v2)."
   }
 }

@@ -228,7 +228,7 @@ target 必须支持 `FLOW_SRC` / `SMOKE_ROOT` 覆盖，**不得硬编码某个�
    `flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、
    `flow-popup-audit` 6、`flow-settings-audit` 4。任一失败即不通过。
 3. **干净构建**：在临时副本执行 `node tools/build.js --yes`；确认
-   `dist/{chrome,edge,firefox}` 都有产物、`[I18N PASS]` 982 keys / 0 missing、
+   `dist/{chrome,edge,firefox}` 都有产物、`[I18N PASS]` 1274 keys / 0 missing、
    `dashboard.js` 压缩后约 180–190KB（明显小于 300KB 说明走了 fallback，失败）。
 4. **架构**（逐条给 `文件:行号` 证据，不要只说“看起来没有”）：
    - 全仓 `grep -rn "declarativeNetRequest" src` 必须 0 命中；manifest 无该权限；
