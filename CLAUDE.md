@@ -231,7 +231,7 @@ target 必须支持 `FLOW_SRC` / `SMOKE_ROOT` 覆盖，**不得硬编码某个�
    `flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、
    `flow-popup-audit` 6、`flow-settings-audit` 4。任一失败即不通过。
 3. **干净构建**：在临时副本执行 `node tools/build.js --yes`；确认
-   `dist/{chrome,edge,firefox}` 都有产物、`[I18N PASS]` 1358 keys / 0 missing、
+   `dist/{chrome,edge,firefox}` 都有产物、`[I18N PASS]` 1370 keys / 0 missing、
    `dashboard.js` 压缩后约 180–190KB（明显小于 300KB 说明走了 fallback，失败）。
 4. **架构**（逐条给 `文件:行号` 证据，不要只说“看起来没有”）：
    - 全仓 `grep -rn "declarativeNetRequest" src` 必须 0 命中；manifest 无该权限；
@@ -246,7 +246,7 @@ target 必须支持 `FLOW_SRC` / `SMOKE_ROOT` 覆盖，**不得硬编码某个�
      重复执行不新增 / 不重复拆分（读 `test-engine-runtime` 用例并抽查实现）；
    - `CONTENT` 不生成拦截页、不参与时间层 / 解锁 / 突破。
 5. **i18n**：扫 `ET("...")` / `et("...")` / `E("...")` 键（约 430 个）与
-   `rule-summary.js` 的 83 个摘要模板键，逐个确认 11 个语言包存在；英文值不得含中文；
+   `rule-summary.js` 的 95 个摘要模板键，逐个确认 11 个语言包存在；英文值不得含中文；
    占位符必须是 `$name$` + `"placeholders"`，不能 `$1$`。
 6. **UI**（1366×900 与 900×700 实际截图核对，不能只看代码）：
    - 规则卡单卡 ≤260px，今日 / 下一切换 / 突破 / 解锁信息不重复；

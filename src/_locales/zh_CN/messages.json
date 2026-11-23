@@ -6077,5 +6077,84 @@
   "close": {
     "message": "关闭",
     "description": "Generic close button."
+  },
+  "ruleSummaryDurationHourMin": {
+    "message": "$p1$ 小时 $p2$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDurationHour": {
+    "message": "$p1$ 小时",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDurationMinSec": {
+    "message": "$p1$ 分 $p2$ 秒",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDurationMin": {
+    "message": "$p1$ 分",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDurationSec": {
+    "message": "$p1$ 秒",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDayMon": {
+    "message": "周一",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayTue": {
+    "message": "周二",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayWed": {
+    "message": "周三",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayThu": {
+    "message": "周四",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayFri": {
+    "message": "周五",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDaySat": {
+    "message": "周六",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDaySun": {
+    "message": "周日",
+    "description": "Rule card summary / timeline (v2)."
   }
 }

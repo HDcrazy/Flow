@@ -238,7 +238,7 @@ export function init(d) {
     }
     function fmtDur(ms) {
         try {
-            if (window.formatDuration) return window.formatDuration(ms) || "";
+            if (window.formatDuration) return window.formatDuration(ms, { t: t_, punct: punctOpts() }) || "";
         } catch (_) {}
         return "";
     }

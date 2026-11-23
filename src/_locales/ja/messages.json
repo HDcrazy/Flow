@@ -6061,5 +6061,84 @@
   "close": {
     "message": "Close",
     "description": "Generic close button."
+  },
+  "ruleSummaryDurationHourMin": {
+    "message": "$p1$ h $p2$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDurationHour": {
+    "message": "$p1$ h",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDurationMinSec": {
+    "message": "$p1$ min $p2$ s",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryDurationMin": {
+    "message": "$p1$ min",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDurationSec": {
+    "message": "$p1$ s",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "ruleSummaryDayMon": {
+    "message": "Mon",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayTue": {
+    "message": "Tue",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayWed": {
+    "message": "Wed",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayThu": {
+    "message": "Thu",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDayFri": {
+    "message": "Fri",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDaySat": {
+    "message": "Sat",
+    "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDaySun": {
+    "message": "Sun",
+    "description": "Rule card summary / timeline (v2)."
   }
 }

@@ -43,6 +43,19 @@
     ruleSummaryObjectUnknown: "（未设置对象）",
     ruleSummaryTargetUnknown: "（未指定对象）",
     ruleSummaryExceptions: "（例外：{0} 不受此规则控制）",
+    // 时长 / 星期：英文界面不能出现「小时 / 分 / 周一」
+    ruleSummaryDurationHourMin: "{0} 小时 {1} 分",
+    ruleSummaryDurationHour: "{0} 小时",
+    ruleSummaryDurationMinSec: "{0} 分 {1} 秒",
+    ruleSummaryDurationMin: "{0} 分",
+    ruleSummaryDurationSec: "{0} 秒",
+    ruleSummaryDayMon: "周一",
+    ruleSummaryDayTue: "周二",
+    ruleSummaryDayWed: "周三",
+    ruleSummaryDayThu: "周四",
+    ruleSummaryDayFri: "周五",
+    ruleSummaryDaySat: "周六",
+    ruleSummaryDaySun: "周日",
     // 周期
     ruleSummaryPhaseFocus: "专注 {0} 分",
     ruleSummaryPhaseShortBreak: "短休息 {0} 分",
@@ -322,7 +335,7 @@
       var t = _timedNumbers(rule);
       if (!t.scheduled) return _t(opts, "ruleSummaryModelTimedManual", [t.durationMins]);
       var text = _t(opts, "ruleSummaryModelTimed", [t.startAt, t.durationMins]);
-      if (Array.isArray(t.days) && t.days.length) text = _daysText(t.days) + " " + text;
+      if (Array.isArray(t.days) && t.days.length) text = _daysText(t.days, opts) + " " + text;
       return text;
     }
     if (lockType === "LIMIT") {
@@ -366,8 +379,8 @@
     return pad2(p.hour) + ":" + pad2(p.minute);
   }
 
-  // 剩余时间 → 中文短文案（分钟级向下取整到可见单位）。
-  function formatDuration(ms) {
+  // 剩余时间短文案；opts.t 存在时走语言包（英文用 h/min/s）。
+  function formatDuration(ms, opts) {
     if (ms == null || ms === "" || typeof ms === "boolean") return "";
     var n = Number(ms);
     if (!isFinite(n)) return "";
@@ -376,23 +389,26 @@
     var mins = Math.floor((totalSec % 3600) / 60);
     var secs = totalSec % 60;
     if (hours > 0) {
-      if (mins > 0) return hours + " 小时 " + mins + " 分";
-      return hours + " 小时";
+      if (mins > 0) return _t(opts, "ruleSummaryDurationHourMin", [hours, mins]);
+      return _t(opts, "ruleSummaryDurationHour", [hours]);
     }
     if (mins > 0) {
-      if (secs > 0) return mins + " 分 " + secs + " 秒";
-      return mins + " 分";
+      if (secs > 0) return _t(opts, "ruleSummaryDurationMinSec", [mins, secs]);
+      return _t(opts, "ruleSummaryDurationMin", [mins]);
     }
-    return secs + " 秒";
+    return _t(opts, "ruleSummaryDurationSec", [secs]);
   }
 
-  var DAY_NAMES = ["一", "二", "三", "四", "五", "六", "日"];
-  function _daysText(days) {
+  var DAY_KEYS = [
+    "ruleSummaryDayMon", "ruleSummaryDayTue", "ruleSummaryDayWed", "ruleSummaryDayThu",
+    "ruleSummaryDayFri", "ruleSummaryDaySat", "ruleSummaryDaySun"
+  ];
+  function _daysText(days, opts) {
     if (!Array.isArray(days) || !days.length) return "";
     return days.map(function (d) {
       var n = Number(d);
-      return "周" + (DAY_NAMES[n - 1] || n);
-    }).join("、");
+      return _t(opts, DAY_KEYS[n - 1] || "ruleSummaryDaySun");
+    }).join(_p(opts, "list"));
   }
 
   function _dateClock(ts, tz) {
@@ -416,7 +432,7 @@
     var tz = opts.timezone || s.timezone || undefined;
     if (s.kind === "daily") {
       var range = s.start + "–" + s.end;
-      var days = _daysText(s.days);
+      var days = _daysText(s.days, opts);
       return days ? days + " " + range : range;
     }
     if (s.kind === "dates") {
@@ -535,21 +551,21 @@
     return _t(opts, "ruleSummaryInactiveUnknown");
   }
 
-  function _phaseLength(phase, now) {
+  function _phaseLength(phase, now, opts) {
     if (!phase || phase.endsAt == null || now == null) return null;
-    return formatDuration(Number(phase.endsAt) - now);
+    return formatDuration(Number(phase.endsAt) - now, opts);
   }
 
   function _phaseTail(phase, now, opts) {
     var name = phase.name || "";
-    var remain = _phaseLength(phase, now);
+    var remain = _phaseLength(phase, now, opts);
     if (remain != null) return _t(opts, "ruleSummaryPhaseTail", [phase.cycle, name, remain]);
     return _t(opts, "ruleSummaryPhaseTailNoRemain", [phase.cycle, name]);
   }
 
   function _boundaryText(key, plainKey, ts, tz, now, opts) {
     var clock = formatClock(ts, tz);
-    if (now != null) return _t(opts, key, [clock, formatDuration(Number(ts) - now)]);
+    if (now != null) return _t(opts, key, [clock, formatDuration(Number(ts) - now, opts)]);
     return _t(opts, plainKey, [clock]);
   }
 
@@ -608,7 +624,7 @@
     var cooldownUntil = numOrNull(info.cooldownUntil);
     if (now != null && cooldownUntil != null && cooldownUntil > now) {
       return _t(opts, "ruleSummaryUnlockCooldown",
-        [methods, formatDuration(cooldownUntil - now)]);
+        [methods, formatDuration(cooldownUntil - now, opts)]);
     }
     return _t(opts, "ruleSummaryUnlockRemaining", [methods, remaining]);
   }
