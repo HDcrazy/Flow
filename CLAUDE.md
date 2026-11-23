@@ -207,30 +207,75 @@ target 必须支持 `FLOW_SRC` / `SMOKE_ROOT` 覆盖，**不得硬编码某个�
 ## 11. 独立审查协议（收尾必做）
 
 开发完成后，必须由一个**干净、独立、未参与实现**的子代理执行只读复审。
-把下面这段原样发给它（或让它读本节）：
+审查者不得沿用实现者的结论，必须自己跑命令、自己看截图。
 
-> 你是独立审查者。不要修改任何文件，不要 commit；需要构建时复制到 `%TEMP%` 再跑。
-> 先读 `CLAUDE.md` 与 `docs/rule-engine-contract.md`，然后按以下步骤出报告：
->
-> 1. **基线**：`git status`、`git log -1`、源码总行数、`dashboard.js` 行数。
-> 2. **功能**：跑全部 node 测试与指定 UI 冒烟，记录每个套件的真实通过数；
->    在临时副本跑 `npm run build -- --yes`，确认产物不是 fallback（看压缩后体积）。
-> 3. **架构**（逐条给文件:行号证据）：
->    - 是否还有 DNR 拦截 / 第二套引擎；
->    - 是否还有旧规则字段写入；
->    - `LOCK_TYPE` 是否只有一份；
->    - 主 UI 是否静态声明、是否还有死代码 / 运行时注入；
->    - 迁移是否幂等；
->    - `dashboard.js` 是否 ≤4500 行。
-> 4. **i18n**：每个 `ET()` 键是否 11 语言齐全；占位符是否命名式。
-> 5. **UI**：1366×900 与 900×700 截图核对：规则卡高度 / 信息重复、弹窗 header
->    遮挡、页脚遮正文、拦截页空卡、分析页口径、设置页假控件。
-> 6. **工程**：构建失败是否硬失败、测试是否有硬编码路径、仓库是否有临时文件、
->    文档是否与代码一致。
-> 7. **结论**：按「功能 / 架构 / UI / 发布建议」四轴给通过或不通过；每个问题标
->    P0/P1/P2 + 证据 + 建议；不要只给主观评价。
->
-> 判定标准：任一 P0、任一测试 / 冒烟失败、构建 fallback、契约违例 → 不通过。
+### 11.1 审查者约束
+
+- 只读：不修改仓库、不 commit、不 `git checkout`。需要构建时用
+  `git archive HEAD | tar -x -C %TEMP%/flow-review` 复制一份再跑。
+- 不信任实现者报告；所有数字自己复现。
+- 结论必须带证据：文件:行号、命令输出、截图路径。
+- 发现 P0/P1 时不要顺手修，写进报告。
+
+### 11.2 必做步骤
+
+1. **基线**：`git status --short`（必须干净）、`git log -1`、`git ls-files | wc -l`、
+   `wc -l src/dashboard/dashboard.js`。记录源码是否可复现（关键文件都在 git）。
+2. **功能回归**：逐条跑 `tools/test-*.js` 与 `rule-engine-walkthrough.js`，
+   记录真实通过数（期望：239 / 250 / 247 / 173 / 291 / 65 / 325 / 93 /
+   47 / 87 / 26 / 42 / 389）。再跑 UI 冒烟：
+   `flow-engine-dashboard` 145、`flow-blocked-engine` 130、`flow-analytics` 129、
+   `flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、
+   `flow-popup-audit` 6、`flow-settings-audit` 4。任一失败即不通过。
+3. **干净构建**：在临时副本执行 `node tools/build.js --yes`；确认
+   `dist/{chrome,edge,firefox}` 都有产物、`[I18N PASS]` 982 keys / 0 missing、
+   `dashboard.js` 压缩后约 180–190KB（明显小于 300KB 说明走了 fallback，失败）。
+4. **架构**（逐条给 `文件:行号` 证据，不要只说“看起来没有”）：
+   - 全仓 `grep -rn "declarativeNetRequest" src` 必须 0 命中；manifest 无该权限；
+   - 全仓不得有 `updateDNRRulesInternal` / `expandCategoryRules` / 第二套拦截判定；
+   - `src/popup` / `src/dashboard` 不得写 `timeLimitEnabled` / `dailyLimitSecs` /
+     `sessionLimitEnabled` / `cooldownEnabled` / `hopGuardEnabled`；
+   - `LOCK_TYPE` 只在 `rule-model.js` 定义一次，且含 `CONTENT`；其它模块从它派生；
+   - `#engine-rules-card` 必须在 `index.html` 静态存在，`dashboard.js` 不得有
+     `createEngineRulesMount` 运行时注入；
+   - `dashboard.js` ≤ 4500 行；引擎 UI 在独立模块；
+   - 旧规则迁移：限时→LIMIT、会话→POMODORO、冷却→GATE、hopGuard 丢弃并记日志；
+     重复执行不新增 / 不重复拆分（读 `test-engine-runtime` 用例并抽查实现）；
+   - `CONTENT` 不生成拦截页、不参与时间层 / 解锁 / 突破。
+5. **i18n**：扫 `ET("...")` 与 `et("...")` 键（约 138 个），逐个确认 11 个语言包
+   存在；占位符必须是 `$name$` + `"placeholders"`，不能 `$1$`。
+6. **UI**（1366×900 与 900×700 实际截图核对，不能只看代码）：
+   - 规则卡单卡 ≤260px，今日 / 下一切换 / 突破 / 解锁信息不重复；
+   - 弹窗 header 实底不透字，滚动到底页脚不遮正文，未启用提前解锁时子选项禁用；
+   - 引擎拦截页没有解锁方法时不渲染空「提前解锁」卡，原因要求只出现一次；
+   - 分析页只有一个「日均」口径（区间总时长 ÷ 自然天数），天视图无日均卡，
+     突破卡只有一组数字；
+   - 设置页无倒计时提醒 / 解锁字数 / 搞笑拦截页等失效控件，两列大致均衡；
+   - 所有页面 0 个未捕获异常、0 个 `console.error`。
+7. **工程**：
+   - `tools/build.js` 压缩失败必须抛错（不能静默 fallback）；
+   - `tools/check-contract.js` 0 失败；`npm run check` 可跑；
+   - 测试 / target 不得硬编码个人绝对路径；
+   - 仓库根无 `tmp-*` / `*-review*` / 审查回复文件；`docs/` 已跟踪；
+   - `docs/rule-engine-contract.md` 的版本、计数、6 类锁定与代码一致；
+   - 过期文件（phase 文档 / 旧截图 / 配置管线）已删除且无引用。
+8. **结论**：按「功能 / 架构 / UI / 发布建议」四轴分别给通过或不通过；
+   每个问题标 P0/P1/P2 + 证据 + 修复建议；最后给明确发布建议。
+   报告结构建议：基线 → 功能矩阵 → 架构清单 → i18n → UI（截图）→ 工程 → 结论。
+
+### 11.3 通过阈值
+
+- 任一 node 测试 / UI 冒烟失败 → 不通过。
+- 任一 P0 或 P1 未修复 → 不通过。
+- 干净副本构建失败、或压缩体积异常（fallback）→ 不通过。
+- 存在 DNR / 旧字段写入 / 枚举重复 / 主 UI 运行时注入 → 架构不通过。
+- 存在契约检查失败、临时文件、硬编码路径 → 工程不通过。
+- UI 明确问题（卡高、遮挡、空卡、口径冲突、假控件）任一仍在 → UI 不通过。
+
+> 提示词模板（原样发给干净子代理）：
+> 「你是独立审查者，未参与实现。只读，不修改仓库。先读 `CLAUDE.md` 第 11 节与
+> `docs/rule-engine-contract.md`，严格按 11.2 的 8 个步骤执行，自己跑命令、自己截图，
+> 不要相信实现者报告。最后按 11.3 判定，输出四轴结论和带证据的问题清单。」
 
 ---
 
