@@ -109,9 +109,11 @@ export function init(d) {
     // 英文界面用 ASCII 标点；中文（含 HK/TW）保留全角。
     function punctOpts() {
         try {
-            if (/^zh/i.test(String(getLocale && getLocale() || ""))) return undefined;
+            if (/^zh/i.test(String(getLocale && getLocale() || ""))) {
+                return { colon: "：", semi: "；", comma: "，", open: "（", close: "）", list: "、" };
+            }
         } catch (_) {}
-        return { colon: ": ", semi: "; ", open: " (", close: ")", list: ", " };
+        return { colon: ": ", semi: "; ", comma: ", ", open: " (", close: ")", list: ", " };
     }
 
     function esc(v) {
@@ -855,7 +857,7 @@ export function init(d) {
         if (lockTypeOf(rule) === "POMODORO") return pomodoroTimelineHTML(rule);
         var model = null;
         try {
-            model = window.buildTimelineModel(rule, state.clock, { t: summaryText, timezone: state.tz });
+            model = window.buildTimelineModel(rule, state.clock, { t: summaryText, punct: punctOpts(), timezone: state.tz });
         } catch (_) { model = null; }
         if (!model || !(model.endAt > model.startAt)) {
             return '<div class="eng-empty-line">' + esc(E("engineTimelineUnavailable", "时间轴不可用")) + '</div>';

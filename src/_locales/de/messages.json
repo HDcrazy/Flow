@@ -6128,5 +6128,29 @@
   "ruleSummaryDaySun": {
     "message": "Sun",
     "description": "Rule card summary / timeline (v2)."
+  },
+  "ruleSummaryDatesMore": {
+    "message": "$p1$ (+$p2$ more days)",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "ruleSummaryPeriodicFrom": {
+    "message": "From $p1$: $p2$",
+    "description": "Rule card summary / timeline (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
   }
 }

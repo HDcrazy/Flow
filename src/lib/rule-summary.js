@@ -56,6 +56,8 @@
     ruleSummaryDayFri: "周五",
     ruleSummaryDaySat: "周六",
     ruleSummaryDaySun: "周日",
+    ruleSummaryDatesMore: "{0} 等 {1} 天",
+    ruleSummaryPeriodicFrom: "{0} 起 {1}",
     // 周期
     ruleSummaryPhaseFocus: "专注 {0} 分",
     ruleSummaryPhaseShortBreak: "短休息 {0} 分",
@@ -156,11 +158,15 @@
     }
     return s;
   }
-  // 中英文标点：默认全角；调用方用 opts.punct 传 ASCII 标点（英文界面）。
-  var PUNCT = { colon: "：", semi: "；", open: "（", close: "）", list: "、" };
+  // 中英文标点：默认全角；调用方用 opts.punct 显式指定。
+  var PUNCT = { colon: "：", semi: "；", comma: "，", open: "（", close: "）", list: "、" };
+  var PUNCT_ASCII = { colon: ": ", semi: "; ", comma: ", ", open: " (", close: ")", list: ", " };
   function _p(opts, key) {
     var p = opts && opts.punct;
-    return p && p[key] != null ? p[key] : PUNCT[key];
+    if (p && p[key] != null) return p[key];
+    // 注入翻译函数但没给标点：按英文接口返回 ASCII，避免中文标点混进英文。
+    if (opts && typeof opts.t === "function") return PUNCT_ASCII[key];
+    return PUNCT[key];
   }
 
   function _norm(rule) {
@@ -439,7 +445,7 @@
       var dates = Array.isArray(s.dates) ? s.dates : [];
       if (!dates.length) return "";
       var head = String(dates[0]).slice(5) + " " + s.start + "–" + s.end;
-      if (dates.length > 1) head += " 等 " + dates.length + " 天";
+      if (dates.length > 1) head = _t(opts, "ruleSummaryDatesMore", [head, dates.length]);
       return head;
     }
     if (s.kind === "once") {
@@ -451,7 +457,7 @@
     }
     if (s.kind === "periodic") {
       var plan = _periodicPlan(s, opts);
-      return s.startAt ? s.startAt + " 起 " + plan : plan;
+      return s.startAt ? _t(opts, "ruleSummaryPeriodicFrom", [s.startAt, plan]) : plan;
     }
     return "";
   }
@@ -495,9 +501,9 @@
     });
     var text = parts.join(" → ");
     if (seg.longBreakEvery > 0 && isObj(seg.longBreak)) {
-      text += "，" + _t(opts, "ruleSummaryLongBreakEvery", [seg.longBreakEvery, seg.longBreak.durationMins]);
+      text += _p(opts, "comma") + _t(opts, "ruleSummaryLongBreakEvery", [seg.longBreakEvery, seg.longBreak.durationMins]);
     }
-    if (seg.deadline) text += "，" + _t(opts, "ruleSummaryDeadline", [seg.deadline]);
+    if (seg.deadline) text += _p(opts, "comma") + _t(opts, "ruleSummaryDeadline", [seg.deadline]);
     return text;
   }
 
@@ -517,7 +523,7 @@
     });
     var text = segs.map(function (s) {
       return formatTimeRange(s, opts);
-    }).filter(Boolean).join("、");
+    }).filter(Boolean).join(_p(opts, "list"));
     return { daily: allDaily, text: text };
   }
 
