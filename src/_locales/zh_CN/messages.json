@@ -6180,5 +6180,25 @@
         "content": "$2"
       }
     }
+  },
+  "engineNotFound": {
+    "message": "规则不存在或已被删除",
+    "description": "Engine rule UI error message."
+  },
+  "engineNoPassword": {
+    "message": "这条规则没有设置密码，无法验证",
+    "description": "Engine rule UI error message."
+  },
+  "engineGuarded": {
+    "message": "这条规则不允许突破，修改 / 关闭 / 删除都要先验证密码",
+    "description": "Engine rule UI error message."
+  },
+  "engineNeedAuth": {
+    "message": "需要密码验证",
+    "description": "Engine rule UI error message."
+  },
+  "engineErrNotTimed": {
+    "message": "这条规则不是「锁定倒计时」，不能立即锁定",
+    "description": "Engine rule UI error message."
   }
 }

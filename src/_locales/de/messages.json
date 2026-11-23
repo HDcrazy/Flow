@@ -6152,5 +6152,25 @@
         "content": "$2"
       }
     }
+  },
+  "engineNotFound": {
+    "message": "Rule not found or already deleted",
+    "description": "Engine rule UI error message."
+  },
+  "engineNoPassword": {
+    "message": "This rule has no password set, so it cannot be verified",
+    "description": "Engine rule UI error message."
+  },
+  "engineGuarded": {
+    "message": "This rule does not allow overrides; editing, disabling or deleting requires the password",
+    "description": "Engine rule UI error message."
+  },
+  "engineNeedAuth": {
+    "message": "Password verification required",
+    "description": "Engine rule UI error message."
+  },
+  "engineErrNotTimed": {
+    "message": "This rule is not a timed lock, so it cannot lock now",
+    "description": "Engine rule UI error message."
   }
 }

@@ -386,7 +386,7 @@ async function engineLoadView() {
   }
   var res = await engineSend("ENGINE_REQUEST_GET", { id: E.reqId });
   if (!res || res.ok === false || !res.view) {
-    var extra = res && res.error ? "（" + res.error + "）" : "";
+    var extra = res && res.error ? " (" + res.error + ")" : "";
     showEngineLoad(et("engineLoadFailed", null, "读取拦截详情失败，请重试。") + extra, et("engineRetry", null, "重试"));
     return;
   }

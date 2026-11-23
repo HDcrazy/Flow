@@ -14,17 +14,17 @@ Flow currently supports these languages:
 
 | Language | Code | Keys Translated | Status |
 | :--- | :--- | :---: | :--- |
-| 🇺🇸 **English** | `en` | 1372/1372 | ✅ Source Language |
-| 🇪🇸 **Spanish** | `es` | 1372/1372 | ✅ Keys present (772 localized + 7 universal) |
-| 🇨🇳 **Simplified Chinese** | `zh_CN` | 1372/1372 | ✅ Keys present (778 localized + 1 universal) |
-| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 1372/1372 | ✅ Keys present (778 localized + 1 universal) |
-| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 1372/1372 | ✅ Keys present (778 localized + 1 universal) |
-| 🇯🇵 **Japanese** | `ja` | 1372/1372 | ✅ Keys present (776 localized + 3 universal) |
-| 🇩🇪 **German** | `de` | 1372/1372 | ✅ Keys present (766 localized + 13 universal) |
-| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 1372/1372 | ✅ Keys present (770 localized + 9 universal) |
-| 🇫🇷 **French** | `fr` | 1372/1372 | ✅ Keys present (757 localized + 22 universal) |
-| 🇰🇷 **Korean** | `ko` | 1372/1372 | ✅ Keys present (777 localized + 2 universal) |
-| 🇷🇺 **Russian** | `ru` | 1372/1372 | ✅ Keys present (774 localized + 5 universal) |
+| 🇺🇸 **English** | `en` | 1377/1377 | ✅ Source Language |
+| 🇪🇸 **Spanish** | `es` | 1377/1377 | ✅ Keys present (772 localized + 7 universal) |
+| 🇨🇳 **Simplified Chinese** | `zh_CN` | 1377/1377 | ✅ Keys present (778 localized + 1 universal) |
+| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 1377/1377 | ✅ Keys present (778 localized + 1 universal) |
+| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 1377/1377 | ✅ Keys present (778 localized + 1 universal) |
+| 🇯🇵 **Japanese** | `ja` | 1377/1377 | ✅ Keys present (776 localized + 3 universal) |
+| 🇩🇪 **German** | `de` | 1377/1377 | ✅ Keys present (766 localized + 13 universal) |
+| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 1377/1377 | ✅ Keys present (770 localized + 9 universal) |
+| 🇫🇷 **French** | `fr` | 1377/1377 | ✅ Keys present (757 localized + 22 universal) |
+| 🇰🇷 **Korean** | `ko` | 1377/1377 | ✅ Keys present (777 localized + 2 universal) |
+| 🇷🇺 **Russian** | `ru` | 1377/1377 | ✅ Keys present (774 localized + 5 universal) |
 
 > **Note:** `engine*` / `quick*` keys were added for the v2 rule engine. Non-Chinese locales currently use the English source text as a placeholder until translated; Chinese locales have native text. Counts above are indicative — the build output is authoritative.
 >

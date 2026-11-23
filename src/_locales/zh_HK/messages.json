@@ -6180,5 +6180,25 @@
         "content": "$2"
       }
     }
+  },
+  "engineNotFound": {
+    "message": "規則不存在或已被刪除",
+    "description": "Engine rule UI error message."
+  },
+  "engineNoPassword": {
+    "message": "這條規則沒有設定密碼，無法驗證",
+    "description": "Engine rule UI error message."
+  },
+  "engineGuarded": {
+    "message": "這條規則不允許突破，修改 / 關閉 / 刪除都要先驗證密碼",
+    "description": "Engine rule UI error message."
+  },
+  "engineNeedAuth": {
+    "message": "需要密碼驗證",
+    "description": "Engine rule UI error message."
+  },
+  "engineErrNotTimed": {
+    "message": "這條規則不是「鎖定倒數計時」，不能立即鎖定",
+    "description": "Engine rule UI error message."
   }
 }

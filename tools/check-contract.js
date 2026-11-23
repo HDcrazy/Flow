@@ -73,12 +73,16 @@ function etKeys() {
   const files = [];
   walk("src/dashboard", files);
   walk("src/blocked", files);
+  walk("src/popup", files);
   for (const file of files) {
-    if (!/\.(js|mjs)$/.test(file)) continue;
+    if (!/\.(js|mjs|html)$/.test(file)) continue;
     const text = read(file);
     const re = /\b(?:[Ee][Tt]|E)\(\s*["']([A-Za-z0-9_]+)["']/g;
     let m;
     while ((m = re.exec(text))) keys.add(m[1]);
+    // 错误码映射表：{ code: ["engineXxx", "中文兜底"] }
+    const errMap = /\[\s*["']((?:engine)[A-Za-z0-9_]+)["']\s*,/g;
+    while ((m = errMap.exec(text))) keys.add(m[1]);
   }
   return [...keys].sort();
 }

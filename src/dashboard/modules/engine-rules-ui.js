@@ -368,7 +368,7 @@ export function init(d) {
                 ? ET("engineTypeSummaryGateInc", "每次打开等 {0} 秒（每次 +{1} 秒）", [base, inc])
                 : ET("engineTypeSummaryGate", "每次打开等 {0} 秒", [base]);
             var gMode = gateReopenOf(cfg.reopen);
-            if (gMode !== "every") gateText += "（" + gateReopenShort(gMode) + "）";
+            if (gMode !== "every") gateText += wrapParen(gateReopenShort(gMode));
             return gateText;
         }
         if (t === "SCHEDULE") {
@@ -432,9 +432,9 @@ export function init(d) {
                 text = E("engineTodayGateOncePassed", "今天已拦过；之后直接打开（每个网站每天只拦一次）");
             } else {
                 text = ET("engineTodayGate", "今天已打开 {0} 次；下次等 {1} 秒", [opens, base + inc * opens]);
-                if (todayMode !== "every") text += "（" + gateReopenShort(todayMode) + "）";
+                if (todayMode !== "every") text += wrapParen(gateReopenShort(todayMode));
             }
-            if (gateCfg.showDigits === false) text += "（" + E("engineGateNoDigits", "不显示数字") + "）";
+            if (gateCfg.showDigits === false) text += wrapParen(E("engineGateNoDigits", "不显示数字"));
             return text;
         }
         if (t === "TIMED") {
@@ -688,20 +688,23 @@ export function init(d) {
     function anatomyHTML(rows) {
         return '<div class="eng-anatomy">' + rows.join("") + '</div>';
     }
-    function dayShort(n) { return "一二三四五六日".charAt(Math.max(0, Math.min(6, Number(n) - 1))); }
+    function wrapParen(text) { var p = punctOpts(); return p.open + text + p.close; }
+    function joinList(arr) { return arr.join(punctOpts().list); }
+    var DAY_KEYS = ["ruleSummaryDayMon", "ruleSummaryDayTue", "ruleSummaryDayWed", "ruleSummaryDayThu", "ruleSummaryDayFri", "ruleSummaryDaySat", "ruleSummaryDaySun"];
+    function dayName(n) { return t_(DAY_KEYS[Math.max(0, Math.min(6, Number(n) - 1))]) || ""; }
     function daysText(days) {
         if (!Array.isArray(days) || !days.length || days.length === 7) return E("engineEveryDay", "每天");
         var set = days.map(Number).sort(function (a, b) { return a - b; });
         if (set.join(",") === "1,2,3,4,5") return E("engineWeekdays", "工作日");
         if (set.join(",") === "6,7") return E("engineWeekend", "周末");
-        return E("engineDayPrefix", "周") + set.map(function (n) { return dayShort(n === 7 ? 7 : n); }).join("");
+        return joinList(set.map(function (n) { return dayName(n === 7 ? 7 : n); }));
     }
     function ruleTargetText(rule) {
         var ts = (rule && rule.targets) || [];
         if (!ts.length) return E("engineAnatomyNoTarget", "未设置对象");
         var names = ts.map(targetLabel).filter(Boolean);
-        if (names.length > 3) return names.slice(0, 3).join("、") + " " + ET("engineMoreTargets", "等 {0} 个", [names.length]);
-        return names.join("、");
+        if (names.length > 3) return joinList(names.slice(0, 3)) + " " + ET("engineMoreTargets", "等 {0} 个", [names.length]);
+        return joinList(names);
     }
     function ruleTimeText(rule) {
         var lockType = lockTypeOf(rule);
@@ -1643,13 +1646,12 @@ export function init(d) {
     var CAL_DAYS = [1, 2, 3, 4, 5, 6, 7];
     var CAL_ROW_H = 27;
     var CAL_H = 24 * CAL_ROW_H;
-    var DAY_CN = ["一", "二", "三", "四", "五", "六", "日"];
     function fmtMins(mins) {
         var m = ((Math.round(Number(mins) || 0) % 1440) + 1440) % 1440;
         var h = Math.floor(m / 60), mi = m % 60;
         return (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi;
     }
-    function calDayLabel(day) { return E("engineDayPrefix", "周") + DAY_CN[Math.max(0, Math.min(6, Number(day) - 1))]; }
+    function calDayLabel(day) { return dayName(day); }
     function currentScheduleDirection() {
         var el = document.querySelector('input[name="eng-sched-direction"]:checked');
         return el && el.value === "allow" ? "allow" : "lock";
@@ -2264,8 +2266,8 @@ export function init(d) {
                 ? ET("engineTypeSummaryGateInc", "每次打开等 {0} 秒（每次 +{1} 秒）", [gBase, gInc])
                 : ET("engineTypeSummaryGate", "每次打开等 {0} 秒", [gBase]);
             var gPreviewMode = currentGateReopen();
-            if (gPreviewMode !== "every") gText += "（" + gateReopenShort(gPreviewMode) + "）";
-            if (!formChecked("eng-f-gate-digits")) gText += "（" + E("engineGateNoDigits", "不显示数字") + "）";
+            if (gPreviewMode !== "every") gText += wrapParen(gateReopenShort(gPreviewMode));
+            if (!formChecked("eng-f-gate-digits")) gText += wrapParen(E("engineGateNoDigits", "不显示数字"));
             return gText;
         }
         if (lockType === "SCHEDULE") {
@@ -2355,16 +2357,16 @@ export function init(d) {
         refreshTypeLeads();
         var targets = [];
         lines($("eng-f-domains")).forEach(function (v) {
-            targets.push(v === "*.*" ? v + "（" + E("engineAllWeb", "全网") + "）" : v);
+            targets.push(v === "*.*" ? v + wrapParen(E("engineAllWeb", "全网")) : v);
         });
         lines($("eng-f-files")).forEach(function (v) { targets.push("file:" + v); });
         lines($("eng-f-urls")).forEach(function (v) { targets.push(v); });
         var exCount = lines($("eng-f-exceptions")).length;
         var targetText = targets.length
-            ? (targets.length > 3 ? targets.slice(0, 3).join("、") + " " + ET("engineMoreTargets", "等 {0} 个", [targets.length])
-                : targets.join("、"))
+            ? (targets.length > 3 ? joinList(targets.slice(0, 3)) + " " + ET("engineMoreTargets", "等 {0} 个", [targets.length])
+                : joinList(targets))
             : E("engineAnatomyNoTarget", "未设置对象");
-        if (exCount) targetText += "（" + ET("enginePreviewAllowCount", "例外 {0} 个", [exCount]) + "）";
+        if (exCount) targetText += wrapParen(ET("enginePreviewAllowCount", "例外 {0} 个", [exCount]));
         var mode = selectedOverrideMode();
         var modeMin = clampInt(formValue("eng-f-reason-min"), 0, 500, 0);
         var strength = mode === "locked" ? E("engineAnatomyLocked", "不可突破 · 关闭需密码")
@@ -2385,7 +2387,7 @@ export function init(d) {
             var scopeText = scope === "allow" ? E("engineCountdownScopeAllow", "放行前")
                 : scope === "both" ? E("engineCountdownScopeBoth", "两者")
                     : E("engineCountdownScopeBlock", "拦截时");
-            actions.push(ET("engineAnatomyCountdown", "倒计时 {0} 秒", [cd]) + "（" + scopeText + "）");
+            actions.push(ET("engineAnatomyCountdown", "倒计时 {0} 秒", [cd]) + wrapParen(scopeText));
         }
         var actionText = actions.length ? actions.join(" · ") : E("engineAnatomyDirect", "直接拦截");
         var unlockText = E("engineUnlockNone", "无提前解锁");
@@ -3114,7 +3116,7 @@ export function init(d) {
             if (block && d.unlock && d.unlock.enabled) {
                 var ms = (d.unlock.methods || []).map(testMethodLabel);
                 note += " · " + E("engineTestUnlock", "解锁") + "：" + (ms.join(" / ") || "—") +
-                    "（" + E("engineTestRemaining", "今日剩") + " " + d.unlock.remainingToday + " " + E("engineTestTimes", "次") + "）";
+                    wrapParen(E("engineTestRemaining", "今日剩") + " " + d.unlock.remainingToday + " " + E("engineTestTimes", "次"));
             }
             rows.push('<div class="eng-test-rule">' +
                 '<span class="eng-badge ' + (locked ? "enf" : "norm") + '">' +
