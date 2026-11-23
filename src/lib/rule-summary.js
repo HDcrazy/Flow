@@ -183,15 +183,18 @@
   }
 
   // ── 锁定类型（阶段 2）───────────────────────────────────────────────
-  // lockType 为空 = 阶段 1 旧摘要（完全保持不变）；5 类各有自己的类型文案。
-  var LOCK_TYPE_TEXT_KEYS = {
-    POMODORO: "ruleSummaryTypePomodoro",
-    GATE: "ruleSummaryTypeGate",
-    SCHEDULE: "ruleSummaryTypeSchedule",
-    TIMED: "ruleSummaryTypeTimed",
-    LIMIT: "ruleSummaryTypeLimit",
-    CONTENT: "ruleSummaryTypeContent",
-  };
+  // lockType 为空 = 阶段 1 旧摘要（完全保持不变）；类型清单从 RULE_MODEL 派生，
+  // i18n 键按 `ruleSummaryType<PascalCase>` 约定生成，避免再维护第二份枚举。
+  var LOCK_TYPE_TEXT_KEYS = (function () {
+    var out = {};
+    var types = root.LOCK_TYPE || {};
+    Object.keys(types).forEach(function (k) {
+      var v = types[k];
+      if (!v) return;
+      out[v] = "ruleSummaryType" + v.charAt(0) + v.slice(1).toLowerCase();
+    });
+    return out;
+  })();
 
   function _lockTypeOf(rule) {
     var lt = String((rule && rule.lockType) || "").toUpperCase();

@@ -4609,16 +4609,6 @@ html.light .eng-test-verdict.is-allow {
    ===================================================================== */
 
 /* ── 弹窗尺寸与排版 ─────────────────────────────────────────── */
-#engine-rule-modal .eng-modal {
-  width: min(1120px, 96vw);
-  max-height: min(92vh, 920px);
-  border-radius: 20px;
-  background: var(--bg2);
-  border: 1px solid var(--bd2);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
-  overflow: hidden;
-}
-
 #engine-rule-modal .eng-modal-head {
   flex: 0 0 auto;
   padding: 20px 24px 16px;
@@ -5450,21 +5440,6 @@ input[type="number"] {
 }
 
 /* ── 规则弹窗：排版密度 ─────────────────────────────────────── */
-#engine-rule-modal .eng-modal-head {
-  padding: 16px 20px 12px;
-}
-
-#engine-rule-modal .eng-modal-body {
-  padding: 12px 18px 8px;
-  gap: 12px;
-}
-
-#engine-rule-modal .eng-form-sec {
-  padding: 12px 14px;
-  gap: 8px;
-  border-radius: 12px;
-}
-
 #engine-rule-modal .eng-sec-title {
   font-size: 16px;
   gap: 8px;
@@ -6071,6 +6046,15 @@ html.light #engine-rule-modal .eng-modal-foot {
 }
 
 .eng-check.is-disabled input {
+  cursor: not-allowed;
+}
+
+/* 解锁关闭时，次数 / 冷却 / 豁免 / 密码也一起置灰。 */
+.eng-field.is-disabled {
+  opacity: .45;
+}
+
+.eng-field.is-disabled input {
   cursor: not-allowed;
 }
 

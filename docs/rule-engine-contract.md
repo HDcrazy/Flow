@@ -66,8 +66,8 @@
 | `actionConfig` | `ActionConfig` | 否 | 见 1.5 | 动作层；只剩倒计时 / 提醒。 |
 | `protectionConfig` | `ProtectionConfig` | 否 | 见 1.6 | 规则变更保护；`locked` 时归一化强制四项。 |
 | `logConfig` | `LogConfig` | 否 | 见 1.7 | 日志开关与字段。 |
-| `lockType` | `""` \| `"POMODORO"` \| `"GATE"` \| `"SCHEDULE"` \| `"TIMED"` \| `"LIMIT"` | 否 | `""` | 锁定类型；空 = 阶段 1 旧判定（`timeModel` + `segments`）。见 §1.9。 |
-| `pomodoro` / `gate` / `schedule` / `timed` / `limit` | object | 否 | 见 §1.9 | 当前锁定类型的配置；`normalizeRule` 输出只保留 `lockType` 对应的一个键，其余四个删除。 |
+| `lockType` | `""` \| `"POMODORO"` \| `"GATE"` \| `"SCHEDULE"` \| `"TIMED"` \| `"LIMIT"` \| `"CONTENT"` | 否 | `""` | 锁定类型；空 = 阶段 1 旧判定（`timeModel` + `segments`）。见 §1.9。 |
+| `pomodoro` / `gate` / `schedule` / `timed` / `limit` / `content` | object | 否 | 见 §1.9 | 当前锁定类型的配置；`normalizeRule` 输出只保留 `lockType` 对应的一个键，其余五个删除。 |
 
 **归一化约束**
 
@@ -745,7 +745,7 @@ function guardRuleChange(before, after, clock, opts): GuardResult;
   - 突破档位降低（`locked` → `reason` / `open`）→ `LOWER_OVERRIDE`。
   - 提前解锁能力增加（增加 method / 提高 `dailyLimit` / 降低 `cooldownMins` / 延长 `exemptionMins`）→ `ADD_UNLOCK`。
   - 以上都不命中但内容确实变了（改名、动作、保护配置、加严等）→ `CONTENT_CHANGE`，仍要 token。
-- `timeSignature`（时间签名）包含 `lockType` 与五组类型配置，因此改 `allowMins` / `seconds` / `dailyMins` 这类类型参数也会被当作时间语义变化，不会被误判成「时间没变 = 加严」。
+- `timeSignature`（时间签名）包含 `lockType` 与六组类型配置，因此改 `allowMins` / `seconds` / `dailyMins` 这类类型参数也会被当作时间语义变化，不会被误判成「时间没变 = 加严」。
 - 返回的 `impact.blockWindowsRemoved` 用于「编辑前提示影响哪些时段」；删除 / 关闭时返回当前全部 BLOCK 区间，时钟异常时返回空数组（不编造）。
 - 授权令牌 TTL 2 分钟、与 `ruleId` 绑定；`guardRuleChange` 本身不做 I/O。
 
@@ -1380,9 +1380,9 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 
 ### 7.8 锁定类型 UI（dashboard，阶段 2）
 
-**第 1 段「锁定类型」下拉**（`#eng-f-lock-type`）
+**第 1 段「锁定类型」6 张可视卡**（旧下拉 `#eng-f-lock-type` 已删除）
 
-- 5 个选项：番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间；新建规则默认选中「计划锁定」（预填一条 22:00–07:00 段）。
+- 6 个选项：番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽；新建规则默认选中「计划锁定」（预填一条 22:00–07:00 段）。
 - 旧规则（`lockType=""`）额外显示一个临时项（时段拦截（旧）/ 时段放行（旧）/ 番茄钟（旧））；不改类型 = 旧行为，能直接保存。
 - 旧规则改选任何新类型时先确认：「切换类型会清除旧的时段 / 周期设置，确定继续？」；确认后才切换。类型切换即时切换第 3 段面板与规则预览。
 
@@ -1587,7 +1587,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 | ID | 场景 | 期望 |
 |---|---|---|
 | LT-01 | `lockType` 大小写 / 非法值 / `"NONE"` / `"OFF"` | 归一为大写合法值；非法与 `NONE` / `OFF` → `""` |
-| LT-02 | `lockType` 显式 POMODORO | 五组 config 只保留 `pomodoro`；`segments=[]`；`timeModel=PERIODIC`、`defaultState=ALLOW` |
+| LT-02 | `lockType` 显式 POMODORO | 六组 config 只保留 `pomodoro`；`segments=[]`；`timeModel=PERIODIC`、`defaultState=ALLOW` |
 | LT-03 | `allowMins >= periodMins` | `_configErrors` 含 `BAD_POMODORO`；clamp 到 `periodMins-1` |
 | LT-04 | `gate.seconds < 1` / `timed.durationMins < 1` / `limit.dailyMins < 1` | 分别 `BAD_GATE` / `BAD_TIMED` / `BAD_LIMIT`；clamp 到下限 |
 | LT-05 | `SCHEDULE` lock / allow | lock：`BLACKLIST` / `ALLOW` / 段 `BLOCK`；allow：`WHITELIST` / `BLOCK` / 段 `ALLOW` |
@@ -1605,7 +1605,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 | LT-17 | `computeNextChange` | POMODORO / LIMIT 直接给类型结果；GATE → `null`；TIMED 手动锁 → `until`；SCHEDULE → 段扫描 |
 | LT-18 | `sampleRuleState` | POMODORO / GATE / LIMIT 与 `evaluateTimeLayer` 同值（含时钟异常 fail-closed）；SCHEDULE / TIMED / 旧规则仍走轻量段采样 |
 | LT-19 | 时钟注入 `runtime(key)` | `limit_` / `gate_` / `timed_` 前缀返回运行态；缺省 / 跨日按空处理 |
-| LT-20 | `ruleSignature` / `timeSignature` | 含 `lockType` 与五组 config，改类型参数被视为时间语义变化 |
+| LT-20 | `ruleSignature` / `timeSignature` | 含 `lockType` 与六组 config，改类型参数被视为时间语义变化 |
 
 ---
 
@@ -1696,7 +1696,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 - **数据分析页**：「突破限制」统计卡（`az-ov-*`）读取 `ENGINE_OVERRIDE_STATS`：总次数 / 今日、原因排行、最近记录；空态静默。
 - 协议见 `docs/rule-engine-host-protocol.md`（v2.0）。`ENGINE_*` 用 session 存请求 / auth，local 存 grants / usage / log / overrides / 运行态三键。
 - 已知取舍：`isRuleTightening` 用未来 14 天、默认 5 分钟采样（纯 `evaluateTimeLayer` 每次会扫未来边界，太慢）；短于步长的 BLOCK 窗口可能漏判，UI 侧应异步执行。管理员豁免只保留协议位，UI 未开放 token 入口。限时计数只来自约 10 秒一次的心跳（尾段可能丢 10–15 秒）；闸门等待中回拨系统时间会让等待变长（`endsAt` 不回锚）；非必跑旧 ui-smoke target（`flow-engine-audit` / create-variants / edit-variants 等）仍按阶段 1 的「判断方式」DOM 写，未跟着更新。
-- 冒烟（DSH 工具箱，`--root` 指向本项目 `src`）：`flow-engine-dashboard` 145、`flow-blocked-engine` 130、`flow-analytics` 129、`flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、`flow-popup-audit` 6、`flow-settings-audit` 4，均需全绿；`RULE_ENGINE_VERSION="2.0"`。旧 `targets/flow-lock.mjs` 已随锁功能失效。
+- 冒烟（DSH 工具箱，`--root` 指向本项目 `src`）：`flow-engine-dashboard` 146、`flow-blocked-engine` 131、`flow-analytics` 129、`flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、`flow-popup-audit` 6、`flow-settings-audit` 4，均需全绿；`RULE_ENGINE_VERSION="2.0"`。旧 `targets/flow-lock.mjs` 已随锁功能失效。
 
 ## 13. 冻结签名
 

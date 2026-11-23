@@ -224,7 +224,7 @@ target 必须支持 `FLOW_SRC` / `SMOKE_ROOT` 覆盖，**不得硬编码某个�
 2. **功能回归**：逐条跑 `tools/test-*.js` 与 `rule-engine-walkthrough.js`，
    记录真实通过数（期望：239 / 250 / 247 / 173 / 291 / 65 / 325 / 93 /
    47 / 87 / 26 / 42 / 389）。再跑 UI 冒烟：
-   `flow-engine-dashboard` 145、`flow-blocked-engine` 130、`flow-analytics` 129、
+   `flow-engine-dashboard` 146、`flow-blocked-engine` 131、`flow-analytics` 129、
    `flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、
    `flow-popup-audit` 6、`flow-settings-audit` 4。任一失败即不通过。
 3. **干净构建**：在临时副本执行 `node tools/build.js --yes`；确认

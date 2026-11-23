@@ -155,11 +155,6 @@ export function init(d) {
         if (mode === "reason") return E("engineBadgeReason", "需原因");
         return E("engineBadgeOpen", "可突破");
     }
-    function overrideModeLabel(mode) {
-        if (mode === "locked") return E("engineOverrideLocked", "不可突破");
-        if (mode === "reason") return E("engineOverrideReason", "需原因");
-        return E("engineOverrideOpen", "可突破");
-    }
     function overrideStrengthText(rule) {
         var mode = overrideModeOf(rule);
         if (mode === "locked") return E("engineAnatomyLocked", "不可突破 · 关闭需密码");
@@ -735,26 +730,6 @@ export function init(d) {
         if (lockTypeOf(rule) === "GATE") return E("engineGateStrength", "闸门：等够时间自动放行");
         if (lockTypeOf(rule) === "CONTENT") return E("engineContentStrength", "页面内处理：不拦页面");
         return overrideStrengthText(rule);
-    }
-    function ruleActionText(rule) {
-        if (lockTypeOf(rule) === "GATE") return E("engineGateNoOverride", "闸门页面不显示突破");
-        if (lockTypeOf(rule) === "CONTENT") return E("engineContentAction", "无拦截页 / 无突破 / 无解锁");
-        var a = rule.actionConfig || {};
-        var mode = overrideModeOf(rule);
-        // 突破档位文案优先用 rule-summary 的 overrideText（语言包 / 库兜底同一份）。
-        var sum = (state.summaries && state.summaries[rule.id]) || {};
-        var overrideText = sum.overrideText;
-        if (!overrideText) {
-            overrideText = mode === "locked" ? E("engineOverrideLocked", "不可突破")
-                : mode === "reason"
-                    ? (overrideReasonMinChars(rule) > 0
-                        ? ET("engineAnatomyReason", "需写原因 ≥{0} 字", [overrideReasonMinChars(rule)])
-                        : E("engineAnatomyReasonAny", "需写原因"))
-                    : E("engineOverrideOpen", "可突破限制");
-        }
-        var parts = [E("engineActionPrefix", "突破") + "：" + overrideText];
-        if (Number(a.countdownSeconds) > 0) parts.push(ET("engineAnatomyCountdown", "倒计时 {0} 秒", [a.countdownSeconds]));
-        return parts.join(" · ");
     }
     function ruleCardHTML(rule) {
         var sum = state.summaries[rule.id] || {};
@@ -2434,6 +2409,15 @@ export function init(d) {
             cb.disabled = !on;
             var label = cb.closest ? cb.closest(".eng-check") : null;
             if (label) label.classList.toggle("is-disabled", !on);
+        });
+        // 子字段（次数 / 冷却 / 豁免 / 密码）也只在开放解锁时可编辑，
+        // 否则界面看起来能填、实际保存时被忽略。
+        ["eng-f-daily-limit", "eng-f-cooldown", "eng-f-exemption", "eng-f-password"].forEach(function (id) {
+            var el = $(id);
+            if (!el) return;
+            el.disabled = !on;
+            var field = el.closest ? el.closest(".eng-field") : null;
+            if (field) field.classList.toggle("is-disabled", !on);
         });
     }
     function formError(text) {

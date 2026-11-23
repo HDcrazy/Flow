@@ -524,17 +524,22 @@ function buildRuleItem(rule, view) {
   }
 
   var unlock = rule.unlock || null;
-  if (unlock && unlock.enabled && Array.isArray(unlock.methods) && unlock.methods.length) {
-    var methodText = unlock.methods.map(engineMethodName).join(" · ");
-    meta.push(et("engineRuleUnlock", [methodText], "提前解锁：" + methodText));
-    if (typeof unlock.remainingToday === "number") {
-      meta.push(et("engineRuleRemaining", [String(unlock.remainingToday)], "今日剩余 " + unlock.remainingToday + " 次"));
+  // 时间异常页不提供任何解锁 / 突破入口，规则行也不展示这两类能力，避免
+  // 出现「有密码可解锁」但页面没有入口的矛盾。
+  var anomalyPage = !!(view && (view.decision === "TIME_ANOMALY" || view.anomaly));
+  if (!anomalyPage) {
+    if (unlock && unlock.enabled && Array.isArray(unlock.methods) && unlock.methods.length) {
+      var methodText = unlock.methods.map(engineMethodName).join(" · ");
+      meta.push(et("engineRuleUnlock", [methodText], "提前解锁：" + methodText));
+      if (typeof unlock.remainingToday === "number") {
+        meta.push(et("engineRuleRemaining", [String(unlock.remainingToday)], "今日剩余 " + unlock.remainingToday + " 次"));
+      }
+    } else {
+      meta.push(et("engineRuleUnlockNone", null, "无提前解锁"));
     }
-  } else {
-    meta.push(et("engineRuleUnlockNone", null, "无提前解锁"));
   }
 
-  if (rule.state === "BLOCK" && !gateHere) {
+  if (!anomalyPage && rule.state === "BLOCK" && !gateHere) {
     // 多条规则档位可能不同（页面级取最严）；逐条标出这一条自己的突破档位。
     // 闸门页在这一行位置已经换成「等够 N 秒自动可以继续」，不再写突破档位。
     // reason 档不再重复「需填写原因（≥N 字）」：要求只在突破卡输入框下面写一次。
