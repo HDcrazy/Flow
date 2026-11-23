@@ -496,29 +496,6 @@
     return exact || suffix || glob;
   };
 
-  // DNR 条件：普通域名用 urlFilter（||domain 覆盖子域），含通配的模式用 regexFilter
-  // —— Chrome 的 urlFilter 对 `*.*` 这类模式的语义不可靠，regexFilter 才可控。
-  root.domainToDnrCondition = function (pattern, extra) {
-    const p = String(pattern || "").toLowerCase().trim();
-    if (!p) return null; // 空模式会生成非法的 urlFilter，直接丢弃
-    const cond = Object.assign({ resourceTypes: ["main_frame"] }, extra || {});
-    if (p.indexOf("*") === -1) {
-      cond.urlFilter = "||" + p;
-      return cond;
-    }
-    cond.regexFilter = root.domainGlobToDnrRegex(p);
-    cond.isUrlFilterCaseSensitive = false;
-    return cond;
-  };
-
-  // 只匹配 http(s) URL 的 host 部分（DNR regexFilter 用 RE2 语法）
-  root.domainGlobToDnrRegex = function (pattern) {
-    const body = String(pattern).toLowerCase().trim()
-      .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-      .replace(/\*/g, "[^/?#]*");
-    return "^https?://" + body + "(?::[0-9]+)?(?:[/?#]|$)";
-  };
-
   // ── 规则增强（路径 / 时段抖动 / 类别展开） ──────────────────────────────
   // SW、内容脚本、仪表盘预览共用这一套，别在别处再写一遍。
 
@@ -555,38 +532,6 @@
     });
   };
 
-  // 时段抖动：同一天、同一规则得到同一个偏移（分钟，落在 [-j, +j]），
-  // 所以 DNR 静态规则与 JS 判定在同一天里完全一致；跨天自动换一个漂移值。
-  // 目的：让人没法卡着 22:30 这个整点蹲守。
-  root.dayJitterOffset = function (seed, jitterMins, now) {
-    const j = Math.max(0, Math.min(120, Number(jitterMins) || 0));
-    if (!j) return 0;
-    const d = now instanceof Date ? now : new Date();
-    const dayKey = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-    const s = String(seed || "") + "|" + dayKey;
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return ((h >>> 0) % (j * 2 + 1)) - j;
-  };
-
-  // 与 SW 里的 inSchedule 同一语义（r <= u 判断，跨零点走或），只是先把两个
-  // 边界一起平移 jitter 分钟。jitterMins 为 0 时结果与 inSchedule 完全一致。
-  root.inScheduleJittered = function (startStr, endStr, jitterMins, seed, now) {
-    if (!startStr || !endStr) return false;
-    const d = now instanceof Date ? now : new Date();
-    const s = d.getHours() * 60 + d.getMinutes();
-    const [o, i] = String(startStr).split(":").map(Number);
-    const [n, c] = String(endStr).split(":").map(Number);
-    const off = root.dayJitterOffset(seed, jitterMins, d);
-    const norm = (x) => ((x % 1440) + 1440) % 1440;
-    const r = norm(o * 60 + i + off);
-    const u = norm(n * 60 + c + off);
-    return r <= u ? s >= r && s < u : s >= r || s < u;
-  };
-
   // 类别级规则：把「某分类下的全部域名」展开出来（内置词典 + 用户分类，去掉被
   // hiddenDefaultSites 藏起来的条目）。返回去重后的域名数组。
   root.domainsForCategory = function (cat, siteCategories, hiddenDefaultSites) {
@@ -612,33 +557,4 @@
     return !!(settings && settings.trackIncognito === true);
   };
 
-  // DNR 条件：在 domainToDnrCondition 之上支持单条路径（SW 对每条路径生成一条规则）。
-  // 普通域名走 urlFilter（||domain*<path>*），通配域名走 regexFilter。
-  root.ruleToDnrCondition = function (domainPattern, urlPath, extra) {
-    const p = String(domainPattern || "").toLowerCase().trim();
-    if (!p) return null;
-    const path = String(urlPath || "").toLowerCase().trim();
-    if (!path) return root.domainToDnrCondition(p, extra);
-    const base = Object.assign({ resourceTypes: ["main_frame"] }, extra || {});
-    // "/" = 只拦根路径。子串式 urlFilter 表达不出来（||dom*/* 会整站命中），
-    // 换成锚定 pathname 的 regexFilter，语义跟 urlPathMatches 的 "/" 分支对齐。
-    if (path === "/") {
-      const esc = (s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
-      const host = p.indexOf("*") === -1
-        ? "(?:[^/?#]*\\.)?" + esc(p)
-        : esc(p).replace(/\*/g, "[^/?#]*");
-      base.regexFilter = "^https?://" + host + "(?::[0-9]+)?(?:/(?:[?#]|$)|$)";
-      base.isUrlFilterCaseSensitive = false;
-      return base;
-    }
-    if (p.indexOf("*") === -1) {
-      base.urlFilter = "||" + p + "*" + path + "*";
-      return base;
-    }
-    const glob = p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/?#]*");
-    const esc = path.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
-    base.regexFilter = "^https?://" + glob + "(?::[0-9]+)?.*" + esc;
-    base.isUrlFilterCaseSensitive = false;
-    return base;
-  };
 })(typeof self !== "undefined" ? self : this);

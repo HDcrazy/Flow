@@ -302,41 +302,17 @@ async function checkCurrentTabForGranularRules() {
                 `);
             }
 
-            // Build preset options
-            const resPresets = await gLocal(["blockPresets"]);
-            const blockPresets = (resPresets.blockPresets || []).filter(p => p && p.id && p.name);
+            // 快捷规则只走 v2 构造器：popup 不再写旧配额字段（限时 / 番茄钟 / 冷却），
+            // 否则 SW 的旧规则迁移会把它们归一化后丢掉，界面显示「每天 15 分钟」实际永远放行。
+            const buildRule = (preset, label) => buildQuickRule({
+                domain: s,
+                category: getEffectiveCat(s).cat || "distraction",
+                preset: preset,
+                name: s + " · " + (label || preset),
+                now: Date.now()
+            });
 
-            const buildRule = (cfg) => {
-                const c = cfg || {};
-                return {
-                    id: Math.random().toString(36).substring(2, 9),
-                    domain: s,
-                    category: getEffectiveCat(s).cat || "distraction",
-                    redirectUrl: c.redirectUrl || null,
-                    instantBlock: !!c.instantBlock,
-                    timeLimitEnabled: !!c.timeLimitEnabled,
-                    dailyLimitSecs: Number(c.dailyLimitSecs) || 0,
-                    scheduleEnabled: !!c.scheduleEnabled,
-                    schedules: c.schedules || [],
-                    scheduleJitterMins: Number(c.scheduleJitterMins) || 0,
-                    sessionLimitEnabled: !!c.sessionLimitEnabled,
-                    sessionLimitSecs: Number(c.sessionLimitSecs) || 300,
-                    sessionCooldownSecs: Number(c.sessionCooldownSecs) || 600,
-                    cooldownEnabled: !!c.cooldownEnabled,
-                    cooldownTimer: Number(c.cooldownTimer) || 10,
-                    cooldownFrequency: c.cooldownFrequency || "everyVisit",
-                    cooldownEscalate: !!c.cooldownEscalate,
-                    hopGuardEnabled: !!c.hopGuardEnabled,
-                    hopGuardVisits: Number(c.hopGuardVisits) || 5,
-                    hopGuardWindowMins: Number(c.hopGuardWindowMins) || 10,
-                    hopGuardBlockMins: Number(c.hopGuardBlockMins) || 10,
-                    urlPaths: c.urlPaths || [],
-                    expiresAt: Number(c.expiresAt) || 0,
-                    activeDays: c.activeDays !== undefined ? c.activeDays : null
-                };
-            };
-
-            const writeRule = async (cfg) => {
+            const writeRule = async (preset, label) => {
                 if (!(await showCustomConfirm(t_('confirmBlock').replace('$domain$', s)))) return;
                 const resAllow = await gLocal(["allowList"]);
                 let allowList = resAllow.allowList || [];
@@ -345,50 +321,55 @@ async function checkCurrentTabForGranularRules() {
                     await sLocal({ allowList });
                 }
                 let { blockRules = [] } = await gLocal(["blockRules"]);
-                blockRules = blockRules.filter(r => r && String(r.domain || "").toLowerCase() !== s);
-                blockRules.push(buildRule(cfg));
+                blockRules = blockRules.filter(r => {
+                    if (!r) return false;
+                    // 首页黑洞只拦 "/"：按同一个 url 目标去重（规则没有 domain 字段）。
+                    if (preset === "homepage") {
+                        const tg = Array.isArray(r.targets) ? r.targets : [];
+                        return !tg.some(t => t && String(t.kind) === "url" && String(t.value) === "/");
+                    }
+                    return String(r.domain || "").toLowerCase() !== s;
+                });
+                blockRules.push(buildRule(preset, label));
                 await sLocal({ blockRules });
                 await msg("TRIGGER_DNR_UPDATE");
                 chrome.tabs.reload(e[0].id);
                 window.close();
             };
 
-            // 「只到今晚 23:00」「明天早上 8:00」这类临时屏蔽
-            const atClock = (h, dayOffset) => {
-                const d = new Date();
-                d.setDate(d.getDate() + (dayOffset || 0));
-                d.setHours(h, 0, 0, 0);
-                return d.getTime();
-            };
-            const tonight23 = () => (Date.now() < atClock(23) ? atClock(23) : atClock(23, 1));
-
+            // MENUS 只放 preset 名 + 展示文案，真正的字段由 buildQuickRule 生成。
+            // 冷却菜单改成 v2 GATE（每次打开等 N 秒）；旧的 hopGuard / every10min /
+            // oncePerDay 闸门模式没有等价的 v2 语义，不再提供。
+            const menuItem = (preset, labelKey, fallback) => ({
+                preset: preset,
+                label: t_(labelKey) || fallback
+            });
             const MENUS = {
                 limit: [
-                    { label: t_('quickLimit15') || '15 min/day', cfg: { timeLimitEnabled: true, dailyLimitSecs: 900 } },
-                    { label: t_('quickLimit30') || '30 min/day', cfg: { timeLimitEnabled: true, dailyLimitSecs: 1800 } },
-                    { label: t_('quickLimit60') || '60 min/day', cfg: { timeLimitEnabled: true, dailyLimitSecs: 3600 } },
-                    { label: t_('quickSession') || '5 min then 10 min break', cfg: { sessionLimitEnabled: true, sessionLimitSecs: 300, sessionCooldownSecs: 600 } }
+                    menuItem('limit15', 'quickLimit15', '每天 15 分钟'),
+                    menuItem('limit30', 'quickLimit30', '每天 30 分钟'),
+                    menuItem('limit60', 'quickLimit60', '每天 60 分钟'),
+                    // 番茄钟单独标注：走 POMODORO（每 15 分钟可用 5 分钟），不是每日配额。
+                    menuItem('pomodoro5of15', 'quickPomodoro5of15', '番茄钟：每 15 分钟可用 5 分钟（不是每日配额）')
                 ],
                 schedule: [
-                    { label: t_('quickScheduleNight') || 'Daily 22:00–23:59', cfg: { scheduleEnabled: true, schedules: [{ start: '22:00', end: '23:59' }], scheduleJitterMins: 10 } },
-                    { label: t_('quickScheduleWork') || 'Weekdays 09:00–18:00', cfg: { scheduleEnabled: true, schedules: [{ start: '09:00', end: '18:00' }], activeDays: [1, 2, 3, 4, 5] } },
-                    { label: t_('quickScheduleMorning') || 'Every morning 06:00–09:00', cfg: { scheduleEnabled: true, schedules: [{ start: '06:00', end: '09:00' }], scheduleJitterMins: 15 } }
+                    menuItem('scheduleNight', 'quickScheduleNight', '每天 22:00–23:59'),
+                    menuItem('scheduleWork', 'quickScheduleWork', '工作日 09:00–18:00'),
+                    menuItem('scheduleMorning', 'quickScheduleMorning', '每天早上 06:00–09:00')
                 ],
                 cooldown: [
-                    { label: t_('quickCooldownVisit') || '10s wait · every visit (doubling)', cfg: { cooldownEnabled: true, cooldownTimer: 10, cooldownFrequency: 'everyVisit', cooldownEscalate: true } },
-                    { label: t_('quickCooldown10min') || '15s wait · every 10 min', cfg: { cooldownEnabled: true, cooldownTimer: 15, cooldownFrequency: 'every10min' } },
-                    { label: t_('quickCooldownDaily') || '20s wait · once a day', cfg: { cooldownEnabled: true, cooldownTimer: 20, cooldownFrequency: 'oncePerDay' } },
-                    { label: t_('quickHopGuard') || 'Block after 5 visits in 10 min', cfg: { hopGuardEnabled: true, hopGuardVisits: 5, hopGuardWindowMins: 10, hopGuardBlockMins: 10 } }
+                    menuItem('gate10', 'quickGate10', '每次打开等 10 秒'),
+                    menuItem('gate20', 'quickGate20', '每次打开等 20 秒')
                 ],
                 temp: [
-                    { label: t_('quickTemp1h') || 'Block for 1 hour', cfg: { instantBlock: true, expiresAt: Date.now() + 3600000 } },
-                    { label: t_('quickTempTonight') || 'Block until 23:00 tonight', cfg: { instantBlock: true, expiresAt: tonight23() } },
-                    { label: t_('quickTempTomorrow') || 'Block until 08:00 tomorrow', cfg: { instantBlock: true, expiresAt: atClock(8, 1) } }
+                    menuItem('temp1h', 'quickTemp1h', '拦 1 小时'),
+                    menuItem('tempTonight', 'quickTempTonight', '拦到今晚 23:00'),
+                    menuItem('tempTomorrow', 'quickTempTomorrow', '拦到明天 08:00')
                 ],
                 more: [
-                    { label: t_('defaultInstant') || 'Block always', cfg: { instantBlock: true } },
-                    { label: t_('quickHomepage') || 'Blackhole the homepage feed', cfg: { instantBlock: true, urlPaths: ['/'] } }
-                ].concat(blockPresets.map(p => ({ label: p.name, cfg: p.config || {} })))
+                    menuItem('always', 'defaultInstant', '立刻永久拦'),
+                    menuItem('homepage', 'quickHomepage', '首页推荐流黑洞')
+                ]
             };
 
             const openMenu = (items) => {
@@ -412,7 +393,7 @@ async function checkCurrentTabForGranularRules() {
                         evt.stopPropagation();
                         const item = items[parseInt(btn.getAttribute("data-i"), 10)];
                         openMenu(null);
-                        if (item) await writeRule(item.cfg);
+                        if (item) await writeRule(item.preset, item.label);
                     });
                 });
             };
@@ -426,7 +407,7 @@ async function checkCurrentTabForGranularRules() {
                 // 主按钮 = 一键永久拦（仍留一次确认，避免手滑）
                 blockBtn.addEventListener("click", (evt) => {
                     evt.stopPropagation();
-                    writeRule({ instantBlock: true });
+                    writeRule("always", t_('quickBlockNow') || '立刻永久拦');
                 });
             }
 

@@ -65,33 +65,6 @@ function minifyHtml(html) {
     .join('\n');
 }
 
-// Fallback CSS minifier (if esbuild is not found)
-function minifyCssFallback(css) {
-  css = css.replace(/\/\*[\s\S]*?\*\//g, ''); // remove comments
-  css = css.replace(/\s*([{\};:,])\s*/g, '$1'); // remove spaces around symbols
-  css = css.replace(/\s+/g, ' '); // replace multiple spaces
-  return css.trim();
-}
-
-// Fallback JS comment and space remover (if esbuild is not found)
-function minifyJsFallback(code) {
-  // Very basic cleanup (collapsing multiple lines and removing simple trailing spaces)
-  const lines = code.split('\n');
-  const out = [];
-  let prevBlank = false;
-  for (let line of lines) {
-    const stripped = line.trimEnd();
-    if (stripped === '') {
-      if (!prevBlank) out.push('');
-      prevBlank = true;
-    } else {
-      out.push(stripped);
-      prevBlank = false;
-    }
-  }
-  return out.filter(Boolean).join('\n');
-}
-
 // Minify JavaScript using esbuild
 function minifyJs(srcPath, dstPath) {
   try {
@@ -108,7 +81,7 @@ function minifyJs(srcPath, dstPath) {
     });
     return true;
   } catch (e) {
-    return false;
+    throw new Error("esbuild 压缩失败（" + srcPath + "）：" + (e && e.message ? e.message : e));
   }
 }
 
@@ -124,7 +97,7 @@ function minifyCss(srcPath, dstPath) {
     });
     return true;
   } catch (e) {
-    return false;
+    throw new Error("esbuild 压缩失败（" + srcPath + "）：" + (e && e.message ? e.message : e));
   }
 }
 
@@ -136,16 +109,8 @@ function processFile(srcPath, dstPath) {
   let newSize = originalSize;
 
   if (ext === '.js') {
-    const success = minifyJs(srcPath, dstPath);
-    if (!success) {
-      // Fallback
-      let code = fs.readFileSync(srcPath, 'utf8');
-      code = minifyJsFallback(code);
-      fs.writeFileSync(dstPath, code, 'utf8');
-      newSize = fs.statSync(dstPath).size;
-    } else {
-      newSize = fs.statSync(dstPath).size;
-    }
+    minifyJs(srcPath, dstPath);
+    newSize = fs.statSync(dstPath).size;
     const saved = originalSize - newSize;
     if (saved > 100) {
       console.log(`  JS   ${path.basename(srcPath).padEnd(30)}  ${originalSize.toLocaleString().padStart(8)} -> ${newSize.toLocaleString().padStart(8)}  (saved ${saved.toLocaleString()} bytes)`);
@@ -154,15 +119,8 @@ function processFile(srcPath, dstPath) {
   }
 
   if (ext === '.css') {
-    const success = minifyCss(srcPath, dstPath);
-    if (!success) {
-      let css = fs.readFileSync(srcPath, 'utf8');
-      css = minifyCssFallback(css);
-      fs.writeFileSync(dstPath, css, 'utf8');
-      newSize = fs.statSync(dstPath).size;
-    } else {
-      newSize = fs.statSync(dstPath).size;
-    }
+    minifyCss(srcPath, dstPath);
+    newSize = fs.statSync(dstPath).size;
     const saved = originalSize - newSize;
     if (saved > 100) {
       console.log(`  CSS  ${path.basename(srcPath).padEnd(30)}  ${originalSize.toLocaleString().padStart(8)} -> ${newSize.toLocaleString().padStart(8)}  (saved ${saved.toLocaleString()} bytes)`);
@@ -448,6 +406,7 @@ function verifyLocaleParity() {
   const dirs = fs.readdirSync(localesDir).filter(d => fs.statSync(path.join(localesDir, d)).isDirectory());
   
   let hasMissing = false;
+  let hasEngineMissing = false;
   let hasDuplicateErrors = false;
   let hasPlaceholderErrors = false;
   let untranslatedWarnings = [];
@@ -464,6 +423,12 @@ function verifyLocaleParity() {
       console.warn(`\x1b[33m[I18N LINTER WARNING] Locale '${loc}' is missing ${missing.length} keys from 'en'!\x1b[0m`);
       missing.forEach(k => console.warn(`  > ${k}`));
       hasMissing = true;
+      const engineMissing = missing.filter(k => /^engine[A-Z]/.test(k));
+      if (engineMissing.length) {
+        console.error(`\x1b[31m[I18N FAIL] Locale \x27${loc}\x27 is missing ${engineMissing.length} engine UI keys.\x1b[0m`);
+        engineMissing.forEach(k => console.error(`  > ${k}`));
+        hasEngineMissing = true;
+      }
     }
 
     // CHECK 1B: Case-insensitive duplicate key check (Firefox AMO validator requirement)
@@ -526,7 +491,7 @@ function verifyLocaleParity() {
   });
 
   // Report results
-  if (hasDuplicateErrors || hasPlaceholderErrors) {
+  if (hasDuplicateErrors || hasPlaceholderErrors || hasEngineMissing) {
     if (hasDuplicateErrors) console.error(`\n\x1b[31m[I18N FAIL] Case-insensitive duplicate keys found! Firefox AMO will refuse this add-on.\x1b[0m`);
     if (hasPlaceholderErrors) console.error(`\n\x1b[31m[I18N FAIL] Placeholder errors found! Chrome will refuse to load this extension.\x1b[0m`);
     process.exit(1);
@@ -550,6 +515,12 @@ function verifyLocaleParity() {
 }
 
   if (shouldBuild) {
+    const { spawnSync } = require("child_process");
+    const contract = spawnSync(process.execPath, [path.join(__dirname, "check-contract.js")], { stdio: "inherit" });
+    if (contract.status !== 0) {
+      console.error("\x1b[31m[CONTRACT FAIL] 构建前契约检查未通过，已中止。\x1b[0m");
+      process.exit(1);
+    }
     verifyLocaleParity();
     fs.mkdirSync(DIST_DIR, { recursive: true });
     fs.mkdirSync(RELEASE_DIR, { recursive: true });

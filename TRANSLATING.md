@@ -14,18 +14,20 @@ Flow currently supports these languages:
 
 | Language | Code | Keys Translated | Status |
 | :--- | :--- | :---: | :--- |
-| 🇺🇸 **English** | `en` | 779/779 | ✅ Source Language |
-| 🇪🇸 **Spanish** | `es` | 779/779 | ✅ 100% Translated (772 localized + 7 universal) |
-| 🇨🇳 **Simplified Chinese** | `zh_CN` | 779/779 | ✅ 100% Translated (778 localized + 1 universal) |
-| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 779/779 | ✅ 100% Translated (778 localized + 1 universal) |
-| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 779/779 | ✅ 100% Translated (778 localized + 1 universal) |
-| 🇯🇵 **Japanese** | `ja` | 779/779 | ✅ 100% Translated (776 localized + 3 universal) |
-| 🇩🇪 **German** | `de` | 779/779 | ✅ 100% Translated (766 localized + 13 universal) |
-| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 779/779 | ✅ 100% Translated (770 localized + 9 universal) |
-| 🇫🇷 **French** | `fr` | 779/779 | ✅ 100% Translated (757 localized + 22 universal) |
-| 🇰🇷 **Korean** | `ko` | 779/779 | ✅ 100% Translated (777 localized + 2 universal) |
-| 🇷🇺 **Russian** | `ru` | 779/779 | ✅ 100% Translated (774 localized + 5 universal) |
+| 🇺🇸 **English** | `en` | 982/982 | ✅ Source Language |
+| 🇪🇸 **Spanish** | `es` | 982/982 | ✅ Keys present (772 localized + 7 universal) |
+| 🇨🇳 **Simplified Chinese** | `zh_CN` | 982/982 | ✅ Keys present (778 localized + 1 universal) |
+| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 982/982 | ✅ Keys present (778 localized + 1 universal) |
+| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 982/982 | ✅ Keys present (778 localized + 1 universal) |
+| 🇯🇵 **Japanese** | `ja` | 982/982 | ✅ Keys present (776 localized + 3 universal) |
+| 🇩🇪 **German** | `de` | 982/982 | ✅ Keys present (766 localized + 13 universal) |
+| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 982/982 | ✅ Keys present (770 localized + 9 universal) |
+| 🇫🇷 **French** | `fr` | 982/982 | ✅ Keys present (757 localized + 22 universal) |
+| 🇰🇷 **Korean** | `ko` | 982/982 | ✅ Keys present (777 localized + 2 universal) |
+| 🇷🇺 **Russian** | `ru` | 982/982 | ✅ Keys present (774 localized + 5 universal) |
 
+> **Note:** `engine*` / `quick*` keys were added for the v2 rule engine. Non-Chinese locales currently use the English source text as a placeholder until translated; Chinese locales have native text. Counts above are indicative — the build output is authoritative.
+>
 > **Note:** Universal terms (like "Pomodoro", "Flow", "PIN", "Feedback", "JSON") are intentionally identical across languages.
 
 If you want to add a new language, or fix spelling errors in the existing ones, we would love your help!

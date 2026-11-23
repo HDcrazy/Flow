@@ -12,13 +12,12 @@
    - 保留物：`dashboard/modules/category-helpers.js` 里 `getPresetName()` 变成 `return name || id` 的空壳（dashboard / preset-editor 仍在 import）；规则编辑里的 `focusOnly` 字段仍在，但没有专注会话来触发它。
    - `getPresetName` / `focusOnly` 属于上游遗留接口，**不要当成 bug 清理**。
 2. **B站界面精简（26 个开关）**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 新增 `bilibili.com`；其中 17 个默认开启的开关由 Service Worker 每次启动时"只补齐不存在的键"（删掉历史遗留键 `bb-topbar-center` 并对所有标签页 `removeCSS` 清理旧样式表）；`t.bilibili.com` 动态页另有 `src/content/bilibili-dynamic.js` 按文字 / `title` 兜底并自愈。
-3. **配置管线**：`flow.config.json`（机器可读配置源）+ `tools/build-flow-config.js`（生成器）+ `配置文档.md`（人读说明）→ `generated/`（派生文件，已被 .gitignore 忽略）。
-4. **规则引擎修复（相对上游）**：
-   - **豁免名单可以摘出被拦父域的子域**：`allowList` 里写 `baike.baidu.com` 就能在 `baidu.com` 被拦的前提下放行它（旧行为做不到，只能整个父域放行）。实现方式是给名单生成**高优先级的 DNR `allow` 规则**（priority 2 > 拦截规则 1），JS 侧统一走 `resolveRuleForHost()`。
-   - **支持通配规则**：`*.*`（全网，可替代 Night Block 扩展）、`*porn*`、`*.baidu.com` 等。普通域名仍用 `urlFilter: "||domain"`，含 `*` 的模式改用 DNR `regexFilter`（RE2），因为 `urlFilter` 对 `*.*` 的语义不可靠。
-   - 顺带修正：每日限时按"规则覆盖的所有主机"合计用时（原来只统计裸域，子域的时间没算进去）；规则挑选统一为**精确 > 最长后缀 > 最长通配**。
-   - 匹配语义集中在 `src/lib/constants.js`（`domainMatches` / `findMatchingPattern` / `domainToDnrCondition`），`node tools/test-domain-match.js` 有 45 项断言；Service Worker、内容脚本、弹窗共用同一套语义。
-5. **拦截页（`src/blocked/`）极简 + "反摩擦"**：整页只有自己的 logo、**一句随机格言**（Manrope 500、行高放宽、不带引号）、**一条拦截策略**，以及「关闭此页面」蓝色按钮——标题、副标题、域名、顶部状态条全删了。格言从 `quote3` / `quote5` / `quote7` / `quote9` / `quote11` 里随机取（都是短句，11 种语言都有译文），这 5 句全是有出处的雅句 ——「自胜者强」（《道德经》）、「知止而后有定」（《礼记·大学》）、「锲而不舍，金石可镂」（《荀子·劝学》）、「功不唐捐」（佛典「福不唐捐」，胡适写作「功不唐捐」）、「君子慎独」（《礼记》），11 个语言包都配了对应译文；策略按拦截原因显示，例如「每日额度 · 已用 15 分钟」「拦截至 23:00」「休息中 · 2m30s 后解锁」；"显示搞笑拦截页"关掉时走 `neutralBlockHead`；旧的 `motto` 键（只有 4 种语言有）已删。**刻意没有**任何外链和"管理拦截规则"入口——想改规则得自己打开插件。别当成缺功能补回去。
+3. **规则引擎 v2（相对上游的最大改动）**：所有导航拦截统一由 `src/lib/rule-*.js` + `engine-runtime` 判定，6 类锁定（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽），多规则取最严。**不再用 `declarativeNetRequest` 拦截页面**，manifest 也不申请该权限；旧规则与 `categoryRules` 在 SW 启动时幂等迁移成 v2。弹窗快捷操作直接生成 v2 规则。
+4. **规则匹配（相对上游）**：
+   - **豁免名单可以摘出被拦父域的子域**：`allowList` 里写 `baike.baidu.com` 就能在 `baidu.com` 被拦的前提下放行它；规则级 `exceptions` 只把对象从这一条规则摘出去。
+   - **支持通配规则**：`*.*`（全网）、`*porn*`、`*.baidu.com` 等；规则挑选统一为**精确 > 最长后缀 > 最长通配**。
+   - 匹配语义集中在 `src/lib/constants.js`（`domainMatches` / `findMatchingPattern`），`node tools/test-domain-match.js` 覆盖；Service Worker、内容脚本、弹窗共用同一套语义。
+5. **拦截页（`src/blocked/`）极简 + "反摩擦"**：普通拦截页只有自己的 logo、**一句随机格言**（Manrope 500、行高放宽、不带引号）、**一条拦截策略**，以及「关闭此页面」蓝色按钮——标题、副标题、域名、顶部状态条全删了。格言从 `quote3` / `quote5` / `quote7` / `quote9` / `quote11` 里随机取（都是短句，11 种语言都有译文），这 5 句全是有出处的雅句 ——「自胜者强」（《道德经》）、「知止而后有定」（《礼记·大学》）、「锲而不舍，金石可镂」（《荀子·劝学》）、「功不唐捐」（佛典「福不唐捐」，胡适写作「功不唐捐」）、「君子慎独」（《礼记》）。规则引擎的拦截页走 `?r=engine&req=`，展示命中规则、突破三档、自然解锁与提前解锁；**刻意没有**任何外链和"管理拦截规则"入口——想改规则得自己打开插件。别当成缺功能补回去。
 6. **主题主色由绿改亮蓝**：CSS 变量 `--green*` → `--accent*`（深色 `#3B9BFF` / 浅色 `#1D6FE8`），productivity 分类色、图表与 Best Streak 卡片（改琥珀）一并去绿；`--blue` 保持不变（白字按钮对比度）。
 7. **品牌与链接换成自己的**：图标 `src/assets/icons/icon{16,48,128}.png` 换成自己的标记（源文件 `logo.svg`：蓝色渐变圆角方块 + 斜体白 F），弹窗 / 仪表盘 / README 一起生效。外链整改：上游官网、Google 表单、应用商店评价一律**失效灰掉**（去掉 `href`，加 `aria-disabled` + `opacity:.45; cursor:not-allowed`），等自己的站点建好再指向；GitHub / CHANGELOG / TRANSLATING 改指 [`HDcrazy/Flow`](https://github.com/HDcrazy/Flow)，`Report Issue` 指向本仓库 issues；卸载后不跳任何落地页（`setUninstallURL("")` 清空，上游的 Google 卸载问卷已撤掉）。
 
@@ -26,14 +25,15 @@
 
 ```bash
 npm install
-npm run build -- --yes     # 校验 11 语言 i18n → esbuild 压缩 → dist/{chrome,edge,firefox}
+npm run build -- --yes     # 校验 11 语言 i18n + 契约 → esbuild 压缩 → dist/{chrome,edge,firefox}
 npm run zip                # 追加 release/*.zip（商店上架包）
-node tools/build-flow-config.js   # 由 flow.config.json 生成 generated/ 配置产物
+npm test                   # 全部 node 测试
+npm run check              # 契约静态检查
 ```
 
 - 开发调试：`chrome://extensions` → 开发者模式 → 加载已解压的扩展程序 → 选 **`src/`**
 - 本机正式使用：加载 `dist/chrome`，或把 `dist/chrome` 的内容同步到运行目录 `..\Flow-Chrome-Extension`
-- 改配置：改 `flow.config.json` → `node tools/build-flow-config.js` → 用 `generated/apply-console.js`（零丢失）或 `generated/flow-config.json`（导入会清历史）
+- 开发约束与验证门禁见 [`CLAUDE.md`](./CLAUDE.md)；引擎语义见 [`docs/rule-engine-contract.md`](./docs/rule-engine-contract.md)。
 
 ## 与上游同步
 
@@ -103,8 +103,8 @@ Flow is a free, local-first browser extension that blocks distracting websites, 
 
 | Feature | Details |
 | :--- | :--- |
-| ⏱️ **Pomodoro Focus Timer** | 4 built-in presets — Pomodoro (25/5), Deep Work (90/15), Short Sprint (15/2), and a fully custom slot. Automatically blocks distracting sites during active work cycles. |
-| 🚫 **Network-Level Website Blocker** | Blocks domains using Chrome's `declarativeNetRequest` API — blocked pages never load or consume bandwidth. SSO login pages (Google, Microsoft, Apple) are automatically excluded so you never get locked out. |
+| ⏱️ **Six Lock Types** | Pomodoro (x/y wall clock), countdown gate, weekly schedule, timed lock, daily limit, and content filters — stackable with strictest-wins composition. |
+| 🚫 **Navigation-Level Website Blocker** | The service worker decides before the page commits; blocked pages redirect to the local block page. SSO login pages (Google, Microsoft, Apple) are automatically excluded so you never get locked out. |
 | 📊 **Screen Time Tracking** | Tracks active tab time using visibility heartbeats and idle detection. Visualizes daily usage by domain and category with Chart.js charts. Detects media playback so timers don't pause while you watch a video or lecture. |
 | 🧹 **Feed & Distraction Hiding** | Per-site CSS tweaks to hide distracting elements on **YouTube** (Shorts, home feed, related videos, comments), **Reddit** (feed, popular, comments, communities), **Instagram** (Reels, explore, home feed, suggested), **X / Twitter** (timeline, trending, who-to-follow, promoted posts), **LinkedIn** (feed, news, promoted), and **Netflix** (autoplay previews, recommendations, billboard). |
 | 🎨 **Black & White Mode** | Converts any supported site (YouTube, Reddit, Instagram, X, LinkedIn, Netflix) to grayscale to reduce visual dopamine triggers. |
@@ -204,7 +204,7 @@ npm run bundle-chart
 ## 🛠️ Built With / Tech Stack
 
 * **Frontend & Logic:** Vanilla JavaScript (ES2022) with native DOM APIs.
-* **Extension Standard:** WebExtensions API (Manifest V3) — `declarativeNetRequest`, `alarms`, `idle`, `storage`, `notifications`, `scripting`.
+* **Extension Standard:** WebExtensions API (Manifest V3) — `alarms`, `idle`, `storage`, `scripting`.
 * **Data Visualization:** [Chart.js 4.5](https://www.chartjs.org/) (bundled locally in `src/lib/chart.min.js`, zero external CDN requests).
 * **Storage Engine:** `chrome.storage.local` for block rules and local config, `chrome.storage.sync` for user settings and presets, and **IndexedDB** (`FocusFlowDB`) for daily and monthly browsing history.
 * **Styling:** Pure CSS with custom design tokens, responsive layouts, and OLED dark mode.
@@ -220,7 +220,7 @@ Flow/
 │    ├── manifest.json           ← Permissions, content scripts, service worker config
 │    ├── _locales/               ← 11 localized translation directories (en, es, de, fr, ja, ko, ru, zh_CN, zh_HK, zh_TW, pt_BR)
 │    ├── assets/                 ← Manrope font files and extension icons
-│    ├── background/             ← Service worker (tab tracking, DNR rules, alarms, idle)
+│    ├── background/             ← Service worker (tab tracking, navigation rules, alarms, idle)
 │    ├── blocked/                ← Block overlay page shown when a domain is blocked
 │    ├── content/                ← Content script (active heartbeats, nudges, site tweaks)
 │    ├── dashboard/              ← Full-page analytics, settings, heatmap, JSON backup/restore
@@ -261,8 +261,6 @@ Flow requests only the permissions it needs. Here's what each one does:
 | `unlimitedStorage` | Store long-term browsing history in IndexedDB without hitting Chrome's storage caps. |
 | `alarms` | Schedule Pomodoro timer phases, periodic heartbeats, and privacy mode timeouts. |
 | `idle` | Detect when you step away so screen time tracking pauses automatically. |
-| `notifications` | Show desktop alerts when a focus session or break ends. |
-| `declarativeNetRequest` | Block websites at the network level (pages never download). |
 | `scripting` | Inject per-site CSS tweaks (element hiding, Black & White mode) dynamically. |
 | `favicon` | Display website favicons in the dashboard and popup (Chromium only). |
 | `<all_urls>` (host) | Required for the content script to track active tab time and inject nudge overlays on any website. |

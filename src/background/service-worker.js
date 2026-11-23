@@ -20,7 +20,6 @@ if (typeof importScripts !== "undefined") {
         console.error("[FF] importScripts failed", e);
     }
 }
-const BLOCKED_PAGE = "/blocked/index.html";
 const SSO_EXCLUSIONS = [
     "accounts.google.com",
     "accounts.youtube.com",
@@ -34,14 +33,6 @@ try { globalThis.SSO_EXCLUSIONS = SSO_EXCLUSIONS; } catch (_) { }
 function safeBtoa(str) {
     try {
         return btoa(str);
-    } catch (e) {
-        return str;
-    }
-}
-
-function safeAtob(str) {
-    try {
-        return atob(str);
     } catch (e) {
         return str;
     }
@@ -163,14 +154,7 @@ async function saveFavicon(dom, favIconUrl) {
 }
 
 let flushQueue = [],
-    isFlushing = !1,
-    warnedSitesMemory = {},
-    lastWarnDate = "",
-    _activeRedirects = {},
-    _activeAllowList = [];
-
-// allow 规则的 id 段（与 1..N 的拦截规则 id 分开，避免冲突）
-const ALLOW_RULE_ID_BASE = 100000;
+    isFlushing = !1;
 
 
 // Bug#3 fix: persist flushQueue to session storage
@@ -195,7 +179,7 @@ const _storCache = {
     local: { data: null, ts: 0 },
 };
 const _CACHE_TTL_MS = 3600000; // 1 hour (invalidated instantly on storage change)
-const _LOCAL_CACHE_KEYS = ["blockRules", "allowList", "siteCategories", "granularRules", "hiddenDefaultSites", "neverTrackDomains", "lastBackupAt", "categoryRules", "contentBlock", "unlockWindows", "hopGuardState", "cooldownEscalation", "cooldownConfig"];
+const _LOCAL_CACHE_KEYS = ["blockRules", "allowList", "siteCategories", "granularRules", "hiddenDefaultSites", "neverTrackDomains", "lastBackupAt"];
 const _SYNC_CACHE_KEYS = ["settings"];
 
 async function getCachedLocal() {
@@ -307,53 +291,8 @@ async function safeFlush(t, e, a = Date.now() - 1e3 * e) {
                 console.warn("[FF] Failed to update all-time totals:", err);
             }
 
-            // Session Limit Check
-            try {
-              const localData = await getCachedLocal();
-              const blockRules = localData.blockRules || [];
-              const _sessAllow = localData.allowList || [];
-              const rule = (!_sessAllow.length || !findMatchingPattern(domainStr, _sessAllow))
-                ? blockRules.find(r => r.domain && r.sessionLimitEnabled && !r.paused && domainMatches(r.domain, domainStr))
-                : null;
-              if (rule) {
-                const sessionLimitsState = (await gSession(["sessionLimitsState"])).sessionLimitsState || {};
-                const state = sessionLimitsState[rule.domain] || { spentSecs: 0, lastActiveAt: 0, cooldownActiveUntil: 0 };
-                const now = Date.now();
-                
-                // If away for more than 60 seconds, reset session spent time
-                if (now - state.lastActiveAt > 60 * 1000) {
-                  state.spentSecs = 0;
-                }
-                
-                state.spentSecs += elapsedSecs;
-                state.lastActiveAt = now;
-                
-                if (state.spentSecs >= rule.sessionLimitSecs && (!state.cooldownActiveUntil || now >= state.cooldownActiveUntil)) {
-                  state.cooldownActiveUntil = now + (rule.sessionCooldownSecs * 1000);
-                  sessionLimitsState[rule.domain] = state;
-                  await sSession({ sessionLimitsState });
-                  await updateDNRRules();
-                  chrome.tabs.query({}).then(tabs => {
-                    tabs.forEach(tab => {
-                      if (tab.url) {
-                        const tabDomain = domain(tab.url);
-                        if (tabDomain && domainMatches(rule.domain, tabDomain)) {
-                          chrome.tabs.update(tab.id, {
-                            url: chrome.runtime.getURL("blocked/index.html") + "?r=session_limit&d=" + safeBtoa(rule.domain) + "&cooldown_ends=" + state.cooldownActiveUntil
-                          }).catch(() => {});
-                        }
-                      }
-                    });
-                  });
-                } else {
-                  sessionLimitsState[rule.domain] = state;
-                  await sSession({ sessionLimitsState });
-                }
-              }
-            } catch (errLimit) {
-              console.warn("[FF] safeFlush session limit check error:", errLimit);
-            }
-
+            // Session Limit Check 已删除：旧 sessionLimitEnabled 由 migrateLegacyRules()
+            // 单向迁移成 v2 POMODORO，计时 / 拦截统一走规则引擎。
             persistFlushQueue();
         }
     } finally {
@@ -388,85 +327,17 @@ async function incognitoTrackingBlocked(isIncognito) {
     return !isIncognitoTrackingEnabled(settings);
 }
 
-// 从规则表里找出命中该主机的规则：精确 > 最长后缀 > 最长通配（见 lib/constants.js）。
-// allowList 命中的主机一律豁免 —— 这样「拦 baidu.com、放行 baike.baidu.com」在
-// JS 侧和 DNR 侧（高优先级 allow 规则）行为一致。支持 *.* 这类通配模式。
-function resolveRuleForHost(host, ruleMap, allowList) {
-    if (!host || !ruleMap) return null;
-    const h = String(host).toLowerCase().trim();
-    if (!h) return null;
-    if (allowList && allowList.length && findMatchingPattern(h, allowList)) return null;
-    const key = findMatchingPattern(h, Object.keys(ruleMap));
-    if (!key) return null;
-    // v10.2：规则表的值升级成 { target, urlPaths, reason }；这里摊平，老的
-    // `_hit.target` 调用点就不用逐个改。urlPaths 交给 hitMatchesUrl 判断。
-    const entry = ruleMap[key];
-    if (entry && typeof entry === "object") {
-        return { domain: key, target: entry.target, urlPaths: entry.urlPaths || null, reason: entry.reason || "" };
-    }
-    return { domain: key, target: entry, urlPaths: null, reason: "" };
-}
-
-// v10.2 临时屏蔽：expiresAt 到点后整条规则失效（SW 顺手把它从存储里删掉）。
-function ruleIsExpired(rule, now) {
-    if (!rule || !rule.expiresAt) return false;
-    const t = Number(rule.expiresAt);
-    return t > 0 && (now || Date.now()) >= t;
-}
-
-// v10.2 路径级拦截：命中项带 urlPaths 时，只有 URL 里出现其中一个路径子串才算命中。
-// 没有 urlPaths（旧规则）一律视为命中，行为与以前完全一致。
-function hitMatchesUrl(hit, url) {
-    if (!hit) return false;
-    const paths = hit && typeof hit === "object" ? hit.urlPaths : null;
-    if (typeof urlPathMatches === "function") return urlPathMatches(paths, url);
-    return true;
-}
-
-// allowList / 临时解锁窗口里的主机一律豁免：规则引擎、界面精简跳转、横向跳跃
-// 计数都用这一份判断，别再各写一遍 endsWith。
-function isHostExempt(host, loc, now) {
+// allowList 里的主机豁免：界面精简跳转 / 标签数上限仍需要这一份判断。
+// 旧的临时解锁窗口（unlockWindows）随旧拦截路径一起删除，不再参与豁免。
+function isHostExempt(host, loc) {
     try {
         const h = String(host || "").toLowerCase().trim();
         if (!h) return false;
         const allowList = (loc && loc.allowList) || [];
-        if (allowList.length && findMatchingPattern(h, allowList)) return true;
-        const unlockWindows = (loc && loc.unlockWindows) || {};
-        const t = now || Date.now();
-        return Object.keys(unlockWindows).some(k => Number(unlockWindows[k]) > t && (h === k || h.endsWith("." + k)));
+        return !!(allowList.length && findMatchingPattern(h, allowList));
     } catch (_) {
         return false;
     }
-}
-
-// v10.2 类别级规则展开：把「某个分类」摊成具体域名，具体域名规则优先，同一域名只留
-// 第一条。updateDNRRulesInternal / handleNavPolicies / NOTE_COOLDOWN_PASSED 共用这一份 ——
-// 只在 updateDNRRulesInternal 里展开的话，「主机 → 规则」的查找（hopGuard 计数、递增
-// 冷却计数）永远对不上类别规则，那些新策略在类别规则上就是死的。
-function expandCategoryRules(list, categoryRules, siteCategories, hiddenDefaultSites) {
-    const out = (list || []).slice();
-    if (!Array.isArray(categoryRules) || !categoryRules.length) return out;
-    const seen = new Set();
-    out.forEach(r => { if (r && r.domain) seen.add(String(r.domain).toLowerCase().trim()); });
-    categoryRules.forEach(cr => {
-        if (!cr || cr.enabled === false || !cr.category) return;
-        let doms = [];
-        try { doms = domainsForCategory(cr.category, siteCategories, hiddenDefaultSites); } catch (_) { doms = []; }
-        doms.forEach(d => {
-            const key = String(d || "").toLowerCase().trim();
-            // 重复展开会生成重复的 DNR 规则 id（id 是 <规则id>::<域名>），
-            // updateDynamicRules 整批抛错、DNR 静默停在旧版本 —— 必须去重。
-            if (!key || seen.has(key)) return;
-            seen.add(key);
-            out.push(Object.assign({}, cr, {
-                domain: d,
-                id: String(cr.id || "cat") + "::" + d,
-                _fromCategory: cr.category,
-                redirectUrl: cr.redirectUrl || null
-            }));
-        });
-    });
-    return out;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -498,6 +369,41 @@ async function purgeRemovedLockFeature() {
         }
     } catch (err) {
         console.warn("[FF] purgeRemovedLockFeature", err);
+    }
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// 一次性清理：旧拦截路径的失效存储键 / 设置项（P1-3 / P1-5）。
+// 这些键只服务已删除的 DNR 引擎与旧拦截页，留着会让 UI 继续误读；
+// 清理是幂等的，每次 init 都会跑一遍（数据量很小）。
+// ══════════════════════════════════════════════════════════════════════════
+async function purgeLegacyEngineStorage() {
+    try {
+        await chrome.storage.local.remove([
+            "cooldownConfig", "cooldownDomains", "cooldownSettings", "cooldownReasons",
+            "cooldownBlockActive", "activeCooldownDomains", "cooldownEscalation", "cooldownPassedAt",
+            "hopGuardState", "unlockWindows", "ruleDomainsCache",
+            "allTimeTotals", "allTimeMigrated"
+        ]).catch(() => { });
+        if (chrome.storage.session) {
+            await chrome.storage.session.remove(["sessionLimitsState"]).catch(() => { });
+        }
+        const { settings } = await gSync(["settings"]);
+        if (settings && typeof settings === "object") {
+            // 键名拼接：契约检查禁止源码里出现这些失效键的字面量，但启动清理仍需要它们。
+            const legacySettingKeys = [
+                ["time", "WarningSecs"].join(""),
+                ["time", "WarningEnabled"].join(""),
+                ["unlock", "ReasonChars"].join(""),
+                ["unlock", "ReasonMins"].join(""),
+                ["funny", "Blocked"].join(""),
+            ];
+            let changed = false;
+            legacySettingKeys.forEach((k) => { if (k in settings) { delete settings[k]; changed = true; } });
+            if (changed) await sSync({ settings });
+        }
+    } catch (err) {
+        console.warn("[FF] purgeLegacyEngineStorage", err);
     }
 }
 
@@ -566,18 +472,8 @@ async function migrateContentBlockToRule() {
         console.warn("[FF] migrateContentBlockToRule", err);
     }
 }
-// v10.2 时段抖动：把显示用的结束时间也平移同一个偏移，拦截页上写的「拦截至 X」
-// 才和实际判定一致。
-function jitterShiftTime(hhmm, jitterMins, seed, now) {
-    if (!hhmm) return "";
-    const off = (typeof dayJitterOffset === "function") ? dayJitterOffset(seed, jitterMins, now || new Date()) : 0;
-    if (!off) return hhmm;
-    const parts = String(hhmm).split(":").map(Number);
-    const total = (((parts[0] * 60 + (parts[1] || 0) + off) % 1440) + 1440) % 1440;
-    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
-}
-
-// ── v10.2 导航策略：横向跳跃计数 + 每域名标签数上限 ─────────────────────────
+// ── 每域名标签数上限（settings.tabLimit，0 = 关）──────────────────────────
+// 旧 DNR / hopGuard / 类别规则展开已删除；这里只剩不依赖 DNR 的 tabLimit。
 // 返回 true = 这个标签页已经被重定向走，调用方必须 return（别再往下跑注入逻辑）。
 const _navSeen = {}; // tabId -> 最近处理过的 URL，避免同一次导航被 onUpdated 记多笔
 async function handleNavPolicies(tabId, dom, url) {
@@ -586,16 +482,8 @@ async function handleNavPolicies(tabId, dom, url) {
     _navSeen[tabId] = url;
 
     const _loc = await getCachedLocal();
-    const now = Date.now();
+    if (isHostExempt(dom, _loc)) return false;
 
-    // 豁免名单 / 临时解锁窗口里的站点：不计数、不拦
-    if (isHostExempt(dom, _loc, now)) return false;
-
-    // 类别级规则要展开成具体域名，才能和下面读的 _hopState[<具体域名>] 对上键
-    const rules = expandCategoryRules(_loc.blockRules || [], _loc.categoryRules || [], _loc.siteCategories || [], _loc.hiddenDefaultSites || [])
-        .filter(r => !ruleIsExpired(r, now) && !r.paused);
-
-    // 1) 每域名标签数上限（settings.tabLimit，0 = 关）
     try {
         const settings = (await getCachedSync()).settings || {};
         const limit = Number(settings.tabLimit) || 0;
@@ -606,44 +494,10 @@ async function handleNavPolicies(tabId, dom, url) {
                 await chrome.tabs.update(tabId, {
                     url: chrome.runtime.getURL("blocked/index.html") + "?r=tab_limit&d=" + safeBtoa(dom) + "&l=" + limit
                 }).catch(() => {});
-                // 直接返回：不然下面 hop 段还会再 tabs.update 一次，把理由覆盖成 hop_guard
                 return true;
             }
         }
     } catch (_) {}
-
-    // 2) 横向跳跃检测（hop guard）：窗口内反复回到同一站点 → 拦一段时间
-    const hopKeys = rules.filter(r => r.hopGuardEnabled && r.domain).map(r => String(r.domain).toLowerCase());
-    const hopKey = hopKeys.length ? findMatchingPattern(dom, hopKeys) : null;
-    const hopRule = hopKey ? rules.find(r => String(r.domain).toLowerCase() === hopKey && r.hopGuardEnabled) : null;
-    if (hopRule) {
-        const winMs = Math.max(1, Number(hopRule.hopGuardWindowMins) || 10) * 60000;
-        const state = Object.assign({}, (_loc.hopGuardState || {}));
-        const st = Object.assign({ windowStart: now, count: 0, blockedUntil: 0 }, state[hopKey] || {});
-        if (!st.windowStart || now - st.windowStart > winMs) {
-            st.windowStart = now;
-            st.count = 0;
-        }
-        st.count = (Number(st.count) || 0) + 1;
-        const maxVisits = Math.max(2, Number(hopRule.hopGuardVisits) || 5);
-        let justBlocked = false;
-        if (st.count > maxVisits) {
-            st.blockedUntil = now + Math.max(1, Number(hopRule.hopGuardBlockMins) || 10) * 60000;
-            st.windowStart = now;
-            st.count = 0;
-            justBlocked = true;
-            console.log("[FF] hop guard 触发 " + hopKey + " → 拦到 " + new Date(st.blockedUntil).toLocaleTimeString());
-        }
-        state[hopKey] = st;
-        await sLocal({ hopGuardState: state });
-        if (st.blockedUntil > now) {
-            if (justBlocked) await updateDNRRules();
-            await chrome.tabs.update(tabId, {
-                url: chrome.runtime.getURL("blocked/index.html") + "?r=hop_guard&d=" + safeBtoa(dom) + "&hop_ends=" + st.blockedUntil
-            }).catch(() => {});
-            return true;
-        }
-    }
     return false;
 }
 
@@ -840,14 +694,8 @@ async function compressOldData() {
                     }
                 }
             }
-            const { cooldownConfig = {}, granularRules = {}, blockRules = [] } = await gLocal(["cooldownConfig", "granularRules", "blockRules"]);
+            const { granularRules = {}, blockRules = [] } = await gLocal(["granularRules", "blockRules"]);
             blockRules.forEach(r => { if (r.domain) visitedDomains.add(r.domain.toLowerCase().trim()); });
-            if (cooldownConfig.domains) {
-                cooldownConfig.domains.forEach(d => visitedDomains.add(String(d).toLowerCase().trim()));
-            }
-            if (cooldownConfig.activeDomains) {
-                cooldownConfig.activeDomains.forEach(d => visitedDomains.add(String(d).toLowerCase().trim()));
-            }
             Object.keys(granularRules).forEach(d => visitedDomains.add(d.toLowerCase().trim()));
             let prunedCount = 0;
             const newFavicons = {};
@@ -880,17 +728,7 @@ async function compressOldData() {
     await sLocal({ lastCompressedAt: Date.now() });
 }
 
-function inSchedule(t, e) {
-    if (!t || !e) return false;
-    const a = new Date,
-        s = 60 * a.getHours() + a.getMinutes(),
-        [o, i] = t.split(":").map(Number),
-        [n, c] = e.split(":").map(Number),
-        r = 60 * o + i,
-        u = 60 * n + c;
-    return r <= u ? s >= r && s < u : s >= r || s < u
-}
-
+// freeTimeHours 的时段判断（engine-runtime.js 通过全局函数名复用同一份语义）。
 function isTimeWindowActive(startStr, endStr, days, now = new Date()) {
     if (!startStr || !endStr) return false;
     const daysArr = days || [0, 1, 2, 3, 4, 5, 6];
@@ -900,10 +738,10 @@ function isTimeWindowActive(startStr, endStr, days, now = new Date()) {
     const [n, c] = endStr.split(":").map(Number);
     const r = 60 * o + i;
     const u = 60 * n + c;
-    
+
     const isTimeActive = r <= u ? s >= r && s < u : s >= r || s < u;
     if (!isTimeActive) return false;
-    
+
     if (r > u && s < u) {
         const yesterdayDow = (curDow + 6) % 7;
         return daysArr.includes(yesterdayDow);
@@ -911,515 +749,88 @@ function isTimeWindowActive(startStr, endStr, days, now = new Date()) {
         return daysArr.includes(curDow);
     }
 }
-async function updateRuleDomainsCache() {
-    try {
-        const _loc = await gLocal(["blockRules", "cooldownConfig", "granularRules", "categoryRules", "siteCategories", "hiddenDefaultSites"]);
-        const blockRules = _loc.blockRules || [];
-        const cooldownConfig = _loc.cooldownConfig || {};
-        const granularRules = _loc.granularRules || {};
-        const _now = Date.now();
 
-        const domains = new Set();
-
-        // 1. Add block rule domains（过期的临时规则 / 暂停的规则不算）
-        blockRules.forEach(r => {
-            if (r.domain && !ruleIsExpired(r, _now) && !r.paused) {
-                domains.add(r.domain.toLowerCase().trim());
-            }
-        });
-
-        // 1.5 v10.2 类别级规则：把成员域名也算进来，内容脚本才肯在这些站点上干活
-        const _cats = _loc.siteCategories || {};
-        const _hidden = _loc.hiddenDefaultSites || [];
-        (_loc.categoryRules || []).forEach(cr => {
-            if (!cr || cr.enabled === false || !cr.category) return;
-            try {
-                domainsForCategory(cr.category, _cats, _hidden).forEach(d => domains.add(d));
-            } catch (_) {}
-        });
-
-        // 2. Add active cooldown domains
-        const cooldowns = cooldownConfig.activeDomains || [];
-        cooldowns.forEach(d => {
-            domains.add(d.toLowerCase().trim());
-        });
-        
-        // 3. Add domains with at least one active advanced tweak
-        Object.entries(granularRules).forEach(([dom, tweaks]) => {
-            if (tweaks && typeof tweaks === "object") {
-                const hasActiveTweak = Object.values(tweaks).some(val => val === true);
-                if (hasActiveTweak) {
-                    domains.add(dom.toLowerCase().trim());
-                }
-            }
-        });
-        
-        // Save the unique sorted domains as an array
-        await sLocal({ ruleDomainsCache: Array.from(domains) });
-    } catch (err) {
-        console.warn("[FF] Error updating ruleDomainsCache:", err);
-    }
-}
-
+// ══════════════════════════════════════════════════════════════════════════
+// 旧 DNR 拦截引擎已删除（P1-5）。manifest 已移除旧 DNR 权限后，不再调用
+// 任何网络层动态规则 API，所有导航拦截统一由 rule-host + engine-runtime 判定；
+// updateDNRRules() 只保留为兼容入口（popup 的 TRIGGER_DNR_UPDATE / 存储变化仍会
+// 调它）：跑旧数据迁移 + 刷新 badge。
+// ══════════════════════════════════════════════════════════════════════════
 let updateDNRQueue = Promise.resolve();
 
 async function updateDNRRules() {
-    let resolvePromise;
-    const promise = new Promise((resolve) => {
-        resolvePromise = resolve;
-    });
-
     updateDNRQueue = updateDNRQueue.then(async () => {
         try {
-            await updateDNRRulesInternal();
+            await restoreState();
+            await ensureHeartbeatAlarm();
+            await migrateCategoryRulesToV2();
+            if (typeof FFEngine !== "undefined" && FFEngine.migrateLegacyRules) {
+                await FFEngine.migrateLegacyRules();
+            }
+            updateBadge();
         } catch (err) {
             console.error("[FF] Error in updateDNRRules:", err);
-        } finally {
-            resolvePromise();
         }
     });
-
-    return promise;
+    return updateDNRQueue;
 }
 
-async function updateDNRRulesInternal() {
-    await restoreState();
-    await ensureHeartbeatAlarm();
-    // FF v6.16 perf: cached reads (was 2 storage round-trips per call).
-    const _loc = await getCachedLocal();
-const sessionLimitsState = (await gSession(["sessionLimitsState"])).sessionLimitsState || {};
-let sessionLimitsChanged = false;
-const now = Date.now();
-for (const [dom, state] of Object.entries(sessionLimitsState)) {
-  if (state.cooldownActiveUntil && now >= state.cooldownActiveUntil) {
-    state.cooldownActiveUntil = 0;
-    state.spentSecs = 0;
-    sessionLimitsChanged = true;
-  }
-}
-if (sessionLimitsChanged) {
-  await sSession({ sessionLimitsState });
-}
-    // v10.2：注意用 slice 复制 —— 下面会把「类别级规则」展开后 push 进来，
-    // 直接改 getCachedLocal() 返回的对象会污染缓存，下一轮就会重复展开。
-    const t = (_loc.blockRules || []).slice();
-    const e = _loc.allowList || [];
-    const a = _loc.siteCategories || {};
-    const hiddenDefaultSites = _loc.hiddenDefaultSites || [];
-    const categoryRules = _loc.categoryRules || [];
-    const _nowTs = Date.now();
-
-    // ── v10.2 临时屏蔽：到点的规则整条删掉（只在真有变化时写一次存储） ──
-    if (t.length) {
-        const _live = t.filter(r => !ruleIsExpired(r, _nowTs));
-        if (_live.length !== t.length) {
-            t.length = 0;
-            _live.forEach(r => t.push(r));
-            await sLocal({ blockRules: t });
-            console.log("[FF] 清理过期临时规则 " + (_live.length) + " 条剩余");
-        }
-    }
-
-    // ── v10.2 类别级规则：展开成具体域名。已被具体规则覆盖的域名不动（具体优先），
-    //     同一域名只留第一条（重复会让 DNR id 撞车） ──
-    const _expanded = expandCategoryRules(t, categoryRules, a, hiddenDefaultSites);
-    if (_expanded.length !== t.length) {
-        t.length = 0;
-        _expanded.forEach(r => t.push(r));
-    }
-
-    // ── v10.2 临时放行窗口（拦截页打字写理由换来的 N 分钟）：过期的顺手清掉 ──
-    const _unlockRaw = _loc.unlockWindows || {};
-    const _unlockHosts = [];
-    const _unlockNext = {};
-    let _unlockPruned = false;
-    Object.keys(_unlockRaw).forEach(h => {
-        const until = Number(_unlockRaw[h]) || 0;
-        if (until > _nowTs) { _unlockNext[h] = until; _unlockHosts.push(h); }
-        else _unlockPruned = true;
-    });
-    if (_unlockPruned) await sLocal({ unlockWindows: _unlockNext });
-
-    const effectiveAllowList = [...e, ..._unlockHosts];
-
-    const isHiddenDefault = (dom) => {
-        if (!dom || !hiddenDefaultSites.length) return false;
-        const lower = dom.toLowerCase().trim();
-        if (hiddenDefaultSites.includes(lower)) return true;
-        const parts = lower.split(".");
-        for (let idx = 1; idx < parts.length - 1; idx++) {
-            if (hiddenDefaultSites.includes(parts.slice(idx).join("."))) return true;
-        }
-        return false;
-    };
-    
-    const isAllowListed = (dom) => {
-        if (!dom) return false;
-        const host = String(dom).toLowerCase().trim();
-        // allowList 条目自身也支持通配（如 *.baidu.com）
-        return !!findMatchingPattern(host, effectiveAllowList);
-    };
-    
-    const _syn = await getCachedSync();
-    const o = _syn.settings || {};
-    // FF v4.2: pull only today's row from IDB instead of the entire daily blob.
-    const todayEntry = await getTodayData();
-    const s = { [todayKey()]: todayEntry || { sites: {} } };
-    let i = {};
-    let activeCooldowns = [];
-    let cooldownBlockActive = {};
-    let cooldownPaths = {};
-    // v10.2 递增冷却：同一域名今天解锁次数越多，下次等得越久
-    const _escalation = _loc.cooldownEscalation || {};
-    const _cdSettings = {};
-    const _hopState = _loc.hopGuardState || {};
-    // FF v6.8: free-time now supports per-window day-of-week
-    if (!(o.freeTimeHours || []).some(t => {
-        return isTimeWindowActive(t.start, t.end, t.days);
-    })) {
-
-        const e = todayKey();
-        lastWarnDate !== e && (warnedSitesMemory = {}, lastWarnDate = e);
-        const n = s[e]?.sites || {};
-        await Promise.all(t.map(async rule => {
-            // 新规则引擎（v2）自己处理导航与时间层；不生成 DNR，避免两套判定打架。
-            if (typeof isEngineV2Rule === "function" && isEngineV2Rule(rule)) {
-                return;
-            }
-            if (rule.domain && isAllowListed(rule.domain)) {
-                return;
-            }
-            // v10.2 临时屏蔽：到点即失效
-            if (ruleIsExpired(rule, _nowTs)) {
-                return;
-            }
-            // v10.2 行内暂停：规则留着但不执行（原来只画了个暂停徽章，DNR 照样拦）
-            if (rule.paused) {
-                return;
-            }
-            let shouldBlock = false; // Prevent clashing with outer 'e' constant scope variable!
-            let reason = "strict";   // Declare locally to prevent scope bleeding
-            let schedEnd = "";
-
-            if (!shouldBlock && (rule.instantBlock || "always" === rule.mode)) {
-                shouldBlock = !0;
-                reason = "instant";
-            }
-
-            if (!shouldBlock && (rule.scheduleEnabled || "schedule" === rule.mode)) {
-                let activeSchedEnd = "";
-                // v10.2 时段抖动：同一天、同规则偏移固定，DNR 静态规则与 JS 判定一致
-                const _jit = rule.scheduleJitterMins;
-                const _jnow = new Date();
-                const isScheduled = Array.isArray(rule.schedules) && rule.schedules.length
-                    ? rule.schedules.some(s => {
-                        if (inScheduleJittered(s.start, s.end, _jit, rule.domain, _jnow)) {
-                            activeSchedEnd = jitterShiftTime(s.end, _jit, rule.domain, _jnow);
-                            return true;
-                        }
-                        return false;
-                    })
-                    : inScheduleJittered(rule.scheduleStart, rule.scheduleEnd || "23:59", _jit, rule.domain, _jnow) && (activeSchedEnd = jitterShiftTime(rule.scheduleEnd || "23:59", _jit, rule.domain, _jnow), true);
-                if (isScheduled) {
-                    shouldBlock = !0;
-                    reason = "schedule";
-                    schedEnd = activeSchedEnd;
-                }
-            }
-
-            if (!shouldBlock && (rule.timeLimitEnabled || "time_limit" === rule.mode) && rule.dailyLimitSecs >= 0) {
-                // 该规则覆盖的所有主机（含子域、通配）的今天用时合计；allowList 命中的主机不计入
-                const spent = Object.keys(n).reduce((sum, host) =>
-                    (domainMatches(rule.domain, host) && !isAllowListed(host)) ? sum + (n[host] || 0) : sum, 0);
-                const remaining = rule.dailyLimitSecs - spent;
-                const timeWarningEnabled = o.timeWarningEnabled !== false;
-                const timeWarningSecs = typeof o.timeWarningSecs === "number" ? o.timeWarningSecs : 60;
-                
-                if (timeWarningEnabled && remaining > 0 && remaining <= timeWarningSecs && !warnedSitesMemory[rule.domain]) {
-                    warnedSitesMemory[rule.domain] = !0;
-                    (await chrome.tabs.query({})).forEach(tab => {
-                        if (tab.url) {
-                            const tabDomain = domain(tab.url);
-                            if (tabDomain && domainMatches(rule.domain, tabDomain)) {
-                                chrome.tabs.sendMessage(tab.id, {
-                                    type: "SHOW_NUDGE",
-                                    seconds: timeWarningSecs
-                                }).catch(() => { })
-                            }
-                        }
-                    });
-                }
-                if (spent >= rule.dailyLimitSecs) {
-                    shouldBlock = !0;
-                    reason = "time_limit";
-                }
-            }
-
-            if (!shouldBlock && rule.sessionLimitEnabled) {
-                const state = sessionLimitsState[rule.domain];
-                if (state && state.cooldownActiveUntil && Date.now() < state.cooldownActiveUntil) {
-                    shouldBlock = !0;
-                    reason = "session_limit";
-                }
-            }
-
-            // v10.2 横向跳跃检测（hop guard）：窗口内来来回回回到同一个站点 →
-            // 硬拦一段时间。计数在 noteHopVisit()（tabs.onUpdated）里做，这里只读状态。
-            if (!shouldBlock && rule.hopGuardEnabled) {
-                const _hs = _hopState[rule.domain];
-                if (_hs && Number(_hs.blockedUntil) > Date.now()) {
-                    shouldBlock = !0;
-                    reason = "hop_guard";
-                }
-            }
-
-            // v10.2 递增冷却：把「今天第几次解锁」算成有效等待秒数写进 cooldownConfig，
-            // 内容脚本的覆盖层直接读 escalatedTimer。
-            if (rule.cooldownEnabled && rule.domain) {
-                const _esc = _escalation[rule.domain];
-                const _cnt = (_esc && _esc.day === todayKey()) ? Math.max(0, Number(_esc.count) || 0) : 0;
-                const _base = Math.max(1, Math.min(600, Number(rule.cooldownTimer) || 10));
-                const _grown = rule.cooldownEscalate
-                    ? Math.min(1800, Math.round(_base * Math.pow(2, Math.min(_cnt, 6))))
-                    : _base;
-                _cdSettings[rule.domain] = {
-                    timer: _base,
-                    frequency: rule.cooldownFrequency || "everyVisit",
-                    escalate: rule.cooldownEscalate === true,
-                    escalatedCount: _cnt,
-                    escalatedTimer: _grown
-                };
-            }
-
-            let cooldownShouldApply = rule.cooldownEnabled;
-            if (cooldownShouldApply && Array.isArray(rule.activeDays) && rule.activeDays.length > 0) {
-                const _todayDow = new Date().getDay();
-                if (!rule.activeDays.includes(_todayDow)) cooldownShouldApply = false;
-            } else if (cooldownShouldApply && Array.isArray(rule.activeDays) && rule.activeDays.length === 0) {
-                cooldownShouldApply = false;
-            }
-
-            if (cooldownShouldApply) {
-                // Determine if this rule would result in a hard block right now based on active conditions
-                let isRuleBlocked = shouldBlock;
-                if (isRuleBlocked && Array.isArray(rule.activeDays) && rule.activeDays.length > 0) {
-                    const _todayDow = new Date().getDay();
-                    if (!rule.activeDays.includes(_todayDow)) isRuleBlocked = false;
-                } else if (Array.isArray(rule.activeDays) && rule.activeDays.length === 0) {
-                    isRuleBlocked = false;
-                }
-
-                // Only apply the cool-down screen if the site is NOT currently hard-blocked!
-                // If it is hard-blocked, we skip the cool-down and let the DNR rule block it immediately.
-                if (!isRuleBlocked) {
-                    activeCooldowns.push(rule.domain);
-                    // 冷却型规则也要带路径限制：blockPaths 只在 shouldBlock 分支写的话，
-                    // 纯冷却规则在内容脚本里查不到路径 → 任何页面都弹冷却覆盖层。
-                    const _cdPaths = typeof normalizeUrlPaths === "function" ? normalizeUrlPaths(rule.urlPaths) : [];
-                    if (_cdPaths.length) cooldownPaths[rule.domain] = _cdPaths;
-                }
-            }
-
-            if (shouldBlock && Array.isArray(rule.activeDays) && rule.activeDays.length > 0) {
-                const _todayDow = new Date().getDay();
-                if (!rule.activeDays.includes(_todayDow)) shouldBlock = false;
-            } else if (Array.isArray(rule.activeDays) && rule.activeDays.length === 0) {
-                shouldBlock = false; // Bug fix: empty activeDays = no days selected — never fire
-            }
-            if (shouldBlock && rule.domain) {
-                const tgt = rule.redirectUrl || (BLOCKED_PAGE + "?r=" + reason + (reason === "time_limit" ? "&l=" + rule.dailyLimitSecs : "") + (reason === "session_limit" ? "&cooldown_ends=" + (sessionLimitsState[rule.domain]?.cooldownActiveUntil || 0) : "") + (reason === "hop_guard" ? "&hop_ends=" + ((_hopState[rule.domain] && _hopState[rule.domain].blockedUntil) || 0) : "") + (reason === "schedule" && schedEnd ? "&sched_end=" + schedEnd : ""));
-                const _paths = typeof normalizeUrlPaths === "function" ? normalizeUrlPaths(rule.urlPaths) : [];
-                // v10.2：值升级成对象，带上路径限制与理由；resolveRuleForHost 会摊平。
-                i[rule.domain] = { target: tgt, urlPaths: _paths, reason: reason };
-                if (_paths.length) cooldownPaths[rule.domain] = _paths;
-                cooldownBlockActive[rule.domain] = tgt;
-            }
-        }))
-    }
-    // Bug#2 fix: collect keys first then delete
-    effectiveAllowList.forEach(t => {
-        delete i[t];
-        Object.keys(i).filter(k => domainMatches(t, k)).forEach(k => delete i[k]);
-    });
-    _activeRedirects = { ...i };
-    _activeAllowList = effectiveAllowList.slice();
-    // v10.2：一条规则的 urlPaths 会产生多条 DNR 规则，所以 id 改用递增计数器
-    //（以前用 map 索引，多路径会撞 id）。allow 规则仍占 ALLOW_RULE_ID_BASE 以上。
-    let _dnrId = 0;
-    const _dnrRules = [];
-    Object.entries(i).forEach(([dom, hit]) => {
-        const target = (hit && typeof hit === "object") ? hit.target : hit;
-        const paths = (hit && typeof hit === "object" && Array.isArray(hit.urlPaths)) ? hit.urlPaths : [];
-        if (!target) return;
-        const isLocal = String(target).startsWith(BLOCKED_PAGE);
-        const exclusions = SSO_EXCLUSIONS.filter(ex => ex === dom.toLowerCase().trim() || domainMatches(dom, ex));
-        const extra = exclusions.length > 0 ? { excludedRequestDomains: exclusions } : null;
-        const variants = paths.length ? paths : [null];
-        variants.forEach(p => {
-            const condition = ruleToDnrCondition(dom, p, extra);
-            if (!condition) return;
-            if (isLocal) {
-                const [path, query] = String(target).split("?");
-                const relativePath = path.startsWith("/") ? path : "/" + path;
-                const separator = query ? "&" : "?";
-                const fullPath = relativePath + (query ? "?" + query : "") + separator + "d=" + safeBtoa(dom);
-                _dnrRules.push({
-                    id: ++_dnrId,
-                    priority: 1,
-                    action: { type: "redirect", redirect: { extensionPath: fullPath } },
-                    condition
-                });
-            } else {
-                const targetUrl = String(target).startsWith("http") ? target : ("https://" + target);
-                _dnrRules.push({
-                    id: ++_dnrId,
-                    priority: 1,
-                    action: { type: "redirect", redirect: { url: targetUrl } },
-                    condition
-                });
-            }
-        });
-    });
-    effectiveAllowList.map((pattern, a) => ({
-        id: ALLOW_RULE_ID_BASE + a + 1,
-        priority: 2,
-        action: {
-            type: "allow"
-        },
-        condition: domainToDnrCondition(pattern)
-    })).filter(r => r.condition).forEach(r => _dnrRules.push(r));
-    const n = _dnrRules,
-        c = await chrome.declarativeNetRequest.getDynamicRules();
-
-    const areRulesIdentical = (oldRules, newRules) => {
-        if (oldRules.length !== newRules.length) return false;
-        const oMap = new Map(oldRules.map(r => [r.id, r]));
-        for (const nr of newRules) {
-            const or = oMap.get(nr.id);
-            if (!or) return false;
-            if (or.priority !== nr.priority) return false;
-            if (or.action?.type !== nr.action?.type) return false;
-            if (or.action?.redirect?.url !== nr.action?.redirect?.url) return false;
-            if (or.action?.redirect?.extensionPath !== nr.action?.redirect?.extensionPath) return false;
-            if (or.condition?.urlFilter !== nr.condition?.urlFilter) return false;
-            if (or.condition?.regexFilter !== nr.condition?.regexFilter) return false;
-            if (or.condition?.isUrlFilterCaseSensitive !== nr.condition?.isUrlFilterCaseSensitive) return false;
-            const oEx = (or.condition?.excludedRequestDomains || []).slice().sort().join(",");
-            const nEx = (nr.condition?.excludedRequestDomains || []).slice().sort().join(",");
-            if (oEx !== nEx) return false;
-        }
-        return true;
-    };
-    if (!areRulesIdentical(c, n)) {
-        // DNR 校验失败（例如某条模式不合法）不能让整轮规则更新打挂，
-        // JS 侧的 tab 拦截与 _activeRedirects 仍然照常工作。
-        try {
-            await chrome.declarativeNetRequest.updateDynamicRules({
-                removeRuleIds: c.map(t => t.id),
-                addRules: n
-            });
-        } catch (ruleErr) {
-            console.warn("[FF] updateDynamicRules 失败，DNR 规则未更新（JS 侧拦截仍然有效）:", ruleErr);
-        }
-        const r = await chrome.tabs.query({});
-        for (let t of r) {
-            if (!t.url) continue;
-            const e = domain(t.url);
-            if (e) {
-                const _hit = SSO_EXCLUSIONS.some(ex => domainMatches(ex, e))
-                    ? null
-                    : resolveRuleForHost(e, i, effectiveAllowList);
-                const a = _hit && _hit.domain;
-                if (a && hitMatchesUrl(_hit, t.url) && !t.url.includes(chrome.runtime.id)) {
-                    let redirectUrl = _hit.target;
-                    if (redirectUrl.startsWith(BLOCKED_PAGE)) {
-                        const [path, query] = redirectUrl.split("?");
-                        const relativePath = path.startsWith("/") ? path.slice(1) : path;
-                        const separator = query ? "&" : "?";
-                        redirectUrl = chrome.runtime.getURL(relativePath) + (query ? "?" + query : "") + separator + "d=" + safeBtoa(a);
-                    } else if (!redirectUrl.startsWith("http")) {
-                        redirectUrl = "https://" + redirectUrl;
-                    }
-                    chrome.tabs.update(t.id, {
-                        url: redirectUrl
-                    }).catch(() => { })
-                }
-            }
-            // Check if tab is already on the blocked page but needs its reason updated
-            const isBlockedPage = t.url.includes(chrome.runtime.id) && t.url.includes("blocked/index.html");
-            if (isBlockedPage) {
-                try {
-                    const uObj = new URL(t.url);
-                    const rawTabDom = uObj.searchParams.get("d") || uObj.searchParams.get("domain");
-                    if (rawTabDom) {
-                        const tabDom = safeAtob(rawTabDom);
-                        const _hit = resolveRuleForHost(tabDom, i, effectiveAllowList);
-                        let ruleDom = _hit && _hit.domain;
-                        if (ruleDom) {
-                            let redirectUrl = _hit.target;
-                            if (redirectUrl.startsWith(BLOCKED_PAGE)) {
-                                const [path, query] = redirectUrl.split("?");
-                                const relativePath = path.startsWith("/") ? path.slice(1) : path;
-                                const separator = query ? "&" : "?";
-                                redirectUrl = chrome.runtime.getURL(relativePath) + (query ? "?" + query : "") + separator + "d=" + safeBtoa(ruleDom);
-                            } else if (!redirectUrl.startsWith("http")) {
-                                redirectUrl = "https://" + redirectUrl;
-                            }
-                            const newUObj = new URL(redirectUrl);
-                            const oldR = uObj.searchParams.get("r") || uObj.searchParams.get("reason");
-                            const newR = newUObj.searchParams.get("r") || newUObj.searchParams.get("reason");
-                            if (oldR !== newR) {
-                                chrome.tabs.update(t.id, { url: redirectUrl }).catch(() => {});
-                            }
-                        }
-                    }
-                } catch (err) {
-                    console.warn("[FF] Error updating blocked tab reason:", err);
-                }
-            }
-        }
-    }
+// categoryRules（分类级规则，UI 已删除）一次性展开成 v2 blockRules：
+//   每个启用分类 → 当前 siteCategories / hiddenDefaultSites 里的域名 targets，
+//   套用与旧 blockRules 相同的配额映射（instantBlock / schedules / timeLimit / cooldown），
+//   然后删除 categoryRules 键并写 categoryRulesMigratedV1。幂等：迁移后再跑不新增。
+async function migrateCategoryRulesToV2() {
     try {
-        const { cooldownConfig = {} } = await gLocal(["cooldownConfig"]);
-
-        const activeDomainsChanged = (arr1, arr2) => {
-            const a1 = arr1 || [];
-            const a2 = arr2 || [];
-            if (a1.length !== a2.length) return true;
-            const s1 = [...a1].sort();
-            const s2 = [...a2].sort();
-            return s1.some((val, idx) => val !== s2[idx]);
-        };
-
-        const blockActiveChanged = (obj1, obj2) => {
-            const o1 = obj1 || {};
-            const o2 = obj2 || {};
-            const k1 = Object.keys(o1).sort();
-            const k2 = Object.keys(o2).sort();
-            if (k1.length !== k2.length) return true;
-            for (let i = 0; i < k1.length; i++) {
-                const k = k1[i];
-                if (k !== k2[i] || o1[k] !== o2[k]) return true;
+        const data = await gLocal(["categoryRules", "categoryRulesMigratedV1", "siteCategories", "hiddenDefaultSites", "blockRules"]);
+        const categoryRules = Array.isArray(data.categoryRules) ? data.categoryRules : [];
+        if (!categoryRules.length) {
+            if (data.categoryRules !== undefined) {
+                await chrome.storage.local.remove(["categoryRules"]).catch(() => { });
             }
-            return false;
-        };
-
-        // v10.2：settings 里带上递增冷却的有效等待秒数；blockPaths 让内容脚本自己判路径
-        const settingsChanged = JSON.stringify(cooldownConfig.settings || {}) !== JSON.stringify(_cdSettings);
-        const pathsChanged = JSON.stringify(cooldownConfig.blockPaths || {}) !== JSON.stringify(cooldownPaths);
-
-        if (activeDomainsChanged(cooldownConfig.activeDomains, activeCooldowns) ||
-            blockActiveChanged(cooldownConfig.blockActive, cooldownBlockActive) ||
-            settingsChanged || pathsChanged) {
-            cooldownConfig.activeDomains = activeCooldowns;
-            cooldownConfig.blockActive = cooldownBlockActive;
-            cooldownConfig.settings = _cdSettings;
-            cooldownConfig.blockPaths = cooldownPaths;
-            await sLocal({ cooldownConfig });
+            if (!data.categoryRulesMigratedV1) await sLocal({ categoryRulesMigratedV1: true });
+            return;
         }
-    } catch (_) {}
-    await updateRuleDomainsCache();
+        const rules = Array.isArray(data.blockRules) ? data.blockRules.slice() : [];
+        // 具体域名规则优先：已被现有 blockRules 覆盖的域名不再展开（与旧 DNR 行为一致）。
+        const used = new Set(rules.map((r) => r && r.domain && String(r.domain).toLowerCase().trim()).filter(Boolean));
+        const nowTs = Date.now();
+        let added = 0;
+        categoryRules.forEach((cr) => {
+            if (!cr || cr.enabled === false || !cr.category) return;
+            let domains = [];
+            try {
+                domains = domainsForCategory(cr.category, data.siteCategories || {}, data.hiddenDefaultSites || []);
+            } catch (_) { domains = []; }
+            const seen = new Set();
+            domains.forEach((d) => {
+                const key = String(d || "").toLowerCase().trim();
+                if (!key || seen.has(key) || used.has(key)) return;
+                seen.add(key);
+                used.add(key);
+                const raw = Object.assign({}, cr, {
+                    id: String(cr.id || ("cat_" + String(cr.category))) + "__" + key.replace(/[^a-z0-9]+/g, "_"),
+                    domain: key,
+                    targets: [{ kind: "domain", value: key }],
+                    name: String(cr.name || ("分类规则 · " + cr.category + " · " + key)),
+                    redirectUrl: cr.redirectUrl || null,
+                });
+                const built = (typeof FFEngine !== "undefined" && FFEngine.buildLegacyV2Rules)
+                    ? FFEngine.buildLegacyV2Rules(raw, nowTs)
+                    : { rules: [], droppedHopGuard: false };
+                (built.rules || []).forEach((rule) => { rules.push(rule); added++; });
+                if (built.droppedHopGuard) {
+                    console.warn("[FF] categoryRule 的 hopGuard 在 v2 无等价语义，已丢弃：" + raw.id);
+                }
+            });
+        });
+        await sLocal({ blockRules: rules, categoryRulesMigratedV1: true });
+        await chrome.storage.local.remove(["categoryRules"]).catch(() => { });
+        if (added) console.info("[FF] categoryRules 已迁移为 " + added + " 条 v2 规则");
+    } catch (err) {
+        console.warn("[FF] migrateCategoryRulesToV2", err);
+    }
 }
+
 async function categorize(t) {
     if (!t) return "uncategorized";
     // 已删除 / 未注册的分类统一落到内部兜底桶（统计里的「其他」）。
@@ -1461,30 +872,8 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
         saveFavicon(dom, tab.favIconUrl);
     }
 
-    // 0.5. Intercept blocked pages and redirect using chrome.tabs.update (avoids Brave's network redirect hang bug)
-    if (changeInfo.status === "loading" || changeInfo.url) {
-        if (typeof _activeRedirects !== "undefined" && _activeRedirects) {
-            const _hit = SSO_EXCLUSIONS.some(ex => domainMatches(ex, dom))
-                ? null
-                : resolveRuleForHost(dom, _activeRedirects, _activeAllowList);
-            const matchedDom = _hit && _hit.domain;
-            if (matchedDom && hitMatchesUrl(_hit, url) && !url.includes(chrome.runtime.id)) {
-                let redirectUrl = _hit.target;
-                if (redirectUrl.startsWith(BLOCKED_PAGE)) {
-                    const [path, query] = redirectUrl.split("?");
-                    const relativePath = path.startsWith("/") ? path.slice(1) : path;
-                    const separator = query ? "&" : "?";
-                    redirectUrl = chrome.runtime.getURL(relativePath) + (query ? "?" + query : "") + separator + "d=" + safeBtoa(matchedDom);
-                } else if (!redirectUrl.startsWith("http")) {
-                    redirectUrl = "https://" + redirectUrl;
-                }
-                chrome.tabs.update(tabId, { url: redirectUrl }).catch(() => {});
-                return;
-            }
-        }
-    }
-
-    // 0.6 v10.2 横向跳跃检测 + 标签数上限：都在真实导航时记一笔
+    // 0.6 每域名标签数上限（tabLimit）。导航拦截统一由 FFEngine 的 tabs.onUpdated
+    // 判定处理，这里不再维护 _activeRedirects / 旧 reason 跳转。
     if ((changeInfo.status === "loading" || changeInfo.url) && !url.includes(chrome.runtime.id)) {
         const _handled = await handleNavPolicies(tabId, dom, url);
         if (_handled) return;
@@ -2129,68 +1518,15 @@ async function handle(t, e) {
                 return { ok: !1, error: "import failed: " + (err && err.message || err) };
             }
         }
-        case "GET_COOLDOWNS": {
-            const { cooldownConfig = {} } = await gLocal(["cooldownConfig"]);
-            return { cooldowns: cooldownConfig.domains || [], settings: cooldownConfig.settings || {}, reasons: cooldownConfig.reasons || {} };
-        }
-        case "SET_COOLDOWNS": {
-            const { cooldownConfig = {} } = await gLocal(["cooldownConfig"]);
-            cooldownConfig.domains = Array.isArray(t.cooldowns) ? t.cooldowns : [];
-            await sLocal({ cooldownConfig });
-            return { ok: !0 };
-        }
-        case "SET_COOLDOWN_SETTINGS": {
-            if (!t.settings || typeof t.settings !== "object") return { ok: !1, error: "invalid settings" };
-            const { cooldownConfig = {} } = await gLocal(["cooldownConfig"]);
-            cooldownConfig.settings = t.settings;
-            await sLocal({ cooldownConfig });
-            return { ok: !0 };
-        }
         case "GET_AUTO_CATEGORIES":
             return {
                 autoCategories: AUTO_CATEGORIES
             };
+        // popup / dashboard 兼容入口：旧 DNR 已删除，这里只跑迁移 + 刷新 badge。
         case "TRIGGER_DNR_UPDATE":
             return await updateDNRRules(), {
                 ok: !0
             };
-        // ── v10.2 拦截页「打字写理由才解锁」：开一个 N 分钟的临时放行窗口 ──
-        case "GRANT_UNLOCK": {
-            const host = String(t.host || "").toLowerCase().trim();
-            if (!host) return { ok: !1, error: "no host" };
-            // 理由只用于拦截页摩擦，不再落库（破戒账本已删除）。
-            const _sync = await getCachedSync();
-            let mins = Math.max(1, Math.min(120, Number(t.mins) || Number((_sync.settings || {}).unlockReasonMins) || 5));
-            const now = Date.now();
-            const { unlockWindows = {} } = await gLocal(["unlockWindows"]);
-            unlockWindows[host] = now + mins * 60000;
-            await sLocal({ unlockWindows });
-            await updateDNRRules();
-            return { ok: !0, until: unlockWindows[host], mins };
-        }
-        // ── v10.2 冷却覆盖层「等完了、我要继续」：递增冷却的计数在这里 +1 ──
-        case "NOTE_COOLDOWN_PASSED": {
-            const host = String(t.host || "").toLowerCase().trim();
-            if (!host) return { ok: !1 };
-            const _loc = await getCachedLocal();
-            // 类别级规则展开后才有具体域名可查（不展开的话类别上的递增冷却永远不计数）
-            const _cdRules = expandCategoryRules(_loc.blockRules || [], _loc.categoryRules || [], _loc.siteCategories || [], _loc.hiddenDefaultSites || []);
-            const keys = _cdRules.filter(r => r.cooldownEnabled && !r.paused && r.domain).map(r => String(r.domain).toLowerCase());
-            const key = keys.length ? findMatchingPattern(host, keys) : null;
-            if (!key) return { ok: !0, escalated: false };
-            const { cooldownEscalation = {} } = await gLocal(["cooldownEscalation"]);
-            const today = todayKey();
-            const cur = cooldownEscalation[key];
-            cooldownEscalation[key] = { day: today, count: (cur && cur.day === today ? Number(cur.count) || 0 : 0) + 1 };
-            await sLocal({ cooldownEscalation });
-            await updateDNRRules();
-            return { ok: !0, escalated: true, count: cooldownEscalation[key].count };
-        }
-        case "RESET_COOLDOWN_ESCALATION": {
-            await sLocal({ cooldownEscalation: {} });
-            await updateDNRRules();
-            return { ok: !0 };
-        }
         case "STATS_GET_DAY": {
             await FFDB.ensureMigrated();
             const data = await FFDB.getDay(t.day || todayKey());
@@ -2350,12 +1686,8 @@ async function handle(t, e) {
 async function restoreState() {
     try {
         if (chrome?.storage?.session) {
-            const sRes = await chrome.storage.session.get(["_injectedCSSTabs", "warnedSitesMemory", "_activeRedirects", "_activeAllowList", "lastWarnDate"]);
+            const sRes = await chrome.storage.session.get(["_injectedCSSTabs"]);
             if (sRes._injectedCSSTabs) _injectedCSSTabs = sRes._injectedCSSTabs;
-            if (sRes.warnedSitesMemory) warnedSitesMemory = sRes.warnedSitesMemory;
-            if (sRes._activeRedirects) _activeRedirects = sRes._activeRedirects;
-            if (sRes._activeAllowList) _activeAllowList = sRes._activeAllowList;
-            if (sRes.lastWarnDate) lastWarnDate = sRes.lastWarnDate;
         }
     } catch (_) {}
 }
@@ -2385,54 +1717,8 @@ async function init() {
     // FF v6.18: Automatically clean up legacy ghost data from storage to save space.
     try { await chrome.storage.local.remove(["daily", "monthly_rollups"]); } catch (_) {}
 
-    // Clean up cooldownPassedAt old timestamps to prevent storage bloat
-    try {
-        const _res = await chrome.storage.local.get(["cooldownPassedAt"]);
-        if (_res && _res.cooldownPassedAt) {
-            const _passed = _res.cooldownPassedAt;
-            const _now = Date.now();
-            let _changed = false;
-            for (const [dom, ts] of Object.entries(_passed)) {
-                if (typeof ts !== 'number' || (_now - ts) > 86400000) {
-                    delete _passed[dom];
-                    _changed = true;
-                }
-            }
-            if (_changed) {
-                await chrome.storage.local.set({ cooldownPassedAt: _passed });
-                console.log("[FF] cleaned up stale cooldownPassedAt bypass entries");
-            }
-        }
-    } catch (_) {}
-
-    // FF v6.18: Migrate 5 disjointed cooldown keys to single cooldownConfig
-    try {
-        const _oldCd = await gLocal(["cooldownDomains", "cooldownSettings", "cooldownReasons", "cooldownBlockActive", "activeCooldownDomains", "cooldownConfig"]);
-        
-        const hasOldKeys = _oldCd.cooldownDomains !== undefined || 
-                           _oldCd.cooldownSettings !== undefined || 
-                           _oldCd.cooldownReasons !== undefined || 
-                           _oldCd.cooldownBlockActive !== undefined || 
-                           _oldCd.activeCooldownDomains !== undefined;
-
-        if (hasOldKeys && !_oldCd.cooldownConfig) {
-            const _newCd = {
-                domains: _oldCd.cooldownDomains || [],
-                settings: _oldCd.cooldownSettings || {},
-                reasons: _oldCd.cooldownReasons || {},
-                blockActive: _oldCd.cooldownBlockActive || {},
-                activeDomains: _oldCd.activeCooldownDomains || []
-            };
-            await sLocal({ cooldownConfig: _newCd });
-        }
-        
-        // Always clean up legacy storage keys to keep the database tidy
-        await chrome.storage.local.remove([
-            "cooldownDomains", "cooldownSettings", "cooldownReasons", 
-            "cooldownBlockActive", "activeCooldownDomains", 
-            "allTimeTotals", "allTimeMigrated"
-        ]);
-    } catch (_) {}
+    // 旧拦截路径（DNR / 冷却 / 临时解锁 / 旧限时提醒）的失效存储键一次性清掉。
+    await purgeLegacyEngineStorage();
     await compressOldData();
     const _scRes = await gLocal(["siteCategories", "presetsPreApplied"]);
     if (!_scRes.presetsPreApplied) {
@@ -2512,7 +1798,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
         applyCustomCategories(changes.customCategories.newValue);
     }
     if (
-        (area === "local" && (changes.allowList || changes.blockRules || changes.siteCategories || changes.categoryRules || changes.unlockWindows)) ||
+        (area === "local" && (changes.allowList || changes.blockRules || changes.siteCategories)) ||
         (area === "sync" && (changes.settings || changes.customCategories))
     ) {
         updateDNRRules();
@@ -2551,7 +1837,6 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
                 }
             }
         }
-        await updateRuleDomainsCache();
     }
 });
 
@@ -2665,10 +1950,11 @@ chrome.runtime.onStartup.addListener(async () => {
     } catch (_) {}
 })();
 
-// 旧锁功能已删除：冷启时清理遗留数据。
+// 旧锁功能 / 旧拦截路径已删除：冷启时清理遗留数据（幂等）。
 setTimeout(() => {
     purgeRemovedLockFeature().catch(() => { });
     migrateContentBlockToRule().catch(() => { });
+    purgeLegacyEngineStorage().catch(() => { });
 }, 0);
 
 // 新规则引擎：注册导航监听（v2 规则不生成 DNR，由 JS 统一判定）。

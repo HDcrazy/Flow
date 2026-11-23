@@ -61,8 +61,8 @@ graph TD
     Content -- "Heartbeats & Hiding" --> Background[background/<br/>service-worker.js]
     Popup -- "Start Timer & Toggles" --> Background
     
-    Background -- "Update Rules" --> DNR{Declarative Net<br/>Request}
-    DNR -- "Redirects to" --> Blocked[blocked/<br/>index.html]
+    Background -- "Evaluate rules" --> Engine{lib/rule-*<br/>engine-runtime}
+    Engine -- "Redirects to" --> Blocked[blocked/<br/>index.html]
     
     Popup -. "Settings" .-> Storage[(lib/storage.js)]
     Dashboard -. "Config" .-> Storage

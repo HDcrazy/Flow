@@ -1,10 +1,10 @@
 # 屏幕使用时间拦截规则引擎 · 唯一契约 v2.0
 
-> 状态：**冻结（2026-10-25，v2.0：判断方式改为 5 类锁定 `lockType`，突破限制三档保留）**。实现、测试、示例走查、UI 文案都以本文为准。
-> 范围：只定义「规则元模型 + 时间层（含 5 类锁定）+ 强度层 + 两层合成判定 + 必要交互 + 日志 + 验收」。
+> 状态：**冻结（2026-11-23，v2.1：6 类锁定 `lockType`，新增 CONTENT 内容屏蔽；突破限制三档保留）**。实现、测试、示例走查、UI 文案都以本文为准。
+> 范围：只定义「规则元模型 + 时间层（含 6 类锁定）+ 强度层 + 两层合成判定 + 必要交互 + 日志 + 验收」。
 > 不重新设计插件形态、技术选型、完整产品架构；宿主识别能力（域名 / URL / 应用 / 设备功能）视为已提供。
 >
-> 一句话：**每条规则 = 对象层 + 时间层 + 强度层 + 动作层。时间层是唯一时间语义来源，`lockType`（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间，空串 = 旧行为）决定判定模型；一条规则「能不能突破限制」是它自己的属性（`overrideConfig.mode` = `open` / `reason` / `locked`），不是独立策略。**
+> 一句话：**每条规则 = 对象层 + 时间层 + 强度层 + 动作层。时间层是唯一时间语义来源，`lockType`（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽，空串 = 旧行为）决定判定模型；一条规则「能不能突破限制」是它自己的属性（`overrideConfig.mode` = `open` / `reason` / `locked`），不是独立策略。**
 
 ---
 
@@ -22,7 +22,7 @@
 | 普通拦截 | 时间层 `BLOCK` 的统一决策 `NORMAL_BLOCK`；能否突破由页面级突破档位（多规则取最严）决定。 |
 | 主记录 | 一次打开请求只产生一条主记录；每条命中规则的判定是它的明细。 |
 | 拦截页 | 一次打开请求最多展示一次；多规则合并展示，页面只有一个突破档位。 |
-| 锁定类型 | 规则字段 `lockType`：`POMODORO` / `GATE` / `SCHEDULE` / `TIMED` / `LIMIT`；空串 = 阶段 1 旧判定（`timeModel` + `segments`，行为逐位不变）。见 §1.9。 |
+| 锁定类型 | 规则字段 `lockType`：`POMODORO` / `GATE` / `SCHEDULE` / `TIMED` / `LIMIT` / `CONTENT`；空串 = 阶段 1 旧判定（`timeModel` + `segments`，行为逐位不变）。见 §1.9。 |
 | 规则运行态 | 宿主持久化的当日计数：`engineLimitUsage` / `engineGateOpens` / `engineGatePasses` / `engineGateSessions` / `engineTimedLocks`，经注入时钟 `clock.runtime()` 进入时间层，不进规则本身。 |
 | 闸门 | `lockType=GATE`：每次打开先等 N 秒才出现「继续」；纯闸门页面没有突破 / 提前解锁出口。 |
 | 立即锁定 | `lockType=TIMED` 的手动锁定：从现在起锁 `durationMins` 分钟，一次性，不需要密码。 |
@@ -37,8 +37,8 @@
 6. 所有时间判断接受可注入时钟；系统时间异常必须提示并按 fail-closed 处理，不得静默放行。
 7. 密码只存哈希；缴费只走可插拔模拟接口，不接真实支付。
 8. 拦截发生后，倒计时不是出口；只有突破限制、提前解锁或自然解锁之后才进入后续动作。
-9. `lockType` 为空时完全走阶段 1 旧行为（`timeModel` + `segments`）；旧规则不自动迁移，只有用户在 UI 改选类型时才写新配置。
-10. 5 类锁定的时间判定只在时间层完成；额度 / 闸门次数 / 手动锁这类运行态只能经注入时钟 `clock.runtime()` 读到，不得在 UI / 合成层另算一套时间语义。
+9. `lockType` 为空时完全走阶段 1 旧行为（`timeModel` + `segments`）；旧 DNR 规则 / `categoryRules` / 旧配额字段在 SW 启动或存储变化时**单向、幂等**迁移为 v2，迁移后不再保留旧字段。
+10. 6 类锁定的时间判定只在时间层完成；额度 / 闸门次数 / 手动锁这类运行态只能经注入时钟 `clock.runtime()` 读到，不得在 UI / 合成层另算一套时间语义。
 11. 纯闸门页面（所有命中 BLOCK 的规则都是 `GATE`）没有突破卡 / 提前解锁卡 / 动作区，页面级 `overrideAllowed=false`；混合页面（GATE + 非 GATE）按真实锁定处理，`gate=null`。
 
 ---
@@ -94,7 +94,7 @@
 | `match` | `"suffix"` \| `"glob"` \| `"prefix"` \| `"exact"` | 否 | 按 kind | `domain`：不含 `*` 用 `suffix`（含自身与子域），含 `*` 用 `glob`；`url` / `file` 用 `prefix`（含 `*` 时 `glob`）；`app`/`feature` 用 `exact`。 |
 | `label` | string | 否 | — | 展示用；不参与判定。 |
 
-兼容：旧规则字段 `domain` + `urlPaths` 在归一化时映射为 `targets`；`domain`/`urlPaths` 保留写回，供现有 DNR / 匹配层使用。应用 / 设备功能 / 文件目标在 v1 只定义接口，由宿主适配层实现识别；引擎不猜测。
+兼容：旧规则字段 `domain` + `urlPaths` 在归一化时映射为 `targets`；`domain`/`urlPaths` 保留写回，供匹配层使用。应用 / 设备功能 / 文件目标在 v1 只定义接口，由宿主适配层实现识别；引擎不猜测。
 
 **对象白名单（`exceptions`）与时间白名单（`timeModel=WHITELIST`）是两件事**：
 - `exceptions`：对象层面「不归这条规则管」，例如规则管全网、但 `study.example` / `C:\Docs\*` 例外。它不影响其它规则。
@@ -243,18 +243,22 @@
 
 **阶段边界半开**：`[phaseStart, phaseEnd)`；边界时刻属于下一阶段。会话总时长 = 周期内阶段总时长 × `cycles` + 插入的长休息；`deadline` 截断。所有阶段（包括休息）都按自身 `state` 走时间层；BLOCK 休息段同样受突破档位约束（`locked` 时没有突破出口）；ALLOW 休息段正常放行。
 
-### 1.9 锁定类型（`lockType`）与五组配置
+### 1.9 锁定类型（`lockType`）与六组配置
 
 `lockType` 是「这条规则用哪种锁定模型」的开关；空串 = 阶段 1 旧行为（§1.8 `segments` + `timeModel` 判定，逐位不变）。显式合法值时，类型配置替换旧的 `timeModel` / `segments` 语义。
 
 ```js
-rule.lockType = "" | "POMODORO" | "GATE" | "SCHEDULE" | "TIMED" | "LIMIT"
+rule.lockType = "" | "POMODORO" | "GATE" | "SCHEDULE" | "TIMED" | "LIMIT" | "CONTENT"
 rule.pomodoro = { periodMins: 5..1440, allowMins: 1..periodMins-1, startAt: "HH:MM" }
 rule.gate     = { seconds: 1..3600, incrementSeconds: 0..600, showDigits: boolean,
                   reopen: "every" | "stay" | "once" }   // 缺省 "every" = 每次新开标签页都重新计时
 rule.schedule = { direction: "lock" | "allow" }
 rule.timed    = { scheduled: boolean, startAt: "HH:MM", durationMins: 1..1440, days: null | [1..7] }
 rule.limit    = { dailyMins: 1..1440 }
+rule.content  = { keywords: string[], scrollFriction: {
+                    enabled: boolean, screens: 1..50,
+                    dailyScreens: 0..10000,   // 0 = 不限；缺省 5 × screens
+                    dailyLoads: 0..10000 } }  // 0 = 不限
 ```
 
 | 类型 | 语义 | 归一化缺省（`normalizeRule`） | 归一化后 `timeModel` / `defaultState` / `segments` |
@@ -265,18 +269,19 @@ rule.limit    = { dailyMins: 1..1440 }
 | `SCHEDULE` | 周历拖选的 daily 段；`direction=lock` 选中时段拦截，`allow` 选中时段放行 | `direction="lock"` | lock：`BLACKLIST` / `ALLOW` / 段 state=`BLOCK`；allow：`WHITELIST` / `BLOCK` / 段 state=`ALLOW` |
 | `TIMED` | 每天固定时刻锁 `durationMins`（`scheduled=true`）+ 规则卡「立即锁定」（运行态） | `scheduled=true`、`startAt="22:00"`、`durationMins=60`、`days=null` | `BLACKLIST` / `ALLOW` / `scheduled` 时一条 daily 段 `[startAt, startAt+durationMins)`（跨天由段语义处理）；`scheduled=false` 时 `[]` |
 | `LIMIT` | 每天累计前台使用 `dailyMins` 分钟，用完锁到次日 00:00；没有 M 参数 | `dailyMins=30` | `BLACKLIST` / `ALLOW` / `[]` |
+| `CONTENT` | 内容屏蔽：隐藏命中关键词的卡片 + 无限流滚到上限夹住；**不是导航锁**，不生成拦截页、不参与时间层 / 解锁 / 突破，规则启用即生效 | `keywords=[]`、`scrollFriction.enabled=false`、`screens=3`、`dailyScreens=5×screens`、`dailyLoads=0` | `BLACKLIST` / `ALLOW` / `[]`（另带 `content` 配置） |
 
 归一化细节（字段名以源码为准）：
 
 - `normalizeLockType`：`trim().toUpperCase()`；`"NONE"` / `"LEGACY"` / `"OFF"` 与任何非法值都归一成 `""`。
 - 数值配置先 `clamp` 到上表范围再取整；`allowMins >= periodMins` 时 clamp 到 `periodMins-1`。
 - `_configErrors` 只标记显式非法值：`BAD_POMODORO`（`allowMins >= periodMins`）、`BAD_GATE`（`seconds < 1`）、`BAD_TIMED`（`durationMins < 1`）、`BAD_LIMIT`（`dailyMins < 1`）；`direction` 非法直接回落 `lock`，不记错。
-- `normalizeRule` 输出只保留当前类型的 config 键，另外四个删除；`lockType=""` 时五个键全部删除。
+- `normalizeRule` 输出只保留当前类型的 config 键，另外五个删除；`lockType=""` 时六个键全部删除。
 - 新类型允许 `segments=[]`；阶段 1 的 `NO_SEGMENTS` 校验只在 `lockType=""` 时保留。
 - `TIMED` 的 daily 段由 `timedSegments(cfg)` 生成，`days` 透传；`startAt+durationMins` 超过 24:00 由段语义自动跨天。
 - `SCHEDULE` 归一化只保留 `kind="daily"` 段，并把段 `state` 强制改成方向对应的状态（其余段类型丢弃）。
 - 新建弹窗的预填值和归一化缺省不完全相同（番茄钟 30/5、倒计时每次 +5 秒、限定时间 60 分）；表单总会把预填值显式写回，最终仍以归一化结果为准。
-- 旧规则不自动迁移：`lockType` 为空就保持旧行为；用户首次改选新类型时，保存会替换旧时段 / 周期设置（UI 先确认）。
+- 旧规则在 SW 启动 / 存储变化时由 `migrateLegacyRules()` 单向迁移为 v2：旧配额 `timeLimitEnabled` → `LIMIT`、`sessionLimitEnabled` → `POMODORO`、`cooldownEnabled` → `GATE`；一条规则多特性时拆成多条；`hopGuardEnabled` 无 v2 等价语义，丢弃并记日志。`categoryRules` 同期展开为 v2 规则并删除旧键。迁移幂等。
 
 ### 1.10 规则 JSON 示例（示例 A）
 
@@ -449,7 +454,7 @@ function evaluateTimeLayer(rule: NormalizedRule, clock: Clock): TimeResult {
 
 `computeNextChange` 的做法：收集未来候选边界（段开始 / 段结束 / 跨天段的次日边界 / 周期阶段结束 / 周期会话开始或 deadline / `effectiveFrom` / `effectiveTo`），按升序逐个用「边界 + 1ms」重新判定；返回第一个状态与当前不同的边界。最多向后扫描 366 天；找不到返回 `null`。`ALLOW → BLOCK` 的边界同样要返回，倒计时 / 提醒使用它。
 
-阶段 2 的 5 类锁定先走 §2.7.6 的分派：`POMODORO` / `LIMIT` 直接返回类型判定的 `nextChangeAt`，`GATE` 恒 `null`，`TIMED` 有手动锁时返回 `until`；`SCHEDULE` 与无手动锁的 `TIMED` 才用上面的边界扫描。
+阶段 2 的 6 类锁定先走 §2.7.6 的分派：`POMODORO` / `LIMIT` 直接返回类型判定的 `nextChangeAt`，`GATE` 恒 `null`，`TIMED` 有手动锁时返回 `until`；`SCHEDULE` 与无手动锁的 `TIMED` 才用上面的边界扫描。
 
 ### 2.4 段判定伪代码
 
@@ -959,7 +964,7 @@ function applyOverride(decision, { now, reason }) {
 
 ## 5. 示例 A–I 判定走查
 
-> 统一时钟：2026-10-24（周六，`Asia/Shanghai`）。示例只展示关键判定；实际实现必须由同一套 `evaluateTimeLayer` / `evaluateOpenRequest` 产出。示例 E–I 是阶段 2 的 5 类锁定，与 `tools/rule-engine-walkthrough.js` 的断言一一对应。
+> 统一时钟：2026-10-24（周六，`Asia/Shanghai`）。示例只展示关键判定；实际实现必须由同一套 `evaluateTimeLayer` / `evaluateOpenRequest` 产出。示例 E–I 是阶段 2 的 6 类锁定，与 `tools/rule-engine-walkthrough.js` 的断言一一对应。
 > 「自然解锁时间」= 当前 BLOCK 结束、状态变为 ALLOW 的时刻；「提前解锁条件」= 规则 `unlockConfig` 的方法 + 次数 + 冷却。
 
 ### 示例 A：每天 22:00–07:00 不可突破地锁抖音，其余放行；提前解锁每日 1 次密码
@@ -1211,7 +1216,7 @@ function applyOverride(decision, { now, reason }) {
 ```
 
 固定元素：
-1. 类型徽章 + 突破徽章：5 类锁定显示类型名（番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间，见 §7.8），旧规则不显示类型徽章；突破徽章 `可突破` / `需原因` / `不可突破`（与 `overrideConfig.mode` 一一对应）。GATE 卡片徽章显示「无需突破」。
+1. 类型徽章 + 突破徽章：6 类锁定显示类型名（番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽，见 §7.8），旧规则不显示类型徽章；突破徽章 `可突破` / `需原因` / `不可突破`（与 `overrideConfig.mode` 一一对应）。GATE 卡片徽章显示「无需突破」；CONTENT 显示「内容屏蔽 · 无需突破」。
 2. 一句话摘要（模板生成，不让用户读配置项）。
 3. 当前状态：`拦截中` / `放行中` / `未生效`。
 4. 下一状态切换时间或剩余时间（如「06:12 后自动解除」「下一阶段 13:25 短休息」「已锁定到 22:30」）。
@@ -1227,12 +1232,13 @@ function applyOverride(decision, { now, reason }) {
 - 周期：`{可突破|需原因|不可突破}：{专注 N 分 → 短休息 M 分，每 K 轮长休息 L 分，T 截止}；当前第 R 轮{阶段}（剩 X）。`
 - 未生效：`…；当前未生效（{原因}）。`
 - 时间异常：`…；系统时间异常，已暂停判定，请先校正时间。`
-- 阶段 2 的 5 类（`lockType` 非空时摘要主体换成类型文案，徽章 = `{类型名} · {突破档位}`）：
+- 阶段 2 的 6 类（`lockType` 非空时摘要主体换成类型文案，徽章 = `{类型名} · {突破档位}`）：
   - 番茄钟：`每 x 分钟可用 y 分钟（起点 HH:MM）`；
   - 倒计时：`每次打开等 N 秒（每次 +M 秒）`（M=0 时省略「每次 +0 秒」）；
   - 计划锁定：`周历 N 段，锁定选中时段` / `周历 N 段，只放行选中时段`；
   - 锁定倒计时：`每天 HH:MM 锁 N 分钟（可立即锁定）` / 手动锁定生效时追加「已锁定到 HH:MM」；`scheduled=false` 时写 `手动「立即锁定」N 分钟`；
-  - 限定时间：`每天可用 N 分钟，超出锁到次日`。
+  - 限定时间：`每天可用 N 分钟，超出锁到次日`；
+  - 内容屏蔽：`隐藏 N 组关键词卡片 · 滚 N 屏停住`，无时间轴 / 解锁 / 突破。
 
 ### 7.2 规则详情（时间轴）
 
@@ -1255,11 +1261,12 @@ function applyOverride(decision, { now, reason }) {
 
 要求：BLOCK 红、ALLOW 主题蓝、当前时间游标；周期规则显示当前轮次 / 阶段；悬停段显示起止与状态；编辑 / 关闭 / 删除 `不可突破` 规则前先走密码验证，并提示「本次修改影响哪些时段」。
 
-阶段 2 的 5 类锁定：
+阶段 2 的 6 类锁定：
 
 - 番茄钟：没有 `segments`，时间轴由 UI 按墙钟 x/y 直接投影 96 格（放行 / 拦截 + 当前游标），底部写「当前：拦截中 / 可用中」+ 类型摘要。
 - 计划锁定 / 锁定倒计时：仍用 `buildTimelineModel` 的 daily 段投影（锁定倒计时含 `scheduled` 段）。
 - 倒计时（GATE）/ 限定时间（LIMIT）：没有可投影的时间窗，`buildTimelineModel().hasTimeline===false`，UI 显示「{类型}：没有可投影的时间窗」，不画 96 格（避免看起来像全天拦截）。
+- 内容屏蔽（CONTENT）：不是导航锁，没有时间轴、没有解锁 / 突破段；卡片只显示「隐藏 N 组关键词 · 滚 N 屏停住」和当天用量。
 - 锁定倒计时：手动锁定生效时，卡片摘要追加「已锁定到 HH:MM」，时间轴投影不把运行态画成固定段。
 
 ### 7.3 拦截页
@@ -1327,17 +1334,11 @@ function applyOverride(decision, { now, reason }) {
 - 闸门页面：不显示突破卡 / 解锁卡 / 动作区 / 自然解锁行；规则行徽章「倒计时闸门」、状态行「等够 N 秒自动可以继续」；关闭按钮保留。
 - 页面每 15s `ENGINE_REQUEST_STATUS`；`gate.endsAt` 变化（命中规则集变了）才整页重渲染，否则保留倒计时。
 
-### 7.4 当前生效规则面板
+### 7.4 当前生效规则面板（已删除）
 
-```
-当前生效规则
-对象              状态      命中规则          下一切换     突破
-douyin.com        拦截中    晚间禁刷抖音      07:00       不可突破
-game.example      拦截中    游戏时段          22:00       需原因
-work.example      放行中    —                 20:00 拦截   —
-```
-
-按对象列出当前状态与下一切换；同一对象多条规则合并一行，展示最严格状态：`不可突破 BLOCK > 需原因 BLOCK > 可突破 BLOCK > ALLOW > INACTIVE`；点击进入规则详情。
+规则页的「当前生效」板块已从 UI 删除（`#engine-active-panel` 不再渲染）。后台
+`ENGINE_ACTIVE` 协议与 `rule-summary.buildActiveRulesPanel` 纯函数保留给测试 / 未来复用，
+不再有 UI 消费者。**不要按本节旧线框把面板加回来。**
 
 ### 7.5 编辑 / 关闭不可突破规则
 
@@ -1539,7 +1540,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 | SM-08 | 当前生效面板 | 按对象合并；`locked > reason > open`；下一切换正确 |
 | SM-09 | 规则预览 | 「突破」行为直接打开 / 需写原因（至少 n 字）/ 不可突破 |
 | SM-10 | 徽章三档 | `open` →「可突破」、`reason` →「需原因」、`locked` →「不可突破」 |
-| SM-11 | 5 类徽章 / 类型摘要 | 徽章 =「类型名 · 突破档位」；摘要分别是「每 25 分钟可用 15 分钟（起点 09:00）」「每次打开等 10 秒（每次 +5 秒）」「周历 2 段，锁定选中时段」「每天 22:00 锁 60 分钟（可立即锁定）」「每天可用 30 分钟，超出锁到次日」 |
+| SM-11 | 6 类徽章 / 类型摘要 | 徽章 =「类型名 · 突破档位」；摘要分别是「每 25 分钟可用 15 分钟（起点 09:00）」「每次打开等 10 秒（每次 +5 秒）」「周历 2 段，锁定选中时段」「每天 22:00 锁 60 分钟（可立即锁定）」「每天可用 30 分钟，超出锁到次日」「隐藏 N 组关键词卡片 · 滚 N 屏停住」 |
 | SM-12 | GATE / LIMIT 时间轴 | `buildTimelineModel(...).hasTimeline===false`、`segments=[]`；UI 显示「没有可投影的时间窗」 |
 | SM-13 | POMODORO 时间轴 | UI 直接按墙钟 x/y 投影 96 格；当前时刻落在放行段 / 拦截段与时间层一致 |
 | SM-14 | TIMED 时间轴 / 立即锁定 | `scheduled` 段投影 3 段（含 22:30 BLOCK）；手动锁生效时摘要追加「已锁定到 HH:MM」 |
@@ -1614,15 +1615,17 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 
 | 文件 | 责任 | 导出（挂 `globalThis`） | 单测 |
 |---|---|---|---|
-| `src/lib/rule-model.js` | 字段归一化 / 枚举 / 时间工具 / 规则匹配 / 对象白名单 / 突破档位推导 / 5 类锁定类型与配置归一化 | `RULE_ENGINE_VERSION`、`LOCK_TYPE`、`OVERRIDE_MODE`、`DECISION`、`FINAL_OUTCOME`、`LOG_ACTION`、`normalizeRule`、`normalizeSegment`、`normalizeLockType`、`normalizePomodoroConfig`、`normalizeGateConfig`、`normalizeScheduleConfig`、`normalizeTimedConfig`、`normalizeLimitConfig`、`normalizeOverrideConfig`、`normalizeProtectionConfig`、`ruleSignature`、`ruleMatchesTarget`、`ruleAppliesToTarget`、`localDateKey`、`hhmmToMins` 等 | `tools/test-rule-model.js` |
-| `src/lib/rule-time.js` | 时间层：段判定、重叠、有效日期、下一变化、周期阶段、5 类锁定判定（`lockType` 分派）、运行态经 `clock.runtime` 读取 | `evaluateTimeLayer`、`evaluateSegment`、`resolvePeriodicPhase`、`buildPhaseTimeline`、`computeNextChange`、`createClock` | `tools/test-rule-time.js` |
+| `src/lib/rule-model.js` | 字段归一化 / 枚举 / 时间工具 / 规则匹配 / 对象白名单 / 突破档位推导 / 6 类锁定类型与配置归一化 | `RULE_ENGINE_VERSION`、`LOCK_TYPE`、`OVERRIDE_MODE`、`DECISION`、`FINAL_OUTCOME`、`LOG_ACTION`、`normalizeRule`、`normalizeSegment`、`normalizeLockType`、`normalizePomodoroConfig`、`normalizeGateConfig`、`normalizeScheduleConfig`、`normalizeTimedConfig`、`normalizeLimitConfig`、`normalizeOverrideConfig`、`normalizeProtectionConfig`、`ruleSignature`、`ruleMatchesTarget`、`ruleAppliesToTarget`、`localDateKey`、`hhmmToMins` 等 | `tools/test-rule-model.js` |
+| `src/lib/rule-time.js` | 时间层：段判定、重叠、有效日期、下一变化、周期阶段、6 类锁定判定（`lockType` 分派）、运行态经 `clock.runtime` 读取 | `evaluateTimeLayer`、`evaluateSegment`、`resolvePeriodicPhase`、`buildPhaseTimeline`、`computeNextChange`、`createClock` | `tools/test-rule-time.js` |
 | `src/lib/rule-compose.js` | 两层合成、优先级、单主记录、动作计划、拦截页模型（含纯闸门 `gate`）、突破 | `evaluateOpenRequest`、`composeDecision`、`mergeActionPlans`、`mergeOverrideMode`、`makeBlockPageModel`、`applyOverride`、`finalizeOutcome`、`recordUserAction`、`reEvaluateWithGrant` | `tools/test-rule-compose.js` |
-| `src/lib/rule-unlock.js` | 解锁配置、密码哈希、次数 / 冷却、模拟缴费、grant、规则变更保护、拦截页突破出口判定、14 天采样（5 类锁定的 `sampleRuleState`） | `verifyPasswordHash`、`createPasswordHash`、`attemptEarlyUnlock`、`summarizeUnlockBudget`、`sampleRuleState`、`guardRuleChange`、`isRuleTightening`、`blockPagePolicy`、`makeGrant`、`buildRuleChangeLog` | `tools/test-rule-unlock.js` |
-| `src/lib/rule-summary.js` | 摘要 / 徽章 / 状态 / 时间轴 / 当前生效面板数据（含 5 类类型文案与 `hasTimeline`） | `buildRuleSummary`、`buildTimelineModel`、`buildActiveRulesPanel`、`formatClock`、`formatDuration`、`formatTimeRange` | `tools/test-rule-summary.js` |
+| `src/lib/rule-unlock.js` | 解锁配置、密码哈希、次数 / 冷却、模拟缴费、grant、规则变更保护、拦截页突破出口判定、14 天采样（6 类锁定的 `sampleRuleState`） | `verifyPasswordHash`、`createPasswordHash`、`attemptEarlyUnlock`、`summarizeUnlockBudget`、`sampleRuleState`、`guardRuleChange`、`isRuleTightening`、`blockPagePolicy`、`makeGrant`、`buildRuleChangeLog` | `tools/test-rule-unlock.js` |
+| `src/lib/rule-summary.js` | 摘要 / 徽章 / 状态 / 时间轴 / 当前生效面板数据（含 6 类类型文案与 `hasTimeline`） | `buildRuleSummary`、`buildTimelineModel`、`buildActiveRulesPanel`、`formatClock`、`formatDuration`、`formatTimeRange` | `tools/test-rule-summary.js` |
 | `src/lib/rule-host.js` | URL → 目标、决策 → 页面 view（含 `gate` 透传）、时钟异常检测、协议常量 | `engineTargetForUrl`、`engineRuleList`、`engineRuleStatus`、`engineDecisionView`、`enginePublicGate`、`createAnomalyDetector`、`ENGINE_PROTOCOL` | `tools/test-rule-host.js` |
+| `src/lib/rule-content.js` | CONTENT 计划合成：关键词并集、滚动摩擦取最小、每日总量 / 次数 | `computeContentPlan` | `tools/test-rule-content.js` |
+| `src/lib/quick-rule.js` | 弹窗快捷项 → 完整 v2 规则（不写旧字段） | `buildQuickRule` | `tools/test-quick-rule.js` |
 | `src/lib/engine-runtime.js` | SW 侧运行时：导航判定、拦截请求、解锁、突破、打开、日志、保护、旧规则迁移、运行态（限时 / 闸门次数 / 立即锁定） | `FFEngine.{install, handleMessage, handleNavigation, enforceOpenTabs, getRecord, loadContext, evaluateTarget, noteUsage, clock, logEvent, migrateLegacyRules, isEngineRule}` | `tools/test-engine-runtime.js` |
 
-集成层（SW / 拦截页 / 规则页）只消费以上导出；示例 A–I 端到端在 `tools/rule-engine-walkthrough.js`（E–I 对应 5 类锁定）。
+集成层（SW / 拦截页 / 规则页）只消费以上导出；示例 A–I 端到端在 `tools/rule-engine-walkthrough.js`（E–I 对应 6 类锁定）。
 
 加载顺序：`constants.js` → `rule-model.js` → `rule-time.js` → `rule-unlock.js` → `rule-compose.js` → `rule-summary.js` → `rule-host.js` → `engine-runtime.js`（SW `importScripts` / 页面 `<script>` / 测试 `require` 一致）。
 
@@ -1643,7 +1646,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 | 9 | 所有判定有单测，覆盖正常、边界、异常 | §8 全表 + 端到端 |
 | 10 | 密码不明文；缴费为模拟接口 | EN-16/17/18；日志 LOG-09 |
 | 11 | 突破原因进入日志与统计 | LOG-03/07；`ENGINE_OVERRIDE_STATS` |
-| 12 | 5 类锁定可配置、归一化正确、旧规则行为不变 | §1.9；LT-01..07；§8.8 全表 |
+| 12 | 6 类锁定可配置、归一化正确、旧规则行为不变 | §1.9；LT-01..07；§8.8 全表 |
 | 13 | 番茄钟墙钟 x/y、边界毫秒、`nextChangeAt` / `naturalUnlockAt` 正确 | LT-08/09/16/17；INT-E |
 | 14 | 纯闸门页面唯一出口 = 等满时间；混合页面按真锁；未到点拒绝打开 | CP-22..29；INT-F / INT-GATE |
 | 15 | 限定时间按前台累计、用完锁到次日 00:00、跨日归零 | LT-11/12；LOG-10/12；INT-I |
@@ -1664,37 +1667,39 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 8. **时区粒度？** 建议 v1 只支持宿主本地时区；每段 `timezone` 字段保留，跨时区统一换算到宿主本地。
 9. **旧锁定数据如何处理？** 按用户要求：全部删除、不迁移、不保留备份；首次启动清理旧 `locks` / 书签标记 / 旧令牌。
 10. **新规则默认突破档位？** 默认 `open`（可突破）；用户显式选 `reason` / `locked`。新建或改成 `locked` 必须先设密码，否则保存返回 `noPassword`。
-11. **5 类锁定与旧判断方式的关系？** 已确认：互斥开关 `lockType`；空串 = 旧行为（逐位不变）；旧规则不自动迁移，用户改选类型才写新配置（UI 先确认「会清除旧时段 / 周期设置」）。
+11. **6 类锁定与旧判断方式的关系？** 已确认：互斥开关 `lockType`；空串 = 阶段 1 旧行为（逐位不变）。旧 DNR 规则 / 旧配额字段在 SW 启动时单向、幂等迁移为 v2；用户在 UI 改选类型时写新配置（先确认「会清除旧时段 / 周期设置」）。
 12. **闸门次数什么时候 +1？** 已确认：只由真实导航触发（先累计再重算秒数）；心跳 / `enforceOpenTabs` 跳过纯闸门页面，避免每分钟刷次数。
 13. **限时累计口径？** 已确认：只算网站在前台可见的时间（`TRACKING_HEARTBEAT` 结算成功后 `noteUsage`），心跳约 10 秒一次；关标签瞬间最后一段最多少 10–15 秒，`noteUsage` fire-and-forget 可能丢尾段。
 14. **「立即锁定」要不要密码？** 已确认：不要（加严操作）；只对启用的 `TIMED` 规则有效。
 
 ---
 
-## 12. 实现状态（2026-10-25，阶段 2）
+## 12. 实现状态（2026-11-23，v2.1）
 
 | 模块 | 文件 | 单测 | 结果 |
 |---|---|---|---|
-| 元模型 / 时间工具 / 对象白名单 / 突破档位 / 5 类锁定归一化 | `src/lib/rule-model.js` | `tools/test-rule-model.js` | 207 passed |
-| 时间层 / 周期 / 5 类锁定判定 | `src/lib/rule-time.js` | `tools/test-rule-time.js` | 245 passed |
+| 元模型 / 时间工具 / 对象白名单 / 突破档位 / 6 类锁定归一化 | `src/lib/rule-model.js` | `tools/test-rule-model.js` | 239 passed |
+| 时间层 / 周期 / 6 类锁定判定 | `src/lib/rule-time.js` | `tools/test-rule-time.js` | 250 passed |
 | 突破限制 / 提前解锁 / 守卫 / 类型采样 | `src/lib/rule-unlock.js` | `tools/test-rule-unlock.js` | 247 passed |
-| 两层合成 / 优先级 / 主记录 / 突破 / 闸门页面 | `src/lib/rule-compose.js` | `tools/test-rule-compose.js` | 156 passed |
-| 摘要 / 时间轴 / 面板数据 / 类型文案 | `src/lib/rule-summary.js` | `tools/test-rule-summary.js` | 276 passed |
-| 宿主适配 / SW 运行时 / 运行态 | `src/lib/rule-host.js` / `src/lib/engine-runtime.js` | `tools/test-rule-host.js` / `tools/test-engine-runtime.js` | 63 + 241 passed |
-| 示例 A–D / B2 + 示例 E–I（5 类锁定）/ 多规则 / 时间异常端到端 | `tools/rule-engine-walkthrough.js` | 同文件 | 93 passed |
+| 两层合成 / 优先级 / 主记录 / 突破 / 闸门页面 | `src/lib/rule-compose.js` | `tools/test-rule-compose.js` | 173 passed |
+| 摘要 / 时间轴 / 面板数据 / 类型文案 | `src/lib/rule-summary.js` | `tools/test-rule-summary.js` | 291 passed |
+| 宿主适配 / SW 运行时 / 运行态 / 旧规则迁移 | `src/lib/rule-host.js` / `src/lib/engine-runtime.js` | `tools/test-rule-host.js` / `tools/test-engine-runtime.js` | 65 + 325 passed |
+| 弹窗快捷规则 → 完整 v2 | `src/lib/quick-rule.js` | `tools/test-quick-rule.js` | 389 passed |
+| 内容屏蔽计划合成 | `src/lib/rule-content.js` | `tools/test-rule-content.js` | 42 passed |
+| 示例 A–D / B2 + 示例 E–I（6 类锁定）/ 多规则 / 时间异常端到端 | `tools/rule-engine-walkthrough.js` | 同文件 | 93 passed |
 
 - 旧 v3「锁」功能已全部删除（存储键 / 消息 / 物化规则 / 书签标记 / UI / 11 语言 165 个键 / 旧测试与旧方案文档），SW 启动时一次性清理遗留数据。
-- **已接线可用**：SW `importScripts` 加载规则引擎与 `engine-runtime.js`，v2 规则不生成 DNR，由 `tabs.onUpdated` + 每分钟 heartbeat + `engine_boundary` alarm 统一判定；`ENGINE_*` 消息负责请求 / 解锁 / 突破 / 打开 / 保护 / 立即锁定。
+- **已接线可用**：SW `importScripts` 加载规则引擎与 `engine-runtime.js`；**所有规则都不生成 DNR**（manifest 不申请 `declarativeNetRequest`），由 `tabs.onUpdated` + 每分钟 heartbeat + `engine_boundary` alarm 统一判定；`ENGINE_*` 消息负责请求 / 解锁 / 突破 / 打开 / 保护 / 立即锁定。旧 DNR 运行时已删除。
 - **运行态**：`engineLimitUsage` / `engineGateOpens` / `engineGatePasses` / `engineTimedLocks`（local）+ `engineGateSessions`（session）经 `_runtime` 缓存 → `clock().runtime()` 注入时间层 / 合成；`TRACKING_HEARTBEAT` 结算后 fire-and-forget 调 `FFEngine.noteUsage()`；`ENGINE_LOCK_NOW` 写 `engineTimedLocks` 并 `enforceOpenTabs()`；纯闸门页面导航时按「规则 + 站点家族」累计 `engineGateOpens`，心跳跳过；等满后 `ENGINE_OPEN` 写 pass / 会话。
 - **拦截页**：`?r=engine&req=<id>` 展示命中规则、突破限制三档、自然解锁轮询、密码/模拟缴费/限时豁免、倒计时；`locked` 与 `TIME_ANOMALY` 无突破入口；`view.gate` 非空时显示 `#engine-gate-card`（数字 / 「请稍候…」+ 进度条 / 到点「继续」），未到点 `ENGINE_OPEN` 返回 `gateNotFinished`；旧普通拦截页仍保留。
-- **规则页**：锁定 → 规则里的「规则引擎」卡是**唯一规则 UI**；第 1 段选 5 类锁定，第 3 段按类型切面板（计划锁定 7×24 周历拖选），TIMED 卡有「立即锁定」，GATE 隐藏解锁 / 突破段，GATE / LIMIT 无时间轴；旧规则（`lockType=""`）保持旧判断方式，旧 Rule Manager / Block List / Allowlist / Never Track / 快速加规则卡 / 旧 Add Rule 弹窗已从 `index.html` 删除，旧规则在 SW 启动或 storage 变化时自动迁移为 v2（domain/urlPaths/instantBlock/schedules/activeDays）。
+- **规则页**：锁定 → 规则里的「规则引擎」卡是**唯一规则 UI**；第 1 段选 6 类锁定，第 3 段按类型切面板（计划锁定 7×24 周历拖选），TIMED 卡有「立即锁定」，GATE / CONTENT 隐藏解锁 / 突破段，GATE / LIMIT / CONTENT 无时间轴；旧规则（`lockType=""`）保持旧判断方式，旧 Rule Manager / Block List / Allowlist / Never Track / 快速加规则卡 / 旧 Add Rule 弹窗已从 `index.html` 删除，旧规则在 SW 启动或 storage 变化时自动迁移为 v2。引擎 UI 已拆到 `src/dashboard/modules/engine-rules-ui.js`，卡片骨架静态声明在 `index.html`。
 - **数据分析页**：「突破限制」统计卡（`az-ov-*`）读取 `ENGINE_OVERRIDE_STATS`：总次数 / 今日、原因排行、最近记录；空态静默。
 - 协议见 `docs/rule-engine-host-protocol.md`（v2.0）。`ENGINE_*` 用 session 存请求 / auth，local 存 grants / usage / log / overrides / 运行态三键。
 - 已知取舍：`isRuleTightening` 用未来 14 天、默认 5 分钟采样（纯 `evaluateTimeLayer` 每次会扫未来边界，太慢）；短于步长的 BLOCK 窗口可能漏判，UI 侧应异步执行。管理员豁免只保留协议位，UI 未开放 token 入口。限时计数只来自约 10 秒一次的心跳（尾段可能丢 10–15 秒）；闸门等待中回拨系统时间会让等待变长（`endsAt` 不回锚）；非必跑旧 ui-smoke target（`flow-engine-audit` / create-variants / edit-variants 等）仍按阶段 1 的「判断方式」DOM 写，未跟着更新。
-- 旧 `ui-smoke targets/flow-lock.mjs` 已随锁功能失效；新冒烟为 `targets/flow-engine-dashboard.mjs`（98 项）、`targets/flow-blocked-engine.mjs`（128 项）、`targets/flow-analytics.mjs`（108 项）、`targets/flow-categories.mjs`（20 项）、`targets/flow-custom-categories.mjs`（8 项），均需全绿；`RULE_ENGINE_VERSION="2.0"`。
+- 冒烟（DSH 工具箱，`--root` 指向本项目 `src`）：`flow-engine-dashboard` 145、`flow-blocked-engine` 130、`flow-analytics` 129、`flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、`flow-popup-audit` 6、`flow-settings-audit` 4，均需全绿；`RULE_ENGINE_VERSION="2.0"`。旧 `targets/flow-lock.mjs` 已随锁功能失效。
 
 ## 13. 冻结签名
 
-- 契约版本：`v2.0`
-- 冻结时间：2026-10-25（v1.0 冻结于 2026-10-24；v1.1 把强度层从旧两档改为突破限制三档 `open` / `reason` / `locked`；v2.0 把「判断方式」改为 5 类锁定 `lockType`：POMODORO / GATE / SCHEDULE / TIMED / LIMIT，空串保持阶段 1 旧行为，并新增限时 / 闸门运行态与「立即锁定」，与 `RULE_ENGINE_VERSION="2.0"` 对齐）
+- 契约版本：`v2.1`
+- 冻结时间：2026-11-23（v1.0 冻结于 2026-10-24；v1.1 把强度层从旧两档改为突破限制三档 `open` / `reason` / `locked`；v2.0 把「判断方式」改为 6 类锁定 `lockType`；v2.1 补齐 CONTENT 内容屏蔽、删除 DNR 第二套拦截、把旧配额迁移写进契约）
 - 变更流程：任何字段 / 判定顺序 / 枚举变更，必须先改本文并重新跑 §8 全表；子代理不得自行改契约。

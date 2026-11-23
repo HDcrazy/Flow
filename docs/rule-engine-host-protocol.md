@@ -1,8 +1,8 @@
-# 规则引擎宿主接线协议 v2.0（冻结）
+# 规则引擎宿主接线协议 v2.1（冻结）
 
-> 契约：`docs/rule-engine-contract.md` v2.0。本文只定义 SW ↔ dashboard ↔ blocked 的消息与视图结构。
+> 契约：`docs/rule-engine-contract.md` v2.1。本文只定义 SW ↔ dashboard ↔ blocked 的消息与视图结构。
 > 引擎纯函数在 `src/lib/rule-*.js`；宿主适配在 `src/lib/rule-host.js`；SW 运行时在 `src/lib/engine-runtime.js`。
-> 本轮目标：5 类锁定（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间，`lockType` 空 = 阶段 1 旧行为）在真实浏览器里可用；旧 `blockRules` 规则仍走原 DNR 路径，新规则（带 `timeModel` / `overrideConfig` / `segments` / `exceptions` / `lockType`）由新引擎接管，**不生成 DNR**。
+> 目标：6 类锁定（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽，`lockType` 空 = 阶段 1 旧行为）在真实浏览器里可用。**所有拦截统一由新引擎判定，不再生成 DNR / 不申请 `declarativeNetRequest` 权限**；旧 `blockRules` / `categoryRules` 在 SW 启动时单向迁移为 v2。
 
 ## 1. 数据与运行时
 
@@ -75,7 +75,7 @@
 - `rules` 是每条命中规则自己的明细；每条有自己的 `override` 档位，不随页面级改变。
 - `naturalUnlockAt` 来自 `blockPage`：所有命中 BLOCK 的规则都解除才给时间（取最晚），任一规则不会自动解除则为 `null`。
 - `gate` 来自 `blockPage.gate`：只在「所有命中 BLOCK 的规则都是 `lockType="GATE"`」时非空（多规则取最大等待秒数、`showDigits` 任一 false → false、`ruleIds` 列出全部）；混合 `GATE` + 非 `GATE` 或时间异常时为 `null`。`endsAt` 是首次判定时锚定的绝对时刻，轮询 / 重算不会往后推（命中规则集变了才重算）。`passes` 是等满之后要写的免计时状态：`stay` 写会话（当前站点家族），`once` 写当天标记；`reopen="every"`（缺省）没有 pass。
-- `lockType` 为空串 = 阶段 1 旧规则；5 类锁定取 `"POMODORO"` / `"GATE"` / `"SCHEDULE"` / `"TIMED"` / `"LIMIT"`。
+- `lockType` 为空串 = 阶段 1 旧规则；6 类锁定取 `"POMODORO"` / `"GATE"` / `"SCHEDULE"` / `"TIMED"` / `"LIMIT"` / `"CONTENT"`。CONTENT 不产生拦截页 / 时间层参与，只走 `CONTENT_PLAN_GET`。
 - `actions` 只含倒计时 / 提醒；页面级 `locked` 时 `steps=[]`。
 - `ENGINE_OVERRIDE` 成功后返回的 view 带 `overrideApplied=true`，并保留 `overrideReason`；有动作步骤时 `mode="actions"`，否则 `mode="open"`。
 
@@ -122,7 +122,7 @@
   2. `engineTargetForUrl` → 载入 v2 规则 / grants / settings → `evaluateOpenRequest`。
   3. `ALLOW` 且无动作 → 不动；`ALLOW` 有动作 → 存 view(mode=actions) → 跳 `blocked/index.html?r=engine&req=<id>`。
   4. `NORMAL_BLOCK` / `TIME_ANOMALY` → 存 view(mode=block) → 跳拦截页；纯闸门页面（`view.gate` 非空）先对每个闸门规则按「规则 + 站点家族」累计当天打开次数、按新次数重算 `seconds` / `endsAt`，再存 view 跳闸门页。等满后 `ENGINE_OPEN` 按 `gate.passes` 写 `engineGatePasses` / `engineGateSessions`。
-- `updateDNRRulesInternal` 的规则循环排除 v2 规则（`isEngineV2Rule`），新规则全部由 JS 导航判定。
+- 不再有 DNR 规则循环：`updateDNRRules()` 只触发旧数据迁移 + 刷新 badge，不调用任何 `declarativeNetRequest` API；所有规则由 JS 导航判定。
 - 每分钟 heartbeat 调 `FFEngine.enforceOpenTabs()`：扫描普通 tab，对 v2 规则重算，应拦就跳拦截页；记录自然解锁。**纯闸门页面（`blockPage.gate` 非空）跳过**：否则每分钟把打开次数 +1、等待时间越滚越长，还会反复把标签页拉走；混合页面（`gate=null`，含真锁）仍按普通拦截处理。
 - 请求记录被重算（`ENGINE_REQUEST_STATUS` / 解锁后）时，若前后都是同一组闸门规则，`gate.endsAt` 保留首次锚定值；规则集变了才换新的。
 - 拦截页关闭/跳转后写主记录 + 动作日志；`engineRequests` 保留到最终操作。
@@ -193,16 +193,16 @@ dashboard 用它构造 `clock.runtime(key)`（`runtimeForKey`）：`limit_<id>` 
 | 页面 | 必须做 |
 |---|---|
 | `blocked` | 读 view；突破卡（`open` 直接打开 / `reason` 填原因 / `locked` 显示不允许）；自然解锁轮询；解锁方法（密码/模拟缴费/限时/管理员）；倒计时；突破后按 actions 继续或 `ENGINE_OPEN`；终态日志；时间异常不显示突破。闸门页面（`view.gate` 非空）：显示 `#engine-gate-card`（`showDigits` 大号秒数 / 否则「请稍候…」+ 进度条），到 `endsAt` 出现「继续」`#engine-gate-continue` → `ENGINE_OPEN`；不显示突破 / 解锁 / 动作 / 自然解锁行；`gateNotFinished` 用 `retryAt` 重锚倒计时。 |
-| `dashboard` | 规则卡片（类型徽章 + 突破徽章、类型摘要、四层、状态、下一切换、解锁次数、时间轴）；新建/编辑/删除（第 1 段锁定类型下拉 + 第 3 段 5 套面板、计划锁定 7×24 周历拖选、对象白名单、突破档位、动作、解锁）；`locked` 密码验证 + 影响二次确认；TIMED 卡片「立即锁定」；GATE 隐藏解锁 / 突破段，GATE / LIMIT 不画时间轴；当前生效面板；突破限制统计卡；最近事件带原因（含 `limit_reached` / `manual_lock`）；验证弹窗用 `RULES_LIST.runtime` 构造 `clock.runtime`。 |
+| `dashboard` | 规则卡片（类型徽章 + 突破徽章、类型摘要、四层、状态、解锁次数、时间轴）；新建/编辑/删除（第 1 段 6 张锁定类型卡 + 第 3 段按类型切面板、计划锁定 7×24 周历拖选、对象白名单、突破档位、动作、解锁）；`locked` 密码验证 + 影响二次确认；TIMED 卡片「立即锁定」；GATE / CONTENT 隐藏解锁 / 突破段，GATE / LIMIT / CONTENT 不画时间轴；突破限制统计卡；验证弹窗用 `RULES_LIST.runtime` 构造 `clock.runtime`。 |
 | SW | 判定、grant、usage、日志、`engineOverrides`、保护守卫、导航、自然解锁、运行态三键（限时累计 / 闸门次数 / 立即锁定）、`noteUsage` 心跳接线。 |
 
-dashboard 的 5 类锁定 UI 要点（字段与 DOM id 见契约 §7.8）：
+dashboard 的 6 类锁定 UI 要点（字段与 DOM id 见契约 §7.8）：
 
-- 第 1 段「锁定类型」下拉 `#eng-f-lock-type`：番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间；旧规则多一个临时项（旧判断方式），改选新类型前确认「会清除旧时段 / 周期设置」。
-- 第 3 段按类型切 5 套面板：番茄钟（周期 / 可用 / 起点）、倒计时（基础秒 / 每次 +秒 / 显示数字）、计划锁定（方向 radio + 7×24 周历拖选 + 段列表）、锁定倒计时（每天固定时刻 + 时刻 / 时长 / 星期）、限定时间（每天可用分钟）。
+- 第 1 段「锁定类型」6 张可视卡（`#eng-f-lock-type` 已删除）：番茄钟 / 倒计时 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽；旧规则多一个临时项（旧判断方式），改选新类型前确认「会清除旧时段 / 周期设置」。
+- 第 3 段按类型切 6 套面板：番茄钟（周期 / 可用 / 起点）、倒计时（基础秒 / 每次 +秒 / 显示数字）、计划锁定（方向 radio + 7×24 周历拖选 + 段列表）、锁定倒计时（每天固定时刻 + 时刻 / 时长 / 星期）、限定时间（每天可用分钟）、内容屏蔽（关键词 / 滚动摩擦 / 屏数 / 每日总量 / 次数）。
 - 计划锁定周历：7 列 × 24h、15 分钟一格；拖选生成时段，跨多天合并 `days`，向上拖过起点自动拆两条（跨午夜），单击已有块删除（toast）。
-- GATE 隐藏第 4 段（解锁）/ 第 5 段（突破），保存强制 `overrideMode="open"` / `unlockEnabled=false` / `countdownSeconds=0`。
-- 卡片：类型徽章 + 类型摘要；TIMED 卡「立即锁定」→ `ENGINE_LOCK_NOW`；GATE / LIMIT 不画时间轴（`buildTimelineModel().hasTimeline===false`）；TIMED 手动锁生效时摘要追加「已锁定到 HH:MM」。
+- GATE / CONTENT 隐藏第 4 段（解锁）/ 第 5 段（突破），保存强制 `overrideMode="open"` / `unlockEnabled=false` / `countdownSeconds=0`。
+- 卡片：类型徽章 + 类型摘要；TIMED 卡「立即锁定」→ `ENGINE_LOCK_NOW`；GATE / LIMIT / CONTENT 不画时间轴（`buildTimelineModel().hasTimeline===false`）；TIMED 手动锁生效时摘要追加「已锁定到 HH:MM」。
 - 验证弹窗用 `RULES_LIST.runtime` 构造 `clock.runtime`：gate 显示「会先等 N 秒」、limit 显示「今日已用 X / Y 分钟」。
 
 ## 4. 文件
@@ -210,5 +210,5 @@ dashboard 的 5 类锁定 UI 要点（字段与 DOM id 见契约 §7.8）：
 - `src/lib/rule-host.js`：`engineTargetForUrl` / `engineDecisionView` / `enginePublicGate` / `createAnomalyDetector` / `ENGINE_PROTOCOL`。
 - `src/lib/engine-runtime.js`：`FFEngine` 运行时 + `ENGINE_*` 消息处理 + 运行态三键（`engineLimitUsage` / `engineGateOpens` / `engineTimedLocks`）。
 - `src/blocked/*`：引擎拦截页（含闸门卡 `#engine-gate-card`）。
-- `src/dashboard/*`：引擎规则页（5 类锁定 UI）+ 数据分析页突破统计卡。
+- `src/dashboard/*`：引擎规则页（6 类锁定 UI，拆到 `modules/engine-rules-ui.js`）+ 数据分析页突破统计卡。
 - 测试：`tools/test-rule-host.js` + `tools/test-engine-runtime.js` + `tools/rule-engine-walkthrough.js`（示例 A–I）。

@@ -97,8 +97,6 @@
               s.passcodeEnabled = typeof s.passcodeEnabled === "boolean" ? s.passcodeEnabled : false;
               s.passcodeHash = typeof s.passcodeHash === "string" ? s.passcodeHash : "";
               s.freeTimeHours = Array.isArray(s.freeTimeHours) ? s.freeTimeHours : [];
-              s.timeWarningEnabled = typeof s.timeWarningEnabled === "boolean" ? s.timeWarningEnabled : true;
-              s.timeWarningSecs = typeof s.timeWarningSecs === "number" ? s.timeWarningSecs : 60;
               s.maxGapSecs = typeof s.maxGapSecs === "number" ? s.maxGapSecs : 300;
               s.trackMedia = typeof s.trackMedia === "boolean" ? s.trackMedia : true;
               s.minVisitSecs = typeof s.minVisitSecs === "number" ? s.minVisitSecs : 0;
@@ -110,9 +108,6 @@
               s.dataRetentionDays = typeof s.dataRetentionDays === "number" ? s.dataRetentionDays : 365;
               s.autoBackupEnabled = typeof s.autoBackupEnabled === "boolean" ? s.autoBackupEnabled : false;
               s.showIdleBadge = typeof s.showIdleBadge === "boolean" ? s.showIdleBadge : false;
-              // v10.2：拦截页「打字写理由才解锁」——解锁需要输入的字数 + 放行分钟数
-              s.unlockReasonChars = typeof s.unlockReasonChars === "number" ? s.unlockReasonChars : 20;
-              s.unlockReasonMins = typeof s.unlockReasonMins === "number" ? s.unlockReasonMins : 5;
               s.lockAdjustTime = typeof s.lockAdjustTime === "boolean" ? s.lockAdjustTime : true;
               const lockFlags = ["lockDash", "lockSettings", "lockRules", "lockFreetime", "lockTweaks", "lockAdjustTime"];
               lockFlags.forEach(f => { s[f] = typeof s[f] === "boolean" ? s[f] : (f !== "lockDash" && f !== "lockSettings"); });
@@ -166,42 +161,12 @@
         _logErr("gLocal");
         const data = r || {};
         
-        // Data Guard: Sanitize cooldownConfig shape and types
-        if (data.cooldownConfig !== undefined) {
-          let cc = data.cooldownConfig;
-          if (typeof cc !== "object" || cc === null || Array.isArray(cc)) {
-            cc = {};
-          }
-          cc.domains = Array.isArray(cc.domains) ? cc.domains : [];
-          cc.settings = (typeof cc.settings === "object" && cc.settings !== null && !Array.isArray(cc.settings)) ? cc.settings : {};
-          for (const key of Object.keys(cc.settings)) {
-            if (cc.settings[key] && typeof cc.settings[key] === "object") {
-              let freq = cc.settings[key].frequency;
-              if (freq === "always") {
-                cc.settings[key].frequency = "everyVisit";
-              } else if (freq === "daily") {
-                cc.settings[key].frequency = "oncePerDay";
-              } else if (freq === "session") {
-                cc.settings[key].frequency = "every10min";
-              }
-              if (root.COOLDOWN_FREQS && !root.COOLDOWN_FREQS.includes(cc.settings[key].frequency)) {
-                cc.settings[key].frequency = "every10min";
-              }
-            }
-          }
-          cc.reasons = (typeof cc.reasons === "object" && cc.reasons !== null && !Array.isArray(cc.reasons)) ? cc.reasons : {};
-          data.cooldownConfig = cc;
-        }
         if (data.lastBackupAt === undefined) data.lastBackupAt = 0;
         if (data.blockPresets === undefined) {
           data.blockPresets = [];
         }
-        // v10.2：新策略的存储兜底（SW / 内容脚本 / 三个页面都靠这里拿到可用形状）
-        if (!Array.isArray(data.categoryRules)) data.categoryRules = [];
-        // 旧「锁」功能已删除；遗留 locks 键由 SW 启动时清理。
-        if (typeof data.hopGuardState !== "object" || data.hopGuardState === null || Array.isArray(data.hopGuardState)) data.hopGuardState = {};
-        if (typeof data.unlockWindows !== "object" || data.unlockWindows === null || Array.isArray(data.unlockWindows)) data.unlockWindows = {};
-        if (typeof data.cooldownEscalation !== "object" || data.cooldownEscalation === null || Array.isArray(data.cooldownEscalation)) data.cooldownEscalation = {};
+        // 旧 DNR / 冷却 / 临时解锁路径的兜底已删除：这些键只服务已删除的旧引擎，
+        // 不再在读取时凭空补默认值（否则启动 purge 后又被读回来，UI 继续误读）。
         if (typeof data.tabLimitSeen !== "object" || data.tabLimitSeen === null || Array.isArray(data.tabLimitSeen)) data.tabLimitSeen = {};
         if (typeof data.contentBlock !== "object" || data.contentBlock === null || Array.isArray(data.contentBlock)) {
           data.contentBlock = { enabled: false, keywords: [], scrollFriction: { enabled: false, screens: 3 }, targets: { mode: "all", domains: [] } };
@@ -227,7 +192,6 @@
               .slice(0, 500);
           }
         }
-        if (data.sessionLimitsState === undefined) data.sessionLimitsState = {};
         res(data);
       })
     );

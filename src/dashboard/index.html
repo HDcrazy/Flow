@@ -221,7 +221,6 @@
           <div class="card az-card az-ov-card" id="az-ov-card">
             <div class="az-card-hdr az-ov-hdr">
               <span class="ctit az-ov-title" id="az-ov-title">突破限制</span>
-              <span class="az-hint az-ov-total" id="az-ov-total">—</span>
             </div>
             <div id="az-ov-body" class="az-ov-body">
               <div class="az-ov-stats">
@@ -256,6 +255,19 @@
         </div>
       </div>
 
+      <div class="sm-tabs" id="sm-tabs" role="tablist" aria-label="Site Manager">
+        <button type="button" class="sm-tab is-active" data-pane="rules" role="tab" aria-selected="true" data-i18n="ruleManager">锁定规则</button>
+        <button type="button" class="sm-tab" data-pane="presets" role="tab" aria-selected="false" data-i18n="smartPresetsAndCategories">网站分类</button>
+        <button type="button" class="sm-tab" data-pane="tweaks" role="tab" aria-selected="false" data-i18n="advancedTweaks">页面微调</button>
+      </div>
+
+      <!-- 锁定规则：唯一的规则 UI。骨架在 HTML 里，模块负责填充内容。 -->
+      <div class="sm-pane is-active" id="sm-pane-rules" role="tabpanel" aria-label="Rules">
+        <div id="engine-rules-card" class="card eng-stack"></div>
+      </div>
+
+      <!-- 网站分类 -->
+      <div class="sm-pane" id="sm-pane-presets" role="tabpanel" aria-label="Categories">
       <div class="card">
         <div class="ctit"
           style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
@@ -265,14 +277,21 @@
             <button class="bs" id="btn-cat-collapse-all" type="button" data-i18n="expandAllCategories" style="font-size:12px; padding:6px 12px;">Expand all</button>
             <button class="bs" id="btn-restore-categories" type="button" data-i18n="restoreDefaultCategories" style="font-size:12px; padding:6px 12px; display:none;">Restore default categories</button>
             <button class="bs" id="btn-new-category" type="button" data-i18n="addCategory" style="font-size:12px; padding:6px 12px;">+ New Category</button>
-            <button class="bp" id="btn-open-tag-modal" style="font-size:12px; padding:6px 12px;" data-i18n="trackLabelSite">+ Track / Label Site</button>
           </div>
         </div>
         <div class="cat-squares" id="cat-squares" style="margin-top:16px;"></div>
         <div id="cat-groups" style="margin-top:20px"></div>
       </div>
+      </div><!-- /sm-pane-presets -->
 
-
+      <!-- 页面微调：granular blocks 由 renderGranularBlocksUI 填充 #ff-granular-host -->
+      <div class="sm-pane" id="sm-pane-tweaks" role="tabpanel" aria-label="Tweaks">
+        <div class="card">
+          <div class="ctit" data-i18n="advancedSiteTweaksTitle">高级网站微调</div>
+          <p class="pdesc" style="margin:6px 0 0;" data-i18n="advancedSiteTweaksDesc">在支持的网站上隐藏令人分心的界面元素。</p>
+          <div id="ff-granular-host"></div>
+        </div>
+      </div>
     </section>
 
     <section class="tab" id="tab-settings" role="tabpanel" aria-labelledby="tab-btn-settings">
@@ -284,67 +303,9 @@
       </div>
 
       <div class="settings-two-col-layout settings-grid-aligned">
-<!-- Appearance Card -->
-        <div class="card">
-          <div class="ctit" data-i18n="appearance">Appearance</div>
-          <div class="theme-selector range-selector" style="display:flex;gap:4px;margin-bottom:16px;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:4px;">
-            <button id="btn-dark-mode" class="vtab" style="flex:1;min-width:100px;padding:12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;"><span data-icon="moon" data-icon-size="16" style="margin-right:8px;"></span><span data-i18n="themeDark">Dark</span></button>
-            <button id="btn-light-mode" class="vtab" style="flex:1;min-width:100px;padding:12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;"><span data-icon="sun" data-icon-size="16" style="margin-right:8px;"></span><span data-i18n="themeLight">Light</span></button>
-          </div>
-          <div class="trow" style="padding-top:16px;padding-bottom:0;border-bottom:none;">
-            <div>
-              <label for="lang-sel" class="tlbl" style="display:block; cursor:pointer;" data-i18n="languageOverride">Language / Idioma</label>
-              <div class="tdesc" data-i18n="languageOverrideDesc">Override the default browser language for the extension.</div>
-            </div>
-            <select id="lang-sel" class="sel" style="width:160px; padding:6px; background:transparent; border:1px solid var(--bd); color:var(--tx); border-radius:8px; outline:none;">
-              <option value="auto" data-i18n="langAuto">System Default</option>
-              <option value="en">English</option>
-              <option value="es">Español</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="pt_BR">Português (Brasil)</option>
-              <option value="ru">Русский</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-              <option value="zh_CN">简体中文</option>
-              <option value="zh_TW">繁體中文 (台灣)</option>
-              <option value="zh_HK">繁體中文 (香港)</option>
-            </select>
-          </div>
-        </div>
 
-<!-- Support & Feedback Card -->
-        <div class="card" style="border-color:var(--blue-bd) !important">
-          <div class="ctit" data-i18n="supportFeedbackHeader">Support &amp; Feedback</div>
-          <div class="trow"
-            style="border-top:none; padding-top:0; border-bottom:none; padding-bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-            <div>
-              <div class="tlbl" data-i18n="submitFeedbackHeader">Submit Feature Requests &amp; Bug Reports</div>
-              <div class="tdesc" data-i18n="submitFeedbackDesc">Help us improve Flow! Share your ideas, suggestions, or report any bugs.</div>
-            </div>
-            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-              <a href="https://github.com/HDcrazy/Flow"
-                target="_blank" class="bs support-btn"
-                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
-                <span data-icon="github" data-icon-size="16"></span>
-                <span>GitHub</span>
-              </a>
-              <a href="https://github.com/HDcrazy/Flow/blob/main/TRANSLATING.md"
-                target="_blank" class="bs support-btn"
-                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
-                <span data-icon="translate" data-icon-size="16"></span>
-                <span data-i18n="helpTranslateBtn">Help Translate</span>
-              </a>
-              <a href="https://github.com/HDcrazy/Flow/blob/main/CHANGELOG.md"
-                target="_blank" class="bs support-btn"
-                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
-                <span data-icon="doc" data-icon-size="16"></span>
-                <span data-i18n="changelogBtn">Changelog</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
+<!-- 两列均衡：左列 = 计时引擎 + 徽章；右列 = 外观 / 拦截行为 / 数据 / 支持。窄屏单列。 -->
+        <div class="settings-col">
 <!-- Card 1: Tracking Engine -->
         <div class="card">
           <div class="ctit" data-i18n="trackingEngine">Tracking Engine</div>
@@ -415,55 +376,6 @@
             <label class="tog tog-lg"><input type="checkbox" id="tog-track-local" /><span class="ttrack"></span></label>
           </div>
         </div>
-
-<!-- Card 2: Blocking Behavior -->
-        <div class="card">
-          <div class="ctit" data-i18n="blockingBehavior">Blocking Behavior</div>
-          
-          <div class="trow" style="border-top:none;padding-top:0">
-            <div>
-              <label for="tog-fun" class="tlbl" style="display:block; cursor:pointer;" data-i18n="showFunnyBlockedPage">Show funny blocked page</label>
-            </div><label class="tog tog-lg"><input type="checkbox" id="tog-fun" checked /><span class="ttrack"></span></label>
-          </div>
-
-          <div class="trow">
-            <div>
-              <label for="time-warn-secs" class="tlbl" style="display:block; cursor:pointer;" data-i18n="timeLimitWarning">Time limit warning before block</label>
-              <div class="tdesc" data-i18n="timeLimitWarningDesc">Show a warning this many seconds before a site is blocked.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px"><input type="number" id="time-warn-secs"
-                class="num inp" min="5" max="300" value="60" style="width:72px" data-i18n-title="secondsBeforeBlock" title="Seconds before block" /><span style="font-size:13px;color:var(--tx2);font-weight:700" data-i18n="sec">sec</span><label class="tog tog-lg"><input
-                  type="checkbox" id="tog-time-warn" checked /><span class="ttrack"></span></label></div>
-          </div>
-          
-          <div class="trow" style="border-bottom:none;padding-bottom:0">
-            <div>
-              <label for="tab-limit-input" class="tlbl" style="display:block; cursor:pointer;" data-i18n="tabLimiter">Tab limiter per domain</label>
-              <div class="tdesc" data-i18n="tabLimiterDesc">Set 0 to disable.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px"><input type="number" id="tab-limit-input"
-                class="num inp" min="0" max="20" value="0" /><span style="font-size:15px;color:var(--tx2);font-weight:700" data-i18n="tabsMax">tabs max</span></div>
-          </div>
-
-          <!-- v10.2 拦截页解锁：要打多少字、换多少分钟的放行 -->
-          <div class="trow" style="border-bottom:none;padding-bottom:0;flex-wrap:wrap;">
-            <div class="ff-unlock-desc">
-              <label for="unlock-chars-input" class="tlbl" style="display:block; cursor:pointer;" data-i18n="unlockReasonChars">Unlock needs a typed reason</label>
-              <div class="tdesc" data-i18n="unlockReasonCharsDesc">Characters you must type on the blocked page to get a pass. 0 = no unlock button.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-              <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
-                <input type="number" id="unlock-chars-input" class="num inp" min="0" max="200" value="20" style="width:80px" />
-                <span style="font-size:14px;color:var(--tx2);font-weight:700" data-i18n="charsShort">chars</span>
-              </span>
-              <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">
-                <input type="number" id="unlock-mins-input" class="num inp" min="1" max="120" value="5" style="width:80px" />
-                <span style="font-size:14px;color:var(--tx2);font-weight:700" data-i18n="minutesShort">min</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
 <!-- Card 4: Badge Display -->
         <div class="card">
           <div class="ctit" data-i18n="badgeDisplay">Badge Display</div>
@@ -484,7 +396,50 @@
             <label class="tog tog-lg"><input type="checkbox" id="tog-idle-badge" checked /><span class="ttrack"></span></label>
           </div>
         </div>
+        </div>
+        <div class="settings-col">
+<!-- Appearance Card -->
+        <div class="card">
+          <div class="ctit" data-i18n="appearance">Appearance</div>
+          <div class="theme-selector range-selector" style="display:flex;gap:4px;margin-bottom:16px;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:4px;">
+            <button id="btn-dark-mode" class="vtab" style="flex:1;min-width:100px;padding:12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;"><span data-icon="moon" data-icon-size="16" style="margin-right:8px;"></span><span data-i18n="themeDark">Dark</span></button>
+            <button id="btn-light-mode" class="vtab" style="flex:1;min-width:100px;padding:12px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;"><span data-icon="sun" data-icon-size="16" style="margin-right:8px;"></span><span data-i18n="themeLight">Light</span></button>
+          </div>
+          <div class="trow" style="padding-top:16px;padding-bottom:0;border-bottom:none;">
+            <div>
+              <label for="lang-sel" class="tlbl" style="display:block; cursor:pointer;" data-i18n="languageOverride">Language / Idioma</label>
+              <div class="tdesc" data-i18n="languageOverrideDesc">Override the default browser language for the extension.</div>
+            </div>
+            <select id="lang-sel" class="sel" style="width:160px; padding:6px; background:transparent; border:1px solid var(--bd); color:var(--tx); border-radius:8px; outline:none;">
+              <option value="auto" data-i18n="langAuto">System Default</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="pt_BR">Português (Brasil)</option>
+              <option value="ru">Русский</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="zh_CN">简体中文</option>
+              <option value="zh_TW">繁體中文 (台灣)</option>
+              <option value="zh_HK">繁體中文 (香港)</option>
+            </select>
+          </div>
+        </div>
+<!-- Card 2: Blocking Behavior -->
+        <div class="card">
+          <div class="ctit" data-i18n="blockingBehavior">Blocking Behavior</div>
+          
+          <div class="trow" style="border-bottom:none;padding-bottom:0">
+            <div>
+              <label for="tab-limit-input" class="tlbl" style="display:block; cursor:pointer;" data-i18n="tabLimiter">Tab limiter per domain</label>
+              <div class="tdesc" data-i18n="tabLimiterDesc">Set 0 to disable.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px"><input type="number" id="tab-limit-input"
+                class="num inp" min="0" max="20" value="0" /><span style="font-size:15px;color:var(--tx2);font-weight:700" data-i18n="tabsMax">tabs max</span></div>
+          </div>
 
+        </div>
 <!-- Card 5: Data & Rollover -->
         <div class="card">
           <div class="ctit" data-i18n="dataRollover">Data &amp; Rollover</div>
@@ -521,7 +476,38 @@
             </select>
           </div>
         </div>
-
+<!-- Support & Feedback Card -->
+        <div class="card" style="border-color:var(--blue-bd) !important">
+          <div class="ctit" data-i18n="supportFeedbackHeader">Support &amp; Feedback</div>
+          <div class="trow"
+            style="border-top:none; padding-top:0; border-bottom:none; padding-bottom:0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <div class="tlbl" data-i18n="submitFeedbackHeader">Submit Feature Requests &amp; Bug Reports</div>
+              <div class="tdesc" data-i18n="submitFeedbackDesc">Help us improve Flow! Share your ideas, suggestions, or report any bugs.</div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <a href="https://github.com/HDcrazy/Flow"
+                target="_blank" class="bs support-btn"
+                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
+                <span data-icon="github" data-icon-size="16"></span>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/HDcrazy/Flow/blob/main/TRANSLATING.md"
+                target="_blank" class="bs support-btn"
+                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
+                <span data-icon="translate" data-icon-size="16"></span>
+                <span data-i18n="helpTranslateBtn">Help Translate</span>
+              </a>
+              <a href="https://github.com/HDcrazy/Flow/blob/main/CHANGELOG.md"
+                target="_blank" class="bs support-btn"
+                style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; font-weight:700; border-radius:12px; font-size:13px; background:transparent !important; color:var(--tx2) !important; border:1px solid var(--bd) !important; transition:var(--trans);">
+                <span data-icon="doc" data-icon-size="16"></span>
+                <span data-i18n="changelogBtn">Changelog</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
 <!-- Backup & Restore Card -->
         <div class="card" style="grid-column: 1 / -1;">
           <div class="ctit" data-i18n="backupRestoreHeader">Backup &amp; Restore</div>
@@ -621,165 +607,7 @@
       </div>
     </div>
 
-  <!-- ═══════ ADD/EDIT BLOCK PRESET MODAL ═══════ -->
-  <div id="add-preset-modal" class="overlay hide" style="z-index:9000;" role="dialog" aria-modal="true" aria-labelledby="add-preset-modal-title">
-    <div class="card" style="width:100%; max-width:600px; padding:0; display:flex; flex-direction:column; max-height:85vh; overflow:hidden;">
-      <div style="padding:24px 32px 16px; border-bottom:1px solid var(--bd); display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
-        <h2 id="add-preset-modal-title" style="font-size:20px; font-weight:800; color:var(--tx); margin:0;" data-i18n="createBlockPreset">Create Block Preset</h2>
-        <button id="add-preset-modal-close" style="background:none; border:none; color:var(--tx3); cursor:pointer; padding:4px; display:inline-flex; align-items:center; justify-content:center;" aria-label="Close Add/Edit Block Preset Modal">
-          <span data-icon="close" data-icon-size="20"></span>
-        </button>
-      </div>
-
-      <div style="padding:24px 32px; overflow-y:auto; flex:1;">
-        <input type="hidden" id="p-id" />
-        <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px;">
-          <div>
-            <label for="p-preset-name" class="slbl" style="margin-bottom:8px; display:block;" data-i18n="presetName">Preset Name</label>
-            <input type="text" id="p-preset-name" class="inp" data-i18n-placeholder="egPresetName" autocomplete="off" />
-          </div>
-
-          <div>
-            <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="rulesConfiguration">Rules Configuration</label>
-            <div style="display:flex; flex-direction:column; gap:12px">
-              <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
-                <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-limit" style="width:20px; height:20px" />
-                  <span style="font-weight:700; font-size:15px" data-i18n="dailyTimeLimit">Daily time limit</span>
-                </label>
-                <div id="pf-tl" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
-                  <label for="p-lim" class="slbl" style="margin-bottom:8px; display:block;"><span data-i18n="dailyLimitMinutes">Daily limit (minutes)</span> <span style="font-weight:normal; color:var(--tx3); font-size:12px; margin-left:4px" data-i18n="defaultInstant">(0 = always blocked)</span></label>
-                  <input type="number" id="p-lim" class="num inp" min="0" max="1440" value="30" style="width:100%" />
-                </div>
-              </div>
-
-              <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
-                <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-session" style="width:20px; height:20px" />
-                  <span style="font-weight:700; font-size:15px" data-i18n="perSessionLimit">Per-Session Limit</span>
-                </label>
-                <div id="pf-session" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
-                  <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="sessionSettings">Session Settings</label>
-                  <div style="display:flex; gap:16px;">
-                    <div style="flex:1;">
-                      <label for="p-session-limit" class="slbl" style="margin-bottom:8px; display:block; font-size:12px; color:var(--tx2);" data-i18n="timeLimitMinutes">Time Limit (minutes)</label>
-                      <input type="number" id="p-session-limit" class="inp num" min="1" max="180" value="5" style="width:100%" />
-                    </div>
-                    <div style="flex:1;">
-                      <label for="p-session-cooldown" class="slbl" style="margin-bottom:8px; display:block; font-size:12px; color:var(--tx2);" data-i18n="breakCooldownMinutes">Break / Cooldown (minutes)</label>
-                      <input type="number" id="p-session-cooldown" class="inp num" min="1" max="180" value="10" style="width:100%" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
-                <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-schedule" style="width:20px; height:20px" />
-                  <span style="font-weight:700; font-size:15px" data-i18n="scheduleBased">Schedule based</span>
-                </label>
-                <div id="pf-sc" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
-                  <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="timeWindows">Time windows</label>
-                  <div id="p-schedule-slots"></div>
-                  <button class="bs" id="add-p-sched-slot" style="margin-top:16px; width:100%" data-i18n="addWindow">+ Add window</button>
-                </div>
-              </div>
-
-              <div style="border:1px solid var(--bd); border-radius:12px; background:var(--bg3); overflow:hidden;">
-                <label style="display:flex; align-items:center; gap:16px; cursor:pointer; padding:16px 20px;">
-                  <input type="checkbox" id="p-mode-cooldown" style="width:20px; height:20px" />
-                  <span style="font-weight:700; font-size:15px" data-i18n="cooldownSite">Cool-down site</span>
-                </label>
-                <div id="pf-cd" style="display:none; padding:16px; border-top:1px solid var(--bd); background:var(--bg2)">
-                  <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="cooldownSettings">Cool-down Settings</label>
-                  <div style="display:flex; gap:16px;">
-                    <div style="flex:1;">
-                      <label for="p-cd-wait" class="slbl" style="margin-bottom:8px; display:block; font-size:12px; color:var(--tx2);" data-i18n="waitTimeSec">Wait Time (sec)</label>
-                      <input type="number" id="p-cd-wait" class="inp num" min="1" max="120" value="10" style="width:100%" />
-                    </div>
-                    <div style="flex:1;">
-                      <label for="p-cd-freq" class="slbl" style="margin-bottom:8px; display:block; font-size:12px; color:var(--tx2);" data-i18n="frequency">Frequency</label>
-                      <select id="p-cd-freq" class="sel" style="width:100%">
-                        <option value="everyVisit" data-i18n="everyVisit">Every visit</option>
-                        <option value="oncePerDay" data-i18n="oncePerDay">Once a day</option>
-                        <option value="every10min" data-i18n="every10min">Every 10 min</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div style="padding-left:16px; border-left:2px solid var(--blue); margin-top:24px; margin-bottom:24px;">
-              <label class="slbl" style="margin-bottom:8px; display:block;" data-i18n="activeDays">Active Days</label>
-              <div style="display:flex; gap:8px; flex-wrap:wrap" id="p-days-grid">
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="0" checked> <span data-i18n="sun">Sun</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="1" checked> <span data-i18n="mon">Mon</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="2" checked> <span data-i18n="tue">Tue</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="3" checked> <span data-i18n="wed">Wed</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="4" checked> <span data-i18n="thu">Thu</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="5" checked> <span data-i18n="fri">Fri</span></label>
-                <label style="display:flex; align-items:center; gap:4px; font-size:13px; font-weight:600; cursor:pointer; padding:6px 10px; border:1px solid var(--bd); border-radius:8px; background:var(--bg3)"><input type="checkbox" class="p-day-cb" value="6" checked> <span data-i18n="sat">Sat</span></label>
-              </div>
-            </div>
-
-            <div style="display:flex; gap:16px;">
-              <div style="flex:1;">
-                <label for="p-redir" class="slbl" style="margin-bottom:8px; display:block;" data-i18n="redirectToOptional">Redirect To (Optional)</label>
-                <input type="text" id="p-redir" class="inp" data-i18n-placeholder="egRedirect" autocomplete="off" />
-              </div>
-            </div>
-
-            <!-- v10.2 预设也带上新策略，不然预设和规则是两套世界 -->
-            <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--bd);">
-              <label for="p-urlpaths" class="slbl" style="margin-bottom:6px; display:block;" data-i18n="urlPaths">Only these paths (optional)</label>
-              <input type="text" id="p-urlpaths" class="inp" placeholder="/shorts, /explore" autocomplete="off" />
-              <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:12px;">
-                <div style="flex:1; min-width:150px;">
-                  <label for="p-jitter" class="slbl" style="margin-bottom:6px; display:block;" data-i18n="scheduleJitter">Schedule jitter (minutes)</label>
-                  <input type="number" id="p-jitter" class="num inp" min="0" max="60" value="0" style="width:100%;" />
-                </div>
-                <div style="flex:1; min-width:150px;">
-                  <label style="display:flex; align-items:center; gap:8px; margin-top:24px;">
-                    <input type="checkbox" id="p-cd-escalate" style="width:18px; height:18px;" />
-                    <span class="tlbl" style="margin:0;" data-i18n="cooldownEscalate">Cool-down doubles every unlock</span>
-                  </label>
-                </div>
-              </div>
-              <label style="display:flex; align-items:center; gap:10px; margin-top:14px;">
-                <input type="checkbox" id="p-hop-enable" style="width:18px; height:18px;" />
-                <span class="tlbl" style="margin:0;" data-i18n="hopGuard">Anti-hopping guard</span>
-              </label>
-              <div style="display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;">
-                <div style="flex:1; min-width:110px;">
-                  <label for="p-hop-visits" class="slbl" style="margin-bottom:6px; display:block;" data-i18n="hopGuardVisits">Visits allowed</label>
-                  <input type="number" id="p-hop-visits" class="num inp" min="2" max="50" value="5" style="width:100%;" />
-                </div>
-                <div style="flex:1; min-width:110px;">
-                  <label for="p-hop-window" class="slbl" style="margin-bottom:6px; display:block;" data-i18n="hopGuardWindow">Per window (min)</label>
-                  <input type="number" id="p-hop-window" class="num inp" min="1" max="120" value="10" style="width:100%;" />
-                </div>
-                <div style="flex:1; min-width:110px;">
-                  <label for="p-hop-block" class="slbl" style="margin-bottom:6px; display:block;" data-i18n="hopGuardBlock">Block for (min)</label>
-                  <input type="number" id="p-hop-block" class="num inp" min="1" max="180" value="10" style="width:100%;" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      
-      <div style="padding: 16px 32px 24px; border-top: 1px solid var(--bd); display: flex; gap: 12px; justify-content: flex-end; flex-shrink: 0;">
-        <button class="bs" id="btn-cancel-preset" style="padding: 10px 20px;" data-i18n="cancel">Cancel</button>
-        <button class="bp" id="btn-save-preset" style="padding: 10px 20px; font-size: 13px; font-weight: 700;" data-i18n="savePreset">Save Preset</button>
-      </div>
-    </div>
-  </div>
-
-
-
-
-
-    <div id="toast" class="toast hide" role="status" aria-live="polite"></div>    <div id="heatmap-tooltip"></div>
+<div id="toast" class="toast hide" role="status" aria-live="polite"></div>    <div id="heatmap-tooltip"></div>
 
 
     <script src="../lib/constants.js"></script>

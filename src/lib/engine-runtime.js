@@ -1424,6 +1424,173 @@
     return { ok: true, log: log.slice(-limit).reverse() };
   }
 
+  // ── 旧规则 → v2 迁移（P0-1）────────────────────────────────────────
+  // 旧弹窗写的是 timeLimitEnabled/dailyLimitSecs、sessionLimit*、cooldown*、hopGuard*；
+  // 旧 DNR 引擎删除后，这些字段必须显式映射成 v2 锁定类型，否则
+  // migrateLegacyRules() 把它们归一化成 v2 后没人执行 ——「每天 15 分钟」会变成
+  // 永远放行。映射规则（任务 P0-1 / docs 契约 §0 不变量 9）：
+  //   时段（scheduleEnabled）→ SCHEDULE
+  //   限时（timeLimitEnabled + dailyLimitSecs>0）→ LIMIT，dailyMins=ceil(secs/60)
+  //   番茄钟（sessionLimitEnabled）→ POMODORO，(limit+cooldown)/60 周期、limit/60 可用
+  //   冷却（cooldownEnabled）→ GATE，seconds=cooldownTimer，递增=+5s
+  //   hopGuard → v2 无等价语义，丢弃并记 legacy_dropped（不伪造锁定类型）
+  //   instantBlock → 额外一条永远 BLOCK 的 v2 规则
+  // 一条旧规则同时启用多个特性时按「时段 > 限时 > 番茄钟 > 闸门」拆成多条，
+  // id 加 __<key> 后缀、name 加「· 时段/· 限时/…」；同 target 多规则由合成层取严。
+  var LEGACY_QUOTA_KEYS = [
+    "timeLimitEnabled", "dailyLimitSecs",
+    "sessionLimitEnabled", "sessionLimitSecs", "sessionCooldownSecs",
+    "cooldownEnabled", "cooldownTimer", "cooldownFrequency", "cooldownEscalate",
+    "hopGuardEnabled", "hopGuardVisits", "hopGuardWindowMins", "hopGuardBlockMins",
+    "scheduleEnabled", "scheduleJitterMins",
+  ];
+
+  function legacyPosNum(v, dflt) {
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? n : dflt;
+  }
+  function legacyCeilMins(secs, dflt) {
+    var m = Math.ceil(legacyPosNum(secs, 0) / 60);
+    return m > 0 ? m : dflt;
+  }
+  // 旧 cooldownFrequency → v2 gate.reopen。every10min / oncePerDay 是近似映射：
+  // v2 没有「每 10 分钟重新计时」，用 stay（同一站点家族不重新计时）表达最接近。
+  function legacyGateReopen(freq) {
+    var s = String(freq == null ? "" : freq).toLowerCase();
+    if (s === "every10min") return "stay";
+    if (s === "onceperday") return "once";
+    return "every";
+  }
+  function legacyFlags(r) {
+    return {
+      schedule: r.scheduleEnabled === true || r.mode === "schedule",
+      limit: r.timeLimitEnabled === true && Number(r.dailyLimitSecs) > 0,
+      pomodoro: r.sessionLimitEnabled === true,
+      gate: r.cooldownEnabled === true,
+      hopGuard: r.hopGuardEnabled === true,
+      instant: r.instantBlock === true || r.mode === "always",
+    };
+  }
+  function hasLegacyQuotaFields(r) {
+    return LEGACY_QUOTA_KEYS.some(function (k) {
+      return Object.prototype.hasOwnProperty.call(r || {}, k);
+    });
+  }
+  function stripLegacyQuotaFields(rule) {
+    LEGACY_QUOTA_KEYS.forEach(function (k) { delete rule[k]; });
+    delete rule.schedules;
+    delete rule.scheduleStart;
+    delete rule.scheduleEnd;
+    delete rule.activeDays;
+    return rule;
+  }
+
+  // 纯函数：一条旧规则 → 0..N 条完整 v2 规则。SW 的 categoryRules 迁移复用。
+  function buildLegacyV2Rules(raw, nowTs) {
+    var r = raw || {};
+    var flags = legacyFlags(r);
+    var ts = Number(nowTs) || now();
+    var expiredTemp = !!(r.expiresAt && Number(r.expiresAt) <= ts);
+    var expiresDate = (!expiredTemp && r.expiresAt)
+      ? root.localDateKey(Number(r.expiresAt), undefined) : null;
+    var paused = r.paused === true;
+    var baseId = String(r.id || ("rule_" + root.ruleStableHash(JSON.stringify(r))));
+    var baseName = String(r.name || r.domain || baseId);
+
+    function baseRaw() {
+      var o = Object.assign({}, r);
+      delete o._configErrors;
+      delete o._engineV2;
+      delete o.paused;
+      // 旧字段只在对应变体里重新补语义；通用变体不继承 schedules / activeDays。
+      LEGACY_QUOTA_KEYS.forEach(function (k) { delete o[k]; });
+      delete o.schedules;
+      delete o.scheduleStart;
+      delete o.scheduleEnd;
+      delete o.activeDays;
+      return o;
+    }
+
+    var specs = [];
+    if (flags.schedule) {
+      specs.push({ key: "schedule", label: "时段", patch: {
+        lockType: "SCHEDULE", schedule: { direction: "lock" }, segments: [],
+      }, keepSchedule: true });
+    }
+    if (flags.limit) {
+      specs.push({ key: "limit", label: "限时", patch: {
+        lockType: "LIMIT",
+        limit: { dailyMins: Math.max(1, Math.ceil(Number(r.dailyLimitSecs) / 60)) },
+        segments: [],
+      } });
+    }
+    if (flags.pomodoro) {
+      var allowSecs = legacyPosNum(r.sessionLimitSecs, 300);
+      var cooldownSecs = legacyPosNum(r.sessionCooldownSecs, 600);
+      var period = Math.max(5, Math.ceil((allowSecs + cooldownSecs) / 60));
+      var allow = Math.max(1, legacyCeilMins(allowSecs, 5));
+      if (allow >= period) allow = period - 1;
+      specs.push({ key: "pomodoro", label: "番茄钟", patch: {
+        lockType: "POMODORO",
+        pomodoro: { periodMins: period, allowMins: allow },
+      } });
+    }
+    if (flags.gate) {
+      specs.push({ key: "gate", label: "闸门", patch: {
+        lockType: "GATE",
+        gate: {
+          seconds: Math.max(1, Math.round(legacyPosNum(r.cooldownTimer, 10))),
+          incrementSeconds: r.cooldownEscalate === true ? 5 : 0,
+          showDigits: true,
+          reopen: legacyGateReopen(r.cooldownFrequency),
+        },
+        segments: [],
+      } });
+    }
+    // instantBlock 与配额特性同时存在时也要保留：加一条永远 BLOCK 的 v2 规则，
+    // 而不是把它塞进 SCHEDULE / LIMIT（那会改掉「永远拦」的语义）。
+    if (flags.instant) {
+      specs.push({ key: "always", label: "永久拦截", patch: {
+        lockType: "", timeModel: "BLACKLIST", defaultState: "BLOCK",
+        segments: [], instantBlock: true,
+      } });
+    }
+
+    var list = specs.length ? specs : [{ key: "base", label: "", patch: {} }];
+    var multi = list.length > 1;
+    var out = [];
+    list.forEach(function (spec) {
+      var o = baseRaw();
+      Object.keys(spec.patch || {}).forEach(function (k) { o[k] = spec.patch[k]; });
+      if (spec.keepSchedule) {
+        o.schedules = Array.isArray(r.schedules) ? r.schedules : [];
+        o.scheduleStart = r.scheduleStart;
+        o.scheduleEnd = r.scheduleEnd;
+        o.activeDays = r.activeDays;
+      }
+      var n;
+      try { n = root.normalizeRule(o); } catch (_) { return; }
+      var rule = Object.assign({}, n);
+      delete rule._configErrors;
+      delete rule._engineV2;
+      delete rule.enforcement;
+      stripLegacyQuotaFields(rule);
+      rule.id = multi ? (baseId + "__" + spec.key) : baseId;
+      rule.name = multi ? (baseName + " · " + spec.label) : baseName;
+      // 暂停 / 过期临时规则迁移后保持「不执行」，不能借迁移复活。
+      rule.enabled = paused ? false : (expiredTemp ? false : n.enabled !== false);
+      rule.paused = false;
+      // 临时屏蔽语义保留：旧 expiresAt 改走 effectiveTo（迁移后禁用它自己再变回来）。
+      rule.expiresAt = null;
+      rule.effectiveTo = rule.effectiveTo || expiresDate;
+      rule.updatedAt = ts;
+      rule._migratedV2 = true;
+      out.push(rule);
+    });
+    return { rules: out, droppedHopGuard: flags.hopGuard };
+  }
+  root.buildLegacyV2Rules = buildLegacyV2Rules;
+
   async function migrateLegacyRules() {
     try {
       var loc = await localGet([LOCAL_RULES]);
@@ -1441,6 +1608,26 @@
           fixed.paused = false;
           dirty = true;
         }
+        // 旧配额字段 → v2 锁定类型（P0-1）。只在「lockType 为空且还没迁移过」时拆分；
+        // 已迁移规则（有 _migratedV2 或 lockType）不得重复拆分。
+        if (!r.lockType && !r._migratedV2 && hasLegacyQuotaFields(r)) {
+          var built = buildLegacyV2Rules(r, now());
+          if (built.rules.length) {
+            list.splice.apply(list, [i, 1].concat(built.rules));
+            i += built.rules.length - 1;
+            changed = true;
+            if (built.droppedHopGuard) {
+              console.warn("[FF] hopGuard 在 v2 没有等价语义，已丢弃（规则 " + (r.id || r.domain || "?") + "）");
+              await logEvent({
+                type: "legacy_dropped",
+                ruleId: String(r.id || ""),
+                field: "hopGuard",
+                reason: "no_v2_equivalent",
+              });
+            }
+            continue;
+          }
+        }
         // 旧字段：enforcement / skipNormalBlock / requireReason / reasonMinChars / protectionConfig.blockPage。
         // 只要还带着这些键，就按新模型重写一遍（normalizeRule 负责推导 overrideConfig）。
         var hasLegacyOverrideKeys = !!(r.enforcement ||
@@ -1449,9 +1636,11 @@
             r.actionConfig.reasonMinChars !== undefined)) ||
           (r.protectionConfig && r.protectionConfig.blockPage !== undefined));
         var missingOverride = !r.overrideConfig || !r.overrideConfig.mode;
+        var quotaDirty = hasLegacyQuotaFields(r);
         var isV2 = root.isEngineV2Rule(r);
         if (isV2) {
           if (!hasLegacyOverrideKeys && !missingOverride) {
+            if (quotaDirty) { stripLegacyQuotaFields(fixed); dirty = true; }
             if (dirty) { list[i] = fixed; changed = true; }
             continue;
           }
@@ -1475,11 +1664,12 @@
             _migratedV2: true,
           });
           delete fixed.enforcement;
+          stripLegacyQuotaFields(fixed);
           list[i] = fixed;
           changed = true;
           continue;
         }
-        if (!isV2 && !hasLegacyOverrideKeys && !missingOverride) continue;
+        // 旧 DNR 引擎已删除：所有还没迁移的旧规则都必须变成 v2，否则没人执行。
         var n = root.normalizeRule(r);
         if (!n || !n.targets || !n.targets.length) continue;
         var expiredTemp = r.expiresAt && Number(r.expiresAt) <= now();
@@ -1560,6 +1750,7 @@
     reloadClockSeed: reloadClockSeed,
     logEvent: logEvent,
     migrateLegacyRules: migrateLegacyRules,
+    buildLegacyV2Rules: buildLegacyV2Rules,
     isEngineRule: function (rule) { return root.isEngineV2Rule(rule); },
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

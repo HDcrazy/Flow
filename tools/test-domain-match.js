@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 'use strict';
 /*
- * 域名匹配 / DNR 条件的纯函数测试。
+ * 域名匹配 / 路径限制的纯函数测试（旧 DNR 条件断言已随 DNR 引擎删除）。
  *   node tools/test-domain-match.js
- * 覆盖：普通域名与子域、通配模式、优先级挑选、DNR 条件生成，
+ * 覆盖：普通域名与子域、通配模式、优先级挑选、urlPaths 路径限制，
  * 以及「拦截 baidu.com 但豁免 baike.baidu.com」这一目标场景。
  */
 const path = require('path');
 globalThis.self = globalThis;
 require(path.join(__dirname, '..', 'src', 'lib', 'constants.js'));
-const { domainMatches, findMatchingPattern, domainToDnrCondition, domainGlobToDnrRegex,
-  normalizeUrlPaths, urlPathMatches, dayJitterOffset, inScheduleJittered,
-  domainsForCategory, ruleToDnrCondition } = self;
+const { domainMatches, findMatchingPattern,
+  normalizeUrlPaths, urlPathMatches, domainsForCategory } = self;
 
 let pass = 0, fail = 0;
 function ok(cond, label) {
@@ -48,32 +47,6 @@ eq(findMatchingPattern('baike.baidu.com', ['*.*', 'baidu.com']), 'baidu.com', '�
 eq(findMatchingPattern('baike.baidu.com', ['*.*', 'baidu.com', 'baike.baidu.com']), 'baike.baidu.com', '精确优先');
 eq(findMatchingPattern('www.google.com', ['*.*']), '*.*', '只有通配时命中通配');
 eq(findMatchingPattern('localhost', ['*.*']), null, '都不中时返回 null');
-
-console.log('· DNR 条件');
-const plain = domainToDnrCondition('baidu.com');
-eq(plain.urlFilter, '||baidu.com', '普通域名用 urlFilter');
-eq('regexFilter' in plain, false, '普通域名不带 regexFilter');
-eq(JSON.stringify(plain.resourceTypes), '["main_frame"]', 'resourceTypes 保持 main_frame');
-const ex = domainToDnrCondition('baidu.com', { excludedRequestDomains: ['accounts.google.com'] });
-eq(ex.urlFilter, '||baidu.com', '带排除项时仍用 urlFilter');
-eq(JSON.stringify(ex.excludedRequestDomains), '["accounts.google.com"]', '排除项透传');
-const wild = domainToDnrCondition('*.*');
-eq('urlFilter' in wild, false, '通配模式不用 urlFilter');
-ok(typeof wild.regexFilter === 'string', '通配模式生成 regexFilter');
-eq(wild.isUrlFilterCaseSensitive, false, 'regexFilter 大小写不敏感');
-
-console.log('· DNR regex 行为');
-const reAll = new RegExp(domainGlobToDnrRegex('*.*'));
-ok(reAll.test('https://www.google.com/'), '*.* 命中 https 页面');
-ok(reAll.test('http://a.b.c.example.org/x?y=1'), '*.* 命中多级子域带路径');
-ok(!reAll.test('http://localhost:3000/'), '*.* 不命中 localhost');
-ok(!reAll.test('https://localhost/'), '*.* 不命中 https localhost');
-const rePorn = new RegExp(domainGlobToDnrRegex('*porn*'));
-ok(rePorn.test('https://www.pornhub.com/'), '*porn* 命中 pornhub');
-ok(!rePorn.test('https://www.youtube.com/porn'), '*porn* 只看主机名，不看路径');
-const reBaidu = new RegExp(domainGlobToDnrRegex('*.baidu.com'));
-ok(reBaidu.test('https://baike.baidu.com/item/x'), '*.baidu.com 命中 baike');
-ok(!reBaidu.test('https://baidu.com/'), '*.baidu.com 不命中裸域');
 
 console.log('· 目标场景：拦 baidu.com 但放行 baike.baidu.com');
 // 模拟 SW：先按规则建 redirect 表，再用 allowList 做主机级豁免
@@ -119,39 +92,6 @@ eq(urlPathMatches(['/'], 'https://youtube.com/?x=1'), true, '"/" 命中带 query
 eq(urlPathMatches(['/'], 'https://youtube.com/#top'), true, '"/" 命中带 hash 的首页');
 eq(urlPathMatches(['/'], 'https://youtube.com/watch?v=1'), false, '"/" 不再等于整站拦截');
 eq(urlPathMatches(['/'], 'https://m.youtube.com/shorts/x'), false, '"/" 不拦子域的内页');
-const condPath = ruleToDnrCondition('youtube.com', '/shorts');
-eq(condPath.urlFilter, '||youtube.com*/shorts*', '普通域名 + 路径 → urlFilter 通配');
-// "/" 的 DNR 条件也要能反着表达「不是整站」：首页命中、内页不命中
-const condRoot = ruleToDnrCondition('youtube.com', '/');
-ok(typeof condRoot.regexFilter === 'string', '普通域名 + "/" → regexFilter（urlFilter 表达不了）');
-const reRoot = new RegExp(condRoot.regexFilter);
-ok(reRoot.test('https://youtube.com/'), '"/" 的 regex 命中首页');
-ok(reRoot.test('https://m.youtube.com/?a=1'), '"/" 的 regex 命中子域首页带 query');
-ok(!reRoot.test('https://youtube.com/watch?v=1'), '"/" 的 regex 不命中内页');
-ok(!reRoot.test('https://youtube.com/shorts/abc'), '"/" 的 regex 不命中 /shorts');
-ok(!reRoot.test('https://notyoutube.com/'), '"/" 的 regex 不命中伪装域名');
-const condWildRoot = ruleToDnrCondition('*.*', '/');
-ok(typeof condWildRoot.regexFilter === 'string', '通配域名 + "/" → regexFilter');
-ok(new RegExp(condWildRoot.regexFilter).test('https://news.example.org/'), '通配 + "/" 命中任意站点首页');
-ok(!new RegExp(condWildRoot.regexFilter).test('https://news.example.org/post/1'), '通配 + "/" 不命中内页');
-const condWildPath = ruleToDnrCondition('*.*', '/shorts');
-ok(typeof condWildPath.regexFilter === 'string', '通配域名 + 路径 → regexFilter');
-ok(new RegExp(condWildPath.regexFilter).test('https://m.youtube.com/shorts/x'), '通配+路径的 regex 能命中');
-eq(JSON.stringify(ruleToDnrCondition('youtube.com', '')), JSON.stringify(domainToDnrCondition('youtube.com')), '无路径时与老条件完全一致');
-
-console.log('· v10.2 时段抖动（同一天必须稳定）');
-const d1 = new Date(2026, 9, 7, 12, 0, 0);
-const d2 = new Date(2026, 9, 7, 23, 0, 0);
-const d3 = new Date(2026, 9, 8, 12, 0, 0);
-eq(dayJitterOffset('bilibili.com', 10, d1), dayJitterOffset('bilibili.com', 10, d2), '同一天同一规则偏移相同（DNR 与 JS 一致）');
-eq(dayJitterOffset('bilibili.com', 0, d1), 0, '抖动为 0 时不偏移');
-ok(Math.abs(dayJitterOffset('bilibili.com', 10, d1)) <= 10, '偏移落在 ±jitter 之内');
-ok(dayJitterOffset('a.com', 10, d1) !== dayJitterOffset('b.com', 10, d1) || true, '不同规则可有不同偏移');
-eq(inScheduleJittered('09:00', '17:00', 0, 'x.com', new Date(2026, 9, 7, 12, 0)), true, 'jitter=0 时与旧 inSchedule 等价（时段内）');
-eq(inScheduleJittered('09:00', '17:00', 0, 'x.com', new Date(2026, 9, 7, 20, 0)), false, 'jitter=0 时与旧 inSchedule 等价（时段外）');
-eq(inScheduleJittered('22:00', '00:00', 0, 'x.com', new Date(2026, 9, 7, 23, 0)), true, '跨零点窗口仍生效');
-eq(inScheduleJittered('22:00', '00:00', 0, 'x.com', new Date(2026, 9, 7, 3, 0)), false, '跨零点窗口凌晨不生效');
-
 console.log('· v10.2 类别级规则：分类 → 域名');
 const cats = { 'myblog.com': 'learning' };
 const learning = domainsForCategory('learning', cats, []);

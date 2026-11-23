@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-11-23
+
+### Changed
+- **规则引擎成为唯一拦截路径**：删除 `declarativeNetRequest` 拦截与旧 `updateDNRRulesInternal` / `categoryRules` 展开；manifest 不再申请该权限。旧规则、旧配额字段、`categoryRules` 在 Service Worker 启动时单向、幂等迁移为 v2（限时 → `LIMIT`、会话限时 → `POMODORO`、冷却 → `GATE`；无 v2 等价语义的 hopGuard 丢弃并记日志）。
+- **弹窗快捷规则改为直接写 v2**：新增 `src/lib/quick-rule.js`，限时 / 番茄钟 / 闸门 / 计划锁定 / 临时屏蔽全部生成完整 v2 规则，不再写 `timeLimitEnabled` 等旧字段。
+- **锁定类型只有一份枚举**：`RULE_MODEL.LOCK_TYPE` 补齐 `CONTENT`；归一化与 UI 都从它派生。
+- **dashboard 拆分**：删除旧规则管理器 / 旧数据分析 / 旧 streak / 旧 presets / v10.2 快速工具等约 4000 行死代码；引擎 UI 拆到 `src/dashboard/modules/engine-rules-ui.js`，规则卡骨架静态声明在 `index.html`。
+- **设置页删除失效控件**：拦截前倒计时、解锁字数 / 分钟、搞笑拦截页只服务已删除的旧路径，整项移除；`tabLimit` 保留。
+- **engine i18n**：引擎规则页与引擎拦截页的文案补齐 11 个语言包（非英文先用英文占位），构建对缺失键硬失败。
+- **构建硬失败**：esbuild 压缩失败不再静默回退到简化压缩；`npm run check` 把契约约束变成静态检查，CI 同时跑 check / test / build。
+- **删除过期文件**：`docs/lock-redesign-phase*.md`、`docs/screenshots/`、`flow.config.json`、`tools/build-flow-config.js`。
+
+### Fixed
+- 弹窗「每天 15 分钟」等快捷项迁移后变成永远放行。
+- 规则卡信息重复、单卡过高；弹窗 sticky header 透字、页脚遮正文；未启用解锁时子选项仍可勾选。
+- 引擎拦截页没有解锁方法时仍渲染空「提前解锁」卡；原因要求重复三次。
+- 数据分析页「日均」两种口径、突破卡数字重复、单日视图无意义的「日均 / -0%」。
+- 规则页 / 拦截页 i18n 键缺失导致非中文界面显示中文。
+
 ## [10.1.1.2] - 2026-09-23
 
 ### Changed

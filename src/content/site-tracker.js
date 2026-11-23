@@ -68,7 +68,7 @@
 
   // Fast check: is this current website actually tracked or governed by any rules?
   const fastCfg = await new Promise((res) =>
-    chrome.storage.local.get(["ruleDomainsCache", "neverTrackDomains", "allowList"], (r) => res(r || {}))
+    chrome.storage.local.get(["neverTrackDomains", "allowList"], (r) => res(r || {}))
   );
 
   const allowList = fastCfg.allowList || [];
@@ -143,17 +143,8 @@
     });
   }
 
-  let hasRules = true;
-  if (fastCfg.ruleDomainsCache !== undefined) {
-    const ruleDomains = fastCfg.ruleDomainsCache || [];
-    hasRules = matchesAny(ruleDomains, host);
-  }
-
-  if (!hasRules) {
-    window.__ffCooldownActive = false;
-    return;
-  }
-
+  // 旧 ruleDomainsCache 快速过滤已删除：它由旧 DNR 引擎写入，漏掉 v2 规则会让
+  // 内容脚本直接不工作。现在统一按 allowList / blockRules 实时判断。
   // Lazy-load detailed rules only for rule-governed domains (or if cache is uninitialized)
   const ruleDetails = await new Promise((res) =>
     chrome.storage.local.get(["cooldownConfig", "blockRules", "granularRules"], (r) => res(r || {}))

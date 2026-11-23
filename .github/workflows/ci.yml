@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - run: npm ci
+
+      # 契约硬检查：DNR / 旧字段 / 枚举重复 / i18n / 临时文件 / 文档同步
+      - run: npm run check
+
+      # 全部 node 测试（规则引擎、宿主、迁移、内容屏蔽、分类等）
+      - run: npm test
+
+      # 构建必须真正走 esbuild；失败即失败，不允许 fallback
+      - run: npm run build -- --yes

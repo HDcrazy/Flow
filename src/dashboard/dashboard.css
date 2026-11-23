@@ -67,7 +67,6 @@
     .acv,
     .at-val,
     .sitetm,
-    .mtxt,
     .ltxt,
     .goal-pct,
     .donut-total {
@@ -186,9 +185,7 @@
     .hm-modal-overlay .card,
     #ff-preset-edit-modal .card,
     #free-time-modal .card,
-    #add-rule-modal .card,
     #confirm-modal .card,
-    #add-preset-modal .card,
     #block-confirm-modal > div,
     #heatmap-config-modal .card,
     #pcOverlay .card,
@@ -206,9 +203,7 @@
     .hm-modal-overlay .card,
     #ff-preset-edit-modal .card,
     #free-time-modal .card,
-    #add-rule-modal .card,
     #confirm-modal .card,
-    #add-preset-modal .card,
     #block-confirm-modal > div,
     #heatmap-config-modal .card,
     #pcOverlay .card,
@@ -233,9 +228,7 @@
     .hm-modal-overlay .card:hover,
     #ff-preset-edit-modal .card:hover,
     #free-time-modal .card:hover,
-    #add-rule-modal .card:hover,
     #confirm-modal .card:hover,
-    #add-preset-modal .card:hover,
     #block-confirm-modal > div:hover,
     #heatmap-config-modal .card:hover,
     #pcOverlay .card:hover,
@@ -257,9 +250,7 @@
     html.light .hm-modal-overlay .card,
     html.light #ff-preset-edit-modal .card,
     html.light #free-time-modal .card,
-    html.light #add-rule-modal .card,
     html.light #confirm-modal .card,
-    html.light #add-preset-modal .card,
     html.light #block-confirm-modal > div,
     html.light #heatmap-config-modal .card,
     html.light #pcOverlay .card,
@@ -283,9 +274,7 @@
     html.light .hm-modal-overlay .card:hover,
     html.light #ff-preset-edit-modal .card:hover,
     html.light #free-time-modal .card:hover,
-    html.light #add-rule-modal .card:hover,
     html.light #confirm-modal .card:hover,
-    html.light #add-preset-modal .card:hover,
     html.light #block-confirm-modal > div:hover,
     html.light #heatmap-config-modal .card:hover,
     html.light #pcOverlay .card:hover,
@@ -336,10 +325,6 @@
     html.light .ni:hover {
       background: rgba(0, 0, 0, 0.05);
       color: var(--tx);
-    }
-
-    html.light .siterow:hover {
-      background: rgba(0, 0, 0, 0.02);
     }
 
     .nav-container {
@@ -902,17 +887,6 @@
 
     /* 銆岃В閿佽鍏堟墦瀛楀啓鐞嗙敱銆嶈锛氭闈笂缁欐枃瀛楀潡涓€涓搴﹀熀鍑嗭紝鎺т欢鏀句笉涓嬪氨鎹㈠埌涓嬩竴琛岋紱
        鈮?68px 鏃?.trow 宸茬粡鍙樻垚绔栨帓锛宖lex-basis 浼氬綋鎴愰珮搴︼紝鎵€浠ヨ繖閲岃鍙栨秷銆?*/
-    .ff-unlock-desc {
-      flex: 1 1 300px;
-      min-width: 0;
-    }
-
-    @media (max-width: 768px) {
-      .ff-unlock-desc {
-        flex: 0 0 auto;
-      }
-    }
-
     /* Analytics Metric Trend Pills */
     .stat-trend-pill {
       display: inline-flex;
@@ -1211,137 +1185,6 @@
       padding: 4px 8px;
       border-radius: 8px;
       border: 1px solid var(--bd-subtle);
-    }
-    .top-site-pin-btn { color: var(--tx3); }
-    .top-site-pin-btn.pinned-true { color: var(--tx); }
-    .top-site-pin-btn:hover { color: var(--tx); }
-    .top-site-visit-btn { color: var(--tx3); }
-    .top-site-visit-btn:hover { color: var(--tx); }
-    .top-site-rule-btn { color: var(--tx3); }
-    .top-site-rule-btn:hover { color: var(--tx); }
-
-    .lhdr,
-    .brow,
-    .siterow {
-      display: grid;
-      align-items: center;
-      padding: var(--space-sm) var(--space-lg);
-      width: 100%
-    }
-
-    .lhdr {
-      padding: var(--space-xs) var(--space-lg);
-      font-size: 11px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--tx3);
-      font-weight: 800;
-      border-bottom: 1px solid var(--bd2);
-      margin-bottom: var(--space-xs)
-    }
-
-    .brow {
-      background: transparent;
-      border: 1px solid var(--bd);
-      border-radius: var(--radius-md);
-      margin-bottom: var(--space-xs);
-      transition: var(--trans);
-      gap: var(--space-md)
-    }
-
-    .brow:hover {
-      border-color: var(--bd2);
-      background: rgba(255, 255, 255, 0.02);
-      box-shadow: none;
-    }
-
-    html.light .brow:hover {
-      border-color: var(--bd2);
-      background: rgba(0, 0, 0, 0.02);
-    }
-
-    .lhdr-rules,
-    .brow-rules {
-      grid-template-columns: 220px 100px 180px 120px 1fr 80px;
-      transition: var(--trans);
-      gap: var(--space-md)
-    }
-
-    .bulk-mode .lhdr-rules,
-    .bulk-mode .brow-rules {
-      grid-template-columns: 30px 220px 100px 180px 120px 1fr;
-      gap: var(--space-md)
-    }
-
-    .bulk-cb {
-      display: none;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer
-    }
-
-    .bulk-mode .bulk-cb {
-      display: block
-    }
-
-    .bulk-mode .ract {
-      display: none
-    }
-
-    .siterow {
-      grid-template-columns: minmax(180px, 2fr) 110px 75px 75px;
-      gap: 8px;
-      border-bottom: 1px solid var(--bd);
-      transition: var(--trans)
-    }
-
-    .siterow:hover {
-      background: rgba(255, 255, 255, 0.02)
-    }
-
-    .siterow:last-child {
-      border-bottom: none
-    }
-
-    .dom {
-      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--tx);
-      word-break: break-all;
-      display: flex;
-      align-items: center;
-      gap: 10px
-    }
-
-    .cbadge {
-      font-size: 11px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap
-    }
-
-    .mtxt {
-      font-size: 13px;
-      color: var(--tx2);
-      font-weight: 600
-    }
-
-    .stxt {
-      font-size: 12px;
-      color: var(--tx2);
-      word-break: break-all
-    }
-
-    .ract {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end
     }
 
     .empty {
@@ -1931,18 +1774,6 @@
     }
 
 
-
-    @media (max-width:1100px) {
-      .siterow,
-      .lhdr {
-        grid-template-columns: 1fr 100px 80px 80px
-      }
-
-      .siterow .sel,
-      .lhdr span:nth-child(2) {
-        display: none
-      }
-    }
 
     @media (max-width:768px) {
       .nav-container {
@@ -3828,10 +3659,6 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   font-size: 14px;
 }
 
-.az-ov-total {
-  font-size: 12.5px;
-}
-
 .az-ov-body {
   display: flex;
   gap: 18px;
@@ -4182,30 +4009,6 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   flex-shrink: 0;
 }
 
-.eng-rule-summary {
-  font-size: 13px;
-  color: var(--tx2);
-  line-height: 1.6;
-}
-
-.eng-rule-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px 14px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--tx3);
-}
-
-.eng-meta-k {
-  color: var(--tx3);
-  font-weight: 700;
-}
-
-.eng-meta-item {
-  color: var(--tx2);
-}
-
 .eng-state {
   display: inline-flex;
   align-items: center;
@@ -4346,54 +4149,6 @@ html.light .eng-tl-cursor {
   letter-spacing: .03em;
   color: var(--blue);
   margin-bottom: 10px;
-}
-
-.eng-active-panel {
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.eng-active-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 1.4fr) 92px minmax(110px, 1.2fr) minmax(120px, 1fr) 92px;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 12px;
-  font-size: 12.5px;
-  color: var(--tx2);
-  border-bottom: 1px solid var(--bd);
-}
-
-.eng-active-row:last-child {
-  border-bottom: none;
-}
-
-.eng-active-row.is-clickable {
-  cursor: pointer;
-}
-
-.eng-active-row.is-clickable:hover,
-.eng-active-row.is-clickable:focus-visible {
-  background: var(--bg3);
-  outline: none;
-}
-
-.eng-active-head {
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--tx3);
-  background: var(--bg3);
-}
-
-.eng-active-target {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--tx);
-  font-weight: 700;
 }
 
 /* ── 新建 / 编辑 / 授权弹窗 ─────────────────────────────────────── */
@@ -4577,14 +4332,6 @@ html.light .eng-tl-cursor {
     grid-template-columns: 1fr 1fr;
   }
 
-  .eng-active-row {
-    grid-template-columns: 1.3fr 84px 1fr;
-  }
-
-  .eng-active-row > span:nth-child(4),
-  .eng-active-row > span:nth-child(5) {
-    display: none;
-  }
 }
 
 @media (max-width: 640px) {
@@ -4596,14 +4343,6 @@ html.light .eng-tl-cursor {
 
   .eng-window-row .eng-win-del {
     justify-self: start;
-  }
-
-  .eng-active-row {
-    grid-template-columns: 1fr 78px;
-  }
-
-  .eng-active-row > span:nth-child(3) {
-    display: none;
   }
 
   .eng-rule-actions {
@@ -5710,93 +5449,6 @@ input[type="number"] {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 当前生效：紧凑行 + 默认折叠非拦截态 ─────────────────────── */
-.eng-active-panel {
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.eng-active-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr) auto 18px;
-  gap: 10px;
-  align-items: center;
-  padding: 7px 12px;
-  font-size: 13px;
-  color: var(--tx2);
-  border-bottom: 1px solid var(--bd);
-}
-
-.eng-active-list .eng-active-row:last-child,
-.eng-active-others .eng-active-row:last-child {
-  border-bottom: none;
-}
-
-.eng-active-row.is-clickable {
-  cursor: pointer;
-}
-
-.eng-active-row.is-clickable:hover,
-.eng-active-row.is-clickable:focus-visible {
-  background: var(--bg3);
-  outline: none;
-}
-
-.eng-active-target {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--tx);
-  font-weight: 700;
-}
-
-.eng-active-rule {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--tx3);
-}
-
-.eng-active-next {
-  font-size: 12px;
-  color: var(--tx3);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.eng-active-lock {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--red);
-}
-
-.eng-active-others[hidden] {
-  display: none;
-}
-
-.eng-active-toggle {
-  display: block;
-  width: 100%;
-  padding: 7px 12px;
-  border: none;
-  border-top: 1px solid var(--bd);
-  background: var(--bg3);
-  color: var(--tx2);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-}
-
-.eng-active-toggle:hover {
-  background: var(--bg2);
-  color: var(--tx);
-}
-
 /* ── 规则弹窗：排版密度 ─────────────────────────────────────── */
 #engine-rule-modal .eng-modal-head {
   padding: 16px 20px 12px;
@@ -5969,26 +5621,6 @@ input[type="number"] {
 @media (max-width: 640px) {
   #engine-rule-modal .eng-type-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .eng-active-row {
-    grid-template-columns: minmax(0, 1.2fr) auto auto 18px;
-  }
-
-  .eng-active-rule {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .eng-active-row {
-    grid-template-columns: minmax(0, 1fr) auto 18px;
-  }
-
-  .eng-active-next {
-    display: none;
   }
 }
 
@@ -6191,32 +5823,6 @@ input[type="number"] {
   font-size: 13.5px;
 }
 
-/* ── 当前生效：字号抬一档，行再紧一点 ───────────────────────── */
-#engine-rule-modal .eng-active-row {
-  font-size: 13.5px;
-  padding: 6px 12px;
-}
-
-#engine-rule-modal .eng-active-rule,
-#engine-rule-modal .eng-active-next {
-  font-size: 12.5px;
-}
-
-#engine-active-panel .eng-active-row {
-  font-size: 13.5px;
-  padding: 6px 12px;
-}
-
-#engine-active-panel .eng-active-rule,
-#engine-active-panel .eng-active-next {
-  font-size: 12.5px;
-}
-
-#engine-active-panel .eng-active-toggle {
-  font-size: 13px;
-  padding: 6px 12px;
-}
-
 /* ── 窄屏：两列回到上下堆叠 ─────────────────────────────────── */
 @media (max-width: 900px) {
   #engine-rule-modal .eng-target-cols {
@@ -6254,22 +5860,9 @@ input[type="number"] {
   font-size: 14px;
 }
 
-#engine-active-panel .eng-active-rule,
-#engine-active-panel .eng-active-next {
-  font-size: 13px;
-}
-
-#engine-active-panel .eng-active-toggle {
-  font-size: 13.5px;
-}
-
 /* 状态徽章：11.5 太小，抬到 12（面板里 12.5） */
 .eng-state {
   font-size: 12px;
-}
-
-#engine-active-panel .eng-state {
-  font-size: 12.5px;
 }
 
 /* 计划锁定 · 时段列表：每个时段压成一行（开始 / 结束 / 星期 / 移除），
@@ -6319,5 +5912,193 @@ input[type="number"] {
 @media (max-width: 620px) {
   #engine-rule-modal .eng-seg-row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =====================================================================
+   2026-11-23 dashboard 重构：规则页静态骨架 / 规则卡密度 /
+   弹窗遮挡 / 设置页两列均衡
+   ===================================================================== */
+
+/* ── 规则页：三 pane（锁定规则 / 网站分类 / 页面微调） ───────────── */
+#tab-sitemanager .sm-pane {
+  display: none;
+}
+
+#tab-sitemanager .sm-pane.is-active {
+  display: block;
+}
+
+/* 卡片骨架在 index.html 里；视觉上仍然保持「平铺」，不套一层大卡片。 */
+#engine-rules-card.card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 16px !important;
+  overflow: visible;
+}
+
+/* ── 规则卡密度：单卡 ≤ 260px（1366×900 至少看到 2.5 条） ───────── */
+.eng-rules-list {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.eng-rule {
+  padding: 12px 14px;
+  gap: 5px;
+  border-radius: 14px;
+}
+
+.eng-rule-top {
+  gap: 5px 8px;
+}
+
+.eng-rule-name {
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+
+.eng-type-badge,
+.eng-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  line-height: 1.4;
+}
+
+.eng-rule-today {
+  margin-top: 0;
+  padding: 4px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.eng-anatomy {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 1px 10px;
+  margin-top: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+
+.eng-anatomy-k {
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.eng-anatomy-v {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.eng-anatomy-extra {
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.eng-timeline {
+  gap: 2px;
+}
+
+.eng-tl-head {
+  font-size: 10.5px;
+}
+
+.eng-tl-bar {
+  height: 10px;
+}
+
+.eng-tl-axis {
+  font-size: 9.5px;
+}
+
+.eng-tl-foot {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.eng-rule-actions {
+  gap: 6px;
+}
+
+.eng-rule-actions .bs,
+.eng-rule-actions .bs-danger {
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+}
+
+.eng-rule-actions .bp {
+  padding: 4px 10px !important;
+  font-size: 11.5px !important;
+}
+
+/* ── 规则弹窗：header 实底 + 底部阴影；页脚不再压住正文最后一行 ───── */
+#engine-rule-modal .eng-modal-head {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--bd2);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .28);
+  position: relative;
+  z-index: 8;
+}
+
+html.light #engine-rule-modal .eng-modal-head {
+  background: #ffffff !important;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, .08);
+}
+
+#engine-rule-modal .eng-modal-foot {
+  background: var(--bg2) !important;
+  border-top: 1px solid var(--bd2);
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, .22);
+  z-index: 7;
+}
+
+html.light #engine-rule-modal .eng-modal-foot {
+  background: #ffffff !important;
+  box-shadow: 0 -8px 18px rgba(15, 23, 42, .06);
+}
+
+/* 页脚是 sticky：正文底部留出页脚高度（约 57px + 余量），最后一行不被遮。 */
+#engine-rule-modal .eng-modal-body {
+  padding-bottom: 76px !important;
+}
+
+/* 「开放提前解锁」未勾选时，三个方式勾选框置灰不可点。 */
+.eng-check.is-disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.eng-check.is-disabled input {
+  cursor: not-allowed;
+}
+
+/* ── 设置页：左右两列各自成列，避免一行高一行矮留大块空白 ───────── */
+.settings-two-col-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.settings-two-col-layout > .settings-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.settings-two-col-layout > .settings-col > .card {
+  margin-bottom: 0;
+}
+
+.settings-two-col-layout > .card {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .settings-two-col-layout {
+    grid-template-columns: 1fr;
   }
 }

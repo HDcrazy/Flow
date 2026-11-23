@@ -18,14 +18,6 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 .quote{margin:0;max-width:24ch;text-align:center;font-family:'Manrope',system-ui,-apple-system,sans-serif;font-size:1.45rem;font-weight:500;line-height:1.55;letter-spacing:.02em;color:var(--tx)}
 .policy{margin:0;max-width:34ch;text-align:center;font-size:.82rem;font-weight:600;line-height:1.45;color:var(--tx2);background:var(--bg3);border:1px solid var(--bd);border-radius:999px;padding:.45rem 1.1rem}
 .btn-exit{padding:14px 40px;font-size:15px}
-/* 解锁垫：默认藏起来。解锁要求"写一句理由"，所以这块刻意不好用 —— 想进去就得动手打字。 */
-.unlockpad{width:100%;max-width:26rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;font-family:'Manrope',system-ui,-apple-system,sans-serif}
-.unlockhint{margin:0;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--tx2);text-align:center}
-.unlockinp{width:100%;box-sizing:border-box;background:var(--bg3);border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-family:inherit;font-size:.9rem;line-height:1.5;padding:.7rem .9rem;resize:none;outline:none}
-.unlockinp:focus{border-color:var(--accent)}
-.unlockbtn{padding:10px 22px;font-size:13px;font-weight:700}
-.unlockbtn[disabled]{opacity:.4;cursor:not-allowed}
-.unlockmeta{font-size:.72rem;font-weight:700;color:var(--tx3);font-variant-numeric:tabular-nums}
 .hide{display:none !important}
 /* ── 规则引擎拦截页（?r=engine&req=<id>）────────────────────────────────
    多规则合并成一页；不可突破的规则只留自然解锁 / 提前解锁，不出现任何「继续访问」入口。
@@ -87,16 +79,7 @@ body{min-height:100vh;display:flex;flex-direction:column;align-items:center;just
 
 <p class="policy" id="policy" data-i18n="defaultRuleDetail">One of your rules blocks this site.</p>
 
-<!-- 临时解锁：只有设置里 unlockReasonChars > 0 才显示。打字够字数才换到 N 分钟。 -->
-<div class="unlockpad hide" id="unlock-pad">
-  <p class="unlockhint" id="unlock-hint" data-i18n="unlockHint">Still need it? Write down why and you get a few minutes.</p>
-  <textarea id="unlock-reason" class="unlockinp" rows="2" maxlength="200" data-i18n-placeholder="unlockPlaceholder"
-    placeholder="I need it because…"></textarea>
-  <button class="bs unlockbtn" id="btn-unlock" disabled data-i18n="unlockBtn">Unlock for a few minutes</button>
-  <div class="unlockmeta"><span id="unlock-count">0</span>/<span id="unlock-need">20</span></div>
-</div>
-
-<!-- 规则引擎拦截页：?r=engine&req=<id> 时显示，同时隐藏上面的策略条与解锁垫。
+<!-- 规则引擎拦截页：?r=engine&req=<id> 时显示，同时隐藏上面的策略条。
      内容全部由 blocked.js 按 view 渲染；默认隐藏，避免非引擎模式闪一下空壳。
      关闭按钮放在最后：引擎页先看完规则/解锁/动作区，出口始终在底部同一位置。 -->
 <div class="engine hide" id="engine-root">

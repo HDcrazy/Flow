@@ -878,14 +878,6 @@
   "sec30": {
     "message": "30 秒"
   },
-  "siteTimeWarning": {
-    "message": "Flow：本站还剩 $time$，收个尾吧！",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
   "cooldownTitle": {
     "message": "先喘口气…"
   },
@@ -1985,9 +1977,6 @@
   "blockingBehavior": {
     "message": "拦截行为"
   },
-  "showFunnyBlockedPage": {
-    "message": "显示有趣的拦截页面"
-  },
   "timeLimitWarning": {
     "message": "封锁前的时间限制警告",
     "description": "Warning duration option"
@@ -2928,12 +2917,6 @@
   "frictionOverlayBtn": {
     "message": "继续（计数清零）"
   },
-  "unlockReasonChars": {
-    "message": "解锁要先打字写理由"
-  },
-  "unlockReasonCharsDesc": {
-    "message": "在拦截页要打够多少字才换到放行。0 = 不显示解锁按钮。"
-  },
   "charsShort": {
     "message": "字"
   },
@@ -3384,5 +3367,943 @@
   },
   "azHeatTitle": {
     "message": "每日屏幕时间（365 天）"
+  },
+  "engineAnatomyCountdown": {
+    "message": "倒计时 $p1$ 秒",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineAnatomyExceptions": {
+    "message": "例外 $p1$ 个",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineAnatomyPeriodic": {
+    "message": "专注 $p1$ 分 → 休息 $p2$ 分",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineAnatomyPeriodicLong": {
+    "message": "；每 $p1$ 轮长休息 $p2$ 分",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineAnatomyReason": {
+    "message": "需写原因 ≥$p1$ 字",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineAnatomySegs": {
+    "message": "$p1$ 个时段",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineDailyLimitShort": {
+    "message": "每日 $p1$ 次",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineDeleteConfirmMsg": {
+    "message": "确定删除「$p1$」？",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineImpactConfirm": {
+    "message": "这次修改会移除 $p1$ 个拦截时段。",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineImpactWindows": {
+    "message": "$p1$ 个拦截时段将被移除",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLeadGate": {
+    "message": "每次打开先等 $p1$ 秒，等够出现「继续」",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLeadLimit": {
+    "message": "每天累计用满 $p1$ 分钟后锁到次日 00:00",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLeadPomodoro": {
+    "message": "周期内先放行 $p1$ 分钟，剩下时间拦截，循环",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLeadTimed": {
+    "message": "每天固定时刻自动锁 $p1$ 分钟，也可以在规则卡上点「立即锁定」马上锁",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLockedNow": {
+    "message": "已锁定到 $p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineMoreTargets": {
+    "message": "等 $p1$ 个",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "enginePhaseNow": {
+    "message": "当前：$p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "enginePreviewAllowCount": {
+    "message": "例外 $p1$ 个",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTestGateWait": {
+    "message": "会先等 $p1$ 秒",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTestLimitUsage": {
+    "message": "今日已用 $p1$ / $p2$ 分钟",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTestOverrideReasonMin": {
+    "message": "需写原因 ≥$p1$ 字",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTimedLockedUntil": {
+    "message": "已锁定到 $p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTimedManualHint": {
+    "message": "不勾也能在规则卡上点「立即锁定」马上锁 $p1$ 分钟",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTimelineNoWindow": {
+    "message": "$p1$：没有可投影的时间窗",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTodayContent": {
+    "message": "内容屏蔽生效中：$p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTodayGate": {
+    "message": "今天已打开 $p1$ 次；下次等 $p2$ 秒",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTodayGeneric": {
+    "message": "今天：$p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTodayGenericNext": {
+    "message": "今天：$p1$ · $p2$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTodayLimit": {
+    "message": "今日已用 $p1$ / $p2$ 分钟（超出锁到次日 00:00）",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTodayNext": {
+    "message": "下一切换：$p1$",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryContentDaily": {
+    "message": "每天 $p1$ 屏",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryContentKw": {
+    "message": "隐藏 $p1$ 组关键词卡片",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryContentLoads": {
+    "message": "每天 $p1$ 次",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryContentScroll": {
+    "message": "滚 $p1$ 屏停住",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryGate": {
+    "message": "每次打开等 $p1$ 秒",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryGateInc": {
+    "message": "每次打开等 $p1$ 秒（每次 +$p2$ 秒）",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTypeSummaryLimit": {
+    "message": "每天可用 $p1$ 分钟，超出锁到次日",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineTypeSummaryPomodoro": {
+    "message": "每 $p1$ 分钟可用 $p2$ 分钟（起点 $p3$）",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "engineTypeSummarySchedule": {
+    "message": "周历 $p1$ 段，$p2$选中时段",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTypeSummaryTimed": {
+    "message": "每天 $p1$ 锁 $p2$ 分钟（可立即锁定）",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "engineTypeSummaryTimedManual": {
+    "message": "手动「立即锁定」$p1$ 分钟",
+    "description": "Engine rule UI (v2).",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineActionsTitle": {
+    "message": "完成下面的步骤以继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineAnomalyHint": {
+    "message": "修正系统时间后再检查",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineCancel": {
+    "message": "取消并关闭",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineCountdown": {
+    "message": "还剩 $secs$ 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "secs": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "engineCountdownHint": {
+    "message": "倒计时结束后即可继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionActions": {
+    "message": "已放行 · 完成下面的步骤以继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionAnomaly": {
+    "message": "系统时间异常",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionLocked": {
+    "message": "已拦截 · 不可突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionNormal": {
+    "message": "已拦截 · 可突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionOverrideActions": {
+    "message": "已突破 · 完成下面的步骤以继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDecisionReason": {
+    "message": "已拦截 · 可填写原因突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineDurationHour": {
+    "message": "$h$ 小时",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "engineDurationHourMin": {
+    "message": "$h$ 小时 $m$ 分",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "h": {
+        "content": "$1",
+        "example": "1"
+      },
+      "m": {
+        "content": "$2",
+        "example": "20"
+      }
+    }
+  },
+  "engineDurationMin": {
+    "message": "$m$ 分",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "m": {
+        "content": "$1",
+        "example": "15"
+      }
+    }
+  },
+  "engineDurationMinSec": {
+    "message": "$m$ 分 $s$ 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "m": {
+        "content": "$1",
+        "example": "2"
+      },
+      "s": {
+        "content": "$2",
+        "example": "30"
+      }
+    }
+  },
+  "engineDurationSec": {
+    "message": "$s$ 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "s": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "engineGateCardTitle": {
+    "message": "请稍等",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineGateContinue": {
+    "message": "继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineGateDigitsHint": {
+    "message": "秒后可以继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineGateNotFinished": {
+    "message": "还没到可以继续的时间，请稍候。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineGateTitle": {
+    "message": "打开 $host$ 前先等 $secs$ 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "secs": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "engineGateWaiting": {
+    "message": "请稍候…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineLoadFailed": {
+    "message": "读取拦截详情失败，请重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineLoading": {
+    "message": "正在读取拦截详情…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineMethodAdmin": {
+    "message": "管理员",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineMethodPassword": {
+    "message": "密码",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineMethodPayment": {
+    "message": "模拟缴费",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineMethodTimed": {
+    "message": "限时豁免",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineMissingId": {
+    "message": "请求信息缺失，无法恢复。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineNaturalDue": {
+    "message": "已到自然解锁时间，正在刷新…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineNaturalIn": {
+    "message": "自然解锁：$when$",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "23:00 (12 min)"
+      }
+    }
+  },
+  "engineNaturalNever": {
+    "message": "这条规则不会自动解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOpenFailed": {
+    "message": "无法继续，请重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOpenRetry": {
+    "message": "重新打开",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOpened": {
+    "message": "已放行，正在打开页面…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOpening": {
+    "message": "正在继续…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideBtn": {
+    "message": "突破限制并打开",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideDenied": {
+    "message": "这条规则不允许突破限制。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideDeniedHint": {
+    "message": "等自然解锁，或用密码提前解锁。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideFailed": {
+    "message": "突破失败，请重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideHint": {
+    "message": "本次突破会记录到日志。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideNotAllowed": {
+    "message": "这条规则不允许突破限制。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideReasonBtn": {
+    "message": "填写原因并打开",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideReasonPlaceholder": {
+    "message": "例如：我需要查一点资料…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideSuccess": {
+    "message": "本次突破成功，正在继续…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineOverrideTitle": {
+    "message": "突破限制",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "enginePollFailed": {
+    "message": "自动检查失败，请稍后再试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineReasonBtn": {
+    "message": "继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineReasonMin": {
+    "message": "至少 $n$ 个字",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "engineReasonPlaceholder": {
+    "message": "例如：我需要查一点资料…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineReasonTitle": {
+    "message": "至少 $n$ 个字",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "engineReasonTooShort": {
+    "message": "原因至少需要 $n$ 个字。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "engineRecheck": {
+    "message": "重新检查",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRecheckFailed": {
+    "message": "检查失败，请稍后再试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRetry": {
+    "message": "重试",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleGateBadge": {
+    "message": "倒计时闸门",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleGateLine": {
+    "message": "等 $secs$ 秒后继续",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "secs": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "engineRuleNatural": {
+    "message": "自动解锁：$when$",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "23:00 (12 min)"
+      }
+    }
+  },
+  "engineRuleNoNatural": {
+    "message": "不会自动解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleOverrideLocked": {
+    "message": "不可突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleOverrideLockedLine": {
+    "message": "突破：不可突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleOverrideOpen": {
+    "message": "可突破",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleOverrideOpenLine": {
+    "message": "突破：直接打开",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleOverrideReason": {
+    "message": "需写原因",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRuleRemaining": {
+    "message": "今日剩余 $n$ 次",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "engineRuleUnlock": {
+    "message": "提前解锁：$methods$",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "methods": {
+        "content": "$1",
+        "example": "Password"
+      }
+    }
+  },
+  "engineRuleUnlockNone": {
+    "message": "无提前解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineRulesTitle": {
+    "message": "拦截规则",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineStateAllow": {
+    "message": "放行中",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineStateBlock": {
+    "message": "拦截中",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineStateEarlyUnlock": {
+    "message": "已提前解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineStateInactive": {
+    "message": "未生效",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockAdmin": {
+    "message": "管理员豁免需要在管理员侧完成。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockAnomaly": {
+    "message": "系统时间异常：无法解锁。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockBadPassword": {
+    "message": "密码不正确，请重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockCooldown": {
+    "message": "冷却中：还有 $left$",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "left": {
+        "content": "$1",
+        "example": "2 min 30 s"
+      }
+    }
+  },
+  "engineUnlockCooldownUnknown": {
+    "message": "冷却中，请稍后再试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockDailyLimit": {
+    "message": "今日解锁次数已用完。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockDisabled": {
+    "message": "这个解锁方式不可用。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockFailed": {
+    "message": "解锁失败，请重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockNeedPassword": {
+    "message": "请先输入密码。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockNotLocked": {
+    "message": "当前是放行状态，不需要解锁。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockPasswordBtn": {
+    "message": "验证密码并解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockPasswordPlaceholder": {
+    "message": "输入解锁密码",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockPaymentBtn": {
+    "message": "模拟缴费并解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockPaymentCancelled": {
+    "message": "支付未完成，可以重试。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockPaymentHint": {
+    "message": "模拟缴费，不会产生真实扣款。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockRemaining": {
+    "message": "今日剩余 $n$ 次",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "engineUnlockStillBlocked": {
+    "message": "已解锁，但仍处于拦截状态。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockSuccess": {
+    "message": "已解锁，正在继续…",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockTimedBtn": {
+    "message": "限时豁免：$mins$ 分钟",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "mins": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "engineUnlockTimedBtnNoMins": {
+    "message": "限时豁免",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockTimedHint": {
+    "message": "最多 $mins$ 分钟。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。",
+    "placeholders": {
+      "mins": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "engineUnlockTitle": {
+    "message": "提前解锁",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockUsedUp": {
+    "message": "今日解锁次数已用完。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineUnlockUsedUpAll": {
+    "message": "今日解锁次数已用完。",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "quickPomodoro5of15": {
+    "message": "番茄钟：每 15 分钟可用 5 分钟（不是每日配额）",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "quickGate10": {
+    "message": "每次访问先等 10 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "quickGate20": {
+    "message": "每次访问先等 20 秒",
+    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
+  },
+  "engineReasonProgress": {
+    "message": "$n$/$min$",
+    "description": "Reason character counter on the engine blocked page.",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "3"
+      },
+      "min": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
   }
 }

@@ -476,6 +476,124 @@ function eq(a, b, label) { ok(JSON.stringify(a) === JSON.stringify(b), label + '
   eq(store.local.blockRules[0].expiresAt, null, '未过期临时规则也清掉 expiresAt（改走 effectiveTo）');
   ok(!!store.local.blockRules[0].effectiveTo, '未过期临时规则迁移出 effectiveTo');
 
+  // ── 13b. 旧配额字段 → v2 锁定类型（P0-1）────────────────────────────
+  // 旧弹窗写 timeLimitEnabled / dailyLimitSecs；迁移必须变成真正会执行的 LIMIT。
+  store.local.blockRules = [{
+    id: 'legacy_limit', domain: 'limit.example', schedules: [], activeDays: null,
+    instantBlock: false, timeLimitEnabled: true, dailyLimitSecs: 900,
+  }];
+  await E.migrateLegacyRules();
+  eq(store.local.blockRules.length, 1, '单个限时旧规则 → 一条 v2 规则');
+  const legacyLimit = store.local.blockRules[0];
+  eq(legacyLimit.lockType, 'LIMIT', 'timeLimitEnabled → LIMIT');
+  eq(legacyLimit.limit.dailyMins, 15, 'dailyLimitSecs=900 → dailyMins=15');
+  ok(!('timeLimitEnabled' in legacyLimit), '迁移后不再保留 timeLimitEnabled');
+  ok(!('dailyLimitSecs' in legacyLimit), '迁移后不再保留 dailyLimitSecs');
+  updateCalls = [];
+  store.local.engineLimitUsage = {};
+  await E.handleNavigation(19, 'https://limit.example/a');
+  eq(updateCalls.length, 0, '15 分钟额度内正常放行（不再永远放行 / 也不再乱拦）');
+  store.local.engineLimitUsage = { legacy_limit: { date: M.localDateKey(Date.now(), Intl.DateTimeFormat().resolvedOptions().timeZone), secs: 15 * 60 } };
+  await E.handleNavigation(19, 'https://limit.example/b');
+  eq(updateCalls.length, 1, '额度用尽后由 v2 LIMIT 真实拦截');
+  ok(String(updateCalls[0].props.url).indexOf('blocked/index.html?r=engine') > 0, '拦截走统一引擎页');
+  delete store.local.engineLimitUsage;
+
+  // 番茄钟：sessionLimitSecs=300 + sessionCooldownSecs=600 → 周期 15 / 可用 5。
+  store.local.blockRules = [{
+    id: 'legacy_pomo', domain: 'pomo.example', schedules: [], activeDays: null,
+    sessionLimitEnabled: true, sessionLimitSecs: 300, sessionCooldownSecs: 600,
+  }];
+  await E.migrateLegacyRules();
+  eq(store.local.blockRules[0].lockType, 'POMODORO', 'sessionLimitEnabled → POMODORO');
+  eq(store.local.blockRules[0].pomodoro.periodMins, 15, '番茄钟周期 15 分钟');
+  eq(store.local.blockRules[0].pomodoro.allowMins, 5, '番茄钟可用 5 分钟');
+  ok(!('sessionLimitEnabled' in store.local.blockRules[0]), '迁移后不保留 sessionLimitEnabled');
+
+  // 冷却：cooldownEnabled + cooldownTimer + cooldownEscalate → GATE。
+  store.local.blockRules = [{
+    id: 'legacy_gate', domain: 'gate.example', schedules: [], activeDays: null,
+    cooldownEnabled: true, cooldownTimer: 15, cooldownFrequency: 'everyVisit', cooldownEscalate: true,
+  }];
+  await E.migrateLegacyRules();
+  const legacyGate = store.local.blockRules[0];
+  eq(legacyGate.lockType, 'GATE', 'cooldownEnabled → GATE');
+  eq(legacyGate.gate.seconds, 15, 'cooldownTimer → gate.seconds');
+  eq(legacyGate.gate.incrementSeconds, 5, 'cooldownEscalate → 每次 +5 秒');
+  eq(legacyGate.gate.reopen, 'every', 'everyVisit → reopen=every');
+  ok(!('cooldownEnabled' in legacyGate), '迁移后不保留 cooldownEnabled');
+  store.local.blockRules = [{
+    id: 'legacy_gate2', domain: 'gate2.example', cooldownEnabled: true,
+    cooldownTimer: 20, cooldownFrequency: 'oncePerDay',
+  }];
+  await E.migrateLegacyRules();
+  eq(store.local.blockRules[0].gate.reopen, 'once', 'oncePerDay → reopen=once');
+
+  // hopGuard：v2 没有等价语义 → 丢弃 + engineLog legacy_dropped，不伪造锁定类型。
+  store.local.blockRules = [{
+    id: 'legacy_hop', domain: 'hop.example', schedules: [], activeDays: null,
+    hopGuardEnabled: true, hopGuardVisits: 5, hopGuardWindowMins: 10, hopGuardBlockMins: 10,
+  }];
+  await E.migrateLegacyRules();
+  const legacyHop = store.local.blockRules[0];
+  eq(store.local.blockRules.length, 1, 'hopGuard 规则仍然保留（不生成空规则，也不丢弃整条规则）');
+  eq(legacyHop.lockType, '', 'hopGuard 不伪造 lockType');
+  ok(!('hopGuardEnabled' in legacyHop), '迁移后不保留 hopGuardEnabled');
+  ok(!('hopGuardVisits' in legacyHop), '迁移后不保留 hopGuardVisits');
+  const droppedLog = (store.local.engineLog || []).filter(x => x && x.type === 'legacy_dropped' && x.field === 'hopGuard');
+  ok(droppedLog.length > 0, 'engineLog 记录 legacy_dropped');
+
+  // 多特性：时段 > 限时 > 番茄钟 > 闸门 + instantBlock，拆成多条且每类语义都在。
+  store.local.blockRules = [{
+    id: 'legacy_multi', name: '旧综合规则', domain: 'multi.example',
+    instantBlock: true,
+    scheduleEnabled: true, schedules: [{ start: '09:00', end: '10:00' }], activeDays: [1],
+    timeLimitEnabled: true, dailyLimitSecs: 1800,
+    sessionLimitEnabled: true, sessionLimitSecs: 600, sessionCooldownSecs: 900,
+    cooldownEnabled: true, cooldownTimer: 10, cooldownFrequency: 'oncePerDay',
+    hopGuardEnabled: true,
+  }];
+  await E.migrateLegacyRules();
+  const multi = store.local.blockRules;
+  eq(multi.length, 5, '多特性拆成 5 条（时段 / 限时 / 番茄钟 / 闸门 / 永久）');
+  const mById = (suffix) => multi.filter(r => String(r.id) === 'legacy_multi__' + suffix)[0];
+  const mSched = mById('schedule'), mLimit = mById('limit'), mPomo = mById('pomodoro');
+  const mGate = mById('gate'), mAlways = mById('always');
+  ok(!!mSched && !!mLimit && !!mPomo && !!mGate && !!mAlways, '拆分 id 带语义后缀');
+  eq(mSched.lockType, 'SCHEDULE', '拆分保留时段');
+  eq(mSched.segments[0].start, '09:00', '时段开始 09:00');
+  eq(JSON.stringify(mSched.segments[0].days), '[1]', '时段星期从 activeDays 迁移');
+  eq(mLimit.lockType, 'LIMIT', '拆分保留限时');
+  eq(mLimit.limit.dailyMins, 30, '限时 1800 秒 → 30 分钟');
+  eq(mPomo.lockType, 'POMODORO', '拆分保留番茄钟');
+  eq(mPomo.pomodoro.periodMins, 25, '(600+900)/60 → 周期 25');
+  eq(mPomo.pomodoro.allowMins, 10, '600/60 → 可用 10');
+  eq(mGate.lockType, 'GATE', '拆分保留闸门');
+  eq(mGate.gate.seconds, 10, '闸门 10 秒');
+  eq(mGate.gate.reopen, 'once', 'oncePerDay → once');
+  eq(mAlways.defaultState, 'BLOCK', 'instantBlock 拆出永久拦截规则');
+  eq(mAlways.lockType, '', '永久拦截不用 lockType');
+  ok(multi.every(r => Array.isArray(r.targets) && r.targets.length === 1 && r.targets[0].value === 'multi.example'),
+    '拆分后每条都有同一个 target');
+  ok(multi.every(r => !('timeLimitEnabled' in r) && !('cooldownEnabled' in r) && !('hopGuardEnabled' in r)),
+    '拆分后每条都不带旧配额字段');
+  ok(multi.every(r => String(r.name).indexOf('旧综合规则') === 0), '拆分后保留原规则名前缀');
+
+  // 幂等：再跑一遍不再拆分、不改写。
+  const multiJson = JSON.stringify(store.local.blockRules);
+  await E.migrateLegacyRules();
+  eq(JSON.stringify(store.local.blockRules), multiJson, '配额规则迁移幂等（不重复拆分）');
+
+  // categoryRules 迁移复用同一个构造器：分类字段要保留，配额语义不变。
+  const catBuilt = E.buildLegacyV2Rules({
+    id: 'cat_demo', category: 'distraction', name: '分类规则', domain: 'cat.example',
+    instantBlock: false, timeLimitEnabled: true, dailyLimitSecs: 600, schedules: [], activeDays: null,
+  }, Date.now());
+  eq(catBuilt.rules.length, 1, 'categoryRule 只展开出一条 v2 规则');
+  eq(catBuilt.rules[0].limit.dailyMins, 10, 'categoryRule 限时映射 600 秒 → 10 分钟');
+  eq(catBuilt.rules[0].category, 'distraction', 'categoryRule 的分类字段保留');
+  eq(catBuilt.rules[0].targets[0].value, 'cat.example', 'categoryRule 展开后的域名成为 target');
+
   // ═══════════════════════════════════════════════════════════════════════
   // 阶段 2：限时锁 / 闸门 / 立即锁定 / 运行态
   // ═══════════════════════════════════════════════════════════════════════

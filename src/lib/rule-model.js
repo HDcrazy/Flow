@@ -22,6 +22,7 @@
     SCHEDULE: "SCHEDULE",
     TIMED: "TIMED",
     LIMIT: "LIMIT",
+    CONTENT: "CONTENT",
   });
   root.SEGMENT_KIND = Object.freeze({
     ONCE: "once",
@@ -566,7 +567,12 @@
   function normalizeLockType(v) {
     var s = String(v == null ? "" : v).trim().toUpperCase();
     if (s === "NONE" || s === "LEGACY" || s === "OFF") return "";
-    return ["POMODORO", "GATE", "SCHEDULE", "TIMED", "LIMIT", "CONTENT"].indexOf(s) >= 0 ? s : "";
+    var allowed = [];
+    Object.keys(root.LOCK_TYPE).forEach(function (k) {
+      var t = root.LOCK_TYPE[k];
+      if (t) allowed.push(t);
+    });
+    return allowed.indexOf(s) >= 0 ? s : "";
   }
   root.normalizeLockType = normalizeLockType;
 

@@ -217,7 +217,7 @@ eq(M.isEngineV2Rule({ domain: 'x.com', enforcement: 'ENFORCED' }), true, 'isEngi
 
 console.log('· 锁定类型常量 / 归一（阶段 2）');
 eq(M.LOCK_TYPE.NONE, '', 'LOCK_TYPE 缺省空串 = 旧行为');
-eq(Object.keys(M.LOCK_TYPE).sort().join(','), 'GATE,LIMIT,NONE,POMODORO,SCHEDULE,TIMED', '5 类 + 缺省');
+eq(Object.keys(M.LOCK_TYPE).sort().join(','), 'CONTENT,GATE,LIMIT,NONE,POMODORO,SCHEDULE,TIMED', '6 类 + 缺省');
 eq(M.normalizeLockType('pomodoro'), 'POMODORO', '类型大小写归一');
 eq(M.normalizeLockType(' GATE '), 'GATE', '类型去空格');
 eq(M.normalizeLockType(''), '', '空类型保持旧行为');

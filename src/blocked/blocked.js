@@ -26,8 +26,6 @@ var engineReqId = P("req") || "";
 if (engineMode) {
   var _legacyPolicy = document.getElementById("policy");
   if (_legacyPolicy) _legacyPolicy.style.display = "none";
-  var _legacyPad = document.getElementById("unlock-pad");
-  if (_legacyPad) _legacyPad.classList.add("hide");
   var _engineRoot = document.getElementById("engine-root");
   if (_engineRoot) _engineRoot.classList.remove("hide");
 }
@@ -103,34 +101,12 @@ function renderQuote(funny) {
   }
 }
 
-try {
-  gSync(["settings"]).then(function (res) {
-    var settings = (res && res.settings) || {};
-    renderQuote(settings.funnyBlocked !== false);
-  }).catch(function () {
-    renderQuote(true);
-  });
-} catch (e) {
-  renderQuote(true);
-}
+// 旧「搞笑拦截页」开关已删除：格言固定走 fork 定稿的 5 句。
+renderQuote(true);
 
 // ── 拦截策略 ──────────────────────────────────────────────────────────────────
-// 时间跟随浏览器语言格式化：中文/欧洲语言出 24 小时制，英文出 12 小时制。
-function formatTime(timeStr) {
-  if (!timeStr) return "";
-  const parts = String(timeStr).split(":");
-  const h = parseInt(parts[0], 10);
-  const m = parseInt(parts[1] || "0", 10);
-  if (isNaN(h)) return timeStr;
-  try {
-    const d = new Date(2000, 0, 1, h, m);
-    return d.toLocaleTimeString(navigator.language || undefined, { hour: "2-digit", minute: "2-digit" });
-  } catch (_) {
-    const displayH = h % 12 || 12;
-    return displayH + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
-  }
-}
-
+// 旧页只剩 tabLimit / 内容屏蔽耗尽 / 页面微调 / 默认文案；时间格式化与旧解锁垫
+// 随旧拦截路径一起删除。
 var policyEl = document.getElementById("policy");
 
 function setPolicy(text) {
@@ -144,123 +120,21 @@ function setPolicy(text) {
 
 var reason = P("reason", "r");
 var limit = Number(P("limit", "l") || 0);
-var schedEnd = P("sched_end");
-var cooldownEnds = Number(P("cooldown_ends") || 0);
-var hopEnds = Number(P("hop_ends") || 0);
-// SW 拼的 d=<base64 域名>：解锁要重新回到这个站点
-var host = "";
-try {
-  host = atob(P("domain", "d") || "").toLowerCase().trim();
-} catch (_) {
-  host = "";
-}
-// 通配规则（*porn* / *.baidu.com）传过来的是「规则模式」，不是主机名：
-//   location.replace("https://*porn*/") 是非法 URL，会抛错、按钮点了没反应；
-//   更糟的是这个模式会被当成 unlockWindows 的主机写进去，而 SW 把它并进
-//   effectiveAllowList —— findMatchingPattern 会拿它当一条通配豁免，等于整个
-//   模式全放行。不是合法主机名就当没有主机 → setupUnlock() 会藏掉解锁垫。
-if (host && !/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(host)) host = "";
 
 function renderPolicy() {
-  if (reason === "time_limit" && limit > 0) {
-    // 例：每日额度 · 已用 15 分钟
-    setPolicy(tr("dailyLimitBadge", [String(Math.round(limit / 60))]));
-  } else if (reason === "schedule" && schedEnd) {
-    // 例：拦截至 23:00
-    setPolicy(tr("blockedUntil", [formatTime(schedEnd)]));
-  } else if (reason === "session_limit" && cooldownEnds > 0) {
-    (function tickCooldown() {
-      var diff = Math.max(0, Math.round((cooldownEnds - Date.now()) / 1000));
-      if (diff <= 0) {
-        setPolicy(tr("cooldownOver"));
-        return;
-      }
-      var m = Math.floor(diff / 60);
-      var s = diff % 60;
-      setPolicy(tr("takeABreak", [m + "m " + String(s).padStart(2, "0") + "s"]));
-      setTimeout(tickCooldown, 1000);
-    })();
-  } else if (reason === "hop_guard" && hopEnds > 0) {
-    // 横向跳跃：短时间反复回来 → 强制冷却
-    (function tickHop() {
-      var diff = Math.max(0, Math.round((hopEnds - Date.now()) / 1000));
-      if (diff <= 0) {
-        setPolicy(tr("cooldownOver"));
-        return;
-      }
-      var m = Math.floor(diff / 60);
-      var s = diff % 60;
-      setPolicy(tr("hopGuardActive", [m + "m " + String(s).padStart(2, "0") + "s"]));
-      setTimeout(tickHop, 1000);
-    })();
-  } else if (reason === "tab_limit") {
+  // 旧拦截路径的 time_limit / schedule / session_limit / hop_guard 理由已随 DNR
+  // 引擎删除；旧页只剩 tabLimit 与内容屏蔽 / 页面微调 / 默认文案。
+  if (reason === "tab_limit") {
     setPolicy(tr("tabLimitHit", [String(limit || 0)]));
   } else if (reason === "friction") {
     setPolicy(tr("ruleDetailFriction"));
-  } else if (reason === "instant") {
-    setPolicy(tr("ruleDetailInstant"));
-  } else if (reason === "manual") {
-    setPolicy(tr("ruleDetailManual"));
   } else if (reason === "tweak") {
     setPolicy(tr("ruleDetailTweak"));
+  } else if (reason === "manual") {
+    setPolicy(tr("ruleDetailManual"));
   } else {
     setPolicy(tr("defaultRuleDetail"));
   }
-}
-
-// ── 临时解锁：打字写理由才换 N 分钟 ───────────────────────────────────────
-// 不打字就没有出口 —— 这是刻意的摩擦。理由只用于这次放行，不落库。
-function setupUnlock() {
-  if (!host) return;
-  try {
-    gSync(["settings"]).then(function (res) {
-      var s = (res && res.settings) || {};
-      var need = Number(s.unlockReasonChars);
-      if (!(need > 0)) return;
-      var mins = Math.max(1, Math.min(120, Number(s.unlockReasonMins) || 5));
-      var pad = document.getElementById("unlock-pad");
-      var inp = document.getElementById("unlock-reason");
-      var btn = document.getElementById("btn-unlock");
-      var cnt = document.getElementById("unlock-count");
-      var needEl = document.getElementById("unlock-need");
-      var hint = document.getElementById("unlock-hint");
-      if (!pad || !inp || !btn) return;
-      showPad(need, mins, pad, inp, btn, cnt, needEl, hint);
-    }).catch(function () {});
-  } catch (_) {}
-}
-
-function showPad(need, mins, pad, inp, btn, cnt, needEl, hint) {
-  if (needEl) needEl.textContent = String(need);
-  var hintText = tr("unlockHint", [String(need), String(mins)]);
-  if (hint && hintText) hint.textContent = hintText;
-  pad.classList.remove("hide");
-
-  var sync = function () {
-    var n = inp.value.trim().length;
-    if (cnt) cnt.textContent = String(n);
-    btn.disabled = n < need;
-  };
-  inp.addEventListener("input", sync);
-  sync();
-
-  btn.addEventListener("click", async function () {
-    var text = inp.value.trim();
-    if (text.length < need) return;
-    btn.disabled = true;
-    var res = null;
-    try {
-      res = await chrome.runtime.sendMessage({ type: "GRANT_UNLOCK", host: host, reason: text, mins: mins });
-    } catch (_) {}
-    // SW 拒绝：留在拦截页，别跳回去空转
-    if (!res || res.ok === false) {
-      btn.disabled = false;
-      var label = tr("unlockDenied");
-      if (label) btn.textContent = label;
-      return;
-    }
-    location.replace("https://" + host + "/");
-  });
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -341,9 +215,17 @@ function engineDuration(ms) {
   var h = Math.floor(total / 3600);
   var m = Math.floor((total % 3600) / 60);
   var s = total % 60;
-  if (h > 0) return h + " 小时" + (m > 0 ? " " + m + " 分" : "");
-  if (m > 0) return m + " 分" + (s > 0 ? " " + s + " 秒" : "");
-  return s + " 秒";
+  if (h > 0) {
+    return m > 0
+      ? et("engineDurationHourMin", [String(h), String(m)], h + " 小时 " + m + " 分")
+      : et("engineDurationHour", [String(h)], h + " 小时");
+  }
+  if (m > 0) {
+    return s > 0
+      ? et("engineDurationMinSec", [String(m), String(s)], m + " 分 " + s + " 秒")
+      : et("engineDurationMin", [String(m)], m + " 分");
+  }
+  return et("engineDurationSec", [String(s)], s + " 秒");
 }
 
 function engineSetVisible(id, visible) {
@@ -537,8 +419,9 @@ function engineDecisionTitle(view) {
       return et("engineDecisionOverrideActions", null, "已突破限制 · 完成下面步骤后继续");
     }
     if (!view.overrideAllowed) return et("engineDecisionLocked", null, "已拦截 · 不可突破");
+    // 「需填写原因」只在突破卡输入框下面写一次（engineReasonMin），标题不再重复。
     return view.overrideRequireReason
-      ? et("engineDecisionReason", null, "已拦截 · 填写原因后可突破")
+      ? et("engineDecisionReason", null, "已拦截 · 可突破限制")
       : et("engineDecisionNormal", null, "已拦截 · 可突破限制");
   }
   return et("engineDecisionActions", null, "已放行 · 完成下面步骤后继续");
@@ -654,15 +537,11 @@ function buildRuleItem(rule, view) {
   if (rule.state === "BLOCK" && !gateHere) {
     // 多条规则档位可能不同（页面级取最严）；逐条标出这一条自己的突破档位。
     // 闸门页在这一行位置已经换成「等够 N 秒自动可以继续」，不再写突破档位。
+    // reason 档不再重复「需填写原因（≥N 字）」：要求只在突破卡输入框下面写一次。
     var ov = rule.override || {};
     if (ov.mode === "locked") {
       meta.push(et("engineRuleOverrideLockedLine", null, "突破：不可突破"));
-    } else if (ov.mode === "reason") {
-      var minChars = Math.max(0, Number(ov.reasonMinChars) || 0);
-      meta.push(minChars > 0
-        ? et("engineRuleOverrideReasonLine", [String(minChars)], "突破：需填写原因（≥ " + minChars + " 字）")
-        : et("engineRuleOverrideReasonLineAny", null, "突破：需填写原因"));
-    } else {
+    } else if (ov.mode === "open") {
       meta.push(et("engineRuleOverrideOpenLine", null, "突破：可直接打开"));
     }
   }
@@ -992,8 +871,8 @@ function renderEngineUnlock(view) {
     perRemaining.every(function (x) { return x <= 0; });
 
   if (!methods.length || !rules.length) {
-    body.appendChild(engineP("engine-unlock-none", et("engineUnlockNoMethods", null, "没有提前解锁。")));
-    card.classList.remove("hide");
+    // 没有任何提前解锁方式时不渲染空卡（不是显示「没有提前解锁」）。
+    engineHideUnlock();
     return;
   }
   if (noneLeft) {
@@ -1534,7 +1413,6 @@ if (engineMode) {
   engineStart();
 } else {
   renderPolicy();
-  setupUnlock();
 }
 
 })();
