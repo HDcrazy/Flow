@@ -12,4 +12,8 @@ generated/
 backup/
 CLAUDE.local.md
 
+# AI 开发契约：只留在本机，不进仓库
+CLAUDE.md
+AGENTS.md
+
 
