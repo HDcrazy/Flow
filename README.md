@@ -11,7 +11,7 @@
 1. **删除番茄钟 / 专注计时（Pomodoro / Focus timer）**：弹窗计时卡与预设栏、仪表盘专注预设/日程/历史、Service Worker 的计时状态机与 `FOCUS_*` / `PRESETS_*` 消息、11 种语言的 72 条相关文案、相关 CSS；`src/manifest.json` 不再申请 `notifications` 权限。
    - 保留物：`dashboard/modules/category-helpers.js` 里 `getPresetName()` 变成 `return name || id` 的空壳（dashboard / preset-editor 仍在 import）；规则编辑里的 `focusOnly` 字段仍在，但没有专注会话来触发它。
    - `getPresetName` / `focusOnly` 属于上游遗留接口，**不要当成 bug 清理**。
-2. **B站界面精简（26 个开关）**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 新增 `bilibili.com`；其中 17 个默认开启的开关由 Service Worker 每次启动时"只补齐不存在的键"（删掉历史遗留键 `bb-topbar-center` 并对所有标签页 `removeCSS` 清理旧样式表）；`t.bilibili.com` 动态页另有 `src/content/bilibili-dynamic.js` 按文字 / `title` 兜底并自愈。
+2. **B站界面精简（5 个分组开关）**：`src/lib/constants.js` 的 `GRANULAR_SITES` / `CSS_MAP` 里 `bilibili.com` 的 26 个原子开关已合并为 5 个分组（首页推荐 / 视频页 / 顶栏 / 动态页 / 纯黑背景），分组 CSS 由原子规则直接拼接；旧原子键在 Service Worker 启动时一次性折叠进分组（任一为 true → 分组为 true）并删除，迁移时对 B站 标签页 `removeCSS` 清掉旧样式表，重复执行幂等；其中顶栏 / 动态页 / 纯黑三组默认开启。`t.bilibili.com` 动态页另有 `src/content/bilibili-dynamic.js` 按文字 / `title` 兜底并自愈。
 3. **规则引擎 v2（相对上游的最大改动）**：所有导航拦截统一由 `src/lib/rule-*.js` + `engine-runtime` 判定，6 类锁定（番茄钟 / 倒计时闸门 / 计划锁定 / 锁定倒计时 / 限定时间 / 内容屏蔽），多规则取最严。**不再用 `declarativeNetRequest` 拦截页面**，manifest 也不申请该权限；旧规则与 `categoryRules` 在 SW 启动时幂等迁移成 v2。弹窗快捷操作直接生成 v2 规则。
 4. **规则匹配（相对上游）**：
    - **豁免名单可以摘出被拦父域的子域**：`allowList` 里写 `baike.baidu.com` 就能在 `baidu.com` 被拦的前提下放行它；规则级 `exceptions` 只把对象从这一条规则摘出去。
@@ -33,7 +33,7 @@ npm run check              # 契约静态检查
 
 - 开发调试：`chrome://extensions` → 开发者模式 → 加载已解压的扩展程序 → 选 **`src/`**
 - 本机正式使用：加载 `dist/chrome`，或把 `dist/chrome` 的内容同步到运行目录 `..\Flow-Chrome-Extension`
-- 开发约束与验证门禁见 [`CLAUDE.md`](./CLAUDE.md)；引擎语义见 [`docs/rule-engine-contract.md`](./docs/rule-engine-contract.md)。
+- 引擎语义见 [`docs/rule-engine-contract.md`](./docs/rule-engine-contract.md)。
 
 ## 与上游同步
 
@@ -65,8 +65,8 @@ GPL-3.0（见 [LICENSE](./LICENSE)）。对外分发（含上传商店）时必�
 
   <p>
     <a href="https://chromewebstore.google.com/detail/flow-website-blocker-habi/heinimoclnopjnkpicmonhgichbjejcp"><img src="https://img.shields.io/chrome-web-store/users/heinimoclnopjnkpicmonhgichbjejcp?style=flat-square&color=blue&label=users" alt="Active Users"></a>
-    <a href="https://github.com/vishwa-vsr/Flow/stargazers"><img src="https://img.shields.io/github/stars/vishwa-vsr/Flow?style=flat-square&color=yellow" alt="GitHub Stars"></a>
-    <a href="https://github.com/vishwa-vsr/Flow/issues"><img src="https://img.shields.io/github/issues/vishwa-vsr/Flow?style=flat-square&color=blue" alt="Open Issues"></a>
+    <a href="https://github.com/HDcrazy/Flow/stargazers"><img src="https://img.shields.io/github/stars/HDcrazy/Flow?style=flat-square&color=yellow" alt="GitHub Stars"></a>
+    <a href="https://github.com/HDcrazy/Flow/issues"><img src="https://img.shields.io/github/issues/HDcrazy/Flow?style=flat-square&color=blue" alt="Open Issues"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square" alt="License"></a>
   </p>
 
@@ -84,7 +84,6 @@ GPL-3.0（见 [LICENSE](./LICENSE)）。对外分发（含上传商店）时必�
   <br>
   <img src="media/flow_preview6.jpg" width="100%" alt="Flow Overview Banner" style="border-radius: 10px;">
   <br><br>
-  <p>🌐 <b>Live preview & website:</b> <a href="https://vishwa-vsr.github.io/flow-website/"><b>https://vishwa-vsr.github.io/flow-website/</b></a></p>
 </div>
 
 ---
@@ -123,7 +122,7 @@ Flow is a free, local-first browser extension that blocks distracting websites, 
 > 下面这些是**本 fork 自己的界面**（亮蓝主题，已不含番茄钟）：由无头 Chrome 直接渲染 `dist/chrome` 的真实页面拍摄，不是设计稿。
 
 <div align="center">
-  <h3>Popup — 当前站点与界面精简开关（B站 26 个）</h3>
+  <h3>Popup — 当前站点与界面精简开关（B站 5 个分组）</h3>
   <img src="media/flow_preview2.png" width="45%" alt="Flow Popup with per-site interface tweaks">
   <br><br>
   <h3>Site Manager — 拦截名单 / 豁免名单</h3>
@@ -156,7 +155,7 @@ Flow is a free, local-first browser extension that blocks distracting websites, 
 You can clone the repository with Git, or download the latest source code as a ZIP:
 
 <p>
-  <a href="https://github.com/vishwa-vsr/Flow/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-Latest_Source_ZIP-blue.svg?style=flat-square" alt="Download Source ZIP"></a>
+  <a href="https://github.com/HDcrazy/Flow/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-Latest_Source_ZIP-blue.svg?style=flat-square" alt="Download Source ZIP"></a>
 </p>
 
 ### Chrome / Brave / Edge / Chromium:
