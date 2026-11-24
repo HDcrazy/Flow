@@ -1,0 +1,4 @@
+# 二进制资源不做换行转换；文本换行保持仓库现状，避免历史文件整片重写
+*.png binary
+*.jpg binary
+*.woff2 binary
