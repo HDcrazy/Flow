@@ -2394,108 +2394,24 @@
     "message": "Ocultar destaque principal",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "Ocultar anúncios e promoções",
+  "tweak_bb_feed": {
+    "message": "Ocultar feed inicial, tendências e anúncios",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "Ocultar banner do cabeçalho",
+  "tweak_bb_video": {
+    "message": "Ocultar recomendações, comentários e danmaku",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "Simplificar cabeçalho e navegação",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "Simplificar página de dinâmicas",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "Fundo preto puro",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "Ocultar barra de canais",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "Ocultar comentários",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "Ocultar danmaku e barra de entrada",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "Página de dinâmicas: fundo preto puro",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "Página de dinâmicas: ocultar o banner do centro da comunidade",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "Página de dinâmicas: ocultar a coluna esquerda",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "Página de dinâmicas: ocultar o botão «Voltar à versão antiga»",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "Página de dinâmicas: ocultar a caixa de publicação",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "Página de dinâmicas: centralizar e ampliar o feed",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "Ocultar o avatar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "Ocultar ícone do centro de criação",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "Ocultar ícone de dinâmicas",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "Ocultar ícone de favoritos",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "Ocultar histórico e \"Assistir mais tarde\"",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "Ocultar ícone de mensagens",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "Ocultar a barra de pesquisa",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "Ocultar ícone de envio",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "Ocultar ícone VIP",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "Ocultar feed inicial",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "Ocultar tendências e buscas populares",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "Ocultar vídeos relacionados",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "Ocultar botão \"Trocar\"",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "Ocultar navegação superior",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

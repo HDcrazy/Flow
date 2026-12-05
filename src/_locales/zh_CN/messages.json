@@ -2424,108 +2424,24 @@
     "message": "隐藏特色海报",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "隐藏广告与推广",
+  "tweak_bb_feed": {
+    "message": "隐藏首页推荐、热搜与广告",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "隐藏顶部横幅背景",
+  "tweak_bb_video": {
+    "message": "隐藏相关推荐、评论与弹幕",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "精简顶栏与导航",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "精简动态页",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "纯黑背景",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "隐藏分区频道栏",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "隐藏评论区",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "隐藏弹幕与弹幕输入框",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "动态页：纯黑背景",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "动态页：隐藏「社区中心」板块",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "动态页：隐藏左栏",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "动态页：隐藏「回到旧版」按钮",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "动态页：隐藏动态发布框",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "动态页：中栏居中放大",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "隐藏个人头像",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "隐藏创作中心图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "隐藏动态图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "隐藏收藏图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "隐藏历史与稍后再看",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "隐藏消息图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "关闭搜索栏",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "隐藏投稿图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "隐藏大会员图标",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "隐藏首页推荐流",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "隐藏热搜与热门榜",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "隐藏相关推荐",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "隐藏「换一换」按钮",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "隐藏顶部导航",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

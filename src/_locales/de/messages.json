@@ -2396,108 +2396,24 @@
     "message": "Hervorgehobenen Banner ausblenden",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "Werbung & Promotions ausblenden",
+  "tweak_bb_feed": {
+    "message": "Startseite, Trends & Werbung ausblenden",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "Header-Banner ausblenden",
+  "tweak_bb_video": {
+    "message": "Empfehlungen, Kommentare & Danmaku ausblenden",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
-    "message": "Rein schwarzer Hintergrund",
+  "tweak_bb_header": {
+    "message": "Kopfzeile & Navigation vereinfachen",
     "description": "Tweak option label."
   },
-  "tweak_bb_channel": {
-    "message": "Kanalleiste ausblenden",
+  "tweak_bb_dynamic": {
+    "message": "Dynamik-Seite vereinfachen",
     "description": "Tweak option label."
   },
-  "tweak_bb_comments": {
-    "message": "Kommentare ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "Danmaku & Eingabeleiste ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "Dynamik-Seite: Rein schwarzer Hintergrund",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "Dynamik-Seite: Community-Center-Banner ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "Dynamik-Seite: Linke Spalte ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "Dynamik-Seite: Schaltfläche „Zur alten Version“ ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "Dynamik-Seite: Veröffentlichungsfeld ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "Dynamik-Seite: Feed zentrieren und vergrößern",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "Profilbild ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "Kreativzentrum-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "Dynamik-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "Favoriten-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "Verlauf & Später ansehen ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "Nachrichten-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "Suchleiste ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "Upload-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "VIP-Symbol ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "Startseiten-Feed ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "Trends & Suchtrends ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "Ähnliche Videos ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "„Neu mischen“-Button ausblenden",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "Obere Navigation ausblenden",
+  "tweak_bb_dark": {
+    "message": "Reiner schwarzer Hintergrund",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

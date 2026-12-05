@@ -2424,108 +2424,24 @@
     "message": "隱藏特色看板",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "隱藏廣告與推廣",
+  "tweak_bb_feed": {
+    "message": "隱藏首頁推薦、熱搜與廣告",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "隱藏頂部橫幅背景",
+  "tweak_bb_video": {
+    "message": "隱藏相關推薦、評論與彈幕",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "精簡頂欄與導覽",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "精簡動態頁",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "純黑背景",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "隱藏分區頻道欄",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "隱藏評論區",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "隱藏彈幕與彈幕輸入框",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "動態頁：純黑背景",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "動態頁：隱藏「社區中心」牌卡",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "動態頁：隱藏左欄",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "動態頁：隱藏「回到舊版」按鈕",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "動態頁：隱藏發布動態框",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "動態頁：中欄居中放大",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "隱藏個人頭像",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "隱藏創作中心圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "隱藏動態圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "隱藏收藏圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "隱藏歷史與稍後再看",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "隱藏訊息圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "關閉搜尋列",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "隱藏投稿圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "隱藏大會員圖示",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "隱藏首頁推薦流",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "隱藏熱搜與熱門榜",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "隱藏相關推薦",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "隱藏「換一換」按鈕",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "隱藏頂部導覽",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

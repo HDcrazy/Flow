@@ -2378,108 +2378,24 @@
     "message": "Masquer le panneau d'affichage en vedette",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "Masquer les publicités et promotions",
+  "tweak_bb_feed": {
+    "message": "Masquer l'accueil, les tendances et les pubs",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "Masquer la bannière d'en-tête",
+  "tweak_bb_video": {
+    "message": "Masquer les recommandations, commentaires et danmaku",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "Simplifier l'en-tête et la navigation",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "Simplifier la page dynamique",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "Fond noir pur",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "Masquer la barre de chaînes",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "Masquer les commentaires",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "Masquer les danmaku et la barre de saisie",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "Page dynamique : fond noir pur",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "Page dynamique : masquer la bannière du centre communautaire",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "Page dynamique : masquer la colonne de gauche",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "Page dynamique : masquer le bouton « Revenir à l’ancienne version »",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "Page dynamique : masquer la zone de publication",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "Page dynamique : centrer et agrandir le fil",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "Masquer l’avatar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "Masquer l'icône du centre de création",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "Masquer l'icône des dynamiques",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "Masquer l'icône des favoris",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "Masquer l’historique et « Regarder plus tard »",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "Masquer l'icône des messages",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "Masquer la barre de recherche",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "Masquer l'icône de publication",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "Masquer l'icône VIP",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "Masquer le fil d'accueil",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "Masquer les tendances et recherches populaires",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "Masquer les vidéos similaires",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "Masquer le bouton « Mélanger »",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "Masquer la navigation supérieure",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

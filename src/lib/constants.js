@@ -188,33 +188,13 @@
       { id: "nf-recom", label: "Hide Recommendations" },
       { id: "nf-billboard", label: "Hide Featured Billboard" },
     ],
+    // B站和其它站点一样只保留少量分组开关（旧版 26 个原子开关已合并）。
     "bilibili.com": [
-      { id: "bb-home", label: 'Hide Home Feed' },
-      { id: "bb-related", label: 'Hide Related Videos' },
-      { id: "bb-comments", label: 'Hide Comments' },
-      { id: "bb-danmaku", label: 'Hide Danmaku & Input Bar' },
-      { id: "bb-hotsearch", label: 'Hide Trending & Hot Searches' },
-      { id: "bb-ads", label: 'Hide Ads & Promotions' },
-      { id: "bb-channel", label: 'Hide Channel Bar' },
-      { id: "bb-topnav", label: 'Hide Top Navigation' },
-      { id: "bb-banner", label: 'Hide Header Banner' },
-      { id: "bb-swap", label: 'Hide "Shuffle" Button' },
-      { id: "bb-hdr-vip", label: 'Hide VIP Icon' },
-      { id: "bb-hdr-message", label: 'Hide Message Icon' },
-      { id: "bb-hdr-dynamic", label: 'Hide Dynamics Icon' },
-      { id: "bb-hdr-fav", label: 'Hide Favourites Icon' },
-      { id: "bb-hdr-history", label: 'Hide History / Watch Later' },
-      { id: "bb-hdr-create", label: 'Hide Creator Center Icon' },
-      { id: "bb-hdr-upload", label: 'Hide Upload Icon' },
-      { id: "bb-hdr-search", label: 'Hide Search Bar' },
-      { id: "bb-hdr-avatar", label: 'Hide Avatar' },
-      { id: "bb-black", label: 'Pure Black Background' },
-      { id: "bb-dyn-black", label: 'Dynamic Page: Pure Black Background' },
-      { id: "bb-dyn-left", label: 'Dynamic Page: Hide Left Column & Community Center' },
-      { id: "bb-dyn-oldver", label: 'Dynamic Page: Hide “Back to Old Version” Button' },
-      { id: "bb-dyn-publish", label: 'Dynamic Page: Hide Publish Box' },
-      { id: "bb-dyn-community", label: 'Dynamic Page: Hide Community Center Banner' },
-      { id: "bb-dyn-wide", label: 'Dynamic Page: Center & Enlarge Feed' },
+      { id: "bb-feed", label: "Hide Home Feed, Trending & Ads" },
+      { id: "bb-video", label: "Hide Related Videos, Comments & Danmaku" },
+      { id: "bb-header", label: "Simplify Header & Navigation" },
+      { id: "bb-dynamic", label: "Simplify Dynamic Page" },
+      { id: "bb-dark", label: "Pure Black Background" },
     ],
   };
   // Append "B&W mode" universally (was duplicated in popup.js + dashboard.js).
@@ -395,6 +375,24 @@
     "bb-dyn-oldver": '.bili-dyn-sidebar .bili-dyn-sidebar__btn:first-child { visibility: hidden !important; }',
     "bb-black": 'html.bili_dark, html.bili_dark body, html.bili_dark #app, html.bili_dark #i_cecream, html.bili_dark .bili-header, html.bili_dark .bili-header__bar, html.bili_dark .bili-header__channel, html.bili_dark .bili-feed4, html.bili_dark main, html.bili_dark .bili-layout, html.bili_dark .recommended-container_floor-aside, html.bili_dark .video-container-v1, html.bili_dark .right-container, html.bili_dark .bili-video-card, html.bili_dark .bili-feed-card, html.bili_dark .feed-card, html.bili_dark .bili-dyn-list, html.bili_dark .bili-header__banner, html.dark, html.dark body, html.dark #app, html.dark #i_cecream, html.dark .bili-header, html.dark .bili-header__bar, html.dark .bili-header__channel, html.dark .bili-feed4, html.dark main, html.dark .bili-layout, html.dark .recommended-container_floor-aside, html.dark .video-container-v1, html.dark .right-container, html.dark .bili-video-card, html.dark .bili-feed-card, html.dark .feed-card, html.dark .bili-dyn-list, html.dark .bili-header__banner { background-color: #000 !important; }',
   };
+
+  // B站微调合并分组：分组 CSS 直接由原子规则拼接，行为与逐条开关完全一致。
+  // 旧原子键仍留在 CSS_MAP 里，只用于升级时 removeCSS 清掉已经注入到标签页的旧样式；
+  // UI / popup 只暴露下面的分组键（见 GRANULAR_SITES）。
+  {
+    const bbCss = (ids) => ids.map((id) => root.CSS_MAP[id]).join("\n");
+    root.CSS_MAP["bb-feed"] = bbCss(["bb-home", "bb-hotsearch", "bb-ads"]);
+    root.CSS_MAP["bb-video"] = bbCss(["bb-related", "bb-comments", "bb-danmaku"]);
+    root.CSS_MAP["bb-header"] = bbCss([
+      "bb-channel", "bb-topnav", "bb-banner", "bb-swap",
+      "bb-hdr-vip", "bb-hdr-message", "bb-hdr-dynamic", "bb-hdr-fav", "bb-hdr-history",
+      "bb-hdr-create", "bb-hdr-upload", "bb-hdr-search", "bb-hdr-avatar",
+    ]);
+    root.CSS_MAP["bb-dynamic"] = bbCss([
+      "bb-dyn-left", "bb-dyn-oldver", "bb-dyn-publish", "bb-dyn-community", "bb-dyn-wide",
+    ]);
+    root.CSS_MAP["bb-dark"] = bbCss(["bb-black", "bb-dyn-black"]);
+  }
 
   root.FALLBACK_ICON =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1 4-10z'%3E%3C/path%3E%3C/svg%3E";

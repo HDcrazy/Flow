@@ -2378,108 +2378,24 @@
     "message": "추천 게시판 숨기기",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "광고 및 프로모션 숨기기",
+  "tweak_bb_feed": {
+    "message": "홈 추천·트렌드·광고 숨기기",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "헤더 배너 배경 숨기기",
+  "tweak_bb_video": {
+    "message": "관련 영상·댓글·탄막 숨기기",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "헤더 및 내비게이션 간소화",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "다이나믹 페이지 간소화",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "순수 검정 배경",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "채널 바 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "댓글 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "탄막 및 입력창 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "다이나믹: 순수 검정 배경",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "다이나믹: 커뮤니티 센터 배너 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "다이나믹: 왼쪽 열 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "다이나믹: '이전 버전으로' 버튼 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "다이나믹: 게시글 작성란 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "다이나믹: 가운데 정렬 및 확대",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "프로필 사진 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "창작 센터 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "동태 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "즐겨찾기 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "기록·나중에 볼 동영상 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "메시지 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "검색창 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "업로드 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "대회원 아이콘 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "홈 추천 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "인기 검색어 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "관련 동영상 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "\"새로고침\" 버튼 숨기기",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "상단 내비게이션 숨기기",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

@@ -2378,108 +2378,24 @@
     "message": "Hide Featured Billboard",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "Hide Ads & Promotions",
+  "tweak_bb_feed": {
+    "message": "Hide Home Feed, Trending & Ads",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "Hide Header Banner",
+  "tweak_bb_video": {
+    "message": "Hide Related Videos, Comments & Danmaku",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "Simplify Header & Navigation",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "Simplify Dynamic Page",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "Pure Black Background",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "Hide Channel Bar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "Hide Comments",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "Hide Danmaku & Input Bar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "Dynamic Page: Pure Black Background",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "Dynamic Page: Hide Community Center Banner",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "Dynamic Page: Hide Left Column",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "Dynamic Page: Hide “Back to Old Version” Button",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "Dynamic Page: Hide Publish Box",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "Dynamic Page: Center & Enlarge Feed",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "Hide Avatar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "Hide Creator Center Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "Hide Dynamics Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "Hide Favourites Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "Hide History / Watch Later",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "Hide Message Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "Hide Search Bar",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "Hide Upload Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "Hide VIP Icon",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "Hide Home Feed",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "Hide Trending & Hot Searches",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "Hide Related Videos",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "Hide \"Shuffle\" Button",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "Hide Top Navigation",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

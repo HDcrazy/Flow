@@ -1873,64 +1873,80 @@ chrome.runtime.onStartup.addListener(async () => {
 });
 
 // =====================================================================
-// B站 默认开关播种 + 历史残留清理（个人改动）
-// 1) granularRules 只补齐 bilibili.com 下不存在的 17 个开关键，
-//    已经关掉的开关不会被重新打开
-// 2) 删除历史残留键 bb-topbar-center（顶栏居中）
-// 3) 对所有标签页 removeCSS，清掉 4 个历史遗留的顶栏样式表
+// B站 微调开关合并迁移 + 默认播种（个人改动）
+// 旧版 26 个原子开关已合并成 5 个分组开关（见 lib/constants.js 的 GRANULAR_SITES）：
+// 1) 任一原子键为 true → 分组为 true（取并集，不丢用户已开启的效果），随后删除旧键
+// 2) 已经写过的分组不会被默认值覆盖；用户关掉的分组不会在重启时被重新打开
+// 3) 迁移发生时对 B站 标签页 removeCSS，清掉旧原子样式表
+// 4) 删除历史残留键 bb-topbar-center（顶栏居中）
+// 迁移幂等：重复执行不会重新产生旧键，也不会改变已有分组值。
 // =====================================================================
 (async () => {
+    const BB_DOMAIN = "bilibili.com";
+    const BB_GROUPS = {
+        "bb-feed": ["bb-home", "bb-hotsearch", "bb-ads"],
+        "bb-video": ["bb-related", "bb-comments", "bb-danmaku"],
+        "bb-header": [
+            "bb-channel", "bb-topnav", "bb-banner", "bb-swap",
+            "bb-hdr-vip", "bb-hdr-message", "bb-hdr-dynamic", "bb-hdr-fav", "bb-hdr-history",
+            "bb-hdr-create", "bb-hdr-upload", "bb-hdr-search", "bb-hdr-avatar",
+        ],
+        "bb-dynamic": ["bb-dyn-left", "bb-dyn-oldver", "bb-dyn-publish", "bb-dyn-community", "bb-dyn-wide"],
+        "bb-dark": ["bb-black", "bb-dyn-black"],
+    };
+    // 沿用旧版「默认开启」的组；首页 / 视频页相关两组仍默认关闭。
+    const BB_DEFAULTS = { "bb-header": true, "bb-dynamic": true, "bb-dark": true };
+    let hadLegacyAtoms = false;
+
     try {
         const { granularRules } = await gLocal(["granularRules"]);
         const granular = granularRules || {};
+        const domRules = granular[BB_DOMAIN] || (granular[BB_DOMAIN] = {});
         let changed = false;
 
-        // 删除历史残留键 bb-topbar-center
-        for (const dom of ["bilibili.com"]) {
-            const domRules = granular[dom];
-            if (domRules) {
-                for (const key of ["bb-topbar-center"]) {
-                    if (key in domRules) {
-                        delete domRules[key];
-                        changed = true;
+        if ("bb-topbar-center" in domRules) {
+            delete domRules["bb-topbar-center"];
+            changed = true;
+        }
+
+        for (const [group, atoms] of Object.entries(BB_GROUPS)) {
+            const present = atoms.filter((key) => key in domRules);
+            if (present.length) {
+                // 取并集；如果分组已经有显式 true（降级 / 混装后再升级），也保留。
+                domRules[group] = domRules[group] === true || present.some((key) => domRules[key] === true);
+                for (const key of present) delete domRules[key];
+                hadLegacyAtoms = true;
+                changed = true;
+            } else if (!(group in domRules) && group in BB_DEFAULTS) {
+                domRules[group] = BB_DEFAULTS[group];
+                changed = true;
+            }
+        }
+
+        if (changed) await sLocal({ granularRules: granular });
+    } catch (_) {}
+
+    // 旧原子样式表可能已经注入到打开着的标签页；用同一份 CSS 字符串 removeCSS 才能命中。
+    if (hadLegacyAtoms) {
+        try {
+            const tabs = await chrome.tabs.query({});
+            for (const tab of tabs) {
+                if (!tab.id || !tab.url) continue;
+                const host = domain(tab.url);
+                if (!host || (host !== BB_DOMAIN && !host.endsWith("." + BB_DOMAIN))) continue;
+                for (const atoms of Object.values(BB_GROUPS)) {
+                    for (const atom of atoms) {
+                        if (!CSS_MAP[atom]) continue;
+                        await chrome.scripting.removeCSS({
+                            target: { tabId: tab.id },
+                            css: CSS_MAP[atom],
+                            origin: "USER",
+                        }).catch(() => { });
                     }
                 }
             }
-        }
-
-        // 只补齐不存在的键，不覆盖用户已经关掉的开关
-        const defaults = {
-            "bilibili.com": {
-                "bb-channel": true,
-                "bb-topnav": true,
-                "bb-banner": true,
-                "bb-swap": true,
-                "bb-hdr-vip": true,
-                "bb-hdr-history": true,
-                "bb-hdr-create": true,
-                "bb-hdr-upload": true,
-                "bb-hdr-search": true,
-                "bb-hdr-avatar": true,
-                "bb-black": true,
-                "bb-dyn-black": true,
-                "bb-dyn-left": true,
-                "bb-dyn-oldver": true,
-                "bb-dyn-publish": true,
-                "bb-dyn-community": true,
-                "bb-dyn-wide": true
-            }
-        };
-        for (const [dom, keys] of Object.entries(defaults)) {
-            const domRules = granular[dom] || (granular[dom] = {});
-            for (const [key, val] of Object.entries(keys)) {
-                if (!(key in domRules)) {
-                    domRules[key] = val;
-                    changed = true;
-                }
-            }
-        }
-        if (changed) await sLocal({ granularRules: granular });
-    } catch (_) {}
+        } catch (_) {}
+    }
 
     // 清掉历史遗留的 4 份顶栏样式表
     try {

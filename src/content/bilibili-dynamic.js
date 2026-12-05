@@ -1,9 +1,10 @@
 /* Flow — t.bilibili.com 动态页兜底隐藏
    仅注入 https://t.bilibili.com/*，由弹窗里的「动态页」开关控制（granularRules["bilibili.com"]）。
    CSS（lib/constants.js 的 CSS_MAP）已经按类名隐藏左栏 / 回到旧版按钮；
-   这里再按“可见文字”定位一次，作为 B 站改类名 / 改结构时的兜底：
-     bb-dyn-left    → 找到写着「社区中心」的标题，向上收窄到左侧栏（宽度受限且不含动态列表）
-     bb-dyn-oldver  → 找到写着「回到旧版」的按钮（文字或 title / aria-label 都算），隐藏它本身；
+   这里再按“可见文字”定位一次，作为 B 站改类名 / 改结构时的兜底（两段都由
+   bb-dynamic 分组统一控制）：
+     左栏          → 找到写着「社区中心」的标题，向上收窄到左侧栏（宽度受限且不含动态列表）
+     回到旧版按钮  → 找到写着「回到旧版」的按钮（文字或 title / aria-label 都算），隐藏它本身；
                       另外把「明显不是回到旧版」的同排按钮放回去，避免 CSS 的 :first-child
                       在 B 站下线 / 换序这个按钮之后指错目标                            */
 (() => {
@@ -15,11 +16,14 @@
   const ATTR = 'data-ff-dyn-hide';
   const SIDEBAR_BTN = '.bili-dyn-sidebar__btn';
   const OLDVER = '回到旧版';
+  // 仪表盘 / 弹窗已把这几种动态页精简合并成一个 bb-dynamic 分组开关；
+  // kind 只用于区分两段兜底各自的 DOM 标记，是否生效统一看 bb-dynamic。
+  const GROUP = 'bb-dynamic';
   const RULES = [
-    ['bb-dyn-left', '社区中心'],
-    ['bb-dyn-oldver', OLDVER],
+    { kind: 'dyn-left', text: '社区中心' },
+    { kind: 'dyn-oldver', text: OLDVER },
   ];
-  const DEFAULTS = { 'bb-dyn-left': true, 'bb-dyn-oldver': true };
+  const DEFAULTS = { [GROUP]: true };
 
   let rules = {};
   let timer = 0;
@@ -114,20 +118,20 @@
   }
 
   function apply() {
-    for (const [id, text] of RULES) {
-      if (!enabled(id)) {
-        unhide(id);
-        if (id === 'bb-dyn-oldver') releaseOldver();
+    for (const { kind, text } of RULES) {
+      if (!enabled(GROUP)) {
+        unhide(kind);
+        if (kind === 'dyn-oldver') releaseOldver();
         continue;
       }
       const leaf = byText(text);
       if (leaf) {
         const block = tightest(leaf, text);
-        hide(id === 'bb-dyn-left' ? columnOf(block, Math.min(420, Math.max(260, window.innerWidth * 0.32))) : block, id);
+        hide(kind === 'dyn-left' ? columnOf(block, Math.min(420, Math.max(260, window.innerWidth * 0.32))) : block, kind);
       }
-      if (id === 'bb-dyn-oldver') {
+      if (kind === 'dyn-oldver') {
         const target = reconcileOldver();
-        if (!leaf && target) hide(target, id);
+        if (!leaf && target) hide(target, kind);
       }
     }
   }

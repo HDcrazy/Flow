@@ -2408,108 +2408,24 @@
     "message": "注目看板を非表示",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "広告・プロモーションを隠す",
+  "tweak_bb_feed": {
+    "message": "ホーム・トレンド・広告を隠す",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "ヘッダーのバナー背景を隠す",
+  "tweak_bb_video": {
+    "message": "関連動画・コメント・弾幕を隠す",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
-    "message": "純黒の背景",
+  "tweak_bb_header": {
+    "message": "ヘッダーとナビを簡略化",
     "description": "Tweak option label."
   },
-  "tweak_bb_channel": {
-    "message": "チャンネルバーを隠す",
+  "tweak_bb_dynamic": {
+    "message": "ダイナミックページを簡略化",
     "description": "Tweak option label."
   },
-  "tweak_bb_comments": {
-    "message": "コメントを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "弾幕と入力欄を隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "ダイナミック: 純黒の背景",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "ダイナミック: コミュニティセンターのバナーを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "ダイナミック: 左カラムを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "ダイナミック: 「旧版に戻る」ボタンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "ダイナミック: 投稿欄を隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "ダイナミック: 中央寄せにして拡大",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "アバターを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "創作センターアイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "動態アイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "お気に入りアイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "履歴・あとで見るを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "メッセージアイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "検索バーを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "投稿アイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "大会員アイコンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "ホームのおすすめを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "急上昇・検索トレンドを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "関連動画を隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "「シャッフル」ボタンを隠す",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "上部ナビを隠す",
+  "tweak_bb_dark": {
+    "message": "純黒背景",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {

@@ -2378,108 +2378,24 @@
     "message": "Скрыть избранный рекламный щит",
     "description": "Tweak option label."
   },
-  "tweak_bb_ads": {
-    "message": "Скрыть рекламу и промо",
+  "tweak_bb_feed": {
+    "message": "Скрыть ленту, тренды и рекламу",
     "description": "Tweak option label."
   },
-  "tweak_bb_banner": {
-    "message": "Скрыть баннер в шапке",
+  "tweak_bb_video": {
+    "message": "Скрыть рекомендации, комментарии и данмаку",
     "description": "Tweak option label."
   },
-  "tweak_bb_black": {
+  "tweak_bb_header": {
+    "message": "Упростить шапку и навигацию",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dynamic": {
+    "message": "Упростить страницу динамики",
+    "description": "Tweak option label."
+  },
+  "tweak_bb_dark": {
     "message": "Чисто чёрный фон",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_channel": {
-    "message": "Скрыть панель каналов",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_comments": {
-    "message": "Скрыть комментарии",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_danmaku": {
-    "message": "Скрыть данмаку и панель ввода",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_black": {
-    "message": "Динамика: чисто чёрный фон",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_community": {
-    "message": "Динамика: скрыть баннер центра сообщества",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_left": {
-    "message": "Динамика: скрыть левую колонку",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_oldver": {
-    "message": "Динамика: скрыть кнопку «Вернуться к старой версии»",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_publish": {
-    "message": "Динамика: скрыть поле публикации",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_dyn_wide": {
-    "message": "Динамика: центрировать и увеличить ленту",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_avatar": {
-    "message": "Скрыть аватар",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_create": {
-    "message": "Скрыть значок центра творчества",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_dynamic": {
-    "message": "Скрыть значок динамики",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_fav": {
-    "message": "Скрыть значок избранного",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_history": {
-    "message": "Скрыть историю и «Посмотреть позже»",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_message": {
-    "message": "Скрыть значок сообщений",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_search": {
-    "message": "Скрыть строку поиска",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_upload": {
-    "message": "Скрыть значок загрузки",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hdr_vip": {
-    "message": "Скрыть значок VIP",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_home": {
-    "message": "Скрыть ленту на главной",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_hotsearch": {
-    "message": "Скрыть тренды и популярные запросы",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_related": {
-    "message": "Скрыть похожие видео",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_swap": {
-    "message": "Скрыть кнопку «Обновить»",
-    "description": "Tweak option label."
-  },
-  "tweak_bb_topnav": {
-    "message": "Скрыть верхнюю навигацию",
     "description": "Tweak option label."
   },
   "tweak_bw_mode": {
