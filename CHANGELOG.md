@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [10.2.0] - 2026-12-05
 
 ### Changed
-- **B站微调开关合并**：26 个原子开关合并为 5 个分组开关（首页 / 视频 / 顶栏 / 动态 / 深色），SW 启动时幂等迁移旧设置并按原 CSS 串清理已注入的旧样式；11 语言包键数由 1377 调整为 847。
+- **B站微调开关合并**：26 个原子开关合并为 5 个分组开关（首页 / 视频 / 顶栏 / 动态 / 深色），SW 启动时幂等迁移旧设置并按原 CSS 串清理已注入的旧样式。
 - **规则引擎成为唯一拦截路径**：删除 `declarativeNetRequest` 拦截与旧 `updateDNRRulesInternal` / `categoryRules` 展开；manifest 不再申请该权限。旧规则、旧配额字段、`categoryRules` 在 Service Worker 启动时单向、幂等迁移为 v2（限时 → `LIMIT`、会话限时 → `POMODORO`、冷却 → `GATE`；无 v2 等价语义的 hopGuard 丢弃并记日志）。
 - **弹窗快捷规则改为直接写 v2**：新增 `src/lib/quick-rule.js`，限时 / 番茄钟 / 闸门 / 计划锁定 / 临时屏蔽全部生成完整 v2 规则，不再写 `timeLimitEnabled` 等旧字段。
 - **锁定类型只有一份枚举**：`RULE_MODEL.LOCK_TYPE` 补齐 `CONTENT`；归一化与 UI 都从它派生。
