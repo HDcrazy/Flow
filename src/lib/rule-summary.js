@@ -1,5 +1,5 @@
 // Flow — 规则摘要 / 24h 时间轴 / 当前生效面板数据（纯函数）
-// 契约：docs/rule-engine-contract.md v1.0 §7（交互线框）、§8.5（SM-01..08）。
+// 契约：docs/rule-engine-contract.md v2.1 §7（交互线框）、§8.5（SM-01..08）。
 // 不依赖 chrome.i18n，不直接读 Date.now()：时间戳 / 时钟全部由调用方注入。
 // opts.t(key, subs) 可注入翻译函数；缺省走本文件内置中文模板。
 // 只面向展示：时间语义仍以 rule-time 的 evaluateTimeLayer 为准；本文件的时间轴

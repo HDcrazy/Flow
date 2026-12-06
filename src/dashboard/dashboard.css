@@ -15,8 +15,8 @@
       --radius-lg: 8px;
     }
 
-    /* FF v6.7.0: @font-face removed 鈥?fonts now loaded exclusively from global.css (Problem 10). 
-         All :root variables below intentionally removed too 鈥?they live in global.css now. */
+    /* FF v6.7.0: @font-face removed — fonts now loaded exclusively from global.css (Problem 10).
+         All :root variables below intentionally removed too — they live in global.css now. */
 
 
     html,
@@ -24,7 +24,7 @@
       height: 100%
     }
 
-    /* Base body styles (background, font, color, etc.) 鈫?defined in global.css */
+    /* Base body styles (background, font, color, etc.) →defined in global.css */
     body {
       display: flex;
       flex-direction: column
@@ -118,7 +118,7 @@
       border-left: none !important;
     }
 
-    /* @keyframes spin 鈫?defined in global.css */
+    /* @keyframes spin →defined in global.css */
 
     .navbar {
       display: flex;
@@ -130,7 +130,7 @@
       top: 0;
       z-index: 100;
       border-bottom: 1px solid var(--bd);
-      /* 鍙创浣忓唴瀹癸細鍘熸潵 16px 涓婁笅鐣欑櫧锛岀櫧鍗犱竴鏉″睆骞曢珮搴?*/
+      /* 只贴住内容：原来 16px 上下留白，白占一条屏幕高度 */
       padding: 8px 20px;
       transition: var(--trans);
     }
@@ -383,7 +383,7 @@
       max-width: 1200px;
       margin: 0 auto;
       width: 100%;
-      /* 椤堕儴鍘熸湰 40px 姝荤暀鐧斤紝鍘嬪埌 16px锛涘簳閮ㄧ暀 32px 鍏嶅緱鏈€鍚庝竴寮犲崱璐磋竟 */
+      /* 顶部原本 40px 死留白，压到 16px；底部留 32px 免得最后一张卡贴边 */
       padding: 16px 24px 32px;
       flex: 1;
     }
@@ -771,9 +771,9 @@
     }
 
     .y-axis {
-      /* 涓嶅啀鏄洊鍦ㄦ洸绾夸笂鐨勭粷瀵瑰畾浣嶅眰锛氫綔涓?flex 鍒楀崰 50px锛屾洸绾挎粴鍒板摢閮戒笉浼氶捇鍒?
-         鍒诲害鏍囩搴曚笅锛堝勾瑙嗗浘妯粴鏃跺乏渚т細銆岀┛鍑哄潗鏍囪酱銆嶏級銆侸S 渚?renderYAxisLabels
-         浼氭妸鍐呰仈鏍峰紡鍚屾鎴愯繖涓€濂椼€?*/
+      /* 不再是盖在曲线上的绝对定位层：作为 flex 列占 50px，曲线滚到哪都不会钻出来
+          刻度标签底下（年视图横滚时左侧会「穿出坐标轴」）。JS 的 renderYAxisLabels
+          会把内联样式同步成这一套。 */
       position: relative;
       flex: 0 0 50px;
       width: 50px;
@@ -876,7 +876,7 @@
       }
     }
 
-    /* 璁剧疆椤靛崱鐗囷細椤惰竟瀵归綈锛岄珮搴︽寜鍐呭璧帮紙绛夐珮浼氭妸鐭崱搴曢儴鎷夊嚭涓€澶у潡绌虹櫧锛?*/
+    /* 设置页卡片：顶边对齐，高度按内容走（等高会把短卡底部拉出一大块空白） */
     .settings-grid-aligned {
       align-items: start;
     }
@@ -885,8 +885,8 @@
       margin-bottom: 0;
     }
 
-    /* 銆岃В閿佽鍏堟墦瀛楀啓鐞嗙敱銆嶈锛氭闈笂缁欐枃瀛楀潡涓€涓搴﹀熀鍑嗭紝鎺т欢鏀句笉涓嬪氨鎹㈠埌涓嬩竴琛岋紱
-       鈮?68px 鏃?.trow 宸茬粡鍙樻垚绔栨帓锛宖lex-basis 浼氬綋鎴愰珮搴︼紝鎵€浠ヨ繖閲岃鍙栨秷銆?*/
+    /* 「解锁要先打字写理由」行：桌面上给文字块一个宽度基准，控件放不下就换到下一行；
+       ≤ 768px 时 .trow 已经变成竖排，flex-basis 会当成高度，所以这里要取消。 */
     /* Analytics Metric Trend Pills */
     .stat-trend-pill {
       display: inline-flex;
@@ -1245,7 +1245,7 @@
       line-height: 1.5
     }
 
-    /* .tog / .ttrack duplicate styling removed 鈥?defined in global.css via .tog-lg modifier */
+    /* .tog / .ttrack duplicate styling removed — defined in global.css via .tog-lg modifier */
 
 
     .cat-squares {
@@ -1254,7 +1254,7 @@
       gap: 12px
     }
 
-    /* 鍒嗙被鑹插潡锛氶鑹叉槸鍞竴鏍囪瘑锛堜笉鍐嶇敤 emoji锛夈€傞《閮ㄨ壊鏉?+ 鍦嗙偣 + 娣¤壊搴曘€?*/
+    /* 分类色块：颜色是唯一标识（不再用 emoji）：顶部色块 + 圆点 + 淡色底。 */
     .cat-sq {
       position: relative;
       border-radius: 14px;
@@ -1367,8 +1367,8 @@
       color: var(--cat-color, var(--tx3));
     }
 
-    /* 鈹€鈹€ 鍒嗙被鍗℃姌鍙狅紙閿佸畾椤?鈫?缃戠珯鍒嗙被锛夛細榛樿鏀惰捣锛屽睍寮€鍚庡垪琛ㄩ檺楂樻粴鍔?鈹€鈹€ */
-    /* 鏉＄洰鏈韩鏀剁獎锛?card-spacious 鐨?32px 涓€鍦堜細璁╂敹璧锋椂涓€琛屽氨鍗?~110px锛屽お绗ㄩ噸 */
+    /* ── 分类卡折叠（锁定后 / 网站分类）：默认收起，展开后列表限高滚动 ── */
+    /* 条目本身收窄：card-spacious 的 32px 一圈会让收起时一行就有 ~110px，太笨重 */
     #cat-groups .cat-group {
       padding: 14px 20px !important;
       margin-bottom: 10px !important;
@@ -1446,7 +1446,7 @@
       flex: 0 0 auto;
     }
 
-    /* 灞曞紑鍚庝篃灏侀《锛氫竴涓垎绫讳竴鐧句釜绔欑偣锛岄〉闈篃涓嶄細琚媺鎴愭棤闄愰暱 */
+    /* 展开后也封顶：一个分类一百个站点，页面也不会被拉成无限长 */
     .cat-group-list {
       max-height: 340px;
       overflow-y: auto;
@@ -1458,7 +1458,7 @@
       display: none;
     }
 
-    /* 鈹€鈹€ 鍒嗙被缂栬緫寮圭獥锛氫互棰滆壊涓轰腑蹇冿紝涓嶅啀鏈?emoji 鍥炬爣 鈹€鈹€ */
+    /* ── 分类编辑弹窗：以颜色为中心，不再用 emoji 图标 ── */
     .cat-edit-card {
       width: 100%;
       max-width: 440px;
@@ -1705,7 +1705,7 @@
       gap: 6px;
     }
 
-    /* 鍘熺敓 select 宸︿晶鐨勫垎绫昏壊鐐癸紙绫诲埆瑙勫垯 / 鐩戞帶鏍囩锛?*/
+    /* 原生 select 左侧的分类色点（类别规则 / 监控标签） */
     .cat-select-wrap {
       position: relative;
       display: inline-flex;
@@ -1948,7 +1948,7 @@
       box-sizing: border-box;
     }
 
-    /* @keyframes fadeIn 鈥?uses the definition above (line ~283), removed duplicate */
+    /* @keyframes fadeIn — uses the definition above (line ~283), removed duplicate */
 
     /* Reusable utility classes (extracted from inline styles) */
     .range-selector {
@@ -2529,14 +2529,14 @@
 
 
 /* ============================================================
- * 鏁版嵁鍒嗘瀽椤碉紙澶?/ 鍛?/ 鏈?/ 骞达級鈥斺€?涓夊潡甯冨眬
- *   1) 棣栧睆锛氫笁涓ぇ鏁?+ 鐩爣鏉?
- *   2) 涓锛氭瀯鎴愶紙鐜浘锛? 褰㈢姸锛堟洸绾匡級/ 24 灏忔椂
- *   3) 涓嬫锛氭礊瀵熶竴琛?+ 缃戠珯姒?
- * 鎵€鏈夌被鍚嶄互 az- 寮€澶达紝鍙湇鍔¤繖涓€椤点€?
+ * 数据分析页（天 / 周 / 月 / 年）—— 三块布局
+ *   1) 首屏：三个大数 + 目标卡
+ *   2) 中段：构成（环图）/ 形状（曲线）/ 24 小时
+ *   3) 下段：洞察一栏 + 网站榜
+ * 所有类名以 az- 开头，只服务这一页。
  * ============================================================ */
 
-/* 鈹€鈹€ 鏈熸鏉★紙浜岀骇鎺у埗锛?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 期次条（二级控制） ───────────────────────────────────────────────────────────────── */
 .az-period-bar {
   display: flex;
   align-items: center;
@@ -2607,7 +2607,7 @@
   border-bottom-color: var(--accent);
 }
 
-/* 鈹€鈹€ 棣栧睆涓変釜澶ф暟 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 首屏三个大数 ──────────────────────────────────────────────────────────────────── */
 .az-hero {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -2635,7 +2635,7 @@
   color: var(--tx3);
 }
 
-/* 澶ф暟 + 瀵规瘮鍓爣棰樺悓涓€琛岋細鐪佹帀涓€琛岄珮搴?*/
+/* 大数 + 对比副标题同一行：省掉一行高度 */
 .az-metric-line {
   display: flex;
   align-items: baseline;
@@ -2694,7 +2694,7 @@
   background: var(--bg4);
 }
 
-/* 鈹€鈹€ 鐩爣鏉?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 目标卡 ─────────────────────────────────────────────────────────────────────── */
 .az-goal {
   display: flex;
   align-items: center;
@@ -2753,7 +2753,7 @@
   white-space: nowrap;
 }
 
-/* 鈹€鈹€ 涓鍗＄墖涓庣綉鏍?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 中段卡片与网格 ─────────────────────────────────────────────────────────────────── */
 .az-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -2795,7 +2795,7 @@
   color: var(--tx3);
 }
 
-/* 鈹€鈹€ 鐜浘 + 鍥句緥 + 姣斾緥鏉?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 环图 + 图例 + 比例条 ───────────────────────────────────────────────────────────── */
 .az-donut-wrap {
   display: flex;
   align-items: center;
@@ -2928,7 +2928,7 @@
   background: var(--red);
 }
 
-/* 鈹€鈹€ 24 灏忔椂娲昏穬 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 24 小时活跃 ─────────────────────────────────────────────────────────────────── */
 .az-hourly {
   display: flex;
   align-items: flex-end;
@@ -2966,7 +2966,7 @@
   margin-top: 6px;
 }
 
-/* 鈹€鈹€ 娲炲療涓€琛?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 洞察一栏 ────────────────────────────────────────────────────────────────────── */
 .az-insight {
   display: flex;
   align-items: center;
@@ -2982,7 +2982,7 @@
   font-size: 15px;
 }
 
-/* 鈹€鈹€ 缃戠珯姒?/ 褰撳ぉ缃戠珯 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 网站榜 / 当天网站 ──────────────────────────────────────────────────────────────── */
 .az-sites-card {
   padding: 18px 22px 8px;
 }
@@ -3102,7 +3102,7 @@
   text-align: center;
 }
 
-/* 鈹€鈹€ 骞磋鍥撅細鐑姏鍥惧皬缁?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 年视图：热力图小结 ───────────────────────────────────────────────────────────────── */
 .az-heat-summary {
   font-size: 13px;
   font-weight: 700;
@@ -3110,7 +3110,7 @@
   margin-bottom: 12px;
 }
 
-/* 鈹€鈹€ 绐勫睆 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 窄屏 ────────────────────────────────────────── */
 @media (max-width: 900px) {
   .az-site-row {
     grid-template-columns: 22px minmax(120px, 1fr) 62px 46px 28px;
@@ -3128,20 +3128,20 @@
 
 
 /* ============================================================
- * 鏁版嵁鍒嗘瀽椤?路 鐗堝紡锛堢粺涓€鐨勪竴灞傦紝鍕垮啀寰€涓婂彔瑕嗙洊锛?
- *   鐩爣锛氳寰楁竻 + 涓€灞忚涓嬪ぇ澶氭暟瑙嗗浘銆傝皟鏁村彧鏀硅繖涓€娈点€?
- *   閰嶅鐨?JS 渚э細鏇茬嚎楂樺害瑙?azPaintShape 鐨?opts锛?
- *   鐑姏鍥剧缉鏀捐 renderInsights 鐨?__azCompact銆?
+ * 数据分析页 · 版式（统一的一层，勿再往上叠覆盖。）
+ *   目标：读得清 + 一屏装下大多数视图。调整只改这一段。
+ *   配套的 JS 侧：曲线高度见 azPaintShape 的 opts。
+ *   热力图缩放见 renderInsights 的 __azCompact。
  * ============================================================ */
 
-/* 椤靛ご */
+/* 页头 */
 #tab-analytics .ph { margin-bottom: 8px; }
 #tab-analytics .ptit { font-size: 26px; }
 #tab-analytics .pdesc { font-size: 13px; margin-top: 2px; }
 #az-tabs { margin-bottom: 0 !important; }
 #az-panels { min-height: 0; }
 
-/* 涓€绾ф爣绛?+ 浜岀骇鏈熸鏉★細骞舵垚鍚屼竴琛岋紙浜岀骇鏉″彧鏈夊綋鍓嶈鍥鹃偅鏉℃樉绀猴級 */
+/* 一级标题 + 二级期次条：并成同一行（二级条只有当前视图那条显示） */
 .az-topline {
   display: flex;
   align-items: center;
@@ -3156,7 +3156,7 @@
   min-width: 0;
 }
 
-/* 鏈熸鏉?*/
+/* 期次条 */
 .az-period-bar { margin-bottom: 0; gap: 10px; }
 .az-period-row { padding: 4px 6px; }
 .az-period-row .az-step { padding: 6px 10px; font-size: 13px; }
@@ -3164,7 +3164,7 @@
 .az-now-btn { padding: 6px 12px; font-size: 13px; }
 .az-link-btn { font-size: 13px; }
 
-/* 涓変釜澶ф暟 */
+/* 三个大数 */
 .az-hero { gap: 12px; margin-bottom: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .az-metric { padding: 15px 18px; border-radius: 14px; gap: 4px; min-height: 82px; }
 .az-metric-title { font-size: 12.5px; letter-spacing: 0.06em; }
@@ -3172,31 +3172,31 @@
 .az-metric-sub { font-size: 13px; color: var(--tx2); min-height: 18px; }
 .az-chip { font-size: 12px; padding: 2px 8px; }
 
-/* 鐩爣鏉?*/
+/* 目标卡 */
 .az-goal { padding: 11px 16px; gap: 12px; margin-bottom: 12px; font-size: 13px; }
 .az-goal-label { font-size: 12px; }
 .az-goal-pct { font-size: 17px; min-width: 46px; }
 .az-goal-bar { height: 9px; }
 .az-goal-tail { font-size: 12.5px; }
 
-/* 鍗＄墖 */
+/* 卡片 */
 .az-card { padding: 16px 18px; gap: 12px; }
 .az-card .ctit { font-size: 14px; }
 .az-card-hdr { gap: 10px; }
 .az-hint { font-size: 12.5px; }
 .az-grid { gap: 14px; margin-bottom: 14px; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
 
-/* 澶╄鍥撅細24 灏忔椂 / 鏋勬垚 / 鏇茬嚎 鍗犳弧涓€琛岋紝娲炲療涓庣綉绔欐钀藉埌涓嬩竴琛?*/
+/* 天视图：24 小时 / 构成 / 曲线 占满一行，洞察与网站榜落到下一行 */
 #az-day-mid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; margin-bottom: 14px; }
 #az-day-mid > .az-card { grid-column: 1 / -1; }
 #az-day-mid > .az-grid { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 0; }
 
-/* 24 灏忔椂锛氱粏甯︼紙涓嶅崰澶у潡锛?*/
+/* 24 小时：细带（不占大块） */
 .az-hourly { height: 62px; gap: 2px; }
 .az-hour-col { border-radius: 3px; }
 .az-hour-labels { font-size: 11px; margin-top: 5px; }
 
-/* 鐜浘 + 鍥句緥 */
+/* 环图 + 图例 */
 .az-donut-wrap { gap: 18px; }
 .az-donut-holder { width: 168px; height: 168px; }
 .az-donut-center > div:first-child { font-size: 21px; }
@@ -3205,20 +3205,20 @@
 .az-legend-row { font-size: 13px; gap: 8px; }
 .az-legend-pct { min-width: 34px; }
 
-/* 涓撴敞 / 鍒嗗績姣斾緥鏉?*/
+/* 专注 / 分心比例 */
 .az-ratio-row { gap: 8px; margin-top: 6px; }
 .az-ratio-labels { font-size: 12.5px; }
 .az-ratio-bar { height: 8px; }
 
-/* 鏇茬嚎鍥句緥 */
+/* 曲线图例 */
 .az-card .chart-toggles { gap: 14px; font-size: 12.5px; }
 .az-card .chart-tog-dot { width: 11px; height: 11px; }
 
-/* 娲炲療涓€琛?*/
+/* 洞察一栏 */
 .az-insight { padding: 11px 16px; margin-bottom: 12px; font-size: 13px; }
 .az-insight-icon { font-size: 16px; }
 
-/* 缃戠珯姒?*/
+/* 网站榜 */
 .az-sites-card { padding: 14px 18px 6px; }
 .az-sites-hdr { margin-bottom: 10px; gap: 12px; }
 .az-site-row { padding: 8px 0; font-size: 13px; gap: 10px; grid-template-columns: 24px minmax(150px, 1fr) 108px 96px 60px 46px 28px; }
@@ -3228,14 +3228,14 @@
 #az-sites-list .empty { padding: 24px 0; font-size: 13px; }
 #az-sites-list .ff-loading { min-height: 110px; padding: 20px; }
 
-/* 骞磋鍥剧儹鍔涘浘锛氶珮搴︾敱 canvas 鑷繁鍐冲畾锛?:1 缁樺埗锛屼笉鍐嶅浐瀹氶珮搴?+ 绛夋瘮缂╂斁锛?*/
+/* 年视图热力图：高度由 canvas 自己决定：1:1 绘制，不再固定高度 + 等比缩放。 */
 #az-heatmap-card { padding: 16px 18px; }
 .az-heat-summary { font-size: 13px; margin-bottom: 10px; }
 #heatmap-wrap { overflow: visible; }
 
-/* 骞磋鍥惧灞忥細涓婃帓銆岀儹鍔涘浘 + 鏋勬垚銆嶄袱鍗＄瓑楂橈紝涓嬫帓銆屽彉鍖栨洸绾裤€嶉€氭爮銆?
-   鍘熸潵鏄妸銆屾瀯鎴?+ 鏇茬嚎銆嶅杩涘彸鍒楄窡鐑姏鍥惧苟鎺掞紝鍙冲垪姣斿乏鍒楅珮涓€鎴紝宸︿笅绌轰竴澶у潡銆?
-   鐜板湪 .az-grid 鐢?display:contents 鎶婅嚜宸辨媶鎺夛紝涓ゅ紶瀛愬崱鐩存帴褰撴湀缃戞牸椤广€?*/
+/* 年视图宽屏：上排「热力图 + 构成」两卡等高，下排「变化曲线」通栏。
+    原来是把「构成 + 曲线」塞进右列跟热力图并排，右列比左列高一截，左下空一大块。
+    现在 .az-grid 用 display:contents 把自己拆掉，两张子卡直接当月网格项。 */
 @media (min-width: 1400px) {
   #az-panel-year:not([style*="none"]) {
     display: grid;
@@ -3261,7 +3261,7 @@
   }
 }
 
-/* 绐勫睆鍥為€€ */
+/* 窄屏回退 */
 @media (max-width: 1240px) {
   #az-day-mid, #az-day-mid > .az-grid, .az-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
@@ -3271,7 +3271,7 @@
   .az-site-row .az-site-cat, .az-site-row .az-site-pct { display: none; }
   .az-period-label { min-width: 130px; }
 }
-/* 鈹€鈹€ 闂磋窛鏀剁揣锛堝瓧鍙蜂繚鎸佹斁澶у悗鐨勬按骞筹級 鈹€鈹€ */
+/* ── 间距收紧（字号保持放大后的水平） ── */
 .az-hero { gap: 10px; margin-bottom: 10px; }
 .az-metric { padding: 12px 16px; }
 .az-goal { padding: 9px 14px; margin-bottom: 10px; }
@@ -3284,29 +3284,29 @@
 .az-site-row { padding: 6px 0; }
 .az-donut-holder { width: 152px; height: 152px; }
 .az-hourly { height: 56px; }
-/* 鈹€鈹€ 鏈€鍚庣殑灏哄寰皟锛堜笉鍐嶅姩瀛楀彿锛?鈹€鈹€ */
+/* ── 最后的尺寸微调（不再动字号） ── */
 .az-hourly { height: 48px; }
 .az-donut-holder { width: 144px; height: 144px; }
 .az-sites-card { padding: 11px 16px 2px; }
 .az-site-row { padding: 4px 0; }
 .az-card { padding: 12px 16px; gap: 8px; }
-/* 鈹€鈹€ 淇锛氬幓鎺夊崱鐗囧浐瀹氶珮搴﹀甫鏉ョ殑"鍋囩┖闂?锛屽ぉ瑙嗗浘鎸夊唴瀹规帓 鈹€鈹€ */
+/* ── 修正：去掉卡片固定高度带来的"假空间"，天视图按内容排 ── */
 #az-day-mid { align-items: start; }
 #az-day-mid > .az-card { min-height: 0; }
 .az-card { min-height: 0; }
-/* 鐑姏鍥?hover 灞傛槸缁濆瀹氫綅鐨勶紝鐖跺鍣ㄥ繀椤?relative锛屽惁鍒欏畠浼氭妸鍗＄墖鎾戦珮 */
+/* 热力图 hover 层是绝对定位的，父容器必须 relative，否则它会把卡片撑高 */
 #heatmap-wrap { position: relative; }
 
 /* ============================================================
- * 鏁版嵁鍒嗘瀽椤?路 2026-10-14 鐗堝紡锛堢浜岀増锛屽彇浠ｅ綋澶╂棭浜涙椂鍊欑殑銆屽帇缂┿€嶇増锛?
- *   1) 瀛楁斁澶с€侀棿璺濇斁瀹斤紙鍓嶉潰閭ｄ簺涓€灞傚涓€灞傜殑绱у噾瑕嗙洊鍏ㄨ杩欓噷鐩栨帀锛?
- *   2) 椤甸潰鍋滃湪鏈€涓婄鏃讹紝涓婇潰杩欎竴鍧楁濂藉崰婊′竴灞?鈥斺€斻€岀敤杩囩綉绔欍€嶆暣寮犲崱钀藉湪
- *      鎶樼嚎浠ヤ笅锛屾兂鐪嬪氨寰€涓嬫粴銆傞珮搴︾敱 dashboard.js 鐨?azFitTopRegion() 鐜扮畻
- *      锛堟洸绾垮厛椤跺埌鍩哄噯楂樺害锛屽墿涓嬬殑缁?#az-panels 褰?min-height锛夛紝涓嶈浠讳綍鍐呭銆?
- *   `ff-az-fit` 鐢?dashboard.js 鐨?ffSyncAzFit() 鎸夈€屽綋鍓嶆槸涓嶆槸鏁版嵁鍒嗘瀽椤点€嶆寕銆?
+ * 数据分析页 · 2026-10-14 版式（第二版，取代当天早些时候的「压缩」版）
+ *   1) 字放大、间距放宽（前面那些一层套一层的紧凑覆盖全被这里盖掉。）
+ *   2) 页面停在最上端时，上面这一块正好占满一屏 ——「用过网站」整张卡落在
+ *      折线以下，想看就往下滚。高度由 dashboard.js 的 azFitTopRegion() 现算
+ *      （曲线先顶到基准高度，剩下的给 #az-panels 作 min-height），不裁任何内容。
+ *   `ff-az-fit` 由 dashboard.js 的 ffSyncAzFit() 按「当前是不是数据分析页」挂。
  * ============================================================ */
 
-/* 鈹€鈹€ 1) 瀛楀彿 / 闂磋窛锛氭斁澶ф斁瀹?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 1) 字号 / 间距：放大放宽 ─────────────────────────────────────────────────────────── */
 #tab-analytics .ph { margin-bottom: 10px; }
 #tab-analytics .ptit { font-size: 28px; }
 #tab-analytics .pdesc { font-size: 14px; margin-top: 2px; }
@@ -3329,7 +3329,7 @@
 .az-hint { font-size: 13.5px; }
 .az-hourly { height: 52px; }
 .az-hour-labels { font-size: 12px; margin-top: 7px; }
-/* 鐜浘蹇呴』璺?azDrawDonut() 閲岀殑 size 涓€鑷达紝鍚﹀垯涓績鏂囧瓧浼氬亸 */
+/* 环图必须跟 azDrawDonut() 里的 size 一致，否则中心文字会偏 */
 .az-donut-holder { width: 150px; height: 150px; }
 .az-donut-wrap { gap: 20px; }
 .az-donut-center > div:first-child { font-size: 24px; }
@@ -3345,12 +3345,12 @@
 #az-day-mid > .az-grid { gap: 16px; }
 .az-link-btn { font-size: 14px; }
 
-/* 鈹€鈹€ 缃戠珯姒滐細妯悜涓嶈婊戯紱涓棿閭ｅ潡绌虹櫧璁╃粰鏇茬嚎鏉★紱琛屼篃鏀惧 鈹€鈹€ */
+/* ── 网站榜：横向不许滑；中间那块空白让给曲线条；行也放宽 ── */
 #az-sites-scroll,
 #az-sites-list { overflow-x: hidden; }
 #az-sites-scroll { overflow-y: auto; }
-/* .num 鐨?width:100px 鏄粰鏁板瓧杈撳叆妗嗙殑锛涚綉绔欐琛岄噷 idx/鏃堕暱/鐧惧垎姣斾篃鎸備簡 .num锛?
-   100px 浼氭妸鏁磋鎾戝嚭鍗＄墖锛堜互鍓嶉偅涓乏鍙虫粦鍔ㄦ潯灏辨槸瀹冿級锛屽繀椤昏繕鍘熸垚杞ㄩ亾瀹藉害 */
+/* .num 的 width:100px 是给数字输入框的；网站榜行里 idx/时长/百分比也挂了 .num。
+    100px 会把整行撑出卡片（以前那个左右滑动条就是它），必须还原成轨道宽度 */
 .az-site-row .num { width: auto; }
 .az-sites-card { padding: 16px 20px 10px; }
 .az-sites-hdr { margin-bottom: 12px; }
@@ -3367,10 +3367,10 @@
   }
 }
 
-/* 鈹€鈹€ 2) 椤堕儴姝ｅソ涓€灞忥紝缃戠珯姒滆惤鍦ㄦ姌绾夸互涓?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
-   闈㈡澘楂樺害鐢?dashboard.js 鐨?azFitTopRegion() 绠楀嚭鏉ワ紙鍐呰仈 min-height锛夛細
-   宸灏戝氨琛ュ灏戯紝澶氬嚭鏉ョ殑绌洪棿鐢?space-between 鎽婂埌鍗＄墖涔嬮棿 鈥斺€?杩欏氨鏄€屽鏉俱€嶇殑鏉ユ簮銆?
-   缃戠珯姒滃湪姝ｅ父娴侀噷鎺掑湪鏈€鍚?鈫?涓€瀹氳惤鍦ㄦ姌绾夸笅鏂广€傝鍙ｆ瘮鍐呭鐭椂浠€涔堜篃涓嶈ˉ銆?*/
+/* ── 2) 顶部正好一屏，网站榜落在折线以下 ───────────────────────────────────────────────────────
+    面板高度由 dashboard.js 的 azFitTopRegion() 算出来（内联 min-height）：
+    差多少就补多少，多出来的空间由 space-between 摊到卡片之间 —— 这就是「宽松」的来源。
+    网站榜在正常流里排在最末，一定落在折线下方。视口比内容矮时什么也不补。 */
 html.ff-az-fit #az-panels { display: flex; flex-direction: column; }
 html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   display: flex;
@@ -3380,7 +3380,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   min-height: 0;
 }
 
-/* 鈹€鈹€ 3) 2026-10-24 鏁版嵁鍒嗘瀽椤碉細鏋勬垚鏉?/ 瓒嬪娍 / 绌烘€?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 3) 2026-10-24 数据分析页：构成条 / 趋势 / 空态 ───────────────────────────────────────── */
 .az-stack {
   display: flex;
   gap: 2px;
@@ -3435,7 +3435,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   white-space: nowrap;
 }
 
-/* .num 鐨勫叏灞€ width:100px 浼氭尋鎵佸垎绫诲悕锛堢綉绔欐韪╄繃鍚屼竴涓潙锛?*/
+/* .num 的全局 width:100px 会挤扁分类名（网站榜踩过同一个坑） */
 .az-dist-row .num {
   width: auto;
 }
@@ -3528,7 +3528,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   padding-bottom: 0;
 }
 
-/* 鈹€鈹€ 瀹藉睆涓ゅ垪锛氳秼鍔垮乏 / 缃戠珯姒滃彸锛堜竴灞忔斁鍏紝椤甸潰涓嶆粴锛?鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── 宽屏两列：趋势左 / 网站榜右（一屏放全，页面不滚）────────── */
 #az-main-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
@@ -3572,7 +3572,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   max-height: none;
 }
 
-/* 鍙冲垪姣旀暣椤电獎锛氳妯℃澘鏀朵竴妗ｏ紝鍒妸鍒嗙被 / 鏃堕暱鎸ゅ嚭鍘?*/
+/* 右列比整页窄：行模板收一档，别把分类 / 时长挤出去 */
 #az-main-grid .az-site-row {
   grid-template-columns: 16px minmax(70px, 1fr) auto 60px 48px 30px 20px;
   gap: 6px;
@@ -3602,7 +3602,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   padding-top: 12px;
 }
 
-/* 骞磋鍥撅細鐑姏鍥惧湪宸︺€佺綉绔欐鍦ㄥ彸锛堝悓涓€濂椾袱鍒楋級锛岀儹鍔涘浘鎸夊乏鍒楀搴﹂噸鎺?*/
+/* 年视图：热力图在左、网站榜在右（同一套两列），热力图按左列宽度重绘 */
 #az-main-grid #az-heatmap-card {
   justify-content: center;
 }
@@ -3638,10 +3638,10 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   }
 }
 
-/* 鈹€鈹€ 绐佺牬闄愬埗缁熻鍗★紙鏁版嵁鍒嗘瀽椤?路 #az-ov-card锛夆攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
-   鍥哄畾楂樺害鐨勭揣鍑戞í鎺掑崱锛氭€绘鏁?/ 浠婃棩 + 鍘熷洜鎺掕 + 鏈€杩戠獊鐮淬€?
-   涓ゅ垪鍒楄〃鍚勮嚜鍦ㄥ崱鍐呮粴鍔紝鍗＄墖楂樺害涓嶉殢鍐呭鍙橈紝閰嶅悎 azFitTopRegion()
-   鎶娿€岃秼鍔?+ 缃戠珯姒溿€嶅帇鍒颁竴灞忥紝1366脳900 涔熶笉鍑虹幇鏁撮〉婊氬姩鏉°€?*/
+/* ── 突破限制统计卡（数据分析页 · #az-ov-card） ──────────────────────────────────────────────
+    固定高度的紧凑横排卡：总次数 / 今日 + 原因排行 + 最近突破。
+    两列列表各自在卡内滚动，卡片高度不随内容变，配合 azFitTopRegion()
+    把「趋势 + 网站榜」压到一屏，1366×900 也不出现整页滚动条。 */
 .az-ov-card {
   margin-top: 12px;
   padding: 10px 16px;
@@ -3782,7 +3782,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
   flex: 0 0 auto;
 }
 
-/* 绐勫睆鏀句笉涓嬫í鎺掓椂鍏佽鎹㈣锛堟鏃舵暣椤靛厑璁告粴鍔紝瑙勫垯涓嶅彉锛?*/
+/* 窄屏放不下横排时允许换行（此时整页允许滚动，规则不变） */
 @media (max-width: 1099px) {
   .az-ov-body {
     height: auto;
@@ -3796,7 +3796,7 @@ html.ff-az-fit #az-panels > .az-panel:not([style*="none"]) {
 }
 
 /* =====================================================================
-   瑙勫垯寮曟搸锛坴2锛夊崱 鈥斺€?閿佸畾 鈫?瑙勫垯 闈㈡澘閲岀殑 #engine-rules-card
+    规则引擎（v2）卡 —— 锁定 → 规则 面板里的 #engine-rules-card
    ===================================================================== */
 #engine-rules-card {
   display: flex;

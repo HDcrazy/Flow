@@ -1,5 +1,5 @@
 // Flow — 两层状态合成判定（纯函数）
-// 契约：docs/rule-engine-contract.md v1.0 §4。主代理统一实现，子代理不得改本文件。
+// 契约：docs/rule-engine-contract.md v2.1 §4。主代理统一实现，子代理不得改本文件。
 // 依赖：rule-model.js、rule-time.js。无 I/O；所有时间来自注入时钟。
 (function (root) {
   "use strict";

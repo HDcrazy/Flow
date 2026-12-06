@@ -5,13 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - 2026-11-23
+## [10.2.0] - 2026-12-05
 
 ### Changed
-- **B站微调开关合并**：26 个原子开关合并为 5 个分组开关（首页 / 视频 / 顶栏 / 动态 / 深色），SW 启动时幂等迁移旧设置并按原 CSS 串清理已注入的旧样式；11 语言包键数由 1377 调整为 1356。
+- **B站微调开关合并**：26 个原子开关合并为 5 个分组开关（首页 / 视频 / 顶栏 / 动态 / 深色），SW 启动时幂等迁移旧设置并按原 CSS 串清理已注入的旧样式；11 语言包键数由 1377 调整为 1328。
 - **规则引擎成为唯一拦截路径**：删除 `declarativeNetRequest` 拦截与旧 `updateDNRRulesInternal` / `categoryRules` 展开；manifest 不再申请该权限。旧规则、旧配额字段、`categoryRules` 在 Service Worker 启动时单向、幂等迁移为 v2（限时 → `LIMIT`、会话限时 → `POMODORO`、冷却 → `GATE`；无 v2 等价语义的 hopGuard 丢弃并记日志）。
 - **弹窗快捷规则改为直接写 v2**：新增 `src/lib/quick-rule.js`，限时 / 番茄钟 / 闸门 / 计划锁定 / 临时屏蔽全部生成完整 v2 规则，不再写 `timeLimitEnabled` 等旧字段。
 - **锁定类型只有一份枚举**：`RULE_MODEL.LOCK_TYPE` 补齐 `CONTENT`；归一化与 UI 都从它派生。
+- **规则密码与 PIN 哈希强度提升**：新建时 PBKDF2 迭代 10000 → 600000；旧哈希按串内迭代校验，不主动降级，用户无需重置。
+- **配置单一来源**：B站 26 原子清单、UI 突破 / 时间模型枚举、内容屏蔽默认屏数改为单一导出；修正契约 / 协议版本号与失效文档引用。
 - **dashboard 拆分**：删除旧规则管理器 / 旧数据分析 / 旧 streak / 旧 presets / v10.2 快速工具等约 4000 行死代码；引擎 UI 拆到 `src/dashboard/modules/engine-rules-ui.js`，规则卡骨架静态声明在 `index.html`。
 - **设置页删除失效控件**：拦截前倒计时、解锁字数 / 分钟、搞笑拦截页只服务已删除的旧路径，整项移除；`tabLimit` 保留。
 - **engine i18n**：引擎规则页与引擎拦截页的文案补齐 11 个语言包（非英文先用英文占位），构建对缺失键硬失败。
@@ -24,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 引擎拦截页没有解锁方法时仍渲染空「提前解锁」卡；原因要求重复三次。
 - 数据分析页「日均」两种口径、突破卡数字重复、单日视图无意义的「日均 / -0%」。
 - 规则页 / 拦截页 i18n 键缺失导致非中文界面显示中文。
+- 文案与死键清理：扩展名称 / 描述移除已删除的专注计时 / Pomodoro 表述；中文「制表符限制器」误译改为「标签页限制器」；删除 28 个无引用 / 同义死键（分类、语言名、失效功能、同义文案；键数 1356 → 1328）。
+- 非中文语言包把「可突破」与「需填写原因」显示成同一标题；闸门递增、番茄钟可用分钟等文案歧义一并修正。
 
 ## [10.1.1.2] - 2026-09-23
 

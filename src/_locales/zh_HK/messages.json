@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Flow: 網站攔截器與專注計時器 — 螢幕使用時間追蹤器",
+    "message": "Flow: 網站攔截器與螢幕使用時間追蹤器",
     "description": "Extension name shown in the Chrome Web Store and browser toolbar."
   },
   "extDescription": {
-    "message": "攔截分心網站，追蹤螢幕使用時間，並透過番茄工作法專注計時器高效學習。免費、注重隱私且開源。",
+    "message": "攔截分心網站，追蹤螢幕使用時間，養成更好的習慣。免費、注重隱私且開源。",
     "description": "Extension description shown in the Chrome Web Store listing."
   },
   "verification": {
@@ -1156,50 +1156,6 @@
     "message": "系統預設值",
     "description": "Dropdown choice."
   },
-  "langEnglish": {
-    "message": "英語",
-    "description": "Language choice."
-  },
-  "langSpanish": {
-    "message": "西班牙語（非正式/直率）",
-    "description": "Language choice."
-  },
-  "langChineseSimplified": {
-    "message": "中文（簡體） / 簡體中文",
-    "description": "Language choice."
-  },
-  "langChineseTraditional": {
-    "message": "中文（繁體） / 繁體中文",
-    "description": "Language choice."
-  },
-  "langChineseHongKong": {
-    "message": "中文 (香港) / 繁體中文 (香港)",
-    "description": "Language choice."
-  },
-  "langJapanese": {
-    "message": "日文 / 日本語",
-    "description": "Language choice."
-  },
-  "langGerman": {
-    "message": "德文 / Deutsch",
-    "description": "Language choice."
-  },
-  "langPortugueseBrazil": {
-    "message": "葡萄牙文 (巴西) / Português (Brasil)",
-    "description": "Language choice."
-  },
-  "langFrench": {
-    "message": "法語/法語",
-    "description": "Language choice."
-  },
-  "langKorean": {
-    "message": "韓語 / 한국어",
-    "description": "Language choice."
-  },
-  "langRussian": {
-    "message": "俄語 / Русский",
-    "description": "Language choice."
-  },
   "averageLine": {
     "message": "平均線",
     "description": "Chart option."
@@ -1989,7 +1945,7 @@
     "description": "seconds abbreviation"
   },
   "tabLimiter": {
-    "message": "每個域的製表符限制器",
+    "message": "每個網域的標籤頁限制器",
     "description": "Tab limiter option"
   },
   "tabLimiterDesc": {
@@ -2529,24 +2485,6 @@
   "restoreJsonDesc": {
     "message": "從 JSON 恢復"
   },
-  "productivity": {
-    "message": "生産性"
-  },
-  "learning": {
-    "message": "学習"
-  },
-  "distraction": {
-    "message": "誘惑"
-  },
-  "communication": {
-    "message": "通訊"
-  },
-  "uncategorized": {
-    "message": "未分類"
-  },
-  "settingsTitle": {
-    "message": "設定"
-  },
   "resetStatsTitle": {
     "message": "重置所有統計資料"
   },
@@ -2899,24 +2837,6 @@
   },
   "scheduleJitter": {
     "message": "時段隨機漂移（分鐘）"
-  },
-  "scheduleJitterDesc": {
-    "message": "每日將時段挪少少，令人冇得卡住結束嗰一分鐘。"
-  },
-  "cooldownEscalate": {
-    "message": "冷卻時間每次解鎖翻倍"
-  },
-  "hopGuard": {
-    "message": "反橫跳守衛"
-  },
-  "hopGuardDesc": {
-    "message": "成日跳返呢個網站，就先攔一段時間。"
-  },
-  "hopGuardVisits": {
-    "message": "允許次數"
-  },
-  "hopGuardWindow": {
-    "message": "窗口（分鐘）"
   },
   "hopGuardBlock": {
     "message": "攔幾耐（分鐘）"
@@ -3482,15 +3402,6 @@
       }
     }
   },
-  "engineTimedLockedUntil": {
-    "message": "已鎖定到 $p1$",
-    "description": "Engine rule UI (v2).",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "engineTimedManualHint": {
     "message": "不勾也能在規則卡上點「立即鎖定」馬上鎖 $p1$ 分鐘",
     "description": "Engine rule UI (v2).",
@@ -3910,16 +3821,8 @@
     "message": "本次突破会記錄到日誌。",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
-  "engineOverrideNotAllowed": {
-    "message": "這条規則不允許突破限制。",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
   "engineOverrideReasonBtn": {
     "message": "填寫原因并打開",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
-  "engineOverrideReasonPlaceholder": {
-    "message": "例如：我需要查一點资料…",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineOverrideSuccess": {
@@ -4102,10 +4005,6 @@
     "message": "冷却中，請稍後再試。",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
-  "engineUnlockDailyLimit": {
-    "message": "今日解鎖次數已用完。",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
   "engineUnlockDisabled": {
     "message": "這個解鎖方式不可用。",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
@@ -4189,10 +4088,6 @@
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineUnlockUsedUp": {
-    "message": "今日解鎖次數已用完。",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
-  "engineUnlockUsedUpAll": {
     "message": "今日解鎖次數已用完。",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
@@ -4291,7 +4186,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineLockTypePomodoroDesc": {
-    "message": "每 X 分鐘裡可先玩 Y 分鐘，其余時間攔截；按每天起點循环。",
+    "message": "每 X 分鐘裡可用 Y 分鐘，其餘時間攔截；按每天起點循環。",
     "description": "Engine rule card / modal (v2)."
   },
   "engineLockTypeGateDesc": {
@@ -4787,7 +4682,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineGateIncrement": {
-    "message": "每次打開 +秒",
+    "message": "每次開啟增加的秒數",
     "description": "Engine rule card / modal (v2)."
   },
   "engineGateShowDigits": {
@@ -5351,7 +5246,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineTestExemptNote": {
-    "message": "不含全局免打扰與登录域名豁免。",
+    "message": "不含登入網域豁免與全域白名單。",
     "description": "Engine rule card / modal (v2)."
   },
   "engineTestTitle": {

@@ -16,7 +16,7 @@
 | `engineRequests` | session | `{[requestId]: {view, tabId, savedAt}}`，最多 30 条；拦截页读取。 |
 | `engineBypass` | local | `[{tabId, url, host, until}]`；普通打开 60 秒，突破后 30 分钟；规则变更清空。 |
 | `engineRuleStates` | local | `{[ruleId]: "BLOCK"/"ALLOW"/"INACTIVE"}`，用于自然解锁日志。 |
-| `engineClock` | local | `{lastWall, lastMono}`，跨 SW 启动的时钟基线；`lastWall` 明显回拨即 `TIME_ANOMALY`（fail-closed）。 |
+| `engineClock` | local | `{lastWall}`，跨 SW 启动的时钟基线；`lastWall` 明显回拨即 `TIME_ANOMALY`（fail-closed）。单调时钟基线 `lastMono` 只在内存维护，不持久化。 |
 | `engineOverrides` | local | 突破记录数组，最多 1000 条，满了丢最旧；形状见 §2.6。 |
 | `engineLimitUsage` | local | `{[ruleId]: {date:"YYYY-MM-DD", secs, notifiedDate?}}`，`lockType=LIMIT` 当日累计秒；按本地日归零，`notifiedDate` 用于 `limit_reached` 当天防重。 |
 | `engineGateOpens` | local | `{[ruleId]: {date:"YYYY-MM-DD", count}}`，闸门当日打开次数；按本地日归零。 |

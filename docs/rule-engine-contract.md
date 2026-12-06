@@ -1,4 +1,4 @@
-# 屏幕使用时间拦截规则引擎 · 唯一契约 v2.0
+# 屏幕使用时间拦截规则引擎 · 唯一契约 v2.1
 
 > 状态：**冻结（2026-11-23，v2.1：6 类锁定 `lockType`，新增 CONTENT 内容屏蔽；突破限制三档保留）**。实现、测试、示例走查、UI 文案都以本文为准。
 > 范围：只定义「规则元模型 + 时间层（含 6 类锁定）+ 强度层 + 两层合成判定 + 必要交互 + 日志 + 验收」。
@@ -311,7 +311,7 @@ rule.content  = { keywords: string[], scrollFriction: {
     "cooldownMins": 0,
     "exemptionMins": 5,
     "scope": "segment",
-    "password": { "algo": "PBKDF2-SHA256", "iterations": 10000, "salt": "…", "hash": "…" }
+    "password": { "algo": "PBKDF2-SHA256", "iterations": 600000, "salt": "…", "hash": "…" }
   },
   "actionConfig": {
     "countdownSeconds": 10,
@@ -1683,7 +1683,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 | 突破限制 / 提前解锁 / 守卫 / 类型采样 | `src/lib/rule-unlock.js` | `tools/test-rule-unlock.js` | 247 passed |
 | 两层合成 / 优先级 / 主记录 / 突破 / 闸门页面 | `src/lib/rule-compose.js` | `tools/test-rule-compose.js` | 173 passed |
 | 摘要 / 时间轴 / 面板数据 / 类型文案 | `src/lib/rule-summary.js` | `tools/test-rule-summary.js` | 291 passed |
-| 宿主适配 / SW 运行时 / 运行态 / 旧规则迁移 | `src/lib/rule-host.js` / `src/lib/engine-runtime.js` | `tools/test-rule-host.js` / `tools/test-engine-runtime.js` | 65 + 325 passed |
+| 宿主适配 / SW 运行时 / 运行态 / 旧规则迁移 | `src/lib/rule-host.js` / `src/lib/engine-runtime.js` | `tools/test-rule-host.js` / `tools/test-engine-runtime.js` | 65 + 344 passed |
 | 弹窗快捷规则 → 完整 v2 | `src/lib/quick-rule.js` | `tools/test-quick-rule.js` | 389 passed |
 | 内容屏蔽计划合成 | `src/lib/rule-content.js` | `tools/test-rule-content.js` | 42 passed |
 | 示例 A–D / B2 + 示例 E–I（6 类锁定）/ 多规则 / 时间异常端到端 | `tools/rule-engine-walkthrough.js` | 同文件 | 93 passed |
@@ -1694,7 +1694,7 @@ DISPLAYED ──关闭 / 取消──────────────► CAN
 - **拦截页**：`?r=engine&req=<id>` 展示命中规则、突破限制三档、自然解锁轮询、密码/模拟缴费/限时豁免、倒计时；`locked` 与 `TIME_ANOMALY` 无突破入口；`view.gate` 非空时显示 `#engine-gate-card`（数字 / 「请稍候…」+ 进度条 / 到点「继续」），未到点 `ENGINE_OPEN` 返回 `gateNotFinished`；旧普通拦截页仍保留。
 - **规则页**：锁定 → 规则里的「规则引擎」卡是**唯一规则 UI**；第 1 段选 6 类锁定，第 3 段按类型切面板（计划锁定 7×24 周历拖选），TIMED 卡有「立即锁定」，GATE / CONTENT 隐藏解锁 / 突破段，GATE / LIMIT / CONTENT 无时间轴；旧规则（`lockType=""`）保持旧判断方式，旧 Rule Manager / Block List / Allowlist / Never Track / 快速加规则卡 / 旧 Add Rule 弹窗已从 `index.html` 删除，旧规则在 SW 启动或 storage 变化时自动迁移为 v2。引擎 UI 已拆到 `src/dashboard/modules/engine-rules-ui.js`，卡片骨架静态声明在 `index.html`。
 - **数据分析页**：「突破限制」统计卡（`az-ov-*`）读取 `ENGINE_OVERRIDE_STATS`：总次数 / 今日、原因排行、最近记录；空态静默。
-- 协议见 `docs/rule-engine-host-protocol.md`（v2.0）。`ENGINE_*` 用 session 存请求 / auth，local 存 grants / usage / log / overrides / 运行态三键。
+- 协议见 `docs/rule-engine-host-protocol.md`（v2.1）。`ENGINE_*` 用 session 存请求 / auth，local 存 grants / usage / log / overrides / 运行态三键。
 - 已知取舍：`isRuleTightening` 用未来 14 天、默认 5 分钟采样（纯 `evaluateTimeLayer` 每次会扫未来边界，太慢）；短于步长的 BLOCK 窗口可能漏判，UI 侧应异步执行。管理员豁免只保留协议位，UI 未开放 token 入口。限时计数只来自约 10 秒一次的心跳（尾段可能丢 10–15 秒）；闸门等待中回拨系统时间会让等待变长（`endsAt` 不回锚）；非必跑旧 ui-smoke target（`flow-engine-audit` / create-variants / edit-variants 等）仍按阶段 1 的「判断方式」DOM 写，未跟着更新。
 - 冒烟（DSH 工具箱，`--root` 指向本项目 `src`）：`flow-engine-dashboard` 146、`flow-blocked-engine` 131、`flow-analytics` 129、`flow-categories` 37、`flow-custom-categories` 9、`flow-content-filter-probe` 30、`flow-popup-audit` 6、`flow-settings-audit` 4，均需全绿；`RULE_ENGINE_VERSION="2.0"`。旧 `targets/flow-lock.mjs` 已随锁功能失效。
 

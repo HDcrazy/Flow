@@ -1,5 +1,5 @@
 // Flow — 时间层（纯函数）
-// 契约：docs/rule-engine-contract.md v1.0 §2（时间层）/ §3（周期）/ §8.1 TL / §8.2 PD。
+// 契约：docs/rule-engine-contract.md v2.1 §2（时间层）/ §3（周期）/ §8.1 TL / §8.2 PD。
 // 约束：不读写任何存储、不做 I/O；所有「现在 / 时区 / 时钟异常 / 周期运行态」都来自注入时钟。
 // 加载顺序：constants.js → rule-model.js → rule-time.js（契约 §9）。
 (function (root) {

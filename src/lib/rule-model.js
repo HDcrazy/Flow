@@ -1,9 +1,10 @@
 // Flow — 拦截规则元模型（纯函数）
-// 契约：docs/rule-engine-contract.md v2.0。SW / dashboard / tools 共用。
+// 契约：docs/rule-engine-contract.md v2.1。SW / dashboard / tools 共用。
 // 只做归一化与时间工具，不做 I/O，不读 Date.now()（时间由调用方注入）。
 (function (root) {
   "use strict";
 
+  // 代码 API 版本；契约文档版本见 docs/rule-engine-contract.md（当前 v2.1）。
   root.RULE_ENGINE_VERSION = "2.0";
 
   // 突破限制档位：锁定规则不显示突破按钮；开 / 需原因两档拦截页给出口。
@@ -661,6 +662,13 @@
   // CONTENT（内容屏蔽）：隐藏命中关键词的卡片 + 无限流滚到上限就夹住。
   // 关键词统一小写、至少 2 字、去重；屏数 1–50；每天总量 0–10000（0 = 不限）。
   // 没写 dailyScreens 的一律按「5 × 每次屏数」补默认（老数据 / 迁移同口径）。
+  // 这个默认值只在这里定义一次，UI / rule-content 从它派生；content script 不能
+  // importScripts，才保留一份本地 clamp（见 content/content-filter.js）。
+  function contentDefaultDailyScreens(screens) {
+    return Math.max(1, Math.min(50, Math.round(Number(screens) || 3))) * 5;
+  }
+  root.contentDefaultDailyScreens = contentDefaultDailyScreens;
+
   function normalizeContentConfig(input, errors) {
     var c = isObj(input) ? input : {};
     var sf = isObj(c.scrollFriction) ? c.scrollFriction : {};
@@ -670,8 +678,8 @@
     var rawDaily = rawNum(sf.dailyScreens);
     if (rawDaily != null && (rawDaily < 0 || rawDaily > 10000)) pushConfigError(errors, "BAD_CONTENT_DAILY");
     var dailyScreens = rawDaily == null
-      ? screens * 5
-      : Math.round(clampNum(rawDaily, 0, 10000, screens * 5));
+      ? contentDefaultDailyScreens(screens)
+      : Math.round(clampNum(rawDaily, 0, 10000, contentDefaultDailyScreens(screens)));
     var rawLoads = rawNum(sf.dailyLoads);
     if (rawLoads != null && (rawLoads < 0 || rawLoads > 10000)) pushConfigError(errors, "BAD_CONTENT_LOADS");
     var dailyLoads = Math.round(clampNum(rawLoads == null ? 0 : rawLoads, 0, 10000, 0));
@@ -715,6 +723,9 @@
       return ["password", "payment_mock", "timed_exemption", "admin"].indexOf(m) >= 0;
     });
     methods = methods.filter(function (m, i) { return methods.indexOf(m) === i; });
+    // 10000 是旧格式（缺 iterations 字段时）的兼容缺省，不是当前强度：
+    // 新密码一律由 rule-unlock.createPasswordHash 显式生成 600000 次迭代的 v3 串，
+    // 校验时 verifyPasswordHash 从存储串内读真实迭代数，因此旧哈希仍可验证。
     var password = null;
     if (isObj(u.password) && u.password.hash) {
       password = {

@@ -24,14 +24,18 @@
     }
     var c = isObj(rule && rule.content) ? rule.content : {};
     var sf = isObj(c.scrollFriction) ? c.scrollFriction : {};
+    var screens = Math.max(1, Math.min(50, Number(sf.screens) || 3));
+    var defaultDaily = typeof root.contentDefaultDailyScreens === "function"
+      ? root.contentDefaultDailyScreens(screens)
+      : screens * 5;
     return {
       keywords: (Array.isArray(c.keywords) ? c.keywords : []).map(function (k) {
         return String(k == null ? "" : k).trim().toLowerCase();
       }).filter(function (k) { return k.length >= 2; }),
       scrollFriction: {
         enabled: sf.enabled === true,
-        screens: Math.max(1, Math.min(50, Number(sf.screens) || 3)),
-        dailyScreens: Math.max(0, Math.min(10000, Number(sf.dailyScreens) || (Math.max(1, Math.min(50, Number(sf.screens) || 3)) * 5))),
+        screens: screens,
+        dailyScreens: Math.max(0, Math.min(10000, Number(sf.dailyScreens) || defaultDaily)),
         dailyLoads: Math.max(0, Math.min(10000, Number(sf.dailyLoads) || 0)),
       },
     };

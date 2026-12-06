@@ -1883,47 +1883,18 @@ chrome.runtime.onStartup.addListener(async () => {
 // =====================================================================
 (async () => {
     const BB_DOMAIN = "bilibili.com";
-    const BB_GROUPS = {
-        "bb-feed": ["bb-home", "bb-hotsearch", "bb-ads"],
-        "bb-video": ["bb-related", "bb-comments", "bb-danmaku"],
-        "bb-header": [
-            "bb-channel", "bb-topnav", "bb-banner", "bb-swap",
-            "bb-hdr-vip", "bb-hdr-message", "bb-hdr-dynamic", "bb-hdr-fav", "bb-hdr-history",
-            "bb-hdr-create", "bb-hdr-upload", "bb-hdr-search", "bb-hdr-avatar",
-        ],
-        "bb-dynamic": ["bb-dyn-left", "bb-dyn-oldver", "bb-dyn-publish", "bb-dyn-community", "bb-dyn-wide"],
-        "bb-dark": ["bb-black", "bb-dyn-black"],
-    };
-    // 沿用旧版「默认开启」的组；首页 / 视频页相关两组仍默认关闭。
-    const BB_DEFAULTS = { "bb-header": true, "bb-dynamic": true, "bb-dark": true };
     let hadLegacyAtoms = false;
 
     try {
         const { granularRules } = await gLocal(["granularRules"]);
         const granular = granularRules || {};
         const domRules = granular[BB_DOMAIN] || (granular[BB_DOMAIN] = {});
-        let changed = false;
-
-        if ("bb-topbar-center" in domRules) {
-            delete domRules["bb-topbar-center"];
-            changed = true;
-        }
-
-        for (const [group, atoms] of Object.entries(BB_GROUPS)) {
-            const present = atoms.filter((key) => key in domRules);
-            if (present.length) {
-                // 取并集；如果分组已经有显式 true（降级 / 混装后再升级），也保留。
-                domRules[group] = domRules[group] === true || present.some((key) => domRules[key] === true);
-                for (const key of present) delete domRules[key];
-                hadLegacyAtoms = true;
-                changed = true;
-            } else if (!(group in domRules) && group in BB_DEFAULTS) {
-                domRules[group] = BB_DEFAULTS[group];
-                changed = true;
-            }
-        }
-
-        if (changed) await sLocal({ granularRules: granular });
+        // 折叠逻辑在 lib/constants.js（mergeBilibiliGranular），SW 与测试共用一份实现。
+        const res = typeof self.mergeBilibiliGranular === "function"
+            ? self.mergeBilibiliGranular(domRules)
+            : { changed: false, hadLegacy: false };
+        hadLegacyAtoms = !!res.hadLegacy;
+        if (res.changed) await sLocal({ granularRules: granular });
     } catch (_) {}
 
     // 旧原子样式表可能已经注入到打开着的标签页；用同一份 CSS 字符串 removeCSS 才能命中。
@@ -1934,7 +1905,7 @@ chrome.runtime.onStartup.addListener(async () => {
                 if (!tab.id || !tab.url) continue;
                 const host = domain(tab.url);
                 if (!host || (host !== BB_DOMAIN && !host.endsWith("." + BB_DOMAIN))) continue;
-                for (const atoms of Object.values(BB_GROUPS)) {
+                for (const atoms of Object.values(self.BILIBILI_GROUPS || {})) {
                     for (const atom of atoms) {
                         if (!CSS_MAP[atom]) continue;
                         await chrome.scripting.removeCSS({

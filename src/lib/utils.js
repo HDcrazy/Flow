@@ -114,8 +114,10 @@ async function hashPinOld(e) {
 
 async function hashPin(e) {
     const salt = generateRandomSalt();
-    const stretched = await hashPinPBKDF2(e, salt, 10000);
-    return `v3:10000:${salt}:${stretched}`;
+    // 与规则密码同一强度；旧 v3 串的迭代数写在串内，校验时按串内值走，不会被降级。
+    const iterations = 600000;
+    const stretched = await hashPinPBKDF2(e, salt, iterations);
+    return `v3:${iterations}:${salt}:${stretched}`;
 }
 
 async function verifyAndMigratePin(pin, storedHash) {
@@ -135,12 +137,8 @@ async function verifyAndMigratePin(pin, storedHash) {
         }
         const computed = await hashPinPBKDF2(pin, salt, iterations);
         if (computed === target) {
-            if (iterations !== 10000) {
-                const newSalt = generateRandomSalt();
-                const newHash = await hashPinPBKDF2(pin, newSalt, 10000);
-                const migratedHash = `v3:10000:${newSalt}:${newHash}`;
-                return { success: true, migratedHash: migratedHash };
-            }
+            // 不再把高迭代哈希重写成固定 10000：校验始终按串内迭代数走，
+            // 旧 10000 与新 600000 的 PIN 都能通过，且不会主动削弱强度。
             return { success: true, migratedHash: null };
         }
         return { success: false };

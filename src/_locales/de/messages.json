@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Flow: Website-Blocker & Fokus-Timer — Bildschirmzeit-Tracker",
+    "message": "Flow: Website-Blocker & Bildschirmzeit-Tracker",
     "description": "Extension name shown in the Chrome Web Store and browser toolbar."
   },
   "extDescription": {
-    "message": "Ablenkende Websites blockieren, Bildschirmzeit verfolgen und mit Pomodoro-Fokus-Timern lernen. Kostenlos, privat & Open-Source.",
+    "message": "Ablenkende Websites blockieren, Bildschirmzeit verfolgen und bessere Gewohnheiten aufbauen. Kostenlos, privat & Open-Source.",
     "description": "Extension description shown in the Chrome Web Store listing."
   },
   "verification": {
@@ -1128,50 +1128,6 @@
   "systemDefault": {
     "message": "Systemstandard",
     "description": "Dropdown choice."
-  },
-  "langEnglish": {
-    "message": "Englisch",
-    "description": "Language choice."
-  },
-  "langSpanish": {
-    "message": "Spanisch (Informell/Direkt)",
-    "description": "Language choice."
-  },
-  "langChineseSimplified": {
-    "message": "Chinesisch (Vereinfacht) / 简体中文",
-    "description": "Language choice."
-  },
-  "langChineseTraditional": {
-    "message": "Chinesisch (Traditionell) / 繁體中文",
-    "description": "Language choice."
-  },
-  "langChineseHongKong": {
-    "message": "Chinesisch (Hongkong) / 繁體中文 (香港)",
-    "description": "Language choice."
-  },
-  "langJapanese": {
-    "message": "Japanisch / 日本語",
-    "description": "Language choice."
-  },
-  "langGerman": {
-    "message": "Deutsch",
-    "description": "Language choice."
-  },
-  "langPortugueseBrazil": {
-    "message": "Portugiesisch (Brasilien) / Português (Brasil)",
-    "description": "Language choice."
-  },
-  "langFrench": {
-    "message": "Französisch / Français",
-    "description": "Language choice."
-  },
-  "langKorean": {
-    "message": "Koreanisch / 한국어",
-    "description": "Language choice."
-  },
-  "langRussian": {
-    "message": "Russisch / Русский",
-    "description": "Language choice."
   },
   "averageLine": {
     "message": "Durchschnittslinie",
@@ -2501,24 +2457,6 @@
   "restoreJsonDesc": {
     "message": "Aus JSON wiederherstellen"
   },
-  "productivity": {
-    "message": "Produktivität"
-  },
-  "learning": {
-    "message": "Lernen"
-  },
-  "distraction": {
-    "message": "Ablenkung"
-  },
-  "communication": {
-    "message": "Kommunikation"
-  },
-  "uncategorized": {
-    "message": "Unkategorisiert"
-  },
-  "settingsTitle": {
-    "message": "Einstellungen"
-  },
   "resetStatsTitle": {
     "message": "Alle Statistiken zurücksetzen"
   },
@@ -2871,24 +2809,6 @@
   },
   "scheduleJitter": {
     "message": "Schedule jitter (minutes)"
-  },
-  "scheduleJitterDesc": {
-    "message": "Shifts the window a little each day, so the end minute cannot be camped."
-  },
-  "cooldownEscalate": {
-    "message": "Cool-down doubles every unlock"
-  },
-  "hopGuard": {
-    "message": "Anti-hopping guard"
-  },
-  "hopGuardDesc": {
-    "message": "If you keep bouncing back to this site, block it for a while."
-  },
-  "hopGuardVisits": {
-    "message": "Visits allowed"
-  },
-  "hopGuardWindow": {
-    "message": "Per window (min)"
   },
   "hopGuardBlock": {
     "message": "Block for (min)"
@@ -3454,15 +3374,6 @@
       }
     }
   },
-  "engineTimedLockedUntil": {
-    "message": "Locked until $p1$",
-    "description": "Engine rule UI (v2).",
-    "placeholders": {
-      "p1": {
-        "content": "$1"
-      }
-    }
-  },
   "engineTimedManualHint": {
     "message": "Leave unchecked to still use Lock now on the card for $p1$ min",
     "description": "Engine rule UI (v2).",
@@ -3705,7 +3616,7 @@
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineDecisionReason": {
-    "message": "Blocked · override available",
+    "message": "Blocked · reason required",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineDurationHour": {
@@ -3882,16 +3793,8 @@
     "message": "This override will be recorded in the log.",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
-  "engineOverrideNotAllowed": {
-    "message": "This rule does not allow overrides.",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
   "engineOverrideReasonBtn": {
     "message": "Submit reason and open",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
-  "engineOverrideReasonPlaceholder": {
-    "message": "For example: I need to look something up…",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineOverrideSuccess": {
@@ -4074,10 +3977,6 @@
     "message": "Cooling down. Try again later.",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
-  "engineUnlockDailyLimit": {
-    "message": "Today’s unlocks are used up.",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
   "engineUnlockDisabled": {
     "message": "This unlock method is unavailable.",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
@@ -4161,10 +4060,6 @@
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
   "engineUnlockUsedUp": {
-    "message": "Today’s unlocks are used up.",
-    "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
-  },
-  "engineUnlockUsedUpAll": {
     "message": "Today’s unlocks are used up.",
     "description": "Engine blocked page / quick rule (P1-4). 英文为源文案。"
   },
@@ -4263,7 +4158,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineLockTypePomodoroDesc": {
-    "message": "Allow Y minutes out of every X minutes and block the rest, anchored at the daily start.",
+    "message": "Every X minutes, the first Y minutes are usable; the rest are blocked. Repeats daily from the start time.",
     "description": "Engine rule card / modal (v2)."
   },
   "engineLockTypeGateDesc": {
@@ -4759,7 +4654,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineGateIncrement": {
-    "message": "Increment per open (seconds)",
+    "message": "Increment added per open (seconds)",
     "description": "Engine rule card / modal (v2)."
   },
   "engineGateShowDigits": {
@@ -5323,7 +5218,7 @@
     "description": "Engine rule card / modal (v2)."
   },
   "engineTestExemptNote": {
-    "message": "Global pause and SSO exemptions are not included.",
+    "message": "SSO and allowList exemptions are not included.",
     "description": "Engine rule card / modal (v2)."
   },
   "engineTestTitle": {

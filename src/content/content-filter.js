@@ -658,6 +658,8 @@
       ? plan.keywords.map((k) => String(k || "").trim().toLowerCase()).filter((k) => k.length >= 2)
       : [];
     const sf = (active && plan.scrollFriction) || {};
+    // content script 在 MV3 不能 importScripts，这里只做本地 clamp 兜底；
+    // 默认值 / 归一化口径以 SW 下发的 CONTENT_PLAN 为准（rule-model 单一来源）。
     return {
       hideCards: active && plan.hideCards === true && keywords.length > 0,
       keywords,

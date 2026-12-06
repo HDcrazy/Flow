@@ -202,6 +202,45 @@
     root.GRANULAR_SITES[d].push({ id: "bw-mode", label: "Black & White Mode" });
   });
 
+  // B站 旧 26 原子开关 → 5 分组：分组常量与纯迁移函数。
+  // SW 启动迁移与 tools/test-engine-runtime.js 共用这一份实现，保证「任一原子 true
+  // → 分组 true」与幂等语义只有一处（见 src/background/service-worker.js 迁移块）。
+  root.BILIBILI_GROUPS = {
+    "bb-feed": ["bb-home", "bb-hotsearch", "bb-ads"],
+    "bb-video": ["bb-related", "bb-comments", "bb-danmaku"],
+    "bb-header": [
+      "bb-channel", "bb-topnav", "bb-banner", "bb-swap",
+      "bb-hdr-vip", "bb-hdr-message", "bb-hdr-dynamic", "bb-hdr-fav", "bb-hdr-history",
+      "bb-hdr-create", "bb-hdr-upload", "bb-hdr-search", "bb-hdr-avatar",
+    ],
+    "bb-dynamic": ["bb-dyn-left", "bb-dyn-oldver", "bb-dyn-publish", "bb-dyn-community", "bb-dyn-wide"],
+    "bb-dark": ["bb-black", "bb-dyn-black"],
+  };
+  // 沿用旧版「默认开启」的组；首页 / 视频页相关两组仍默认关闭。
+  root.BILIBILI_GROUP_DEFAULTS = { "bb-header": true, "bb-dynamic": true, "bb-dark": true };
+
+  // 就地折叠 domRules（某站点下的 granular 规则对象），返回 { changed, hadLegacy }。
+  // 幂等：没有旧原子、没有缺失的默认组时 changed=false。
+  root.mergeBilibiliGranular = function (domRules) {
+    var out = { changed: false, hadLegacy: false };
+    if (!domRules || typeof domRules !== "object") return out;
+    if ("bb-topbar-center" in domRules) { delete domRules["bb-topbar-center"]; out.changed = true; }
+    var groups = root.BILIBILI_GROUPS;
+    var defaults = root.BILIBILI_GROUP_DEFAULTS;
+    Object.keys(groups).forEach(function (group) {
+      var present = groups[group].filter(function (k) { return k in domRules; });
+      if (present.length) {
+        domRules[group] = domRules[group] === true || present.some(function (k) { return domRules[k] === true; });
+        present.forEach(function (k) { delete domRules[k]; });
+        out.hadLegacy = true;
+        out.changed = true;
+      } else if (!(group in domRules) && group in defaults) {
+        domRules[group] = defaults[group];
+        out.changed = true;
+      }
+    });
+    return out;
+  };
 
   root.AUTO_CATEGORIES = {
     // Communication
@@ -380,18 +419,11 @@
   // 旧原子键仍留在 CSS_MAP 里，只用于升级时 removeCSS 清掉已经注入到标签页的旧样式；
   // UI / popup 只暴露下面的分组键（见 GRANULAR_SITES）。
   {
+    // 分组 CSS 由 BILIBILI_GROUPS 直接派生，原子清单只保留一份（迁移与样式同源）。
     const bbCss = (ids) => ids.map((id) => root.CSS_MAP[id]).join("\n");
-    root.CSS_MAP["bb-feed"] = bbCss(["bb-home", "bb-hotsearch", "bb-ads"]);
-    root.CSS_MAP["bb-video"] = bbCss(["bb-related", "bb-comments", "bb-danmaku"]);
-    root.CSS_MAP["bb-header"] = bbCss([
-      "bb-channel", "bb-topnav", "bb-banner", "bb-swap",
-      "bb-hdr-vip", "bb-hdr-message", "bb-hdr-dynamic", "bb-hdr-fav", "bb-hdr-history",
-      "bb-hdr-create", "bb-hdr-upload", "bb-hdr-search", "bb-hdr-avatar",
-    ]);
-    root.CSS_MAP["bb-dynamic"] = bbCss([
-      "bb-dyn-left", "bb-dyn-oldver", "bb-dyn-publish", "bb-dyn-community", "bb-dyn-wide",
-    ]);
-    root.CSS_MAP["bb-dark"] = bbCss(["bb-black", "bb-dyn-black"]);
+    Object.keys(root.BILIBILI_GROUPS).forEach((group) => {
+      root.CSS_MAP[group] = bbCss(root.BILIBILI_GROUPS[group]);
+    });
   }
 
   root.FALLBACK_ICON =

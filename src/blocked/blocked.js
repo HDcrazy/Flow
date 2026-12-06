@@ -419,7 +419,7 @@ function engineDecisionTitle(view) {
       return et("engineDecisionOverrideActions", null, "已突破限制 · 完成下面步骤后继续");
     }
     if (!view.overrideAllowed) return et("engineDecisionLocked", null, "已拦截 · 不可突破");
-    // 「需填写原因」只在突破卡输入框下面写一次（engineReasonMin），标题不再重复。
+    // 标题区分是否需要填原因；具体字数要求只在突破卡输入框下面写一次（engineReasonMin）。
     return view.overrideRequireReason
       ? et("engineDecisionReason", null, "已拦截 · 可突破限制")
       : et("engineDecisionNormal", null, "已拦截 · 可突破限制");
@@ -654,7 +654,7 @@ function renderEngineOverride(view) {
     input.id = "engine-override-reason";
     input.rows = 3;
     input.maxLength = 500;
-    input.placeholder = et("engineOverrideReasonPlaceholder", null, "例如：我需要查资料…");
+    input.placeholder = et("engineReasonPlaceholder", null, "例如：我需要查资料…");
     body.appendChild(input);
 
     var meta = document.createElement("div");
@@ -808,7 +808,7 @@ function engineOverrideError(res) {
     return et("engineReasonTooShort", [String(min)], "原因至少需要 " + min + " 个字。");
   }
   if (code === "OVERRIDE_NOT_ALLOWED") {
-    return et("engineOverrideNotAllowed", null, "这条规则不允许突破限制。");
+    return et("engineOverrideDenied", null, "这条规则不允许突破限制。");
   }
   return et("engineOverrideFailed", null, "突破失败，请重试。");
 }
@@ -881,7 +881,7 @@ function renderEngineUnlock(view) {
     return;
   }
   if (noneLeft) {
-    body.appendChild(engineP("engine-unlock-usedup", et("engineUnlockUsedUpAll", null, "今日次数已用完。")));
+    body.appendChild(engineP("engine-unlock-usedup", et("engineUnlockUsedUp", null, "今日次数已用完。")));
   } else if (remaining !== null && rules.length <= 1) {
     // 多条规则时页面级只给最小值会与逐条按钮矛盾，改为在每个规则下面单独标剩余次数。
     body.appendChild(engineP("engine-unlock-remaining", et("engineUnlockRemaining", [String(remaining)], "今日剩余 " + remaining + " 次。")));
@@ -1005,7 +1005,7 @@ function engineUnlockError(res) {
   if (code === "BAD_CREDENTIAL") return et("engineUnlockBadPassword", null, "密码不正确，请重试。");
   if (code === "TIME_ANOMALY") return et("engineUnlockAnomaly", null, "系统时间异常，暂时不能解锁。");
   if (code === "NOT_LOCKED") return et("engineUnlockNotLocked", null, "当前已放行，无需解锁。");
-  if (code === "DAILY_LIMIT") return et("engineUnlockDailyLimit", null, "今日次数已用完。");
+  if (code === "DAILY_LIMIT") return et("engineUnlockUsedUp", null, "今日次数已用完。");
   if (code === "COOLDOWN") {
     var wait = res && res.retryAt ? engineDuration(Number(res.retryAt) - Date.now()) : "";
     return wait

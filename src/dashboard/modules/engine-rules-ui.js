@@ -41,16 +41,16 @@ export function init(d) {
         LOG_GET: "ENGINE_LOG_GET",
         LOCK_NOW: "ENGINE_LOCK_NOW"
     };
-    // 阶段 1：ENFORCED 已删除，改每条规则自带的「突破限制」三档。
-    // 字段名 / 语义见 docs/lock-redesign-phase1.md §1.1，不得改名。
-    var OVERRIDE_MODES = ["open", "reason", "locked"];
-    var TIME_MODELS = ["BLACKLIST", "WHITELIST", "PERIODIC"];
-    // 阶段 2 锁定类型只从引擎模型注册表派生（契约：LOCK_TYPE 只有一份枚举）。
-    // 兼容以后可能出现的 window.RULE_MODEL 命名空间。
-    var LOCK_TYPE_MAP = (window.RULE_MODEL && window.RULE_MODEL.LOCK_TYPE) || window.LOCK_TYPE || {};
-    var LOCK_TYPES = Object.keys(LOCK_TYPE_MAP)
-        .map(function (k) { return LOCK_TYPE_MAP[k]; })
-        .filter(Boolean);
+    // 字段名 / 语义见 docs/rule-engine-contract.md §1.4 / §1.1（原 phase1 文档已删除）。
+    // 枚举一律从引擎模型注册表派生，UI 不再保存第二份硬编码；缺模型时用旧全局兜底。
+    function enumValues(map, fallback) {
+        var vals = map && Object.keys(map).map(function (k) { return map[k]; }).filter(Boolean);
+        return vals && vals.length ? vals : fallback;
+    }
+    var MODEL_REG = window.RULE_MODEL || {};
+    var OVERRIDE_MODES = enumValues(MODEL_REG.OVERRIDE_MODE || window.OVERRIDE_MODE, ["open", "reason", "locked"]);
+    var TIME_MODELS = enumValues(MODEL_REG.TIME_MODEL || window.TIME_MODEL, ["BLACKLIST", "WHITELIST", "PERIODIC"]);
+    var LOCK_TYPES = enumValues(MODEL_REG.LOCK_TYPE || window.LOCK_TYPE, []);
     var CARD_ID = "engine-rules-card";
 
     var state = {
@@ -136,6 +136,13 @@ export function init(d) {
         var n = parseInt(v, 10);
         if (!isFinite(n)) return dflt;
         return Math.max(lo, Math.min(hi, n));
+    }
+    // 内容屏蔽「每天最多屏数」默认 = 5 × 每次屏数；只在 rule-model 定义，这里只调用。
+    function contentDefaultDaily(screens) {
+        var fn = (window.RULE_MODEL && window.RULE_MODEL.contentDefaultDailyScreens)
+            || window.contentDefaultDailyScreens;
+        if (typeof fn === "function") return fn(screens);
+        return clampInt(screens, 1, 50, 3) * 5;
     }
 
     // ── 突破限制三档（open / reason / locked）──────────────────────────
@@ -296,7 +303,7 @@ export function init(d) {
         return "";
     }
     function lockTypeDesc(t) {
-        if (t === "POMODORO") return E("engineLockTypePomodoroDesc", "每 X 分钟里可先玩 Y 分钟，其余时间拦截；按每天起点循环。");
+        if (t === "POMODORO") return E("engineLockTypePomodoroDesc", "每 X 分钟里可用 Y 分钟，其余时间拦截；按每天起点循环。");
         if (t === "GATE") return E("engineLockTypeGateDesc", "每次打开先等几秒才出现「继续」；等够时间就放行，所以没有解锁 / 突破设置。");
         if (t === "SCHEDULE") return E("engineLockTypeScheduleDesc", "在周历上拖选时段：锁定选中时段，或只放行选中时段。");
         if (t === "TIMED") return E("engineLockTypeTimedDesc", "每天固定时刻锁一段时间；规则卡上也可以随时点「立即锁定」。");
@@ -347,7 +354,7 @@ export function init(d) {
                 keywords: Array.isArray(cc.keywords) ? cc.keywords.slice() : [],
                 scrollEnabled: csf.enabled === true,
                 screens: csScreens,
-                dailyScreens: clampInt(csf.dailyScreens, 0, 10000, csScreens * 5),
+                dailyScreens: clampInt(csf.dailyScreens, 0, 10000, contentDefaultDaily(csScreens)),
                 dailyLoads: clampInt(csf.dailyLoads, 0, 10000, 0)
             };
         }
@@ -441,7 +448,7 @@ export function init(d) {
             var timedText = typeSummaryText(rule);
             var until = timedLockUntil(rule);
             return until
-                ? timedText + "；" + ET("engineTimedLockedUntil", "已锁定到 {0}", [fmtClock(until)])
+                ? timedText + "；" + ET("engineLockedNow", "已锁定到 {0}", [fmtClock(until)])
                 : timedText;
         }
         if (t === "CONTENT") {
@@ -2089,7 +2096,7 @@ export function init(d) {
                 .filter(function (k) { return k.length >= 2; });
             cfg.scrollEnabled = formChecked("eng-f-content-scroll");
             cfg.screens = clampInt(formValue("eng-f-content-screens"), 1, 50, 3);
-            cfg.dailyScreens = clampInt(formValue("eng-f-content-daily"), 0, 10000, cfg.screens * 5);
+            cfg.dailyScreens = clampInt(formValue("eng-f-content-daily"), 0, 10000, contentDefaultDaily(cfg.screens));
             cfg.dailyLoads = clampInt(formValue("eng-f-content-loads"), 0, 10000, 0);
         }
     }
@@ -2137,9 +2144,9 @@ export function init(d) {
             setFieldValue("eng-f-content-screens", clampInt(cfg.screens, 1, 50, 3));
             var contentDailyEl = $("eng-f-content-daily");
             var contentScreensNow = clampInt(cfg.screens, 1, 50, 3);
-            setFieldValue("eng-f-content-daily", clampInt(cfg.dailyScreens, 0, 10000, contentScreensNow * 5));
+            setFieldValue("eng-f-content-daily", clampInt(cfg.dailyScreens, 0, 10000, contentDefaultDaily(contentScreensNow)));
             setFieldValue("eng-f-content-loads", clampInt(cfg.dailyLoads, 0, 10000, 0));
-            if (contentDailyEl) contentDailyEl.dataset.lastAuto = String(contentScreensNow * 5);
+            if (contentDailyEl) contentDailyEl.dataset.lastAuto = String(contentDefaultDaily(contentScreensNow));
         }
     }
     function syncTypeUI(inner) {
@@ -2568,7 +2575,7 @@ export function init(d) {
         if (contentScreensInput) {
             contentScreensInput.addEventListener("input", function () {
                 var sc = clampInt(contentScreensInput.value, 1, 50, 3);
-                var auto = String(sc * 5);
+                var auto = String(contentDefaultDaily(sc));
                 var dailyEl = $("eng-f-content-daily");
                 if (dailyEl && (!dailyEl.value || dailyEl.value === dailyEl.dataset.lastAuto)) {
                     dailyEl.value = auto;
@@ -2853,7 +2860,7 @@ export function init(d) {
                 scrollFriction: {
                     enabled: contentScroll,
                     screens: contentScreens,
-                    dailyScreens: clampInt(formValue("eng-f-content-daily"), 0, 10000, contentScreens * 5),
+                    dailyScreens: clampInt(formValue("eng-f-content-daily"), 0, 10000, contentDefaultDaily(contentScreens)),
                     dailyLoads: clampInt(formValue("eng-f-content-loads"), 0, 10000, 0)
                 }
             };
@@ -3165,7 +3172,7 @@ export function init(d) {
             rows.join(""),
             acts.length ? '<div class="eng-test-actions">' + esc(acts.join(" · ")) + '</div>' : '',
             '<div class="eng-test-note">' + esc(E("engineTestNote", "仅按规则模拟，不会真的拦截，也不会消耗解锁次数。")) +
-            ' ' + esc(E("engineTestExemptNote", "不含全局免打扰与登录域名豁免。")) + '</div>'
+            ' ' + esc(E("engineTestExemptNote", "不含登录域名豁免与全局白名单。")) + '</div>'
         ].join(""));
     }
 

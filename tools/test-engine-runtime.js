@@ -1067,6 +1067,53 @@ function eq(a, b, label) { ok(JSON.stringify(a) === JSON.stringify(b), label + '
     hb.indexOf('incognitoTrackingBlocked') < hb.indexOf('FFEngine.noteUsage'),
   '无痕被挡时先 return，不记限时用量');
 
+  // ── 20. B站 原子开关 → 5 分组 迁移（纯函数 + SW 接线，幂等）──
+  {
+    const merge = M.mergeBilibiliGranular;
+    ok(typeof merge === 'function', 'constants 导出 mergeBilibiliGranular');
+
+    // 旧原子取并集：任一 true → 分组 true，随后删除旧键
+    const d1 = { 'bb-home': true, 'bb-ads': false, 'bb-related': true, 'bb-black': true };
+    const r1 = merge(d1);
+    eq(r1.hadLegacy, true, '检测到旧原子 hadLegacy');
+    eq(r1.changed, true, '旧原子迁移发生变更');
+    eq(d1['bb-feed'], true, 'bb-home=true → bb-feed=true');
+    eq(d1['bb-video'], true, 'bb-related=true → bb-video=true');
+    eq(d1['bb-dark'], true, 'bb-black=true → bb-dark=true');
+    ok(!('bb-home' in d1) && !('bb-related' in d1) && !('bb-black' in d1), '旧原子键已删除');
+    eq(d1['bb-header'], true, '缺失分组补默认值（header 默认开）');
+
+    // 幂等：再跑不变
+    const snap = JSON.stringify(d1);
+    const r2 = merge(d1);
+    eq(r2.changed, false, '二次迁移 changed=false');
+    eq(r2.hadLegacy, false, '二次迁移 hadLegacy=false');
+    eq(JSON.stringify(d1), snap, '二次迁移不改变分组值');
+
+    // 用户显式关闭的分组不被默认值重开
+    const d3 = { 'bb-header': false };
+    merge(d3);
+    eq(d3['bb-header'], false, '用户关闭的 header 不被重开');
+    eq(d3['bb-dynamic'], true, '缺失的 dynamic 补默认 true');
+    eq(d3['bb-dark'], true, '缺失的 dark 补默认 true');
+
+    // 混装：已有分组 true + 旧原子 false，仍保留 true
+    const d4 = { 'bb-feed': true, 'bb-home': false };
+    merge(d4);
+    eq(d4['bb-feed'], true, '分组已 true 不被旧原子 false 覆盖');
+    ok(!('bb-home' in d4), '混装的旧原子被删除');
+
+    // 历史残留键
+    const d5 = { 'bb-topbar-center': true };
+    merge(d5);
+    ok(!('bb-topbar-center' in d5), '删除历史键 bb-topbar-center');
+
+    // SW 真实接线：迁移块调用共享函数，不再内联 BB_GROUPS
+    const swSrc2 = fs.readFileSync(path.join(__dirname, '..', 'src', 'background', 'service-worker.js'), 'utf8');
+    ok(swSrc2.indexOf('mergeBilibiliGranular') >= 0, 'SW 调用 mergeBilibiliGranular');
+    ok(swSrc2.indexOf('const BB_GROUPS') < 0, 'SW 不再内联 BB_GROUPS');
+  }
+
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

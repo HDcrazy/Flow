@@ -1,5 +1,5 @@
 // Flow — 强度层：提前解锁 / 密码哈希 / 规则变更保护（纯逻辑 + WebCrypto）
-// 契约：docs/rule-engine-contract.md v1.0 §1.3 / §3 / §8.4。SW / dashboard / tools 共用。
+// 契约：docs/rule-engine-contract.md v2.1 §1.3 / §3 / §8.4。SW / dashboard / tools 共用。
 // 依赖：rule-model.js（归一化与时间工具）、rule-time.js（isRuleTightening 用 evaluateTimeLayer）。
 // 不做 I/O、不读 Date.now()（时间由调用方注入）、不把明文密码写入任何地方。
 (function (root) {
@@ -12,7 +12,7 @@
   var PASSWORD_ALGO = "PBKDF2-SHA256";
   var PASSWORD_SALT_BYTES = 16;
   var PASSWORD_BITS = 256;
-  var PASSWORD_ITERATIONS_DEFAULT = 10000;
+  var PASSWORD_ITERATIONS_DEFAULT = 600000;
   var PASSWORD_ITERATIONS_MAX = 1000000;
   var DEFAULT_SAMPLE_DAYS = 14;
   var DEFAULT_SAMPLE_STEP_MINS = 5;
