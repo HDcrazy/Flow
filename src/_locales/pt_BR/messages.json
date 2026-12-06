@@ -40,38 +40,11 @@
   "tabAllTime": {
     "message": "Todo o Período"
   },
-  "weeklyGoal": {
-    "message": "Meta Semanal"
-  },
-  "goalDone": {
-    "message": "$h$h $m$m concluído",
-    "description": "Shows hours and minutes of weekly goal completed. Example: 2h 30m done.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "2"
-      },
-      "m": {
-        "content": "$2",
-        "example": "30"
-      }
-    }
-  },
-  "setGoalInSettings": {
-    "message": "Defina a meta nas Configurações"
-  },
-  "goalHit": {
-    "message": "Meta atingida! ✓",
-    "description": "Message shown when the weekly goal has been reached."
-  },
   "saveSettings": {
     "message": "Salvar Configurações"
   },
   "loading": {
     "message": "Carregando..."
-  },
-  "loadingData": {
-    "message": "Carregando dados..."
   },
   "noDataYet": {
     "message": "No data yet.",
@@ -116,12 +89,6 @@
       }
     }
   },
-  "rateUs": {
-    "message": "⭐ Avaliar"
-  },
-  "feedback": {
-    "message": "💬 Feedback"
-  },
   "unblock": {
     "message": "Desbloquear"
   },
@@ -149,202 +116,16 @@
   "schedule": {
     "message": "Agendado"
   },
-  "cyclesCompleted": {
-    "message": "$count$ ciclo concluído",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "1"
-      }
-    }
-  },
-  "cyclesCompletedPlural": {
-    "message": "$count$ ciclos concluídos",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
   "active": {
     "message": "Ativo"
-  },
-  "hDone": {
-    "message": "$h$h $m$m concluído",
-    "description": "Hours and minutes completed. Example: 1h 45m done.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "1"
-      },
-      "m": {
-        "content": "$2",
-        "example": "45"
-      }
-    }
-  },
-  "hLeft": {
-    "message": "$h$h $m$m left",
-    "description": "Hours and minutes remaining. Example: 0h 15m left.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "0"
-      },
-      "m": {
-        "content": "$2",
-        "example": "15"
-      }
-    }
   },
   "blockedPageTitle": {
     "message": "Bloqueado — Flow",
     "description": "Page title for the blocked site page."
   },
-  "blockedMsg1Emoji": {
-    "message": "🧱",
-    "description": "Emoji for blocked message variant 1."
-  },
-  "blockedMsg1Head": {
-    "message": "Hoje não, campeão.",
-    "description": "Heading for blocked message variant 1."
-  },
-  "blockedMsg1Sub": {
-    "message": "O seu eu do futuro disse NÃO. Ele foi bem firme sobre isso.",
-    "description": "Subtext for blocked message variant 1."
-  },
-  "blockedMsg2Emoji": {
-    "message": "🤖",
-    "description": "Emoji for blocked message variant 2."
-  },
-  "blockedMsg2Head": {
-    "message": "ACESSO NEGADO.",
-    "description": "Heading for blocked message variant 2."
-  },
-  "blockedMsg2Sub": {
-    "message": "O bot da produtividade falou. Resistir é inútil.",
-    "description": "Subtext for blocked message variant 2."
-  },
-  "blockedMsg3Emoji": {
-    "message": "🧠",
-    "description": "Emoji for blocked message variant 3."
-  },
-  "blockedMsg3Head": {
-    "message": "Jogada de Mestre.",
-    "description": "Heading for blocked message variant 3."
-  },
-  "blockedMsg3Sub": {
-    "message": "Você bloqueou isso. O seu eu do passado foi mais inteligente que você agora.",
-    "description": "Subtext for blocked message variant 3."
-  },
-  "blockedMsg4Emoji": {
-    "message": "🚪",
-    "description": "Emoji for blocked message variant 4."
-  },
-  "blockedMsg4Head": {
-    "message": "A porta está trancada.",
-    "description": "Heading for blocked message variant 4."
-  },
-  "blockedMsg4Sub": {
-    "message": "Você colocou a tranca lá. Você me deu a chave. Não vou devolver.",
-    "description": "Subtext for blocked message variant 4."
-  },
-  "blockedMsg5Emoji": {
-    "message": "🏋️",
-    "description": "Emoji for blocked message variant 5."
-  },
-  "blockedMsg5Head": {
-    "message": "Sua disciplina ligou.",
-    "description": "Heading for blocked message variant 5."
-  },
-  "blockedMsg5Sub": {
-    "message": "Ela quer você de volta. Ela sente sua falta. Vá fazer suas coisas.",
-    "description": "Subtext for blocked message variant 5."
-  },
-  "blockedMsg6Emoji": {
-    "message": "⛔",
-    "description": "Emoji for blocked message variant 6."
-  },
-  "blockedMsg6Head": {
-    "message": "NÃO. Absolutamente não.",
-    "description": "Heading for blocked message variant 6."
-  },
-  "blockedMsg6Sub": {
-    "message": "Volte quando tiver merecido. Você sabe o que fazer.",
-    "description": "Subtext for blocked message variant 6."
-  },
-  "blockedMsg7Emoji": {
-    "message": "🦾",
-    "description": "Emoji for blocked message variant 7."
-  },
-  "blockedMsg7Head": {
-    "message": "Mantenha o foco.",
-    "description": "Heading for blocked message variant 7."
-  },
-  "blockedMsg7Sub": {
-    "message": "O trabalho não se faz sozinho. Volte a ele.",
-    "description": "Subtext for blocked message variant 7."
-  },
-  "blockedMsg8Emoji": {
-    "message": "🐤",
-    "description": "Emoji for blocked message variant 8."
-  },
-  "blockedMsg8Head": {
-    "message": "Có có có!",
-    "description": "Heading for blocked message variant 8."
-  },
-  "blockedMsg8Sub": {
-    "message": "Esse é o som da procrastinação. Não seja um frangote.",
-    "description": "Subtext for blocked message variant 8."
-  },
   "neutralBlockHead": {
     "message": "Este site está bloqueado",
     "description": "Neutral heading when a site is blocked without a fun message."
-  },
-  "neutralBlockSub": {
-    "message": "O acesso é restrito pelas suas regras do Flow.",
-    "description": "Neutral subtext for blocked site."
-  },
-  "ruleInstantBlock": {
-    "message": "Bloqueio Imediato Ativo",
-    "description": "Badge text for an instant block rule."
-  },
-  "ruleScheduleBlock": {
-    "message": "Bloqueio Programado Ativo",
-    "description": "Badge text for a schedule-based block rule."
-  },
-  "ruleTimeLimitReached": {
-    "message": "Limite Diário Atingido",
-    "description": "Badge text when the daily time limit is reached."
-  },
-  "ruleSessionLimitReached": {
-    "message": "Limite de Sessão Atingido",
-    "description": "Badge text when the per-session time limit is reached."
-  },
-  "ruleManuallyBlocked": {
-    "message": "Bloqueado Manualmente",
-    "description": "Badge text when a site was manually blocked by the user."
-  },
-  "ruleTweakBlocked": {
-    "message": "Seção de Distração Bloqueada",
-    "description": "Badge text when a specific section of a site is blocked via advanced tweaks."
-  },
-  "ruleDetailInstant": {
-    "message": "Este site está configurado para sempre bloquear.",
-    "description": "Detail text explaining an instant block rule."
-  },
-  "ruleDetailSchedule": {
-    "message": "Este site está bloqueado durante suas horas de bloqueio programadas.",
-    "description": "Detail text explaining a schedule block rule."
-  },
-  "ruleDetailTimeLimit": {
-    "message": "Você atingiu seu limite de tempo diário para este site.",
-    "description": "Detail text explaining the daily time limit was reached."
-  },
-  "ruleDetailSessionLimit": {
-    "message": "Você atingiu seu limite por sessão para este site. Faça uma pausa!",
-    "description": "Detail text explaining the session limit was reached."
   },
   "ruleDetailManual": {
     "message": "Você adicionou este site à sua lista de bloqueio.",
@@ -354,117 +135,29 @@
     "message": "O acesso a esta seção específica está bloqueado por seus Ajustes Avançados de Site.",
     "description": "Detail text explaining a site tweak block."
   },
-  "blockRuleActive": {
-    "message": "Regra de Bloqueio Ativa",
-    "description": "Generic badge for any active block rule."
-  },
-  "blockedByFlow": {
-    "message": "Bloqueado pelo Flow",
-    "description": "Generic blocked indicator."
-  },
-  "dailyLimitBadge": {
-    "message": "Limite diário · $mins$ min gastos",
-    "description": "Badge showing daily limit and time spent.",
-    "placeholders": {
-      "mins": {
-        "content": "$1",
-        "example": "45"
-      }
-    }
-  },
-  "blockedUntil": {
-    "message": "Bloqueado até $time$",
-    "description": "Shows when the block will be lifted.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "5:00 PM"
-      }
-    }
-  },
-  "cooldownOver": {
-    "message": "Tempo de espera acabou! Atualize a página para visitar.",
-    "description": "Message shown when the cooldown timer has expired."
-  },
-  "takeABreak": {
-    "message": "Faça uma pausa · desbloqueia em $time$",
-    "description": "Cooldown message showing time until unblock.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "2:30"
-      }
-    }
-  },
-  "blockedUntilSchedule": {
-    "message": "Este site está bloqueado até $time$ pela sua programação.",
-    "description": "Tells user when the schedule block lifts.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "6:00 PM"
-      }
-    }
-  },
   "defaultRuleDetail": {
     "message": "Este site foi bloqueado por uma das suas regras.",
     "description": "Fallback detail text for an unknown block rule."
-  },
-  "goDoSomethingUseful": {
-    "message": "Vá fazer algo útil:",
-    "description": "Heading above helpful link suggestions on the blocked page."
-  },
-  "takeBackBtn": {
-    "message": "← Me tire daqui",
-    "description": "Button to navigate back to the previous page."
-  },
-  "manageBlockRules": {
-    "message": "Gerenciar regras de bloqueio →",
-    "description": "Link to the dashboard to manage block rules."
-  },
-  "thisSite": {
-    "message": "este site",
-    "description": "Generic label referring to the current site."
   },
   "quote1": {
     "message": "\"Seu eu do futuro está assistindo. Deixe-o orgulhoso.\"",
     "description": "Motivational quote 1."
   },
-  "quote2": {
-    "message": "\"Disciplina é escolher entre o que você quer agora e o que você mais quer.\"",
-    "description": "Motivational quote 2."
-  },
   "quote3": {
     "message": "Quem domina a si mesmo é forte.",
     "description": "Motivational quote 3."
-  },
-  "quote4": {
-    "message": "\"Pequenos passos todos os dias constroem grandes resultados.\"",
-    "description": "Motivational quote 4."
   },
   "quote5": {
     "message": "Quem sabe onde parar encontra a calma.",
     "description": "Motivational quote 5."
   },
-  "quote6": {
-    "message": "\"O que você faz hoje importa mais do que você pensa.\"",
-    "description": "Motivational quote 6."
-  },
   "quote7": {
     "message": "Quem entalha sem cessar atravessa a pedra.",
     "description": "Motivational quote 7."
   },
-  "quote8": {
-    "message": "\"Sofra a dor da disciplina ou sofra a dor do arrependimento.\"",
-    "description": "Motivational quote 8."
-  },
   "quote9": {
     "message": "Nenhum esforço se perde.",
     "description": "Motivational quote 9."
-  },
-  "quote10": {
-    "message": "\"Seja tão bom que eles não possam te ignorar.\"",
-    "description": "Motivational quote 10."
   },
   "quote11": {
     "message": "Ser íntegro mesmo quando ninguém vê.",
@@ -482,49 +175,14 @@
     "message": "PIN incorreto — tente novamente",
     "description": "PIN mismatch warning."
   },
-  "analyticsDesc": {
-    "message": "O seu quadro completo de produtividade.",
-    "description": "Analytics section description."
-  },
   "timeDistribution": {
     "message": "Distribuição de tempo"
-  },
-  "top6Websites": {
-    "message": "Principais 6 websites"
-  },
-  "overview": {
-    "message": "Visão Geral"
-  },
-  "dailyBreakdown": {
-    "message": "Detalhamento Diário"
   },
   "topSites": {
     "message": "Principais Sites"
   },
-  "studyVsDistraction": {
-    "message": "Estudo vs. Distração",
-    "description": "Study vs Distraction tab title."
-  },
   "comparison": {
     "message": "Comparação"
-  },
-  "insights": {
-    "message": "Estatísticas"
-  },
-  "7days": {
-    "message": "7 dias",
-    "description": "Range selection button label."
-  },
-  "30days": {
-    "message": "30 dias",
-    "description": "Range selection button label."
-  },
-  "customRange": {
-    "message": "Intervalo personalizado"
-  },
-  "last7Days": {
-    "message": "Últimos 7 dias",
-    "description": "Default range display label."
   },
   "from": {
     "message": "De",
@@ -550,12 +208,6 @@
   "allTimeTotal": {
     "message": "Total histórico"
   },
-  "dailyAverage": {
-    "message": "Média diária"
-  },
-  "daysTracked": {
-    "message": "Dias registrados"
-  },
   "searchSites": {
     "message": "Pesquisar sites…",
     "description": "Filter placeholder."
@@ -572,39 +224,9 @@
     "message": "Categoria",
     "description": "Site manager table header."
   },
-  "avgDay": {
-    "message": "Média/Dia",
-    "description": "Average usage per day table header."
-  },
   "loadingSites": {
     "message": "Carregando sites…",
     "description": "Loader text."
-  },
-  "totalWorkStudy": {
-    "message": "Total Trabalho/Estudo",
-    "description": "Focus category sum label."
-  },
-  "totalDistraction": {
-    "message": "Total Distração",
-    "description": "Distraction category sum label."
-  },
-  "productivityRatio": {
-    "message": "Proporção de Produtividade",
-    "description": "Comparison ratio label."
-  },
-  "goodDays365d": {
-    "message": "Dias bons (365D)"
-  },
-  "wastedDays365d": {
-    "message": "Desperdiçados (365d)",
-    "description": "Number of low productivity days."
-  },
-  "consistency365": {
-    "message": "Consistência de 365 dias"
-  },
-  "heatmapHelp": {
-    "message": "Cada quadrado é um dia. Mais verde = mais tempo de foco. Vermelho = dia desperdiçado.",
-    "description": "Description of yearly heatmap."
   },
   "clickToCustomizeThresholds": {
     "message": "Clique para personalizar os limites",
@@ -618,40 +240,9 @@
     "message": "Mais",
     "description": "Heatmap legend higher label."
   },
-  "wasted": {
-    "message": "Desperdiçado",
-    "description": "Heatmap legend wasted day label."
-  },
   "buildingHeatmap": {
     "message": "Construindo mapa de calor…",
     "description": "Heatmap builder indicator."
-  },
-  "weekdayVsWeekend": {
-    "message": "Dia de Semana vs Fim de Semana",
-    "description": "Split comparison chart label."
-  },
-  "mostProductiveDay": {
-    "message": "Dia Mais Produtivo",
-    "description": "Day of week with highest productivity."
-  },
-  "focusDesc": {
-    "message": "Concentre-se, acompanhe metas e construa sua sequência.",
-    "description": "Focus section subtitle."
-  },
-  "goalsStreak": {
-    "message": "Metas e sequência",
-    "description": "Group title."
-  },
-  "weeklyGoalHrs": {
-    "message": "Meta semanal (hrs)"
-  },
-  "dailyStreakMin": {
-    "message": "Mínimo diário ativo (min)",
-    "description": "Config label."
-  },
-  "startWeekOn": {
-    "message": "Iniciar semana na",
-    "description": "Config label."
   },
   "monday": {
     "message": "Segunda-feira",
@@ -661,190 +252,8 @@
     "message": "Domingo",
     "description": "Weekday name."
   },
-  "countTowardsGoals": {
-    "message": "Contar para as metas"
-  },
-  "saveGoals": {
-    "message": "Salvar Metas",
-    "description": "Action button label."
-  },
-  "weekProgress": {
-    "message": "Progresso semanal"
-  },
-  "zeroGoalDone": {
-    "message": "0h 0m concluído",
-    "description": "No progress yet."
-  },
-  "goalProgressDone": {
-    "message": "$time$ concluído",
-    "description": "Goal progress: time already accumulated this week.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "3h 30m"
-      }
-    }
-  },
-  "goalProgressLeft": {
-    "message": "faltam $time$",
-    "description": "Goal progress: time still needed to reach the weekly goal.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "3h 30m"
-      }
-    }
-  },
-  "movedToUncategorized": {
-    "message": "Movido para Sem categoria"
-  },
-  "siteRemoved": {
-    "message": "Site removido"
-  },
   "siteNotVisited": {
     "message": "Nenhum site visitado ainda."
-  },
-  "enterNewPin": {
-    "message": "Digite seu novo PIN de 4 a 6 dígitos"
-  },
-  "reportIssue": {
-    "message": "Relatar problema"
-  },
-  "peakBadge": {
-    "message": "Pico"
-  },
-  "paceBadge": {
-    "message": "Média"
-  },
-  "daysSuffix": {
-    "message": "dias"
-  },
-  "streakRecordBadge": {
-    "message": "$count$ dias seguidos",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "streakNoRecordBadge": {
-    "message": "Sem sequência"
-  },
-  "streakDaysShort": {
-    "message": "$count$ d",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "ratioFocusLabel": {
-    "message": "Foco: $pct$%",
-    "placeholders": {
-      "pct": {
-        "content": "$1"
-      }
-    }
-  },
-  "ratioDistractionLabel": {
-    "message": "Distração: $pct$%",
-    "placeholders": {
-      "pct": {
-        "content": "$1"
-      }
-    }
-  },
-  "peakDescTotal": {
-    "message": "Seu horário mais produtivo ($time$ de foco)",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "peakDescNone": {
-    "message": "Com mais dados você verá seus horários de pico"
-  },
-  "chartAvgLabel": {
-    "message": "MÉDIA: $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "blockedBadge": {
-    "message": "Bloqueado"
-  },
-  "pausedBadge": {
-    "message": "Pausado"
-  },
-  "allowedBadge": {
-    "message": "Permitido"
-  },
-  "alwaysAccessible": {
-    "message": "Sempre acessível"
-  },
-  "privacyNeverTracked": {
-    "message": "Privacidade: nunca rastreado"
-  },
-  "pauseRuleTitle": {
-    "message": "Pausar regra"
-  },
-  "resumeRuleTitle": {
-    "message": "Retomar regra"
-  },
-  "editRuleTitle": {
-    "message": "Editar regra"
-  },
-  "deleteRuleTitle": {
-    "message": "Excluir regra"
-  },
-  "allowRuleRemoved": {
-    "message": "Regra de permissão removida"
-  },
-  "neverTrackRemoved": {
-    "message": "Exceção de rastreamento removida"
-  },
-  "ruleDeleted": {
-    "message": "Regra excluída"
-  },
-  "weekdaysAvg": {
-    "message": "Média em dias úteis: $time$/dia",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "weekendsAvg": {
-    "message": "Média nos fins de semana: $time$/dia",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "noSpecificSites": {
-    "message": "Nenhum site específico rastreado."
-  },
-  "noMajorActivity": {
-    "message": "Nenhuma atividade relevante em sites."
-  },
-  "noChangeBadge": {
-    "message": "Sem mudanças"
-  },
-  "editPresetSlot": {
-    "message": "Editar slot de preset"
-  },
-  "deletePresetSlot": {
-    "message": "Excluir slot de preset"
-  },
-  "deleteTimeWindow": {
-    "message": "Excluir janela de tempo"
-  },
-  "secondsBeforeBlock": {
-    "message": "Segundos antes do bloqueio"
   },
   "sec30": {
     "message": "30 segundos"
@@ -866,20 +275,8 @@
   "cooldownContinue": {
     "message": "Continuar mesmo assim"
   },
-  "noGoal": {
-    "message": "Sem meta",
-    "description": "Missing goal config text."
-  },
   "history": {
     "message": "Histórico"
-  },
-  "clearHistory": {
-    "message": "Limpar Histórico",
-    "description": "Delete history tooltip."
-  },
-  "noFocusSessions": {
-    "message": "Nenhuma sessão de foco ainda.",
-    "description": "Empty state label."
   },
   "siteManagerDesc": {
     "message": "Bloqueie sites por regras: janelas de tempo, exceções, limites de ultrapassagem, desbloqueio antecipado.",
@@ -889,77 +286,9 @@
     "message": "Gerenciador de Regras",
     "description": "Block page inner card title."
   },
-  "blockList": {
-    "message": "Lista de Bloqueio",
-    "description": "Config category."
-  },
-  "allowlist": {
-    "message": "Lista de Permissões",
-    "description": "Config category."
-  },
   "neverTrack": {
     "message": "Nunca Rastrear",
     "description": "Config category."
-  },
-  "searchRules": {
-    "message": "Pesquisar regras…",
-    "description": "Rules filter placeholder."
-  },
-  "domainName": {
-    "message": "Nome de Domínio",
-    "description": "Input field label."
-  },
-  "egDomain": {
-    "message": "ex. reddit.com",
-    "description": "Placeholder."
-  },
-  "redirectToOptional": {
-    "message": "Redirecionar Para (Opcional)",
-    "description": "Input field label."
-  },
-  "egRedirect": {
-    "message": "ex. pw.live",
-    "description": "Placeholder."
-  },
-  "addNewRule": {
-    "message": "+ Adicionar Nova Regra",
-    "description": "Action button."
-  },
-  "bulkEdit": {
-    "message": "Edição em Massa",
-    "description": "Action button."
-  },
-  "egAllowDomain": {
-    "message": "ex. gmail.com",
-    "description": "Placeholder."
-  },
-  "addToAllowlist": {
-    "message": "+ Adicionar à Lista de Permissões",
-    "description": "Action button."
-  },
-  "domainNamePlural": {
-    "message": "Nome(s) de Domínio",
-    "description": "Input field label."
-  },
-  "egNeverTrackDomain": {
-    "message": "ex. banco.com, privado.com",
-    "description": "Placeholder."
-  },
-  "addToNeverTrack": {
-    "message": "+ Adic. Nunca Rastrear",
-    "description": "Action button."
-  },
-  "tipClick": {
-    "message": "Dica: Clique ",
-    "description": "Helpful hint start."
-  },
-  "tipRuleDetails": {
-    "message": " em qualquer regra para definir limites de tempo, programações ou um tempo de espera.",
-    "description": "Helpful hint body."
-  },
-  "deleteSelected": {
-    "message": "Excluir Selecionados",
-    "description": "Bulk action button."
   },
   "type": {
     "message": "Tipo",
@@ -972,10 +301,6 @@
   "dailyLimit": {
     "message": "Limite Diário",
     "description": "Table column header."
-  },
-  "noBlockingRules": {
-    "message": "Nenhuma regra de bloqueio ainda.",
-    "description": "Empty state label."
   },
   "freeTimeHours": {
     "message": "Horas de tempo livre (sem bloqueio)",
@@ -994,10 +319,6 @@
   "searchSitesInCategories": {
     "message": "Pesquisar sites nas categorias…",
     "description": "Placeholder."
-  },
-  "trackLabelSite": {
-    "message": "+ Rastrear / Rotular Site",
-    "description": "Action button."
   },
   "settingsDesc": {
     "message": "Personalize sua experiência no Flow.",
@@ -1098,14 +419,6 @@
     "message": "Para sempre (manter tudo)",
     "description": "Dropdown choice."
   },
-  "weeklyAutoBackup": {
-    "message": "Backup Automático Semanal",
-    "description": "Settings config option."
-  },
-  "weeklyAutoBackupDesc": {
-    "message": "Exporte e baixe automaticamente suas estatísticas de rastreamento e regras uma vez por semana.",
-    "description": "Settings config option description."
-  },
   "appearance": {
     "message": "Aparência"
   },
@@ -1123,30 +436,6 @@
     "message": "Substituir o idioma padrão do navegador para a extensão.",
     "description": "Settings config option description."
   },
-  "systemDefault": {
-    "message": "Padrão do Sistema",
-    "description": "Dropdown choice."
-  },
-  "averageLine": {
-    "message": "Linha Média",
-    "description": "Chart option."
-  },
-  "lineChart": {
-    "message": "Linha",
-    "description": "Chart type toggle."
-  },
-  "barChart": {
-    "message": "Bar",
-    "description": "Chart type toggle."
-  },
-  "reduceTime": {
-    "message": "Reduzir Tempo",
-    "description": "Daily stats card action."
-  },
-  "howManyMinutesRemove": {
-    "message": "Quantos minutos você deseja remover para $1?",
-    "description": "Prompt message in the time reduction modal."
-  },
   "remove": {
     "message": "Remover",
     "description": "Action button label."
@@ -1155,83 +444,9 @@
     "message": "Minutos",
     "description": "Input field placeholder."
   },
-  "momComparison": {
-    "message": "Comparação Mês a Mês",
-    "description": "Settings card label."
-  },
-  "momComparisonDesc": {
-    "message": "Comparando o tempo ativo deste mês com o mês passado.",
-    "description": "Card description."
-  },
-  "focusVsDistraction": {
-    "message": "Foco vs. Distração",
-    "description": "Card label."
-  },
-  "pctFocus": {
-    "message": "$focusPct$% Foco",
-    "description": "Focus percentage summary.",
-    "placeholders": {
-      "focusPct": {
-        "content": "$1",
-        "example": "80"
-      }
-    }
-  },
-  "pctDistraction": {
-    "message": "$distPct$% Distração",
-    "description": "Distraction percentage summary.",
-    "placeholders": {
-      "distPct": {
-        "content": "$1",
-        "example": "20"
-      }
-    }
-  },
-  "focusSplitDesc": {
-    "message": "Você focou por $focusedTime$ e se distraiu por $distractedTime$.",
-    "description": "Productivity split description sentence.",
-    "placeholders": {
-      "focusedTime": {
-        "content": "$1",
-        "example": "2h"
-      },
-      "distractedTime": {
-        "content": "$2",
-        "example": "1h"
-      }
-    }
-  },
-  "noFocusDistTimeRange": {
-    "message": "Nenhum tempo de foco ou distração rastreado neste intervalo.",
-    "description": "Placeholder text."
-  },
-  "pinSiteToTop": {
-    "message": "Fixar site no topo",
-    "description": "Tooltip text."
-  },
-  "unpinSite": {
-    "message": "Desafixar site",
-    "description": "Tooltip text."
-  },
-  "visitSite": {
-    "message": "Visitar site",
-    "description": "Tooltip text."
-  },
   "addOrEditRule": {
     "message": "Adicionar ou Editar Regra",
     "description": "Tooltip text."
-  },
-  "autoCategorized": {
-    "message": "Categorizado Automaticamente",
-    "description": "Tooltip text."
-  },
-  "totalTracked": {
-    "message": "Total Rastreado",
-    "description": "Daily stat title."
-  },
-  "activeTimeline": {
-    "message": "Linha do Tempo Ativa de 24 Horas",
-    "description": "Section header."
   },
   "heatmapThresholds": {
     "message": "Limites do Mapa de Calor",
@@ -1245,94 +460,6 @@
     "message": "Tempo mínimo total rastreado para colorir um dia.",
     "description": "Config option helper text."
   },
-  "ratioThresholdPct": {
-    "message": "Limite de Proporção (%)",
-    "description": "Config setting label."
-  },
-  "ratioThresholdDesc": {
-    "message": "Se sua proporção de foco for menor que esta %, o dia é Desperdiçado (Vermelho). Caso contrário, é Ativo (Verde).",
-    "description": "Config option helper text."
-  },
-  "showWastedDays": {
-    "message": "Mostrar Dias Desperdiçados (Vermelho)",
-    "description": "Config setting label."
-  },
-  "showWastedDaysDesc": {
-    "message": "Destacar dias de alta distração como blocos vermelhos.",
-    "description": "Config option helper text."
-  },
-  "focusCategories": {
-    "message": "Categorias de Foco",
-    "description": "Config setting label."
-  },
-  "selectFocusCatsDesc": {
-    "message": "Selecione quais categorias contam para seu Tempo de Foco diário.",
-    "description": "Config option helper text."
-  },
-  "activeHrs": {
-    "message": "$1 ativo",
-    "description": "Label showing tracked active time hours."
-  },
-  "noActiveTimeTracked": {
-    "message": "Nenhum tempo ativo rastreado ainda.",
-    "description": "Placeholder text."
-  },
-  "vsLastMonth": {
-    "message": "vs $1 mês passado ($2)",
-    "description": "MoM status comparison description."
-  },
-  "vsLastMonthNoChange": {
-    "message": "vs $1 mês passado (sem alteração)",
-    "description": "MoM status comparison description."
-  },
-  "increase": {
-    "message": "aumento",
-    "description": "Label indicating value increase."
-  },
-  "decrease": {
-    "message": "queda",
-    "description": "Label indicating value decrease."
-  },
-  "accessControlSafety": {
-    "message": "Controle de Acesso e Segurança"
-  },
-  "pinProtectionStatus": {
-    "message": "Status de Proteção por PIN:"
-  },
-  "notSet": {
-    "message": "Não Definido",
-    "description": "PIN status."
-  },
-  "set6DigitPin": {
-    "message": "Definir PIN de 6 dígitos",
-    "description": "Input placeholder."
-  },
-  "confirm6DigitPin": {
-    "message": "Confirmar PIN de 6 dígitos",
-    "description": "Input placeholder."
-  },
-  "savePin": {
-    "message": "Salvar PIN",
-    "description": "Action button."
-  },
-  "changePin": {
-    "message": "Alterar PIN"
-  },
-  "removePin": {
-    "message": "Remover PIN"
-  },
-  "setPinToEnableLocks": {
-    "message": "Defina um PIN para ativar esses bloqueios"
-  },
-  "whatToLock": {
-    "message": "O que bloquear"
-  },
-  "resetAllStatsDesc": {
-    "message": "Limpar todo o histórico de rastreamento e análises registradas. Isso não pode ser desfeito."
-  },
-  "btnResetStats": {
-    "message": "Redefinir Estatísticas"
-  },
   "supportFeedbackHeader": {
     "message": "Suporte e Feedback"
   },
@@ -1342,17 +469,8 @@
   "submitFeedbackDesc": {
     "message": "Ajude-nos a melhorar o Flow! Compartilhe suas ideias, sugestões ou informe problemas."
   },
-  "submitFeedbackBtn": {
-    "message": "Enviar Feedback"
-  },
   "helpTranslateBtn": {
     "message": "Ajude a Traduzir"
-  },
-  "websiteBtn": {
-    "message": "Site"
-  },
-  "rateUsBtn": {
-    "message": "Avaliar 5 Estrelas"
   },
   "changelogBtn": {
     "message": "Registro de Alterações"
@@ -1398,73 +516,9 @@
     "message": "Salvar Alterações",
     "description": "Action button."
   },
-  "tagMonitor": {
-    "message": "Rotular / Monitorar",
-    "description": "Tab segment title."
-  },
-  "quickApplyPreset": {
-    "message": "Aplicação Rápida de Predefinição",
-    "description": "Select label."
-  },
-  "selectPresetToApply": {
-    "message": "-- Selecione uma Predefinição --",
-    "description": "Option label."
-  },
-  "egDomainNoPrefix": {
-    "message": "reddit.com",
-    "description": "Placeholder."
-  },
-  "activeRulesSelectMultiple": {
-    "message": "Regras Ativas (Selecione várias)",
-    "description": "Sub-header label."
-  },
-  "dailyTimeLimit": {
-    "message": "Limite de tempo diário",
-    "description": "Rule mode option."
-  },
-  "dailyLimitMinutes": {
-    "message": "Limite diário (minutos) (0 = sempre bloqueado)",
-    "description": "Input field label."
-  },
-  "perSessionLimit": {
-    "message": "Limite Por Sessão",
-    "description": "Rule mode option."
-  },
-  "sessionSettings": {
-    "message": "Configurações de Sessão",
-    "description": "Input block title."
-  },
-  "timeLimitMinutes": {
-    "message": "Limite de Tempo (minutos)",
-    "description": "Input field label."
-  },
-  "breakCooldownMinutes": {
-    "message": "Pausa / Tempo de Espera (minutos)",
-    "description": "Input field label."
-  },
-  "scheduleBased": {
-    "message": "Baseado em programação",
-    "description": "Rule mode option."
-  },
-  "timeWindows": {
-    "message": "Janelas de tempo",
-    "description": "Input field label."
-  },
-  "addWindow": {
-    "message": "+ Adicionar janela",
-    "description": "Action button."
-  },
-  "cooldownSite": {
-    "message": "Site com tempo de espera",
-    "description": "Rule mode option."
-  },
   "cooldownSettings": {
     "message": "Configurações de Tempo de Espera",
     "description": "Input block title."
-  },
-  "waitTimeSec": {
-    "message": "Tempo de Espera (segundos)",
-    "description": "Input field label."
   },
   "frequency": {
     "message": "Frequência",
@@ -1482,34 +536,6 @@
     "message": "A cada 10 min",
     "description": "Option choice."
   },
-  "optDistraction": {
-    "message": "Distração",
-    "description": "Category choice."
-  },
-  "optProductivity": {
-    "message": "Produtividade",
-    "description": "Category choice."
-  },
-  "optLearning": {
-    "message": "Aprendizado",
-    "description": "Category choice."
-  },
-  "optCommunication": {
-    "message": "Comunicação",
-    "description": "Category choice."
-  },
-  "optUncategorized": {
-    "message": "Sem Categoria",
-    "description": "Category choice."
-  },
-  "assignCategoryDesc": {
-    "message": "Isso atribui uma categoria para estatísticas sem bloquear o site.",
-    "description": "Explanation text."
-  },
-  "saveTag": {
-    "message": "Salvar Rótulo",
-    "description": "Action button."
-  },
   "areYouSure": {
     "message": "Você tem certeza?",
     "description": "Modal title."
@@ -1522,104 +548,12 @@
     "message": "Confirmar",
     "description": "Action button."
   },
-  "createBlockPreset": {
-    "message": "Criar Predefinição de Bloqueio",
-    "description": "Modal title."
-  },
-  "presetName": {
-    "message": "Nome da Predefinição",
-    "description": "Label."
-  },
-  "egPresetName": {
-    "message": "ex. Modo Estrito",
-    "description": "Placeholder."
-  },
-  "rulesConfiguration": {
-    "message": "Configuração de Regras",
-    "description": "Sub-header label."
-  },
-  "savePreset": {
-    "message": "Salvar Predefinição",
-    "description": "Action button."
-  },
-  "timeAdjusted": {
-    "message": "Tempo ajustado",
-    "description": "Toast notice."
-  },
-  "adjustFailed": {
-    "message": "Ajuste falhou",
-    "description": "Toast notice."
-  },
-  "undoNeverTrackRestored": {
-    "message": "Desfazer: nunca-rastrear restaurado",
-    "description": "Toast notice."
-  },
-  "undoRuleRestored": {
-    "message": "Desfazer: regra restaurada",
-    "description": "Toast notice."
-  },
-  "undoAllowRuleRestored": {
-    "message": "Desfazer: regra de permissão restaurada",
-    "description": "Toast notice."
-  },
   "removed": {
     "message": "Removido",
     "description": "Toast notice."
   },
   "thresholdsUpdated": {
     "message": "Limites atualizados",
-    "description": "Toast notice."
-  },
-  "noItemsSelected": {
-    "message": "Nenhum item selecionado",
-    "description": "Toast notice."
-  },
-  "deleteRules": {
-    "message": "Excluir Regras",
-    "description": "Confirm title."
-  },
-  "deleteRulesConfirm": {
-    "message": "Excluir $count$ regras?",
-    "description": "Confirm body.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "itemsDeleted": {
-    "message": "Itens excluídos",
-    "description": "Toast notice."
-  },
-  "enterDomain": {
-    "message": "Insira um domínio",
-    "description": "Toast notice."
-  },
-  "taggedSuccessfully": {
-    "message": "$domain$ rotulado com sucesso",
-    "description": "Toast notice.",
-    "placeholders": {
-      "domain": {
-        "content": "$1",
-        "example": "reddit.com"
-      }
-    }
-  },
-  "studyGoalsSaved": {
-    "message": "Metas de estudo salvas",
-    "description": "Toast notice."
-  },
-  "pickBothDates": {
-    "message": "Escolha as duas datas",
-    "description": "Toast notice."
-  },
-  "endDateBeforeStart": {
-    "message": "A data final é antes do início",
-    "description": "Toast notice."
-  },
-  "removedException": {
-    "message": "Exceção removida",
     "description": "Toast notice."
   },
   "selectAtLeastOneDay": {
@@ -1630,43 +564,9 @@
     "message": "Tempo livre salvo com sucesso!",
     "description": "Toast notice."
   },
-  "sessionDeleted": {
-    "message": "Sessão excluída",
-    "description": "Toast notice."
-  },
-  "alreadyAdded": {
-    "message": "Já adicionado",
-    "description": "Toast notice."
-  },
-  "exceptionAdded": {
-    "message": "Exceção adicionada",
-    "description": "Toast notice."
-  },
   "settingsSaved": {
     "message": "Configurações salvas",
     "description": "Toast notice."
-  },
-  "errorSavingSettings": {
-    "message": "Erro ao salvar configurações: $error$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "error": {
-        "content": "$1",
-        "example": "Unknown error"
-      }
-    }
-  },
-  "pinSavedActive": {
-    "message": "PIN salvo e ativo",
-    "description": "Toast notice."
-  },
-  "pinRemoved": {
-    "message": "PIN removido",
-    "description": "Toast notice."
-  },
-  "clearHistoryConfirm": {
-    "message": "Limpar histórico?",
-    "description": "Confirm body."
   },
   "cleared": {
     "message": "Limpo",
@@ -1700,140 +600,6 @@
     "message": "Arquivo JSON inválido",
     "description": "Toast notice."
   },
-  "enterValidDomain": {
-    "message": "Por favor, insira um domínio válido",
-    "description": "Toast notice."
-  },
-  "domainAlreadyAllowed": {
-    "message": "Domínio já permitido",
-    "description": "Toast notice."
-  },
-  "addedToAllowlist": {
-    "message": "Adicionado à Lista de Permissões",
-    "description": "Toast notice."
-  },
-  "enterValidDomains": {
-    "message": "Por favor, insira domínio(s) válido(s)",
-    "description": "Toast notice."
-  },
-  "addedDomainsToNeverTrack": {
-    "message": "Adicionado(s) $count$ domínio(s) para Nunca Rastrear",
-    "description": "Toast notice.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "domainsAlreadyInList": {
-    "message": "Domínios já estão na lista",
-    "description": "Toast notice."
-  },
-  "trackingResumed": {
-    "message": "Rastreamento retomado",
-    "description": "Toast notice."
-  },
-  "downloadStarted": {
-    "message": "Download iniciado",
-    "description": "Toast notice."
-  },
-  "failedDownloadData": {
-    "message": "Falha ao baixar dados",
-    "description": "Toast notice."
-  },
-  "deleteConfirmBtn": {
-    "message": "Excluir",
-    "description": "Confirm action."
-  },
-  "deleteFailed": {
-    "message": "Falha ao excluir",
-    "description": "Toast notice."
-  },
-  "enterDomainFirstToBlockInstantly": {
-    "message": "Insira um nome de domínio primeiro para bloquear imediatamente",
-    "description": "Toast notice."
-  },
-  "siteBlockedUnderPreset": {
-    "message": "Site bloqueado sob $name$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "deletePresetConfirm": {
-    "message": "Tem certeza de que deseja excluir a predefinição \"$name$\"?",
-    "description": "Confirm body.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "presetDeleted": {
-    "message": "Predefinição excluída",
-    "description": "Toast notice."
-  },
-  "presetNameRequired": {
-    "message": "O nome da predefinição é obrigatório",
-    "description": "Toast notice."
-  },
-  "maxCustomPresetsLimit": {
-    "message": "Você pode adicionar até 3 predefinições personalizadas",
-    "description": "Toast notice."
-  },
-  "presetCreated": {
-    "message": "Predefinição criada",
-    "description": "Toast notice."
-  },
-  "presetUpdated": {
-    "message": "Predefinição atualizada",
-    "description": "Toast notice."
-  },
-  "appliedPreset": {
-    "message": "Predefinição aplicada: $name$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "undo10s": {
-    "message": "Desfazer (10s)",
-    "description": "Undo text label."
-  },
-  "undoXs": {
-    "message": "Desfazer ($secs$s)",
-    "description": "Undo countdown.",
-    "placeholders": {
-      "secs": {
-        "content": "$1",
-        "example": "10"
-      }
-    }
-  },
-  "editBlockRule": {
-    "message": "Editar Regra de Bloqueio",
-    "description": "Modal title."
-  },
-  "pinLengthError": {
-    "message": "O PIN deve ter exatamente 6 dígitos",
-    "description": "PIN configuration error."
-  },
-  "pinsDoNotMatch": {
-    "message": "Os PINs não coincidem",
-    "description": "PIN configuration error."
-  },
-  "editBlockPreset": {
-    "message": "Editar Predefinição de Bloqueio",
-    "description": "Modal title."
-  },
   "delete": {
     "message": "Excluir",
     "description": "Generic tooltip or button."
@@ -1841,18 +607,6 @@
   "edit": {
     "message": "Editar",
     "description": "Generic tooltip or button."
-  },
-  "egMorningFocus": {
-    "message": "ex. Foco Matinal",
-    "description": "Schedule input placeholder."
-  },
-  "quickStart": {
-    "message": "Início Rápido",
-    "description": "Button tooltip."
-  },
-  "editSettings": {
-    "message": "Editar Configurações",
-    "description": "Button tooltip."
   },
   "daySundayLetter": {
     "message": "S",
@@ -1882,18 +636,6 @@
     "message": "S",
     "description": "Saturday letter."
   },
-  "range7d": {
-    "message": "7d"
-  },
-  "range14d": {
-    "message": "14d"
-  },
-  "range30d": {
-    "message": "30d"
-  },
-  "range45d": {
-    "message": "45d"
-  },
   "trackLocalFiles": {
     "message": "Rastrear Arquivos Locais",
     "description": "Track local files option"
@@ -1903,13 +645,6 @@
   },
   "blockingBehavior": {
     "message": "COMPORTAMENTO DE BLOQUEIO"
-  },
-  "timeLimitWarning": {
-    "message": "Aviso de limite de tempo antes do bloqueio",
-    "description": "Warning duration option"
-  },
-  "timeLimitWarningDesc": {
-    "message": "Mostrar um aviso esse número de segundos antes de um site ser bloqueado."
   },
   "sec": {
     "message": "seg"
@@ -1924,18 +659,6 @@
   "tabsMax": {
     "message": "abas no máximo",
     "description": "tabs limit label"
-  },
-  "trackingExceptions": {
-    "message": "EXCEÇÕES DE RASTREAMENTO"
-  },
-  "alwaysTrackEvenIdle": {
-    "message": "Sempre rastrear (mesmo inativo)"
-  },
-  "alwaysTrackEvenIdleDesc": {
-    "message": "Sites que sempre rastreiam o tempo mesmo quando você se afasta (ex. pw.live)"
-  },
-  "btnAddException": {
-    "message": "+ Adicionar Exceção"
   },
   "badgeDisplay": {
     "message": "EXIBIÇÃO DO SÍMBOLO"
@@ -1965,33 +688,8 @@
   "midnight": {
     "message": "Meia-noite (12:00 AM)"
   },
-  "lastXDays": {
-    "message": "Últimos $count$ dias",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "7"
-      }
-    }
-  },
   "tuesday": {
     "message": "Terça-feira",
-    "description": "Weekday name."
-  },
-  "wednesday": {
-    "message": "Quarta-feira",
-    "description": "Weekday name."
-  },
-  "thursday": {
-    "message": "Quinta-feira",
-    "description": "Weekday name."
-  },
-  "friday": {
-    "message": "Sexta-feira",
-    "description": "Weekday name."
-  },
-  "saturday": {
-    "message": "Sábado",
     "description": "Weekday name."
   },
   "sun": {
@@ -2018,51 +716,9 @@
     "message": "Fri",
     "description": "Abbreviated weekday name."
   },
-  "sat": {
-    "message": "Sat",
-    "description": "Abbreviated weekday name."
-  },
-  "notEnoughDataYet": {
-    "message": "Dados insuficientes ainda",
-    "description": "Empty state analytics label."
-  },
   "label": {
     "message": "Rótulo",
     "description": "Text input label."
-  },
-  "categoriesToBlock": {
-    "message": "Categorias para Bloquear",
-    "description": "Categories select section header."
-  },
-  "bestDowStat": {
-    "message": "$day$ — média $time$ de foco",
-    "description": "Best day of week performance metric.",
-    "placeholders": {
-      "day": {
-        "content": "$1",
-        "example": "Monday"
-      },
-      "time": {
-        "content": "$2",
-        "example": "2h 15m"
-      }
-    }
-  },
-  "categoriesToBlockDuringFocus": {
-    "message": "Categorias para Bloquear durante o foco",
-    "description": "Checkbox group header."
-  },
-  "noFocusSessionsYet": {
-    "message": "Nenhuma sessão de foco ainda.",
-    "description": "Placeholder text."
-  },
-  "startFirstSession": {
-    "message": "Iniciar Primeira Sessão",
-    "description": "Button label."
-  },
-  "siteList": {
-    "message": "Lista de Sites",
-    "description": "Tab title."
   },
   "smartPresetsAndCategories": {
     "message": "Categorias de Sites",
@@ -2075,10 +731,6 @@
   "addFreetime": {
     "message": "Adicionar Tempo Livre",
     "description": "Button label."
-  },
-  "addBlockRule": {
-    "message": "Adicionar Regra de Bloqueio",
-    "description": "Modal title."
   },
   "siteCountSingle": {
     "message": "$count$ site",
@@ -2100,42 +752,6 @@
       }
     }
   },
-  "minActiveTimeShort": {
-    "message": "Tempo Mínimo Ativo (m)",
-    "description": "Short label for sidebar settings."
-  },
-  "ratioThresholdShort": {
-    "message": "Limite de Proporção (%)",
-    "description": "Short label for sidebar settings."
-  },
-  "averageFocus": {
-    "message": "Foco Médio",
-    "description": "Chart line label."
-  },
-  "noRulesYet": {
-    "message": "Nenhuma regra ainda",
-    "description": "Placeholder header."
-  },
-  "blockSitesToGetStarted": {
-    "message": "Bloqueie sites que distraem para começar.",
-    "description": "Placeholder description."
-  },
-  "noExceptionsYet": {
-    "message": "Nenhuma exceção ainda",
-    "description": "Placeholder header."
-  },
-  "allowSitesDesc": {
-    "message": "Permita sites que ignoram todas as regras de bloqueio.",
-    "description": "Placeholder description."
-  },
-  "noDomainsIgnored": {
-    "message": "Nenhum domínio ignorado",
-    "description": "Placeholder header."
-  },
-  "neverTrackDesc": {
-    "message": "Domínios nesta lista nunca serão rastreados para estatísticas.",
-    "description": "Placeholder description."
-  },
   "freetimeHoursTitle": {
     "message": "Horas de Tempo Livre",
     "description": "Section header."
@@ -2155,26 +771,6 @@
   "newCategoryName": {
     "message": "New category",
     "description": "Placeholder name for a new category."
-  },
-  "categoryType": {
-    "message": "Category type",
-    "description": "Label for the category bucket selector."
-  },
-  "categoryTypeFocus": {
-    "message": "Focus",
-    "description": "Category bucket: counts as focus time."
-  },
-  "categoryTypeDistraction": {
-    "message": "Distraction",
-    "description": "Category bucket: counts as distraction time."
-  },
-  "categoryTypeNeutral": {
-    "message": "Neutral",
-    "description": "Category bucket: only counts as screen time."
-  },
-  "categoryTypeDesc": {
-    "message": "Focus and distraction categories feed the big numbers; neutral only counts screen time.",
-    "description": "Helper text under the category type selector."
   },
   "deleteCategory": {
     "message": "Delete Category",
@@ -2197,10 +793,6 @@
   "categoryDeleted": {
     "message": "Category deleted",
     "description": "Toast after deleting a category."
-  },
-  "emojiIcon": {
-    "message": "Ícone de Emoji",
-    "description": "Label for category emoji input field."
   },
   "accentColor": {
     "message": "Cor de Destaque",
@@ -2229,30 +821,6 @@
   "enterPinToAccessSettings": {
     "message": "Digite seu PIN de 6 dígitos para acessar as configurações.",
     "description": "Subtitle instruction when accessing locked settings."
-  },
-  "enterPinToRemoveIt": {
-    "message": "Digite o PIN atual para removê-lo.",
-    "description": "Subtitle instruction when removing PIN."
-  },
-  "enterPinToChangeIt": {
-    "message": "Digite o PIN atual para alterá-lo.",
-    "description": "Subtitle instruction when changing PIN."
-  },
-  "addPreset": {
-    "message": "+ Predefinição",
-    "description": "Label for preset button in rule form."
-  },
-  "searchBlockedSites": {
-    "message": "Pesquisar sites bloqueados...",
-    "description": "Placeholder for blocked sites search bar."
-  },
-  "searchAllowedSites": {
-    "message": "Pesquisar sites permitidos...",
-    "description": "Placeholder for allowed sites search bar."
-  },
-  "searchIgnoredSites": {
-    "message": "Pesquisar sites ignorados...",
-    "description": "Placeholder for ignored sites search bar."
   },
   "advancedSiteTweaksTitle": {
     "message": "Ajustes Avançados de Sites",
@@ -2374,59 +942,8 @@
     "message": "Modo Preto e Branco",
     "description": "Tweak option label."
   },
-  "statTotal": {
-    "message": "TOTAL"
-  },
-  "statProductivity": {
-    "message": "PRODUTIVIDADE"
-  },
-  "statLearning": {
-    "message": "APRENDIZADO"
-  },
-  "statDistraction": {
-    "message": "DISTRAÇÃO"
-  },
-  "statCommunication": {
-    "message": "COMUNICAÇÃO"
-  },
-  "consistencyDesc": {
-    "message": "Cada quadrado representa um dia. Mais verde = mais tempo de foco. Vermelho = dia desperdiçado."
-  },
-  "legendLess": {
-    "message": "MENOS"
-  },
-  "legendMore": {
-    "message": "MAIS"
-  },
-  "legendWasted": {
-    "message": "DESPERDIÇADO"
-  },
-  "wasted365d": {
-    "message": "Desperdiçados (365D)"
-  },
-  "focusSubtitle": {
-    "message": "Mantenha o foco, acompanhe metas e construa sua sequência."
-  },
-  "goalsAndStreak": {
-    "message": "Metas e sequência"
-  },
   "minActiveTimeM": {
     "message": "Tempo ativo mín. (m)"
-  },
-  "ratioThreshold": {
-    "message": "Limiar de proporção (%)"
-  },
-  "darkTheme": {
-    "message": "Escuro"
-  },
-  "lightTheme": {
-    "message": "Claro"
-  },
-  "supportAndFeedback": {
-    "message": "Suporte e Feedback"
-  },
-  "submitRequestsDesc": {
-    "message": "Ajude-nos a melhorar o Flow! Compartilhe suas ideias, sugestões ou informe problemas."
   },
   "submitFeedback": {
     "message": "Enviar Feedback"
@@ -2434,152 +951,17 @@
   "helpTranslate": {
     "message": "Ajude a Traduzir"
   },
-  "rate5Stars": {
-    "message": "Avaliar 5 Estrelas"
-  },
   "changelog": {
     "message": "Registro de Alterações"
   },
-  "accessControlAndSafety": {
-    "message": "Controle de Acesso e Segurança"
-  },
-  "pinActive": {
-    "message": "PIN Ativo"
-  },
-  "backupAndRestore": {
-    "message": "Backup e Restauração"
-  },
-  "exportJsonDesc": {
-    "message": "Exportar todos os dados como JSON"
-  },
-  "restoreJsonDesc": {
-    "message": "Restaurar do JSON"
-  },
-  "resetStatsTitle": {
-    "message": "Redefinir todas as estatísticas"
-  },
-  "resetStatsDesc": {
-    "message": "Limpar todo o histórico de rastreamento e análises registradas. Isso não pode ser desfeito."
-  },
-  "resetStatsBtn": {
-    "message": "Redefinir Estatísticas"
-  },
-  "clearRulesTitle": {
-    "message": "Limpar todas as regras de bloqueio e permissão"
-  },
-  "clearRulesDesc": {
-    "message": "Remover todas as listas de bloqueio, horários, limites e listas de permissão personalizadas."
-  },
-  "clearRulesBtn": {
-    "message": "Limpar Regras"
-  },
-  "clearCategoriesTitle": {
-    "message": "Limpar todas as categorias manuais"
-  },
-  "clearCategoriesDesc": {
-    "message": "Redefinir todas as tags de categoria personalizadas de volta ao padrão."
-  },
-  "clearCategoriesBtn": {
-    "message": "Limpar Categorias"
-  },
-  "idleTimeoutTitle": {
-    "message": "Tempo Limite de Inatividade"
-  },
-  "after30Secs": {
-    "message": "Após 30 segundos"
-  },
-  "after2Mins": {
-    "message": "Após 2 minutos"
-  },
-  "after5Mins": {
-    "message": "Após 5 minutos"
-  },
-  "sleepGapTitle": {
-    "message": "Intervalo de Suspensão do Computador"
-  },
-  "sleepGapDesc": {
-    "message": "Limitar o cálculo do tempo ativo se você colocar o computador para suspender."
-  },
   "never": {
     "message": "Nunca"
-  },
-  "mediaTrackingTitle": {
-    "message": "Rastreamento de Reprodução de Mídia"
-  },
-  "mediaTrackingDesc": {
-    "message": "Continuar rastreando o tempo se áudio ou vídeo estiver sendo reproduzido (mesmo inativo)."
-  },
-  "ignoreQuickVisitsTitle": {
-    "message": "Ignorar Visitas Rápidas"
-  },
-  "trackLocalFilesTitle": {
-    "message": "Rastrear Arquivos Locais"
-  },
-  "alwaysTrackTitle": {
-    "message": "Sempre rastrear (mesmo inativo)"
-  },
-  "alwaysTrackDesc": {
-    "message": "Sites que sempre rastreiam o tempo mesmo quando você se afasta (ex. pw.live)"
-  },
-  "addExceptionBtn": {
-    "message": "+ Adicionar Exceção"
-  },
-  "noExceptionsAdded": {
-    "message": "Nenhuma exceção adicionada."
-  },
-  "showTimeOnBadgeTitle": {
-    "message": "Mostrar tempo gasto no símbolo da extensão"
-  },
-  "showTimeOnBadgeDesc": {
-    "message": "Exibe os minutos gastos no site atual."
-  },
-  "showIdlTitle": {
-    "message": "Mostrar \"idl\" quando inativo / não rastreando"
-  },
-  "showIdlDesc": {
-    "message": "Exibe \"idl\" no símbolo da extensão quando o rastreamento estiver pausado ou inactivo."
-  },
-  "timeLimitWarningTitle": {
-    "message": "Aviso de limite de tempo antes do bloqueio"
-  },
-  "tabLimiterTitle": {
-    "message": "Limitador de guias por domínio"
-  },
-  "dataAndRollover": {
-    "message": "DADOS E REINÍCIO"
-  },
-  "nightOwlTitle": {
-    "message": "Reinício de Dia Noturno"
-  },
-  "nightOwlDesc": {
-    "message": "Defina quando seu novo dia de rastreamento começa. Útil se você trabalha até tarde."
-  },
-  "midnight12am": {
-    "message": "Meia-noite (12:00 AM)"
-  },
-  "dataRetentionTitle": {
-    "message": "Retenção do Histórico de Dados"
-  },
-  "dataRetentionDesc": {
-    "message": "Excluir automaticamente logs de rastreamento detalhados mais antigos que essa duração para economizar espaço."
   },
   "tracked": {
     "message": "Rastreado"
   },
   "langAuto": {
     "message": "Padrão do Sistema"
-  },
-  "clearFocusHistory": {
-    "message": "Limpar Histórico de Foco"
-  },
-  "clearFocusHistoryDesc": {
-    "message": "Excluir todos os registros do histórico de sessões de foco."
-  },
-  "btnClearFocus": {
-    "message": "Limpar Histórico"
-  },
-  "noSitesTracked": {
-    "message": "Nenhum site rastreado para este período."
   },
   "allSites": {
     "message": "Todos os Sites"
@@ -2590,23 +972,11 @@
   "focus": {
     "message": "Foco"
   },
-  "pin4to6Digits": {
-    "message": "O PIN deve ter de 4 a 6 dígitos."
-  },
-  "clearFocusConfirm": {
-    "message": "Tem certeza de que deseja limpar todo o histórico de foco?"
-  },
   "dataRetentionSaved": {
     "message": "Configurações de retenção de dados salvas."
   },
   "restoreFailed": {
     "message": "Falha na restauração."
-  },
-  "deletePreset": {
-    "message": "Excluir Predefinição"
-  },
-  "blockedMsg": {
-    "message": "Mantenha o Foco"
   },
   "quote": {
     "message": "Foque em ser produtivo em vez de ocupado."
@@ -2614,220 +984,23 @@
   "closePageBtn": {
     "message": "Fechar esta página"
   },
-  "quickTools": {
-    "message": "Quick Tools"
-  },
-  "batchDomains": {
-    "message": "Batch add domains (one per line, or comma separated)"
-  },
-  "batchDomainsPlaceholder": {
-    "message": "youtube.com, x.com"
-  },
-  "batchAdd": {
-    "message": "Add all"
-  },
-  "batchPreview": {
-    "message": "$new$ new · $existing$ already covered",
-    "placeholders": {
-      "new": {
-        "content": "$1",
-        "example": "3"
-      },
-      "existing": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "batchAdded": {
-    "message": "Added $n$ rules",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "batchSkipped": {
-    "message": "skipped $n$",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "1"
-      }
-    }
-  },
-  "batchNothingAdded": {
-    "message": "Those domains already have rules"
-  },
-  "modeInstant": {
-    "message": "Block always"
-  },
-  "modeLimit30": {
-    "message": "30 min/day"
-  },
-  "modeScheduleNight": {
-    "message": "Block 22:00–23:59 daily (jittered)"
-  },
-  "modeCooldown": {
-    "message": "10s cool-down, every visit, doubling"
-  },
-  "modeSession": {
-    "message": "5 min, then 10 min break"
-  },
-  "modeHop": {
-    "message": "Block after 5 visits in 10 min"
-  },
-  "modeTemp1h": {
-    "message": "Block for 1 hour"
-  },
-  "modeFeed": {
-    "message": "Blackhole feed (path /)"
-  },
-  "modeReset": {
-    "message": "Clear all modes"
-  },
-  "modeApplied": {
-    "message": "Mode applied — check the fields below"
-  },
-  "pickMode": {
-    "message": "Start from a mode"
-  },
   "categoryRules": {
     "message": "Category rules"
-  },
-  "categoryRulesDesc": {
-    "message": "One rule blocks every domain in a category (specific domain rules always win)."
-  },
-  "categoryRuleExists": {
-    "message": "This category already has a rule"
-  },
-  "categoryRuleAdded": {
-    "message": "Category rule added"
-  },
-  "noCategoryRules": {
-    "message": "No category rules yet."
-  },
-  "domainsShort": {
-    "message": "domains"
-  },
-  "contentLayer": {
-    "message": "Content-layer blocking (every site)"
-  },
-  "contentLayerDesc": {
-    "message": "Hide cards whose text contains a keyword; add friction to endless scrolling."
-  },
-  "contentKeywordsOn": {
-    "message": "Hide matching cards"
-  },
-  "contentKeywordsPlaceholder": {
-    "message": "short, recommended, guess you like"
-  },
-  "scrollFrictionOn": {
-    "message": "Endless-scroll friction"
-  },
-  "scrollFrictionScreens": {
-    "message": "Screens before friction"
-  },
-  "scrollFrictionBlock": {
-    "message": "Go to blocked page"
-  },
-  "scrollFrictionOverlay": {
-    "message": "Show a reminder overlay"
-  },
-  "frictionOverlayTip": {
-    "message": "You have scrolled deep enough. Go do the thing you came for."
-  },
-  "frictionOverlayBtn": {
-    "message": "Continue (resets the counter)"
-  },
-  "charsShort": {
-    "message": "chars"
   },
   "minutesShort": {
     "message": "min"
   },
-  "unlockHint": {
-    "message": "Still need it? Write $n$ characters and you get $m$ minutes.",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "20"
-      },
-      "m": {
-        "content": "$2",
-        "example": "5"
-      }
-    }
-  },
-  "unlockPlaceholder": {
-    "message": "I need it because…"
-  },
-  "unlockBtn": {
-    "message": "Unlock for a few minutes"
-  },
-  "allowWindow": {
-    "message": "Or: when MAY you use it?"
-  },
-  "allowWindowDesc": {
-    "message": "We write the complement into the blocked windows above."
-  },
-  "allowWindowApply": {
-    "message": "Fill blocked windows"
-  },
-  "allowWindowFilled": {
-    "message": "Blocked windows filled in"
-  },
-  "advancedOptions": {
-    "message": "Advanced options"
-  },
   "urlPaths": {
     "message": "Only these paths (optional)"
   },
-  "urlPathsDesc": {
-    "message": "Comma separated, substring match (e.g. /shorts, /explore). Empty = whole site."
-  },
   "expiresAt": {
     "message": "Temporary block"
-  },
-  "expiresNever": {
-    "message": "Never expires"
-  },
-  "expires1h": {
-    "message": "1 hour"
-  },
-  "expiresTonight": {
-    "message": "Until 23:00 tonight"
-  },
-  "expiresTomorrow": {
-    "message": "Until 08:00 tomorrow"
-  },
-  "expiresKeep": {
-    "message": "Keep the current expiry"
   },
   "scheduleJitter": {
     "message": "Schedule jitter (minutes)"
   },
   "hopGuardBlock": {
     "message": "Block for (min)"
-  },
-  "hopGuardActive": {
-    "message": "Come back in $t$",
-    "placeholders": {
-      "t": {
-        "content": "$1",
-        "example": "5m 00s"
-      }
-    }
-  },
-  "rulePaused": {
-    "message": "Pause this rule (keep it, stop enforcing it)"
-  },
-  "rulePausedToast": {
-    "message": "Rule paused"
-  },
-  "ruleResumedToast": {
-    "message": "Rule resumed"
   },
   "ruleDetailFriction": {
     "message": "You scrolled past your limit."
@@ -2862,9 +1035,6 @@
   "quickLimit60": {
     "message": "60 min/day"
   },
-  "quickSession": {
-    "message": "5 min, then 10 min break"
-  },
   "quickScheduleNight": {
     "message": "Daily 22:00–23:59"
   },
@@ -2873,18 +1043,6 @@
   },
   "quickScheduleMorning": {
     "message": "Every morning 06:00–09:00"
-  },
-  "quickCooldownVisit": {
-    "message": "10s wait · every visit (doubling)"
-  },
-  "quickCooldown10min": {
-    "message": "15s wait · every 10 min"
-  },
-  "quickCooldownDaily": {
-    "message": "20s wait · once a day"
-  },
-  "quickHopGuard": {
-    "message": "Block after 5 visits in 10 min"
   },
   "quickTemp1h": {
     "message": "Block for 1 hour"
@@ -2900,33 +1058,6 @@
   },
   "quickBlockNow": {
     "message": "Block now (always)"
-  },
-  "quickBlocked": {
-    "message": "Blocked $d$",
-    "placeholders": {
-      "d": {
-        "content": "$1",
-        "example": "youtube.com"
-      }
-    }
-  },
-  "ruleExistsOpened": {
-    "message": "Rule already exists — opened it"
-  },
-  "exportPresets": {
-    "message": "Export presets"
-  },
-  "importPresets": {
-    "message": "Import presets"
-  },
-  "presetsImported": {
-    "message": "Imported $n$ presets",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "2"
-      }
-    }
   },
   "blockPresets": {
     "message": "Presets"
@@ -2955,15 +1086,6 @@
   "azThisPeriod": {
     "message": "Current"
   },
-  "focusTime": {
-    "message": "Focus Time"
-  },
-  "distractionTime": {
-    "message": "Distraction Time"
-  },
-  "azVsUsual": {
-    "message": "vs usual"
-  },
   "azChangeVs": {
     "message": "$value$ vs previous",
     "placeholders": {
@@ -2973,99 +1095,14 @@
       }
     }
   },
-  "azPerDay": {
-    "message": "$value$ / day",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azPeakHour": {
-    "message": "Peak $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "20m"
-      }
-    }
-  },
-  "hourlyActivity": {
-    "message": "Hourly activity"
-  },
-  "periodTrend": {
-    "message": "Trend"
-  },
   "azTopSites": {
     "message": "Top sites"
   },
   "azSitesToday": {
     "message": "Sites today"
   },
-  "azShowAll": {
-    "message": "Show all"
-  },
-  "azShowLess": {
-    "message": "Show less"
-  },
   "azActiveDays": {
     "message": "Dias ativos"
-  },
-  "azGoalDone": {
-    "message": "$value$ done",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azGoalLeft": {
-    "message": "$value$ to go",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azNoGoal": {
-    "message": "No goal set"
-  },
-  "azInsightDay": {
-    "message": "$value$ vs your usual day",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azInsightPeriod": {
-    "message": "Focus ratio $a$, $b$ vs previous period",
-    "placeholders": {
-      "a": {
-        "content": "$1",
-        "example": "1"
-      },
-      "b": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "azInsightYear": {
-    "message": "$value$ vs last year",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azNoData": {
-    "message": "No data in this period"
   },
   "azEmptyRange": {
     "message": "No screen time recorded in this range"
@@ -3078,37 +1115,6 @@
         "example": "20m"
       }
     }
-  },
-  "azDayOf": {
-    "message": "$a$ of $b$",
-    "placeholders": {
-      "a": {
-        "content": "$1",
-        "example": "1"
-      },
-      "b": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "azVsUsualValue": {
-    "message": "vs usual $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azMore": {
-    "message": "more"
-  },
-  "azLess": {
-    "message": "less"
-  },
-  "azTodayOnly": {
-    "message": "Today only"
   },
   "azThisWeekOnly": {
     "message": "This week"
@@ -3128,9 +1134,6 @@
   "catDistractionTime": {
     "message": "Distraction Time"
   },
-  "unlockDenied": {
-    "message": "Unlock request was refused — staying on this page"
-  },
   "incognitoTracking": {
     "message": "Incognito Tracking"
   },
@@ -3143,24 +1146,11 @@
   "incognitoAccessNeeded": {
     "message": "To use this, open chrome://extensions, choose Details, and turn on “Allow in Incognito”."
   },
-  "azOther": {
-    "message": "Outro"
-  },
-  "azGoalWeek": {
-    "message": "Meta desta semana"
-  },
   "azTrendHourlyTitle": {
     "message": "Tempo de tela por categoria (por hora)"
   },
   "azTrendDailyTitle": {
     "message": "Tempo de tela por categoria (por dia)"
-  },
-  "azHeatSummary": {
-    "message": "Dias ativos: $a$ · média $b$ por dia",
-    "placeholders": {
-      "a": { "content": "$1" },
-      "b": { "content": "$2" }
-    }
   },
   "azAvgPerDay": {
     "message": "Média diária"
@@ -4261,10 +2251,6 @@
   },
   "engineWeekend": {
     "message": "Weekends",
-    "description": "Engine rule card / modal (v2)."
-  },
-  "engineDayPrefix": {
-    "message": "Week",
     "description": "Engine rule card / modal (v2)."
   },
   "engineAnatomyNoTarget": {

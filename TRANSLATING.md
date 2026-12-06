@@ -14,17 +14,17 @@ Flow currently supports these languages:
 
 | Language | Code | Keys Translated | Status |
 | :--- | :--- | :---: | :--- |
-| 🇺🇸 **English** | `en` | 1328/1328 | ✅ Source Language |
-| 🇪🇸 **Spanish** | `es` | 1328/1328 | ✅ Keys present (639 localized + 689 English) |
-| 🇨🇳 **Simplified Chinese** | `zh_CN` | 1328/1328 | ✅ Keys present (1311 localized + 17 English) |
-| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 1328/1328 | ✅ Keys present (1311 localized + 17 English) |
-| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 1328/1328 | ✅ Keys present (1307 localized + 21 English) |
-| 🇯🇵 **Japanese** | `ja` | 1328/1328 | ✅ Keys present (632 localized + 696 English) |
-| 🇩🇪 **German** | `de` | 1328/1328 | ✅ Keys present (626 localized + 702 English) |
-| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 1328/1328 | ✅ Keys present (622 localized + 706 English) |
-| 🇫🇷 **French** | `fr` | 1328/1328 | ✅ Keys present (624 localized + 704 English) |
-| 🇰🇷 **Korean** | `ko` | 1328/1328 | ✅ Keys present (643 localized + 685 English) |
-| 🇷🇺 **Russian** | `ru` | 1328/1328 | ✅ Keys present (647 localized + 681 English) |
+| 🇺🇸 **English** | `en` | 847/847 | ✅ Source Language |
+| 🇪🇸 **Spanish** | `es` | 847/847 | ✅ Keys present (262 localized + 585 English) |
+| 🇨🇳 **Simplified Chinese** | `zh_CN` | 847/847 | ✅ Keys present (840 localized + 7 English) |
+| 🇭🇰 **Traditional Chinese (Hong Kong)** | `zh_HK` | 847/847 | ✅ Keys present (840 localized + 7 English) |
+| 🇹🇼 **Traditional Chinese (Taiwan)** | `zh_TW` | 847/847 | ✅ Keys present (840 localized + 7 English) |
+| 🇯🇵 **Japanese** | `ja` | 847/847 | ✅ Keys present (251 localized + 596 English) |
+| 🇩🇪 **German** | `de` | 847/847 | ✅ Keys present (249 localized + 598 English) |
+| 🇧🇷 **Brazilian Portuguese** | `pt_BR` | 847/847 | ✅ Keys present (248 localized + 599 English) |
+| 🇫🇷 **French** | `fr` | 847/847 | ✅ Keys present (247 localized + 600 English) |
+| 🇰🇷 **Korean** | `ko` | 847/847 | ✅ Keys present (261 localized + 586 English) |
+| 🇷🇺 **Russian** | `ru` | 847/847 | ✅ Keys present (265 localized + 582 English) |
 
 > **Note:** `engine*` / `quick*` keys were added for the v2 rule engine. Non-Chinese locales currently use the English source text as a placeholder until translated; Chinese locales are mostly native, with a small number of English placeholders (see counts above). Counts above are indicative — the build output is authoritative.
 >

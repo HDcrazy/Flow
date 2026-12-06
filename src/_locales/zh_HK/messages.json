@@ -43,32 +43,6 @@
     "message": "所有時間",
     "description": "Tab label for all-time data view."
   },
-  "weeklyGoal": {
-    "message": "每週目標",
-    "description": "Label for the weekly productivity goal section."
-  },
-  "goalDone": {
-    "message": "$h$小時$m$分鐘完成",
-    "description": "Shows hours and minutes of weekly goal completed. Example: 2h 30m done.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "2"
-      },
-      "m": {
-        "content": "$2",
-        "example": "30"
-      }
-    }
-  },
-  "setGoalInSettings": {
-    "message": "在「設定」中設定目標",
-    "description": "Prompt shown when the user has not configured a weekly goal."
-  },
-  "goalHit": {
-    "message": "目標已達成！ ✓",
-    "description": "Message shown when the weekly goal has been reached."
-  },
   "saveSettings": {
     "message": "儲存設定",
     "description": "Label for the save settings button."
@@ -76,10 +50,6 @@
   "loading": {
     "message": "載入中...",
     "description": "Generic loading indicator text."
-  },
-  "loadingData": {
-    "message": "正在載入資料...",
-    "description": "Loading indicator when fetching analytics data."
   },
   "noDataYet": {
     "message": "還沒有數據。",
@@ -135,14 +105,6 @@
       }
     }
   },
-  "rateUs": {
-    "message": "⭐ 評價我們",
-    "description": "Link to rate the extension on the Chrome Web Store."
-  },
-  "feedback": {
-    "message": "💬 回饋",
-    "description": "Link to send feedback about the extension."
-  },
   "unblock": {
     "message": "解除攔截",
     "description": "Button to unblock a currently blocked site."
@@ -173,205 +135,17 @@
     "message": "行程",
     "description": "Label for the schedule section or button."
   },
-  "cyclesCompleted": {
-    "message": "$count$ 週期已完成",
-    "description": "Singular: one Pomodoro cycle completed.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "1"
-      }
-    }
-  },
-  "cyclesCompletedPlural": {
-    "message": "$count$ 週期已完成",
-    "description": "Plural: multiple Pomodoro cycles completed.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
   "active": {
     "message": "積極的",
     "description": "Status label indicating something is currently active."
-  },
-  "hDone": {
-    "message": "$h$小時$m$分鐘完成",
-    "description": "Hours and minutes completed. Example: 1h 45m done.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "1"
-      },
-      "m": {
-        "content": "$2",
-        "example": "45"
-      }
-    }
-  },
-  "hLeft": {
-    "message": "還剩 $h$ 小時 $m$ 米",
-    "description": "Hours and minutes remaining. Example: 0h 15m left.",
-    "placeholders": {
-      "h": {
-        "content": "$1",
-        "example": "0"
-      },
-      "m": {
-        "content": "$2",
-        "example": "15"
-      }
-    }
   },
   "blockedPageTitle": {
     "message": "已攔截 — Flow",
     "description": "Page title for the blocked site page."
   },
-  "blockedMsg1Emoji": {
-    "message": "🧱",
-    "description": "Emoji for blocked message variant 1."
-  },
-  "blockedMsg1Head": {
-    "message": "今天不行。",
-    "description": "Heading for blocked message variant 1."
-  },
-  "blockedMsg1Sub": {
-    "message": "未來的你說：不。語氣非常堅定。",
-    "description": "Subtext for blocked message variant 1."
-  },
-  "blockedMsg2Emoji": {
-    "message": "🤖",
-    "description": "Emoji for blocked message variant 2."
-  },
-  "blockedMsg2Head": {
-    "message": "拒絕存取。",
-    "description": "Heading for blocked message variant 2."
-  },
-  "blockedMsg2Sub": {
-    "message": "效率機械人已經發話，反抗無效。",
-    "description": "Subtext for blocked message variant 2."
-  },
-  "blockedMsg3Emoji": {
-    "message": "🧠",
-    "description": "Emoji for blocked message variant 3."
-  },
-  "blockedMsg3Head": {
-    "message": "真·大聰明。",
-    "description": "Heading for blocked message variant 3."
-  },
-  "blockedMsg3Sub": {
-    "message": "這是你自己設的。過去的你比現在的你清醒。",
-    "description": "Subtext for blocked message variant 3."
-  },
-  "blockedMsg4Emoji": {
-    "message": "🚪",
-    "description": "Emoji for blocked message variant 4."
-  },
-  "blockedMsg4Head": {
-    "message": "門鎖上了。",
-    "description": "Heading for blocked message variant 4."
-  },
-  "blockedMsg4Sub": {
-    "message": "鎖是你上的，鑰匙也是你給的——現在不還了。",
-    "description": "Subtext for blocked message variant 4."
-  },
-  "blockedMsg5Emoji": {
-    "message": "🏋️",
-    "description": "Emoji for blocked message variant 5."
-  },
-  "blockedMsg5Head": {
-    "message": "自律來電了。",
-    "description": "Heading for blocked message variant 5."
-  },
-  "blockedMsg5Sub": {
-    "message": "它想你了，快回去幹活。",
-    "description": "Subtext for blocked message variant 5."
-  },
-  "blockedMsg6Emoji": {
-    "message": "⛔",
-    "description": "Emoji for blocked message variant 6."
-  },
-  "blockedMsg6Head": {
-    "message": "不行，絕對不行。",
-    "description": "Heading for blocked message variant 6."
-  },
-  "blockedMsg6Sub": {
-    "message": "等你掙到了再回來，你知道該做什麼。",
-    "description": "Subtext for blocked message variant 6."
-  },
-  "blockedMsg7Emoji": {
-    "message": "🦾",
-    "description": "Emoji for blocked message variant 7."
-  },
-  "blockedMsg7Head": {
-    "message": "別鬆勁。",
-    "description": "Heading for blocked message variant 7."
-  },
-  "blockedMsg7Sub": {
-    "message": "活不會自己幹完，回去幹。",
-    "description": "Subtext for blocked message variant 7."
-  },
-  "blockedMsg8Emoji": {
-    "message": "🐤",
-    "description": "Emoji for blocked message variant 8."
-  },
-  "blockedMsg8Head": {
-    "message": "咯咯咯！",
-    "description": "Heading for blocked message variant 8."
-  },
-  "blockedMsg8Sub": {
-    "message": "這是拖延的叫聲。別當縮頭雞。",
-    "description": "Subtext for blocked message variant 8."
-  },
   "neutralBlockHead": {
     "message": "該網站已被攔截",
     "description": "Neutral heading when a site is blocked without a fun message."
-  },
-  "neutralBlockSub": {
-    "message": "你的 Flow 規則限制了這次存取。",
-    "description": "Neutral subtext for blocked site."
-  },
-  "ruleInstantBlock": {
-    "message": "永久攔截",
-    "description": "Badge text for an instant block rule."
-  },
-  "ruleScheduleBlock": {
-    "message": "時段攔截",
-    "description": "Badge text for a schedule-based block rule."
-  },
-  "ruleTimeLimitReached": {
-    "message": "已達每日限額",
-    "description": "Badge text when the daily time limit is reached."
-  },
-  "ruleSessionLimitReached": {
-    "message": "已達單次時長上限",
-    "description": "Badge text when the per-session time limit is reached."
-  },
-  "ruleManuallyBlocked": {
-    "message": "手動攔截",
-    "description": "Badge text when a site was manually blocked by the user."
-  },
-  "ruleTweakBlocked": {
-    "message": "已精簡該區塊",
-    "description": "Badge text when a specific section of a site is blocked via advanced tweaks."
-  },
-  "ruleDetailInstant": {
-    "message": "該網站已設為永久攔截。",
-    "description": "Detail text explaining an instant block rule."
-  },
-  "ruleDetailSchedule": {
-    "message": "現時正處於你設定的攔截時段。",
-    "description": "Detail text explaining a schedule block rule."
-  },
-  "ruleDetailTimeLimit": {
-    "message": "該網站今日的可用時間已用完。",
-    "description": "Detail text explaining the daily time limit was reached."
-  },
-  "ruleDetailSessionLimit": {
-    "message": "這次連續使用時間過長，先休息一下。",
-    "description": "Detail text explaining the session limit was reached."
   },
   "ruleDetailManual": {
     "message": "你把這個網站加入了攔截名單。",
@@ -381,117 +155,29 @@
     "message": "你的「站點介面精簡」開關攔下了這個區塊。",
     "description": "Detail text explaining a site tweak block."
   },
-  "blockRuleActive": {
-    "message": "規則生效中",
-    "description": "Generic badge for any active block rule."
-  },
-  "blockedByFlow": {
-    "message": "由 Flow 攔截",
-    "description": "Generic blocked indicator."
-  },
-  "dailyLimitBadge": {
-    "message": "每日限額 · 已用 $mins$ 分鐘",
-    "description": "Badge showing daily limit and time spent.",
-    "placeholders": {
-      "mins": {
-        "content": "$1",
-        "example": "45"
-      }
-    }
-  },
-  "blockedUntil": {
-    "message": "攔截至 $time$",
-    "description": "Shows when the block will be lifted.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "5:00 PM"
-      }
-    }
-  },
-  "cooldownOver": {
-    "message": "休息結束，重新載入頁面即可繼續。",
-    "description": "Message shown when the cooldown timer has expired."
-  },
-  "takeABreak": {
-    "message": "休息中 · $time$ 後解鎖",
-    "description": "Cooldown message showing time until unblock.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "2:30"
-      }
-    }
-  },
-  "blockedUntilSchedule": {
-    "message": "按你的時段設定，該網站攔截至 $time$。",
-    "description": "Tells user when the schedule block lifts.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "6:00 PM"
-      }
-    }
-  },
   "defaultRuleDetail": {
     "message": "該網站被你的其中一條規則攔下。",
     "description": "Fallback detail text for an unknown block rule."
-  },
-  "goDoSomethingUseful": {
-    "message": "去做一些有用的事：",
-    "description": "Heading above helpful link suggestions on the blocked page."
-  },
-  "takeBackBtn": {
-    "message": "← 帶我回去",
-    "description": "Button to navigate back to the previous page."
-  },
-  "manageBlockRules": {
-    "message": "管理阻止規則 →",
-    "description": "Link to the dashboard to manage block rules."
-  },
-  "thisSite": {
-    "message": "此網站",
-    "description": "Generic label referring to the current site."
   },
   "quote1": {
     "message": "“未來你正在看著。讓他們感到驕傲。”",
     "description": "Motivational quote 1."
   },
-  "quote2": {
-    "message": "“紀律就是在你現在想要的和你最想要的之間做出選擇。”",
-    "description": "Motivational quote 2."
-  },
   "quote3": {
     "message": "自勝者強",
     "description": "Motivational quote 3."
-  },
-  "quote4": {
-    "message": "“每天的小步驟會帶來大的成果。”",
-    "description": "Motivational quote 4."
   },
   "quote5": {
     "message": "知止而後有定",
     "description": "Motivational quote 5."
   },
-  "quote6": {
-    "message": "“你今天所做的事情比你想像的更重要。”",
-    "description": "Motivational quote 6."
-  },
   "quote7": {
     "message": "鍥而不捨，金石可鏤",
     "description": "Motivational quote 7."
   },
-  "quote8": {
-    "message": "「要么承受紀律的痛苦，要么承受後悔的痛苦。”",
-    "description": "Motivational quote 8."
-  },
   "quote9": {
     "message": "功不唐捐",
     "description": "Motivational quote 9."
-  },
-  "quote10": {
-    "message": "“表現得足夠好，他們不會忽視你。”",
-    "description": "Motivational quote 10."
   },
   "quote11": {
     "message": "君子慎獨",
@@ -509,50 +195,14 @@
     "message": "PIN 碼不正確 — 請重試",
     "description": "PIN mismatch warning."
   },
-  "analyticsDesc": {
-    "message": "您完整的生產力圖景。",
-    "description": "Analytics section description."
-  },
   "timeDistribution": {
     "message": "時間分配"
-  },
-  "top6Websites": {
-    "message": "熱門網站 TOP 6"
-  },
-  "overview": {
-    "message": "概覽"
-  },
-  "dailyBreakdown": {
-    "message": "每日明細"
   },
   "topSites": {
     "message": "熱門網站"
   },
-  "studyVsDistraction": {
-    "message": "學習與分心",
-    "description": "Study vs Distraction tab title."
-  },
   "comparison": {
     "message": "對比"
-  },
-  "insights": {
-    "message": "見解",
-    "description": "Insights tab title."
-  },
-  "7days": {
-    "message": "7天",
-    "description": "Range selection button label."
-  },
-  "30days": {
-    "message": "30天",
-    "description": "Range selection button label."
-  },
-  "customRange": {
-    "message": "自訂範圍"
-  },
-  "last7Days": {
-    "message": "過去 7 天",
-    "description": "Default range display label."
   },
   "from": {
     "message": "從",
@@ -579,12 +229,6 @@
   "allTimeTotal": {
     "message": "歷史總計"
   },
-  "dailyAverage": {
-    "message": "每日平均"
-  },
-  "daysTracked": {
-    "message": "記錄天數"
-  },
   "searchSites": {
     "message": "搜尋網站...",
     "description": "Filter placeholder."
@@ -601,39 +245,9 @@
     "message": "類別",
     "description": "Site manager table header."
   },
-  "avgDay": {
-    "message": "平均/天",
-    "description": "Average usage per day table header."
-  },
   "loadingSites": {
     "message": "正在加載網站...",
     "description": "Loader text."
-  },
-  "totalWorkStudy": {
-    "message": "總工作/學習",
-    "description": "Focus category sum label."
-  },
-  "totalDistraction": {
-    "message": "完全分心",
-    "description": "Distraction category sum label."
-  },
-  "productivityRatio": {
-    "message": "生產力比",
-    "description": "Comparison ratio label."
-  },
-  "goodDays365d": {
-    "message": "良好天數 (365天)"
-  },
-  "wastedDays365d": {
-    "message": "浪費（365天）",
-    "description": "Number of low productivity days."
-  },
-  "consistency365": {
-    "message": "365天持續度"
-  },
-  "heatmapHelp": {
-    "message": "每個方格代表一天。藍色越深 = 專注時間越多。紅色 = 浪費的一天。",
-    "description": "Description of yearly heatmap."
   },
   "clickToCustomizeThresholds": {
     "message": "按一下可自訂閾值",
@@ -647,40 +261,9 @@
     "message": "更多的",
     "description": "Heatmap legend higher label."
   },
-  "wasted": {
-    "message": "浪費了",
-    "description": "Heatmap legend wasted day label."
-  },
   "buildingHeatmap": {
     "message": "建構熱圖...",
     "description": "Heatmap builder indicator."
-  },
-  "weekdayVsWeekend": {
-    "message": "平日與週末",
-    "description": "Split comparison chart label."
-  },
-  "mostProductiveDay": {
-    "message": "最有成效的一天",
-    "description": "Day of week with highest productivity."
-  },
-  "focusDesc": {
-    "message": "鎖定目標、追蹤目標並建立連續記錄。",
-    "description": "Focus section subtitle."
-  },
-  "goalsStreak": {
-    "message": "目標與連續記錄",
-    "description": "Group title."
-  },
-  "weeklyGoalHrs": {
-    "message": "每週目標 (小時)"
-  },
-  "dailyStreakMin": {
-    "message": "每日最少活躍時間（分鐘）",
-    "description": "Config label."
-  },
-  "startWeekOn": {
-    "message": "開始一周",
-    "description": "Config label."
   },
   "monday": {
     "message": "週一",
@@ -690,190 +273,8 @@
     "message": "星期日",
     "description": "Weekday name."
   },
-  "countTowardsGoals": {
-    "message": "計入目標"
-  },
-  "saveGoals": {
-    "message": "保存目標",
-    "description": "Action button label."
-  },
-  "weekProgress": {
-    "message": "本週進度"
-  },
-  "zeroGoalDone": {
-    "message": "0 小時 0 分鐘完成",
-    "description": "No progress yet."
-  },
-  "goalProgressDone": {
-    "message": "已完成 $time$",
-    "description": "Goal progress: time already accumulated this week.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "3h 30m"
-      }
-    }
-  },
-  "goalProgressLeft": {
-    "message": "還差 $time$",
-    "description": "Goal progress: time still needed to reach the weekly goal.",
-    "placeholders": {
-      "time": {
-        "content": "$1",
-        "example": "3h 30m"
-      }
-    }
-  },
-  "movedToUncategorized": {
-    "message": "已移到「未分類」"
-  },
-  "siteRemoved": {
-    "message": "已移除該網站"
-  },
   "siteNotVisited": {
     "message": "還沒有瀏覽記錄。"
-  },
-  "enterNewPin": {
-    "message": "請輸入新的 4–6 位 PIN 碼"
-  },
-  "reportIssue": {
-    "message": "回報問題"
-  },
-  "peakBadge": {
-    "message": "高峰"
-  },
-  "paceBadge": {
-    "message": "均值"
-  },
-  "daysSuffix": {
-    "message": "天"
-  },
-  "streakRecordBadge": {
-    "message": "連續 $count$ 天",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "streakNoRecordBadge": {
-    "message": "暫無記錄"
-  },
-  "streakDaysShort": {
-    "message": "$count$ 天",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "ratioFocusLabel": {
-    "message": "專注：$pct$%",
-    "placeholders": {
-      "pct": {
-        "content": "$1"
-      }
-    }
-  },
-  "ratioDistractionLabel": {
-    "message": "分心：$pct$%",
-    "placeholders": {
-      "pct": {
-        "content": "$1"
-      }
-    }
-  },
-  "peakDescTotal": {
-    "message": "你最專注的時段（共 $time$）",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "peakDescNone": {
-    "message": "開始記錄後即可看到高峰時段"
-  },
-  "chartAvgLabel": {
-    "message": "均值：$value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "blockedBadge": {
-    "message": "已阻止"
-  },
-  "pausedBadge": {
-    "message": "已暫停"
-  },
-  "allowedBadge": {
-    "message": "已允許"
-  },
-  "alwaysAccessible": {
-    "message": "始終可瀏覽"
-  },
-  "privacyNeverTracked": {
-    "message": "隱私：永不追蹤"
-  },
-  "pauseRuleTitle": {
-    "message": "暫停此規則"
-  },
-  "resumeRuleTitle": {
-    "message": "恢復此規則"
-  },
-  "editRuleTitle": {
-    "message": "編輯規則"
-  },
-  "deleteRuleTitle": {
-    "message": "刪除規則"
-  },
-  "allowRuleRemoved": {
-    "message": "已移除允許規則"
-  },
-  "neverTrackRemoved": {
-    "message": "已移除永不追蹤"
-  },
-  "ruleDeleted": {
-    "message": "規則已刪除"
-  },
-  "weekdaysAvg": {
-    "message": "工作日平均：每日 $time$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "weekendsAvg": {
-    "message": "週末平均：每日 $time$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "noSpecificSites": {
-    "message": "沒有追蹤到具體網站。"
-  },
-  "noMajorActivity": {
-    "message": "沒有明顯的網站活動記錄。"
-  },
-  "noChangeBadge": {
-    "message": "無變化"
-  },
-  "editPresetSlot": {
-    "message": "編輯預設槽"
-  },
-  "deletePresetSlot": {
-    "message": "刪除預設槽"
-  },
-  "deleteTimeWindow": {
-    "message": "刪除時段"
-  },
-  "secondsBeforeBlock": {
-    "message": "攔截前提示秒數"
   },
   "sec30": {
     "message": "30 秒"
@@ -895,20 +296,8 @@
   "cooldownContinue": {
     "message": "仍然繼續"
   },
-  "noGoal": {
-    "message": "沒有目標",
-    "description": "Missing goal config text."
-  },
   "history": {
     "message": "歷史記錄"
-  },
-  "clearHistory": {
-    "message": "清除歷史記錄",
-    "description": "Delete history tooltip."
-  },
-  "noFocusSessions": {
-    "message": "還沒有焦點會議。",
-    "description": "Empty state label."
   },
   "siteManagerDesc": {
     "message": "按時間攔截網站：時段、例外對象、突破限制、提前解鎖。",
@@ -918,77 +307,9 @@
     "message": "鎖定規則",
     "description": "Block page inner card title."
   },
-  "blockList": {
-    "message": "阻止列表",
-    "description": "Config category."
-  },
-  "allowlist": {
-    "message": "允許名單",
-    "description": "Config category."
-  },
   "neverTrack": {
     "message": "永不追蹤",
     "description": "Config category."
-  },
-  "searchRules": {
-    "message": "搜尋規則...",
-    "description": "Rules filter placeholder."
-  },
-  "domainName": {
-    "message": "網域",
-    "description": "Input field label."
-  },
-  "egDomain": {
-    "message": "例如reddit.com",
-    "description": "Placeholder."
-  },
-  "redirectToOptional": {
-    "message": "重新導向至（可選）",
-    "description": "Input field label."
-  },
-  "egRedirect": {
-    "message": "例如密碼直播",
-    "description": "Placeholder."
-  },
-  "addNewRule": {
-    "message": "+ 新增規則",
-    "description": "Action button."
-  },
-  "bulkEdit": {
-    "message": "批次編輯",
-    "description": "Action button."
-  },
-  "egAllowDomain": {
-    "message": "例如gmail.com",
-    "description": "Placeholder."
-  },
-  "addToAllowlist": {
-    "message": "+ 加入白名單",
-    "description": "Action button."
-  },
-  "domainNamePlural": {
-    "message": "網域",
-    "description": "Input field label."
-  },
-  "egNeverTrackDomain": {
-    "message": "例如銀行.com、私人.com",
-    "description": "Placeholder."
-  },
-  "addToNeverTrack": {
-    "message": "+ 新增至永不追蹤",
-    "description": "Action button."
-  },
-  "tipClick": {
-    "message": "提示：點選",
-    "description": "Helpful hint start."
-  },
-  "tipRuleDetails": {
-    "message": "在任何規則上設定時間限制、時間表或冷卻計時器。",
-    "description": "Helpful hint body."
-  },
-  "deleteSelected": {
-    "message": "刪除所選內容",
-    "description": "Bulk action button."
   },
   "type": {
     "message": "類型",
@@ -1001,10 +322,6 @@
   "dailyLimit": {
     "message": "每日限額",
     "description": "Table column header."
-  },
-  "noBlockingRules": {
-    "message": "還沒有阻止規則。",
-    "description": "Empty state label."
   },
   "freeTimeHours": {
     "message": "空閒時間（無阻塞）",
@@ -1023,10 +340,6 @@
   "searchSitesInCategories": {
     "message": "按類別搜尋網站...",
     "description": "Placeholder."
-  },
-  "trackLabelSite": {
-    "message": "+ 追蹤/標籤站點",
-    "description": "Action button."
   },
   "settingsDesc": {
     "message": "客製化您的 Flow 體驗。",
@@ -1127,14 +440,6 @@
     "message": "永遠（保留全部）",
     "description": "Dropdown choice."
   },
-  "weeklyAutoBackup": {
-    "message": "每周自動備份",
-    "description": "Settings config option."
-  },
-  "weeklyAutoBackupDesc": {
-    "message": "每周自動匯出和下載一次以追蹤統計資料和規則。",
-    "description": "Settings config option description."
-  },
   "appearance": {
     "message": "外觀"
   },
@@ -1152,30 +457,6 @@
     "message": "覆寫擴充功能的預設瀏覽器語言。",
     "description": "Settings config option description."
   },
-  "systemDefault": {
-    "message": "系統預設值",
-    "description": "Dropdown choice."
-  },
-  "averageLine": {
-    "message": "平均線",
-    "description": "Chart option."
-  },
-  "lineChart": {
-    "message": "線",
-    "description": "Chart type toggle."
-  },
-  "barChart": {
-    "message": "酒吧",
-    "description": "Chart type toggle."
-  },
-  "reduceTime": {
-    "message": "減少時間",
-    "description": "Daily stats card action."
-  },
-  "howManyMinutesRemove": {
-    "message": "您想要刪除 $1 多少分鐘？",
-    "description": "Prompt message in the time reduction modal."
-  },
   "remove": {
     "message": "消除",
     "description": "Action button label."
@@ -1184,83 +465,9 @@
     "message": "分分鐘",
     "description": "Input field placeholder."
   },
-  "momComparison": {
-    "message": "季比",
-    "description": "Settings card label."
-  },
-  "momComparisonDesc": {
-    "message": "比較本月與上個月的活躍時間。",
-    "description": "Card description."
-  },
-  "focusVsDistraction": {
-    "message": "專注與分心",
-    "description": "Card label."
-  },
-  "pctFocus": {
-    "message": "$focusPct$% 焦點",
-    "description": "Focus percentage summary.",
-    "placeholders": {
-      "focusPct": {
-        "content": "$1",
-        "example": "80"
-      }
-    }
-  },
-  "pctDistraction": {
-    "message": "$distPct$% 分心",
-    "description": "Distraction percentage summary.",
-    "placeholders": {
-      "distPct": {
-        "content": "$1",
-        "example": "20"
-      }
-    }
-  },
-  "focusSplitDesc": {
-    "message": "您專注於 $focusedTime$，卻因 $distractedTime$ 而分心。",
-    "description": "Productivity split description sentence.",
-    "placeholders": {
-      "focusedTime": {
-        "content": "$1",
-        "example": "2h"
-      },
-      "distractedTime": {
-        "content": "$2",
-        "example": "1h"
-      }
-    }
-  },
-  "noFocusDistTimeRange": {
-    "message": "在此範圍內沒有追蹤到注意力集中或分心的時間。",
-    "description": "Placeholder text."
-  },
-  "pinSiteToTop": {
-    "message": "將網站固定在頂部",
-    "description": "Tooltip text."
-  },
-  "unpinSite": {
-    "message": "取消固定網站",
-    "description": "Tooltip text."
-  },
-  "visitSite": {
-    "message": "造訪網站",
-    "description": "Tooltip text."
-  },
   "addOrEditRule": {
     "message": "新增或編輯規則",
     "description": "Tooltip text."
-  },
-  "autoCategorized": {
-    "message": "自動分類",
-    "description": "Tooltip text."
-  },
-  "totalTracked": {
-    "message": "總跟蹤數",
-    "description": "Daily stat title."
-  },
-  "activeTimeline": {
-    "message": "24 小時活躍時間線",
-    "description": "Section header."
   },
   "heatmapThresholds": {
     "message": "熱圖閾值",
@@ -1274,94 +481,6 @@
     "message": "一天著色的最短總追蹤時間。",
     "description": "Config option helper text."
   },
-  "ratioThresholdPct": {
-    "message": "比率閾值 (%)",
-    "description": "Config setting label."
-  },
-  "ratioThresholdDesc": {
-    "message": "如果你的專注比率低於這個百分比，這天算作浪費（紅色）；否則算作活躍（藍色）。",
-    "description": "Config option helper text."
-  },
-  "showWastedDays": {
-    "message": "顯示浪費的日子（紅色）",
-    "description": "Config setting label."
-  },
-  "showWastedDaysDesc": {
-    "message": "將高度分散注意力的日子突出顯示為紅色區塊。",
-    "description": "Config option helper text."
-  },
-  "focusCategories": {
-    "message": "焦點類別",
-    "description": "Config setting label."
-  },
-  "selectFocusCatsDesc": {
-    "message": "選擇哪些類別計入您的每日專注時間。",
-    "description": "Config option helper text."
-  },
-  "activeHrs": {
-    "message": "$1 活躍",
-    "description": "Label showing tracked active time hours."
-  },
-  "noActiveTimeTracked": {
-    "message": "尚未追蹤活躍時間。",
-    "description": "Placeholder text."
-  },
-  "vsLastMonth": {
-    "message": "與上個月的 $1 相比 ($2)",
-    "description": "MoM status comparison description."
-  },
-  "vsLastMonthNoChange": {
-    "message": "與上個月 $1 相比（無變化）",
-    "description": "MoM status comparison description."
-  },
-  "increase": {
-    "message": "增加",
-    "description": "Label indicating value increase."
-  },
-  "decrease": {
-    "message": "減少",
-    "description": "Label indicating value decrease."
-  },
-  "accessControlSafety": {
-    "message": "存取控制與安全"
-  },
-  "pinProtectionStatus": {
-    "message": "PIN 保護狀態："
-  },
-  "notSet": {
-    "message": "未設定",
-    "description": "PIN status."
-  },
-  "set6DigitPin": {
-    "message": "設定 6 位元 PIN 碼",
-    "description": "Input placeholder."
-  },
-  "confirm6DigitPin": {
-    "message": "確認 6 位數 PIN 碼",
-    "description": "Input placeholder."
-  },
-  "savePin": {
-    "message": "儲存密碼",
-    "description": "Action button."
-  },
-  "changePin": {
-    "message": "變更 PIN"
-  },
-  "removePin": {
-    "message": "移除 PIN"
-  },
-  "setPinToEnableLocks": {
-    "message": "設定 PIN 以啟用這些鎖定"
-  },
-  "whatToLock": {
-    "message": "鎖定內容"
-  },
-  "resetAllStatsDesc": {
-    "message": "清除所有記錄的網站追蹤歷史和分析資料。此操作無法撤銷。"
-  },
-  "btnResetStats": {
-    "message": "重置統計"
-  },
   "supportFeedbackHeader": {
     "message": "支持與反饋"
   },
@@ -1371,17 +490,8 @@
   "submitFeedbackDesc": {
     "message": "幫助我們改進 Flow！分享您的想法、建議或報告任何缺陷。"
   },
-  "submitFeedbackBtn": {
-    "message": "提交反饋"
-  },
   "helpTranslateBtn": {
     "message": "幫助翻譯"
-  },
-  "websiteBtn": {
-    "message": "網站"
-  },
-  "rateUsBtn": {
-    "message": "評價 5 星"
   },
   "changelogBtn": {
     "message": "更新日誌"
@@ -1427,73 +537,9 @@
     "message": "儲存變更",
     "description": "Action button."
   },
-  "tagMonitor": {
-    "message": "標籤/監控",
-    "description": "Tab segment title."
-  },
-  "quickApplyPreset": {
-    "message": "快速應用預設",
-    "description": "Select label."
-  },
-  "selectPresetToApply": {
-    "message": "-- 選擇要套用的預設 --",
-    "description": "Option label."
-  },
-  "egDomainNoPrefix": {
-    "message": "reddit.com",
-    "description": "Placeholder."
-  },
-  "activeRulesSelectMultiple": {
-    "message": "活動規則（選擇多個）",
-    "description": "Sub-header label."
-  },
-  "dailyTimeLimit": {
-    "message": "每日時間限制",
-    "description": "Rule mode option."
-  },
-  "dailyLimitMinutes": {
-    "message": "每日限制（分鐘）（0 = 始終被阻止）",
-    "description": "Input field label."
-  },
-  "perSessionLimit": {
-    "message": "每次會話限制",
-    "description": "Rule mode option."
-  },
-  "sessionSettings": {
-    "message": "會話設定",
-    "description": "Input block title."
-  },
-  "timeLimitMinutes": {
-    "message": "時間限制（分鐘）",
-    "description": "Input field label."
-  },
-  "breakCooldownMinutes": {
-    "message": "休息/冷卻（分鐘）",
-    "description": "Input field label."
-  },
-  "scheduleBased": {
-    "message": "基於時間表",
-    "description": "Rule mode option."
-  },
-  "timeWindows": {
-    "message": "時間視窗",
-    "description": "Input field label."
-  },
-  "addWindow": {
-    "message": "+ 新增視窗",
-    "description": "Action button."
-  },
-  "cooldownSite": {
-    "message": "降溫場地",
-    "description": "Rule mode option."
-  },
   "cooldownSettings": {
     "message": "冷卻設定",
     "description": "Input block title."
-  },
-  "waitTimeSec": {
-    "message": "等待時間（秒）",
-    "description": "Input field label."
   },
   "frequency": {
     "message": "頻率",
@@ -1511,34 +557,6 @@
     "message": "每10分鐘一班",
     "description": "Option choice."
   },
-  "optDistraction": {
-    "message": "分散注意力",
-    "description": "Category choice."
-  },
-  "optProductivity": {
-    "message": "生產力",
-    "description": "Category choice."
-  },
-  "optLearning": {
-    "message": "學習",
-    "description": "Category choice."
-  },
-  "optCommunication": {
-    "message": "通訊",
-    "description": "Category choice."
-  },
-  "optUncategorized": {
-    "message": "未分類",
-    "description": "Category choice."
-  },
-  "assignCategoryDesc": {
-    "message": "這會在不阻止網站的情況下指派統計類別。",
-    "description": "Explanation text."
-  },
-  "saveTag": {
-    "message": "儲存標籤",
-    "description": "Action button."
-  },
   "areYouSure": {
     "message": "你確定嗎？",
     "description": "Modal title."
@@ -1551,104 +569,12 @@
     "message": "確認",
     "description": "Action button."
   },
-  "createBlockPreset": {
-    "message": "建立區塊預設",
-    "description": "Modal title."
-  },
-  "presetName": {
-    "message": "預設名稱",
-    "description": "Input field label."
-  },
-  "egPresetName": {
-    "message": "例如嚴格模式",
-    "description": "Placeholder."
-  },
-  "rulesConfiguration": {
-    "message": "規則配置",
-    "description": "Sub-header label."
-  },
-  "savePreset": {
-    "message": "儲存預設",
-    "description": "Action button."
-  },
-  "timeAdjusted": {
-    "message": "時間調整",
-    "description": "Toast notice."
-  },
-  "adjustFailed": {
-    "message": "調整失敗",
-    "description": "Toast notice."
-  },
-  "undoNeverTrackRestored": {
-    "message": "撤銷：永不恢復軌道",
-    "description": "Toast notice."
-  },
-  "undoRuleRestored": {
-    "message": "撤銷：恢復規則",
-    "description": "Toast notice."
-  },
-  "undoAllowRuleRestored": {
-    "message": "撤銷：恢復允許規則",
-    "description": "Toast notice."
-  },
   "removed": {
     "message": "已刪除",
     "description": "Toast notice."
   },
   "thresholdsUpdated": {
     "message": "閾值已更新",
-    "description": "Toast notice."
-  },
-  "noItemsSelected": {
-    "message": "沒有選擇任何項目",
-    "description": "Toast notice."
-  },
-  "deleteRules": {
-    "message": "刪除規則",
-    "description": "Confirm title."
-  },
-  "deleteRulesConfirm": {
-    "message": "刪除 $count$ 規則？",
-    "description": "Confirm body.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "itemsDeleted": {
-    "message": "已刪除的項目",
-    "description": "Toast notice."
-  },
-  "enterDomain": {
-    "message": "輸入網域名稱",
-    "description": "Toast notice."
-  },
-  "taggedSuccessfully": {
-    "message": "$domain$ 標記成功",
-    "description": "Toast notice.",
-    "placeholders": {
-      "domain": {
-        "content": "$1",
-        "example": "reddit.com"
-      }
-    }
-  },
-  "studyGoalsSaved": {
-    "message": "已儲存學習目標",
-    "description": "Toast notice."
-  },
-  "pickBothDates": {
-    "message": "選擇兩個日期",
-    "description": "Toast notice."
-  },
-  "endDateBeforeStart": {
-    "message": "結束日期早於開始日期",
-    "description": "Toast notice."
-  },
-  "removedException": {
-    "message": "刪除了異常",
     "description": "Toast notice."
   },
   "selectAtLeastOneDay": {
@@ -1659,43 +585,9 @@
     "message": "空閒時段已成功保存！",
     "description": "Toast notice."
   },
-  "sessionDeleted": {
-    "message": "會話已刪除",
-    "description": "Toast notice."
-  },
-  "alreadyAdded": {
-    "message": "已新增",
-    "description": "Toast notice."
-  },
-  "exceptionAdded": {
-    "message": "增加了例外",
-    "description": "Toast notice."
-  },
   "settingsSaved": {
     "message": "設定已儲存",
     "description": "Toast notice."
-  },
-  "errorSavingSettings": {
-    "message": "儲存設定時發生錯誤：$error$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "error": {
-        "content": "$1",
-        "example": "Unknown error"
-      }
-    }
-  },
-  "pinSavedActive": {
-    "message": "PIN 碼已儲存並處於活動狀態",
-    "description": "Toast notice."
-  },
-  "pinRemoved": {
-    "message": "PIN 碼已刪除",
-    "description": "Toast notice."
-  },
-  "clearHistoryConfirm": {
-    "message": "清除歷史記錄？",
-    "description": "Confirm body."
   },
   "cleared": {
     "message": "已清除",
@@ -1729,140 +621,6 @@
     "message": "JSON 檔案無效",
     "description": "Toast notice."
   },
-  "enterValidDomain": {
-    "message": "請輸入有效域名",
-    "description": "Toast notice."
-  },
-  "domainAlreadyAllowed": {
-    "message": "域名已被允許",
-    "description": "Toast notice."
-  },
-  "addedToAllowlist": {
-    "message": "已加入白名單",
-    "description": "Toast notice."
-  },
-  "enterValidDomains": {
-    "message": "請輸入有效域名",
-    "description": "Toast notice."
-  },
-  "addedDomainsToNeverTrack": {
-    "message": "將 $count$ 網域新增至 Never-Track",
-    "description": "Toast notice.",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "domainsAlreadyInList": {
-    "message": "網域已在清單中",
-    "description": "Toast notice."
-  },
-  "trackingResumed": {
-    "message": "追蹤已恢復",
-    "description": "Toast notice."
-  },
-  "downloadStarted": {
-    "message": "下載開始",
-    "description": "Toast notice."
-  },
-  "failedDownloadData": {
-    "message": "下載資料失敗",
-    "description": "Toast notice."
-  },
-  "deleteConfirmBtn": {
-    "message": "刪除",
-    "description": "Confirm action."
-  },
-  "deleteFailed": {
-    "message": "刪除失敗",
-    "description": "Toast notice."
-  },
-  "enterDomainFirstToBlockInstantly": {
-    "message": "先輸入網域名稱即可立即封鎖",
-    "description": "Toast notice."
-  },
-  "siteBlockedUnderPreset": {
-    "message": "網站被 $name$ 屏蔽",
-    "description": "Toast notice.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "deletePresetConfirm": {
-    "message": "您確定要刪除預設“$name$”嗎？",
-    "description": "Confirm body.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "presetDeleted": {
-    "message": "預設已刪除",
-    "description": "Toast notice."
-  },
-  "presetNameRequired": {
-    "message": "需要預設名稱",
-    "description": "Toast notice."
-  },
-  "maxCustomPresetsLimit": {
-    "message": "您最多可以新增 3 個自訂預設",
-    "description": "Toast notice."
-  },
-  "presetCreated": {
-    "message": "預設已建立",
-    "description": "Toast notice."
-  },
-  "presetUpdated": {
-    "message": "預設已更新",
-    "description": "Toast notice."
-  },
-  "appliedPreset": {
-    "message": "應用的預設：$name$",
-    "description": "Toast notice.",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Strict Mode"
-      }
-    }
-  },
-  "undo10s": {
-    "message": "撤銷（10 秒）",
-    "description": "Undo text label."
-  },
-  "undoXs": {
-    "message": "撤銷（$secs$秒）",
-    "description": "Undo countdown.",
-    "placeholders": {
-      "secs": {
-        "content": "$1",
-        "example": "10"
-      }
-    }
-  },
-  "editBlockRule": {
-    "message": "編輯阻止規則",
-    "description": "Modal title."
-  },
-  "pinLengthError": {
-    "message": "PIN 碼必須剛好是 6 位數字",
-    "description": "PIN configuration error."
-  },
-  "pinsDoNotMatch": {
-    "message": "PIN 碼不匹配",
-    "description": "PIN configuration error."
-  },
-  "editBlockPreset": {
-    "message": "編輯區塊預設",
-    "description": "Modal title."
-  },
   "delete": {
     "message": "刪除",
     "description": "Generic tooltip or button."
@@ -1870,18 +628,6 @@
   "edit": {
     "message": "編輯",
     "description": "Generic tooltip or button."
-  },
-  "egMorningFocus": {
-    "message": "例如晨間焦點",
-    "description": "Schedule input placeholder."
-  },
-  "quickStart": {
-    "message": "快速入門",
-    "description": "Button tooltip."
-  },
-  "editSettings": {
-    "message": "編輯設定",
-    "description": "Button tooltip."
   },
   "daySundayLetter": {
     "message": "S",
@@ -1911,18 +657,6 @@
     "message": "S",
     "description": "Saturday letter."
   },
-  "range7d": {
-    "message": "7天"
-  },
-  "range14d": {
-    "message": "14天"
-  },
-  "range30d": {
-    "message": "30天"
-  },
-  "range45d": {
-    "message": "45天"
-  },
   "trackLocalFiles": {
     "message": "追蹤本地文件",
     "description": "Track local files option"
@@ -1932,13 +666,6 @@
   },
   "blockingBehavior": {
     "message": "攔截行為"
-  },
-  "timeLimitWarning": {
-    "message": "封鎖前的時間限制警告",
-    "description": "Warning duration option"
-  },
-  "timeLimitWarningDesc": {
-    "message": "在網站被攔截前指定秒數顯示警告。"
   },
   "sec": {
     "message": "秒",
@@ -1954,18 +681,6 @@
   "tabsMax": {
     "message": "最大標籤數",
     "description": "tabs limit label"
-  },
-  "trackingExceptions": {
-    "message": "追蹤例外"
-  },
-  "alwaysTrackEvenIdle": {
-    "message": "始終追蹤 (即使空閒)"
-  },
-  "alwaysTrackEvenIdleDesc": {
-    "message": "即使離開也始終追蹤時間的網站 (例如 pw.live)"
-  },
-  "btnAddException": {
-    "message": "+ 新增例外"
   },
   "badgeDisplay": {
     "message": "徽章顯示"
@@ -1995,33 +710,8 @@
   "midnight": {
     "message": "午夜 (12:00 AM)"
   },
-  "lastXDays": {
-    "message": "最近 $count$ 天",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "7"
-      }
-    }
-  },
   "tuesday": {
     "message": "週二",
-    "description": "Weekday name."
-  },
-  "wednesday": {
-    "message": "週三",
-    "description": "Weekday name."
-  },
-  "thursday": {
-    "message": "週四",
-    "description": "Weekday name."
-  },
-  "friday": {
-    "message": "星期五",
-    "description": "Weekday name."
-  },
-  "saturday": {
-    "message": "週六",
     "description": "Weekday name."
   },
   "sun": {
@@ -2048,51 +738,9 @@
     "message": "週五",
     "description": "Abbreviated weekday name."
   },
-  "sat": {
-    "message": "星期六",
-    "description": "Abbreviated weekday name."
-  },
-  "notEnoughDataYet": {
-    "message": "還沒有足夠的數據",
-    "description": "Empty state analytics label."
-  },
   "label": {
     "message": "標籤",
     "description": "Text input label."
-  },
-  "categoriesToBlock": {
-    "message": "要阻止的類別",
-    "description": "Categories select section header."
-  },
-  "bestDowStat": {
-    "message": "$day$ — 焦點的平均值 $time$",
-    "description": "Best day of week performance metric.",
-    "placeholders": {
-      "day": {
-        "content": "$1",
-        "example": "Monday"
-      },
-      "time": {
-        "content": "$2",
-        "example": "2h 15m"
-      }
-    }
-  },
-  "categoriesToBlockDuringFocus": {
-    "message": "焦點期間要阻止的類別",
-    "description": "Checkbox group header."
-  },
-  "noFocusSessionsYet": {
-    "message": "還沒有焦點會議。",
-    "description": "Placeholder text."
-  },
-  "startFirstSession": {
-    "message": "開始第一個會話",
-    "description": "Button label."
-  },
-  "siteList": {
-    "message": "站點列表",
-    "description": "Tab title."
   },
   "smartPresetsAndCategories": {
     "message": "網站分類",
@@ -2105,10 +753,6 @@
   "addFreetime": {
     "message": "新增空閒時間",
     "description": "Button label."
-  },
-  "addBlockRule": {
-    "message": "新增阻止規則",
-    "description": "Modal title."
   },
   "siteCountSingle": {
     "message": "$count$ 站點",
@@ -2130,42 +774,6 @@
       }
     }
   },
-  "minActiveTimeShort": {
-    "message": "最短活躍時間（分鐘）",
-    "description": "Short label for sidebar settings."
-  },
-  "ratioThresholdShort": {
-    "message": "比率閾值 (%)",
-    "description": "Short label for sidebar settings."
-  },
-  "averageFocus": {
-    "message": "平均焦點",
-    "description": "Chart line label."
-  },
-  "noRulesYet": {
-    "message": "還沒有規則",
-    "description": "Placeholder header."
-  },
-  "blockSitesToGetStarted": {
-    "message": "阻止分散注意力的網站即可開始。",
-    "description": "Placeholder description."
-  },
-  "noExceptionsYet": {
-    "message": "還沒有例外",
-    "description": "Placeholder header."
-  },
-  "allowSitesDesc": {
-    "message": "允許繞過所有阻止規則的網站。",
-    "description": "Placeholder description."
-  },
-  "noDomainsIgnored": {
-    "message": "沒有忽略任何域",
-    "description": "Placeholder header."
-  },
-  "neverTrackDesc": {
-    "message": "此列表中的網域永遠不會被追蹤以進行分析。",
-    "description": "Placeholder description."
-  },
   "freetimeHoursTitle": {
     "message": "空閒時間",
     "description": "Section header."
@@ -2185,26 +793,6 @@
   "newCategoryName": {
     "message": "新分類",
     "description": "新分類的預設名稱。"
-  },
-  "categoryType": {
-    "message": "分類類型",
-    "description": "分類歸屬選擇器的標籤。"
-  },
-  "categoryTypeFocus": {
-    "message": "專注",
-    "description": "分類歸屬：計入專注時間。"
-  },
-  "categoryTypeDistraction": {
-    "message": "分心",
-    "description": "分類歸屬：計為分心時間。"
-  },
-  "categoryTypeNeutral": {
-    "message": "中性",
-    "description": "分類歸屬：只計入螢幕時間。"
-  },
-  "categoryTypeDesc": {
-    "message": "專注與分心分類會計入大數卡；中性只計入螢幕時間。",
-    "description": "分類類型選擇器的說明。"
   },
   "deleteCategory": {
     "message": "刪除分類",
@@ -2227,10 +815,6 @@
   "categoryDeleted": {
     "message": "分類已刪除",
     "description": "刪除分類後的 toast。"
-  },
-  "emojiIcon": {
-    "message": "表情符號圖示",
-    "description": "Label for category emoji input field."
   },
   "accentColor": {
     "message": "強調顏色",
@@ -2259,30 +843,6 @@
   "enterPinToAccessSettings": {
     "message": "請輸入您的 6 位數 PIN 碼以存取設定。",
     "description": "Subtitle instruction when accessing locked settings."
-  },
-  "enterPinToRemoveIt": {
-    "message": "請輸入目前 PIN 碼以將其移除。",
-    "description": "Subtitle instruction when removing PIN."
-  },
-  "enterPinToChangeIt": {
-    "message": "請輸入目前 PIN 碼以將其變更。",
-    "description": "Subtitle instruction when changing PIN."
-  },
-  "addPreset": {
-    "message": "+ 預設",
-    "description": "Label for preset button in rule form."
-  },
-  "searchBlockedSites": {
-    "message": "搜尋已封鎖的網站...",
-    "description": "Placeholder for blocked sites search bar."
-  },
-  "searchAllowedSites": {
-    "message": "搜尋已允許的網站...",
-    "description": "Placeholder for allowed sites search bar."
-  },
-  "searchIgnoredSites": {
-    "message": "搜尋忽略的網站...",
-    "description": "Placeholder for ignored sites search bar."
   },
   "advancedSiteTweaksTitle": {
     "message": "高級網站微調",
@@ -2404,59 +964,8 @@
     "message": "黑白模式",
     "description": "Tweak option label."
   },
-  "statTotal": {
-    "message": "總計"
-  },
-  "statProductivity": {
-    "message": "生產力"
-  },
-  "statLearning": {
-    "message": "學習"
-  },
-  "statDistraction": {
-    "message": "分心"
-  },
-  "statCommunication": {
-    "message": "溝通"
-  },
-  "consistencyDesc": {
-    "message": "每個方格代表一天。藍色越深 = 專注時間越多。紅色 = 浪費的一天。"
-  },
-  "legendLess": {
-    "message": "少"
-  },
-  "legendMore": {
-    "message": "多"
-  },
-  "legendWasted": {
-    "message": "浪費"
-  },
-  "wasted365d": {
-    "message": "浪費天數 (365天)"
-  },
-  "focusSubtitle": {
-    "message": "保持專注，追蹤目標，建立連續記錄。"
-  },
-  "goalsAndStreak": {
-    "message": "目標與連續記錄"
-  },
   "minActiveTimeM": {
     "message": "最短活躍時間（分鐘）"
-  },
-  "ratioThreshold": {
-    "message": "比率閾值 (%)"
-  },
-  "darkTheme": {
-    "message": "深色"
-  },
-  "lightTheme": {
-    "message": "淺色"
-  },
-  "supportAndFeedback": {
-    "message": "支持與反饋"
-  },
-  "submitRequestsDesc": {
-    "message": "幫助我們改進 Flow！分享您的想法、建議或報告任何缺陷。"
   },
   "submitFeedback": {
     "message": "提交反饋"
@@ -2464,152 +973,17 @@
   "helpTranslate": {
     "message": "幫助翻譯"
   },
-  "rate5Stars": {
-    "message": "評價 5 星"
-  },
   "changelog": {
     "message": "更新日誌"
   },
-  "accessControlAndSafety": {
-    "message": "存取控制與安全"
-  },
-  "pinActive": {
-    "message": "PIN 已啟用"
-  },
-  "backupAndRestore": {
-    "message": "備份與恢復"
-  },
-  "exportJsonDesc": {
-    "message": "將所有資料導出為 JSON"
-  },
-  "restoreJsonDesc": {
-    "message": "從 JSON 恢復"
-  },
-  "resetStatsTitle": {
-    "message": "重置所有統計資料"
-  },
-  "resetStatsDesc": {
-    "message": "清除所有記錄的網站追蹤歷史和分析資料。此操作無法撤銷。"
-  },
-  "resetStatsBtn": {
-    "message": "重置統計"
-  },
-  "clearRulesTitle": {
-    "message": "清除所有攔截與允許規則"
-  },
-  "clearRulesDesc": {
-    "message": "移除所有自訂網站攔截列表、計劃排期、限制和允許列表。"
-  },
-  "clearRulesBtn": {
-    "message": "清除規則"
-  },
-  "clearCategoriesTitle": {
-    "message": "清除所有手動分類"
-  },
-  "clearCategoriesDesc": {
-    "message": "將所有自訂網站分類標籤重置為預設值。"
-  },
-  "clearCategoriesBtn": {
-    "message": "清除分類"
-  },
-  "idleTimeoutTitle": {
-    "message": "空閒超時"
-  },
-  "after30Secs": {
-    "message": "30 秒後"
-  },
-  "after2Mins": {
-    "message": "2 分鐘後"
-  },
-  "after5Mins": {
-    "message": "5 分鐘後"
-  },
-  "sleepGapTitle": {
-    "message": "電腦休眠間隔"
-  },
-  "sleepGapDesc": {
-    "message": "如果讓電腦休眠，則限制活動時間計算。"
-  },
   "never": {
     "message": "從不"
-  },
-  "mediaTrackingTitle": {
-    "message": "媒體播放追蹤"
-  },
-  "mediaTrackingDesc": {
-    "message": "如果正在播放音訊或視訊（即使空閒），則繼續追蹤時間。"
-  },
-  "ignoreQuickVisitsTitle": {
-    "message": "忽略快速訪問"
-  },
-  "trackLocalFilesTitle": {
-    "message": "追蹤本地檔案"
-  },
-  "alwaysTrackTitle": {
-    "message": "始終追蹤 (即使空閒)"
-  },
-  "alwaysTrackDesc": {
-    "message": "即使離開也始終追蹤時間的網站 (例如 pw.live)"
-  },
-  "addExceptionBtn": {
-    "message": "+ 新增例外"
-  },
-  "noExceptionsAdded": {
-    "message": "未新增例外。"
-  },
-  "showTimeOnBadgeTitle": {
-    "message": "在擴充功能徽章上顯示已用時間"
-  },
-  "showTimeOnBadgeDesc": {
-    "message": "顯示在當前網站上花費的分鐘數。"
-  },
-  "showIdlTitle": {
-    "message": "空閒/未追蹤時顯示 \"idl\""
-  },
-  "showIdlDesc": {
-    "message": "當時間追蹤暫停或未啟用時在徽章上顯示 \"idl\"。"
-  },
-  "timeLimitWarningTitle": {
-    "message": "攔截前的時間限制警告"
-  },
-  "tabLimiterTitle": {
-    "message": "每個域名的分頁限制"
-  },
-  "dataAndRollover": {
-    "message": "資料與重置"
-  },
-  "nightOwlTitle": {
-    "message": "夜貓子重置時間"
-  },
-  "nightOwlDesc": {
-    "message": "定義新追蹤天的開始時間。對於深夜工作很有用。"
-  },
-  "midnight12am": {
-    "message": "午夜 (12:00 AM)"
-  },
-  "dataRetentionTitle": {
-    "message": "資料歷史保留"
-  },
-  "dataRetentionDesc": {
-    "message": "自動刪除長於此持續時間的詳細追蹤日誌以節省空間。"
   },
   "tracked": {
     "message": "已追蹤"
   },
   "langAuto": {
     "message": "系統預設"
-  },
-  "clearFocusHistory": {
-    "message": "清除專注歷史記錄"
-  },
-  "clearFocusHistoryDesc": {
-    "message": "刪除所有已記錄的專注時段歷史。"
-  },
-  "btnClearFocus": {
-    "message": "清除歷史"
-  },
-  "noSitesTracked": {
-    "message": "該時段未有追蹤到任何網站。"
   },
   "allSites": {
     "message": "所有網站"
@@ -2620,23 +994,11 @@
   "focus": {
     "message": "專注"
   },
-  "pin4to6Digits": {
-    "message": "PIN 碼必須為 4 至 6 位數字。"
-  },
-  "clearFocusConfirm": {
-    "message": "您確定要清除所有專注歷史記錄嗎？"
-  },
   "dataRetentionSaved": {
     "message": "資料保留設定已儲存。"
   },
   "restoreFailed": {
     "message": "還原失敗。"
-  },
-  "deletePreset": {
-    "message": "刪除預設"
-  },
-  "blockedMsg": {
-    "message": "保持專注"
   },
   "quote": {
     "message": "專注於保持高效，而非單純忙碌。"
@@ -2644,220 +1006,23 @@
   "closePageBtn": {
     "message": "關閉此頁面"
   },
-  "quickTools": {
-    "message": "快捷工具"
-  },
-  "batchDomains": {
-    "message": "批量加域名（每行一个，或用逗号隔开）"
-  },
-  "batchDomainsPlaceholder": {
-    "message": "youtube.com, x.com"
-  },
-  "batchAdd": {
-    "message": "全部加入"
-  },
-  "batchPreview": {
-    "message": "$new$ 條新增 · $existing$ 條已被覆蓋",
-    "placeholders": {
-      "new": {
-        "content": "$1",
-        "example": "3"
-      },
-      "existing": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "batchAdded": {
-    "message": "新增 $n$ 條規則",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "3"
-      }
-    }
-  },
-  "batchSkipped": {
-    "message": "跳過 $n$ 條",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "1"
-      }
-    }
-  },
-  "batchNothingAdded": {
-    "message": "這些域名都已經有規則了"
-  },
-  "modeInstant": {
-    "message": "永久攔截"
-  },
-  "modeLimit30": {
-    "message": "每日 30 分鐘"
-  },
-  "modeScheduleNight": {
-    "message": "每日 22:00–23:59 攔截（帶隨機漂移）"
-  },
-  "modeCooldown": {
-    "message": "每次訪問等 10 秒，逐次翻倍"
-  },
-  "modeSession": {
-    "message": "用 5 分鐘，強制休息 10 分鐘"
-  },
-  "modeHop": {
-    "message": "10 分鐘內嚟 5 次就攔"
-  },
-  "modeTemp1h": {
-    "message": "臨時攔 1 小時"
-  },
-  "modeFeed": {
-    "message": "推薦流黑洞（路徑 /）"
-  },
-  "modeReset": {
-    "message": "清空全部模式"
-  },
-  "modeApplied": {
-    "message": "模式已套用 —— 睇下下面啲選項"
-  },
-  "pickMode": {
-    "message": "由一個模式開始"
-  },
   "categoryRules": {
     "message": "類別級規則"
-  },
-  "categoryRulesDesc": {
-    "message": "一條規則罩住整個分類嘅所有域名（具體域名嘅規則優先）。"
-  },
-  "categoryRuleExists": {
-    "message": "這個類別已經有規則了"
-  },
-  "categoryRuleAdded": {
-    "message": "類別規則已加入"
-  },
-  "noCategoryRules": {
-    "message": "仲未有類別規則。"
-  },
-  "domainsShort": {
-    "message": "個域名"
-  },
-  "contentLayer": {
-    "message": "內容層通用屏蔽（所有網站）"
-  },
-  "contentLayerDesc": {
-    "message": "把文字含關鍵詞嘅卡片收埋；畀無限流加摩擦。"
-  },
-  "contentKeywordsOn": {
-    "message": "收埋中關鍵詞嘅卡片"
-  },
-  "contentKeywordsPlaceholder": {
-    "message": "短片, 推薦, 猜你喜歡"
-  },
-  "scrollFrictionOn": {
-    "message": "無限流捲動摩擦"
-  },
-  "scrollFrictionScreens": {
-    "message": "捲幾屏後開始摩擦"
-  },
-  "scrollFrictionBlock": {
-    "message": "跳去攔截頁"
-  },
-  "scrollFrictionOverlay": {
-    "message": "蓋一層提醒"
-  },
-  "frictionOverlayTip": {
-    "message": "你捲得夠深喇。去做你本來要做嘅事。"
-  },
-  "frictionOverlayBtn": {
-    "message": "繼續（計數清零）"
-  },
-  "charsShort": {
-    "message": "字"
   },
   "minutesShort": {
     "message": "分鐘"
   },
-  "unlockHint": {
-    "message": "仲要用？寫夠 $n$ 個字，換 $m$ 分鐘。",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "20"
-      },
-      "m": {
-        "content": "$2",
-        "example": "5"
-      }
-    }
-  },
-  "unlockPlaceholder": {
-    "message": "我需要佢，因為……"
-  },
-  "unlockBtn": {
-    "message": "解鎖幾分鐘"
-  },
-  "allowWindow": {
-    "message": "或者：幾時「可以」用？"
-  },
-  "allowWindowDesc": {
-    "message": "我哋會將補集寫入上面嘅攔截時段。"
-  },
-  "allowWindowApply": {
-    "message": "生成攔截時段"
-  },
-  "allowWindowFilled": {
-    "message": "攔截時段已填好"
-  },
-  "advancedOptions": {
-    "message": "高級選項"
-  },
   "urlPaths": {
     "message": "只管呢啲路徑（可選）"
   },
-  "urlPathsDesc": {
-    "message": "逗號分隔，按子串匹配（例：/shorts, /explore）。\"/\" = 只攔首頁。留空 = 全個網站。"
-  },
   "expiresAt": {
     "message": "臨時屏蔽"
-  },
-  "expiresNever": {
-    "message": "永不失效"
-  },
-  "expires1h": {
-    "message": "1 小時"
-  },
-  "expiresTonight": {
-    "message": "到今晚 23:00"
-  },
-  "expiresTomorrow": {
-    "message": "到聽日 08:00"
-  },
-  "expiresKeep": {
-    "message": "保持現時到期時間"
   },
   "scheduleJitter": {
     "message": "時段隨機漂移（分鐘）"
   },
   "hopGuardBlock": {
     "message": "攔幾耐（分鐘）"
-  },
-  "hopGuardActive": {
-    "message": "$t$ 後再嚟",
-    "placeholders": {
-      "t": {
-        "content": "$1",
-        "example": "5m 00s"
-      }
-    }
-  },
-  "rulePaused": {
-    "message": "暫停呢條規則（保留但唔執行）"
-  },
-  "rulePausedToast": {
-    "message": "規則已暫停"
-  },
-  "ruleResumedToast": {
-    "message": "規則已恢復"
   },
   "ruleDetailFriction": {
     "message": "你捲過咗自己定嘅上限。"
@@ -2892,9 +1057,6 @@
   "quickLimit60": {
     "message": "每日 60 分鐘"
   },
-  "quickSession": {
-    "message": "用 5 分鐘，休息 10 分鐘"
-  },
   "quickScheduleNight": {
     "message": "每日 22:00–23:59"
   },
@@ -2903,18 +1065,6 @@
   },
   "quickScheduleMorning": {
     "message": "每朝 06:00–09:00"
-  },
-  "quickCooldownVisit": {
-    "message": "每次訪問等 10 秒（逐次翻倍）"
-  },
-  "quickCooldown10min": {
-    "message": "每 10 分鐘等 15 秒"
-  },
-  "quickCooldownDaily": {
-    "message": "每日一次等 20 秒"
-  },
-  "quickHopGuard": {
-    "message": "10 分鐘內 5 次就攔"
   },
   "quickTemp1h": {
     "message": "攔 1 小時"
@@ -2930,33 +1080,6 @@
   },
   "quickBlockNow": {
     "message": "即刻永久攔"
-  },
-  "quickBlocked": {
-    "message": "已攔住 $d$",
-    "placeholders": {
-      "d": {
-        "content": "$1",
-        "example": "youtube.com"
-      }
-    }
-  },
-  "ruleExistsOpened": {
-    "message": "規則已存在 —— 已打開"
-  },
-  "exportPresets": {
-    "message": "匯出預設"
-  },
-  "importPresets": {
-    "message": "匯入預設"
-  },
-  "presetsImported": {
-    "message": "匯入咗 $n$ 個預設",
-    "placeholders": {
-      "n": {
-        "content": "$1",
-        "example": "2"
-      }
-    }
   },
   "blockPresets": {
     "message": "預設"
@@ -2985,15 +1108,6 @@
   "azThisPeriod": {
     "message": "本段"
   },
-  "focusTime": {
-    "message": "專注時間"
-  },
-  "distractionTime": {
-    "message": "分心時間"
-  },
-  "azVsUsual": {
-    "message": "平时"
-  },
   "azChangeVs": {
     "message": "較上期 $value$",
     "placeholders": {
@@ -3003,99 +1117,14 @@
       }
     }
   },
-  "azPerDay": {
-    "message": "日均 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azPeakHour": {
-    "message": "高峰 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "20m"
-      }
-    }
-  },
-  "hourlyActivity": {
-    "message": "24 小時活躍"
-  },
-  "periodTrend": {
-    "message": "變化曲線"
-  },
   "azTopSites": {
     "message": "網站榜"
   },
   "azSitesToday": {
     "message": "今天用過的網站"
   },
-  "azShowAll": {
-    "message": "展開全部"
-  },
-  "azShowLess": {
-    "message": "收起"
-  },
   "azActiveDays": {
     "message": "活躍天數"
-  },
-  "azGoalDone": {
-    "message": "已完成 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azGoalLeft": {
-    "message": "還差 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azNoGoal": {
-    "message": "未設目標"
-  },
-  "azInsightDay": {
-    "message": "比平時 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azInsightPeriod": {
-    "message": "專注佔比 $a$，$b$ 較上一期",
-    "placeholders": {
-      "a": {
-        "content": "$1",
-        "example": "1"
-      },
-      "b": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "azInsightYear": {
-    "message": "比去年 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azNoData": {
-    "message": "這一段沒有數據"
   },
   "azEmptyRange": {
     "message": "這一段還沒有記錄到螢幕使用時間"
@@ -3108,37 +1137,6 @@
         "example": "20m"
       }
     }
-  },
-  "azDayOf": {
-    "message": "第 $a$ / $b$ 天",
-    "placeholders": {
-      "a": {
-        "content": "$1",
-        "example": "1"
-      },
-      "b": {
-        "content": "$2",
-        "example": "1"
-      }
-    }
-  },
-  "azVsUsualValue": {
-    "message": "平時 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1",
-        "example": "4h 10m"
-      }
-    }
-  },
-  "azMore": {
-    "message": "多"
-  },
-  "azLess": {
-    "message": "少"
-  },
-  "azTodayOnly": {
-    "message": "僅今天"
   },
   "azThisWeekOnly": {
     "message": "本週"
@@ -3158,9 +1156,6 @@
   "catDistractionTime": {
     "message": "分心時間"
   },
-  "unlockDenied": {
-    "message": "解鎖請求被拒絕，留喺本頁"
-  },
   "incognitoTracking": {
     "message": "無痕視窗追蹤"
   },
@@ -3173,24 +1168,11 @@
   "incognitoAccessNeeded": {
     "message": "要使用此模式：開啟 chrome://extensions，進入本擴充功能詳情，開啟「允許在無痕模式中執行」。"
   },
-  "azOther": {
-    "message": "其他"
-  },
-  "azGoalWeek": {
-    "message": "本週目標"
-  },
   "azTrendHourlyTitle": {
     "message": "按小時 · 分類構成"
   },
   "azTrendDailyTitle": {
     "message": "按天 · 分類構成"
-  },
-  "azHeatSummary": {
-    "message": "有紀錄 $a$ 天 · 日均 $b$",
-    "placeholders": {
-      "a": { "content": "$1" },
-      "b": { "content": "$2" }
-    }
   },
   "azAvgPerDay": {
     "message": "日均"
@@ -4291,10 +2273,6 @@
   },
   "engineWeekend": {
     "message": "周末",
-    "description": "Engine rule card / modal (v2)."
-  },
-  "engineDayPrefix": {
-    "message": "周",
     "description": "Engine rule card / modal (v2)."
   },
   "engineAnatomyNoTarget": {
